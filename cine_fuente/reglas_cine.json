@@ -65,6 +65,9 @@
  ]},
  {"since": "2026-11-28", "filas": [
   ["Nombra una serie de crimen (Crime en IMDb, 1,000+ votos)", {"tipo": "serie", "genero": "Crime"}]
+ ]},
+ {"since": "2026-11-29", "filas": [
+  ["Nombra una película en la que actúe Will Smith", {"reparto": "Q40096"}]
  ]}
  ],
  "completar": [

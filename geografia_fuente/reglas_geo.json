@@ -69,6 +69,14 @@
   ["Nombra un río de España", {"tipo": "rio", "pais": "ESP"}],
   ["Nombra un lago de África", {"tipo": "lago", "continente": "África", "fama_min": 25}],
   ["Nombra una ciudad de la India con más de un millón de habitantes", {"tipo": "ciudad", "pais": "IND", "pob_min": 1000000}]
+ ]},
+ {"since": "2026-11-29", "filas": [
+  ["Nombra una ciudad de Pakistán", {"tipo": "ciudad", "pais": "PAK", "fama_min": 15}],
+  ["Nombra una ciudad de Egipto", {"tipo": "ciudad", "pais": "EGY", "fama_min": 15}],
+  ["Nombra una ciudad de Filipinas", {"tipo": "ciudad", "pais": "PHL", "fama_min": 15}],
+  ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra C", {"tipo": "ciudad", "pais": "USA", "empieza": "c"}],
+  ["Nombra un país cuyo nombre en español tenga exactamente siete letras", {"tipo": "pais", "letras": 7}],
+  ["Nombra un país que tenga frontera terrestre con exactamente dos países", {"tipo": "pais", "fronteras_min": 2, "fronteras_max": 2}]
  ]}
  ],
  "completar": [

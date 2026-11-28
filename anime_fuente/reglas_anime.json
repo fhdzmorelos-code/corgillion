@@ -32,6 +32,9 @@
   ]},
  {"since": "2026-11-27", "filas": [
    ["Nombra un anime de chicas mágicas (Mahou Shoujo en AniList)", {"formato": "serie", "genero": "Mahou Shoujo"}]
+  ]},
+ {"since": "2026-11-29", "filas": [
+   ["Nombra un anime de fantasía (Fantasy en AniList)", {"genero": "Fantasy"}]
   ]}
  ],
  "completar": [

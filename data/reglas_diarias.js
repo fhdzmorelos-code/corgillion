@@ -110,3 +110,14 @@ CC.regla("pokemon", { since: "2026-11-28" }, [
   ["Nombra un Pokémon de tipo Fantasma que mida un metro o más", {"tipo": ["Fantasma"], "alt_min": 1}],
   ["Nombra un Pokémon cuyo nombre en español termine en la letra E", {"termina": "e"}]
 ]);
+
+CC.regla("pokemon", { since: "2026-11-29" }, [
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra E", {"empieza": "e"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Mar Llamas", {"habilidad": "Mar Llamas"}],
+  ["Nombra un Pokémon de tipo Psíquico que pese 10 kilos o menos", {"tipo": ["Psíquico"], "peso_max": 10}],
+  ["Nombra un Pokémon de la octava generación de un solo tipo", {"gen": 8, "num_tipos": 1}],
+  ["Nombra un Pokémon de tipo Tierra con 100 o más de ataque base", {"tipo": ["Tierra"], "ataque_min": 100}],
+  ["Nombra un Pokémon que sea solamente de tipo Hielo", {"tipo": ["Hielo"], "num_tipos": 1}],
+  ["Nombra un Pokémon de tipo Agua que mida dos metros o más", {"tipo": ["Agua"], "alt_min": 2}],
+  ["Nombra un Pokémon de tipo Normal que no tenga evolución ni preevolución y no sea legendario ni mítico", {"tipo": ["Normal"], "evo": "ninguna", "leg": "no"}]
+]);
