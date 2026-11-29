@@ -77,8 +77,16 @@
   ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra C", {"tipo": "ciudad", "pais": "USA", "empieza": "c"}],
   ["Nombra un país cuyo nombre en español tenga exactamente siete letras", {"tipo": "pais", "letras": 7}],
   ["Nombra un país que tenga frontera terrestre con exactamente dos países", {"tipo": "pais", "fronteras_min": 2, "fronteras_max": 2}]
- ]}
- ],
+ ]},
+  {"since": "2026-11-30", "filas": [
+    ["Nombra un país que tenga frontera terrestre con Colombia, Argentina o la India", {"tipo": "pais", "frontera_con": ["COL", "ARG", "IND"]}],
+    ["Nombra una capital nacional cuyo nombre empiece con la letra P o con la letra L", {"tipo": "capital", "empieza": ["p", "l"]}],
+    ["Nombra un país de Europa con más de 100 mil kilómetros cuadrados de superficie", {"tipo": "pais", "continente": "Europa", "sup_min": 100000}],
+    ["Nombra una ciudad de Cuba o de República Dominicana", {"tipo": "ciudad", "pais": ["CUB", "DOM"], "excluir": ["Plaza de la Revolución", "Carlos Manuel de Céspedes"]}],
+    ["Nombra una ciudad de Marruecos, Argelia o Túnez", {"tipo": "ciudad", "pais": ["MAR", "DZA", "TUN"], "fama_min": 10}],
+    ["Nombra una isla de España o de Portugal", {"tipo": "isla", "pais": ["ESP", "PRT"], "fama_min": 15}]
+   ]}
+],
  "completar": [
   ["Nombra una ciudad de Argentina", {"tipo": "ciudad", "pais": "ARG"}],
   ["Nombra una isla de Asia", {"tipo": "isla", "continente": "Asia", "fama_min": 30}],

@@ -68,8 +68,11 @@
  ]},
  {"since": "2026-11-29", "filas": [
   ["Nombra una película en la que actúe Will Smith", {"reparto": "Q40096"}]
- ]}
- ],
+ ]},
+  {"since": "2026-11-30", "filas": [
+    ["Nombra una película en la que actúe Tom Cruise", {"reparto": "Q37079"}]
+   ]}
+],
  "completar": [
   ["Nombra una película de Pixar", {"productora": "Q127552", "genero": "Animation"}],
   ["Nombra una película del Universo Cinematográfico de Marvel (MCU)", {"universo": "Q642878"}],

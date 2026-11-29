@@ -121,3 +121,13 @@ CC.regla("pokemon", { since: "2026-11-29" }, [
   ["Nombra un Pokémon de tipo Agua que mida dos metros o más", {"tipo": ["Agua"], "alt_min": 2}],
   ["Nombra un Pokémon de tipo Normal que no tenga evolución ni preevolución y no sea legendario ni mítico", {"tipo": ["Normal"], "evo": "ninguna", "leg": "no"}]
 ]);
+
+CC.regla("pokemon", { since: "2026-11-30" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Torrente", {"habilidad": "Torrente"}],
+  ["Nombra un Pokémon de tipo Veneno que también tenga otro tipo", {"tipo": ["Veneno"], "num_tipos": 2}],
+  ["Nombra un Pokémon de la novena generación con dos tipos", {"gen": 9, "num_tipos": 2}],
+  ["Nombra un Pokémon de tipo Acero con 100 o más de ataque base", {"tipo": ["Acero"], "ataque_min": 100}],
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra F", {"empieza": "f"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Cabeza Roca", {"habilidad": "Cabeza Roca"}],
+  ["Nombra un Pokémon que sea solamente de tipo Planta y no sea de la primera ni de la segunda generación", {"tipo": ["Planta"], "num_tipos": 1, "gen_min": 3}]
+]);

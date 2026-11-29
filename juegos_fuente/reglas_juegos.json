@@ -43,8 +43,11 @@
  ]},
  {"since": "2026-11-28", "filas": [
   ["Nombra un videojuego de Xbox One", {"plataforma": "Q13361286"}]
- ]}
- ],
+ ]},
+  {"since": "2026-11-30", "filas": [
+    ["Nombra un videojuego de Electronic Arts (EA)", {"empresa": "Q173941"}]
+   ]}
+],
  "completar": [
   ["Nombra un juego de la saga The Legend of Zelda", {"saga": "Q12393"}],
   ["Nombra un juego de Rockstar Games", {"empresa": ["Q94912", "Q1831780", "Q1542578", "Q2020713", "Q1989672", "Q2083043", "Q2291482"]}],
