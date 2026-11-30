@@ -71,6 +71,9 @@
  ]},
   {"since": "2026-11-30", "filas": [
     ["Nombra una película en la que actúe Tom Cruise", {"reparto": "Q37079"}]
+   ]},
+  {"since": "2026-12-01", "filas": [
+    ["Nombra una película dirigida por Guillermo del Toro, Alfonso Cuarón o Alejandro G. Iñárritu", {"director": ["Guillermo del Toro", "Alfonso Cuarón", "Alejandro G. Iñárritu"]}]
    ]}
 ],
  "completar": [

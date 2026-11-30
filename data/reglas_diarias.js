@@ -131,3 +131,13 @@ CC.regla("pokemon", { since: "2026-11-30" }, [
   ["Nombra un Pokémon que pueda tener la habilidad Cabeza Roca", {"habilidad": "Cabeza Roca"}],
   ["Nombra un Pokémon que sea solamente de tipo Planta y no sea de la primera ni de la segunda generación", {"tipo": ["Planta"], "num_tipos": 1, "gen_min": 3}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-01" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Enjambre", {"habilidad": "Enjambre"}],
+  ["Nombra un Pokémon de tipo Fantasma que también tenga otro tipo", {"tipo": ["Fantasma"], "num_tipos": 2}],
+  ["Nombra un Pokémon que sea solamente de tipo Fuego", {"tipo": ["Fuego"], "num_tipos": 1}],
+  ["Nombra un Pokémon de tipo Bicho con 90 o más de ataque base", {"tipo": ["Bicho"], "ataque_min": 90}],
+  ["Nombra un Pokémon de la primera generación con dos tipos", {"gen": 1, "num_tipos": 2}],
+  ["Nombra un Pokémon legendario o mítico de un solo tipo", {"leg": "cualquiera", "num_tipos": 1}],
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra H", {"empieza": "h"}]
+]);

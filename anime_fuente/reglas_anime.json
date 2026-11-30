@@ -35,7 +35,10 @@
   ]},
  {"since": "2026-11-29", "filas": [
    ["Nombra un anime de fantasía (Fantasy en AniList)", {"genero": "Fantasy"}]
-  ]}
+  ]},
+  {"since": "2026-12-01", "filas": [
+    ["Nombra un anime sobrenatural (Supernatural en AniList)", {"genero": "Supernatural"}]
+   ]}
  ],
  "completar": [
   ["Nombra un anime de deportes", {"genero": "Sports"}],

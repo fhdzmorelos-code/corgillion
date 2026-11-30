@@ -85,6 +85,14 @@
     ["Nombra una ciudad de Cuba o de República Dominicana", {"tipo": "ciudad", "pais": ["CUB", "DOM"], "excluir": ["Plaza de la Revolución", "Carlos Manuel de Céspedes"]}],
     ["Nombra una ciudad de Marruecos, Argelia o Túnez", {"tipo": "ciudad", "pais": ["MAR", "DZA", "TUN"], "fama_min": 10}],
     ["Nombra una isla de España o de Portugal", {"tipo": "isla", "pais": ["ESP", "PRT"], "fama_min": 15}]
+   ]},
+  {"since": "2026-12-01", "filas": [
+    ["Nombra una ciudad de Bolivia, Paraguay o Uruguay", {"tipo": "ciudad", "pais": ["BOL", "PRY", "URY"]}],
+    ["Nombra una ciudad de Vietnam o de Malasia", {"tipo": "ciudad", "pais": ["VNM", "MYS"], "fama_min": 10, "excluir": ["Quảng Ninh", "Đồng Nai"]}],
+    ["Nombra una capital nacional cuyo nombre en español tenga exactamente cinco letras", {"tipo": "capital", "letras": 5}],
+    ["Nombra un río que pase por Alemania", {"tipo": "rio", "pais": "DEU", "fama_min": 25, "excluir": ["Vesdre"]}],
+    ["Nombra una montaña o un volcán de Italia o de Suiza", {"tipo": "montana", "pais": ["ITA", "CHE"], "fama_min": 25, "excluir": ["Ferdinandea", "Monte Cassino"]}],
+    ["Nombra un país que tenga frontera terrestre con Kenia, Zambia o Argelia", {"tipo": "pais", "frontera_con": ["KEN", "ZMB", "DZA"]}]
    ]}
 ],
  "completar": [
