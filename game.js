@@ -178,9 +178,9 @@
       '<p class="vdesc">' + esc(vd(save.corgi)) + '</p><div class="picks">' + picks + "</div></section>" + whoPanel() +
       '<section class="panel how"><h2>' + L("Cómo se juega", "How to play") + "</h2><p>" +
       L("Cada consigna pide nombrar algo y tiene muchas respuestas válidas. Las obvias valen poco; las que casi nadie diría, mucho. " +
-        "Si escribes con erratas, el corgi toma la respuesta más parecida de su lista. También entiende respuestas en inglés.",
+        "Si escribes con erratas, el corgi corrige la respuesta; si duda, te pregunta cuál querías. También entiende respuestas en inglés.",
         "Each prompt asks you to name something, and it has lots of valid answers. Obvious ones are worth little; the ones almost nobody " +
-        "would say are worth a lot. If you make a typo, the corgi takes the closest answer on its list. The answer bank is in Spanish, " +
+        "would say are worth a lot. If you make a typo, the corgi fixes it; if it isn't sure, it asks which one you meant. The answer bank is in Spanish, " +
         "but common words and most names also work in English.") + "</p>" +
       "<table><tr><th>" + L("Hallazgo", "Find") + "</th><th>" + L("Puntos", "Points") + "</th><th>" + L("Cava", "Digs") + "</th><th>" +
       L("Reloj", "Clock") + "</th></tr>" + legend + "</table></section>" +
@@ -585,17 +585,33 @@
     if (!raw) return;
     var m = CC.match(G.deck[G.idx], raw);
     if (!m) {
-      var fb = $("fb");
-      fb.className = "fb bad";
+      var h = CC.ayuda(G.deck[G.idx], raw), ops = h.opciones;
       SFX.miss();
-      fb.textContent = L("«" + raw + "» no está en mi lista. Prueba otra.", "“" + raw + "” isn't on my list. Try another one.");
-      input.value = ""; input.focus();
-      input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+      pedirOtra(raw, ops, h.varias);
       var dg = $("digger");
       dg.className = "digger"; void dg.offsetWidth; dg.className = "digger sad";
       return;
     }
     resolve(m, raw);
+  }
+
+  // Lo escrito no es una respuesta segura: si hay parecidas se preguntan ("¿Quisiste decir...?"); si no, se avisa.
+  // El texto se queda seleccionado: se puede corregir o escribir encima.
+  function pedirOtra(raw, ops, varias) {
+    var fb = $("fb"), input = $("ans"), p = G.deck[G.idx];
+    G.ops = ops;
+    fb.className = "fb " + (ops.length ? "duda" : "bad");
+    if (ops.length) {
+      fb.innerHTML = "<span>" + L("¿Quisiste decir…?", "Did you mean…?") + "</span>" + ops.map(function (a, i) {
+        return '<button type="button" class="btn ghost small" data-op="' + i + '">' + esc(an(a.name, a.keys, p.q)) + "</button>";
+      }).join("");
+    } else if (varias) {
+      fb.textContent = L("Varias respuestas llevan «" + raw + "». Escríbela más completa.", "Several answers include “" + raw + "”. Type it more fully.");
+    } else {
+      fb.textContent = L("«" + raw + "» no está en mi lista. Prueba otra.", "“" + raw + "” isn't on my list. Try another one.");
+    }
+    input.focus(); input.select();
+    input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
   }
 
   function relic(tier, pts, i) {
@@ -1141,6 +1157,10 @@
 
   // ---------- eventos ----------
   app.addEventListener("click", function (e) {
+    var op = e.target.closest("[data-op]");
+    if (op && G && G.phase === "ask" && G.ops && G.ops[+op.getAttribute("data-op")]) {
+      return resolve({ a: G.ops[+op.getAttribute("data-op")], fixed: true }, $("ans").value.trim());
+    }
     var el = e.target.closest("button");
     if (!el) return;
     SFX.click();

@@ -152,66 +152,182 @@
     return q;
   }
 
-  // Devuelve {a, fixed, en} o null. Si no hay coincidencia, prueba traduciendo del inglés.
-  function match(p, raw) {
-    var m = find(p, raw), n = norm(raw), opts = EN[n] || EN[n.replace(/s$/, "")];
-    if (m || !opts) return m;
-    for (var i = 0; i < opts.length; i++) {
-      m = find(p, opts[i]);
-      if (m) { m.en = true; m.fixed = false; return m; }
+  // ---------- Autocorrector ----------
+  // Cómo suena una clave: "bumeran"/"vumeran", "zanahoria"/"sanaoria", "llave"/"yave" y "guitarra"/"gitara" quedan iguales.
+  var SUENA = Object.create(null);
+  function suena(k) {
+    return SUENA[k] || (SUENA[k] = k
+      .replace(/ph/g, "f").replace(/sch|sh|ch/g, "3").replace(/h/g, "")
+      .replace(/gu(?=[ei])/g, "g9").replace(/g(?=[ei])/g, "j").replace(/g9/g, "g")
+      .replace(/qu(?=[ei])|[kq]/g, "k").replace(/c(?=[ei])|z/g, "s").replace(/c/g, "k")
+      .replace(/x/g, "s").replace(/w/g, "u").replace(/v/g, "b").replace(/ll|y/g, "i")
+      .replace(/m(?=[bp])/g, "n").replace(/([a-z])\1+/g, "$1"));
+  }
+  // mismo sonido, pero los números tienen que ser los mismos
+  function igualSonido(n, k) { return n.length >= 4 && digits(n) === digits(k) && suena(n) === suena(k); }
+  function plural(n, k) {
+    var c = n.length < k.length ? n : k, l = c === n ? k : n;
+    return c.length >= 4 && (l === c + "s" || l === c + "es");
+  }
+  // Números de lo escrito, en cifras: "Rocky dos", "Rocky II" y "Rocky 2" son lo mismo.
+  var NUM = { ii: 2, iii: 3, iv: 4, vi: 6, vii: 7, viii: 8, ix: 9, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15,
+    dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12,
+    two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+  function enCifras(s) {
+    return toks(s).filter(function (w) { return !STOP[w]; }).map(function (w) {
+      return Object.prototype.hasOwnProperty.call(NUM, w) ? String(NUM[w]) : w;
+    });
+  }
+  function secuela(s) { return enCifras(s).filter(function (w) { return /^\d+$/.test(w); }).join(" "); }
+
+  // Palabras que existen en el juego: si lo escrito ya es una ("pera"), no se cambia por otra ("Perú") sin preguntar.
+  var VOC = null;
+  function existe(n) {
+    if (!VOC) {
+      VOC = Object.create(null);
+      order.forEach(function (id) {
+        cats[id].prompts.forEach(function (p) {
+          var d = Object.getOwnPropertyDescriptor(p, "answers");
+          if (d && d.get) return;   // las listas de cine, juegos y anime no se arman solo para esto
+          p.answers.forEach(function (a) { a.keys.forEach(function (k) { VOC[k] = 1; }); });
+        });
+      });
     }
+    return !!VOC[n] || !!EN[n];
+  }
+
+  function exacta(p, n) {
+    for (var i = 0; i < p.answers.length; i++) if (p.answers[i].keys.indexOf(n) >= 0) return p.answers[i];
     return null;
   }
 
-  // Primero coincidencia exacta; si no, la más cercana del banco.
-  function find(p, raw) {
-    var n = norm(raw), i, j, a;
+  // Devuelve {a, fixed, en, clara} o null. "clara" = la corrección no deja dudas (suena igual, plural, número en letra).
+  function match(p, raw) {
+    var n = norm(raw), a, i;
     if (!n) return null;
-    for (i = 0; i < p.answers.length; i++) {
-      if (p.answers[i].keys.indexOf(n) >= 0) return { a: p.answers[i], fixed: false };
+    if ((a = exacta(p, n))) return { a: a, fixed: false };
+    var opts = EN[n] || EN[n.replace(/s$/, "")] || [];
+    for (i = 0; i < opts.length; i++) {
+      if ((a = exacta(p, norm(opts[i])))) return { a: a, fixed: false, en: true };
     }
-    var max = n.length < 4 ? 0 : n.length < 6 ? 1 : n.length < 10 ? 2 : 3;
-    // en consignas con miles de respuestas casi cualquier error de dedo cae en otro título: se tolera un error menos
-    var grande = p.answers.length > 1500;
-    if (grande && max) { max--; }
-    var best = null, bd = 99, nd = digits(n);
-    if (max) {
-      for (i = 0; i < p.answers.length; i++) {
-        a = p.answers[i];
-        for (j = 0; j < a.keys.length; j++) {
-          var k = a.keys[j];
-          // una respuesta de 3 letras o menos se escribe exacta: "león" no puede convertirse en "Leo"
-          if (k.length < 4 || digits(k) !== nd || Math.abs(k.length - n.length) > max) continue;
-          // en listas enormes: nada de caer en títulos raros ni confundir "Street Fighter II" con "VI"
-          if (grande && (a.tier > 2 || romano(k) !== romano(n))) continue;
-          var d = dist(n, k);
-          if (d <= max && (d < bd || (d === bd && a.tier < best.tier))) { bd = d; best = a; }
-        }
-      }
-    }
-    if (best) return { a: best, fixed: true };
+    if ((a = clara(p, raw, n))) return { a: a, fixed: true, clara: true };
+    a = corregir(p, raw, n).segura;
+    return a ? { a: a, fixed: true } : null;
+  }
 
-    // Una sola palabra de la respuesta ("chihiro" -> "El viaje de Chihiro"), si no es ambigua.
-    var hits;
-    // En consignas enormes solo se buscan entre las respuestas conocidas (niveles 0 y 1):
-    // "tarantino" -> Quentin Tarantino, pero "titanic" no cae en un título raro que contenga esa palabra.
-    if (n.length >= 4 && !/^\d+$/.test(n)) {
-      var tmax = n.length >= 7 ? 1 : 0;
-      hits = p.answers.filter(function (x) {
-        return (!grande || x.tier <= 1) && x.toks.some(function (t) {
-          return t === n || (tmax && Math.abs(t.length - n.length) <= 1 && dist(t, n) <= tmax);
+  // Para cuando match no encontró nada seguro: {opciones: respuestas parecidas (hasta 3), varias: cuántas comparten esas palabras}.
+  function ayuda(p, raw) {
+    var n = norm(raw);
+    return n ? corregir(p, raw, n) : { opciones: [], varias: 0 };
+  }
+
+  function ordenadas(s) { return toks(s).filter(function (w) { return !STOP[w]; }).sort().join(" "); }
+  function clara(p, raw, n) {
+    var r, cif = enCifras(raw).join("");
+    if (/\d/.test(cif)) {
+      r = p.answers.filter(function (a) { return enCifras(a.name).join("") === cif || a.keys.indexOf(cif) >= 0; });
+      if (r.length === 1) return r[0];
+    }
+    if (n.length < 4) return null;
+    // las mismas palabras en otro orden: "nadal rafael"
+    if (ordenadas(raw).indexOf(" ") > 0) {
+      var o = ordenadas(raw);
+      r = p.answers.filter(function (a) { return ordenadas(a.name) === o; });
+      if (r.length === 1) return r[0];
+    }
+    r = p.answers.filter(function (a) { return a.keys.some(function (k) { return plural(n, k); }); });
+    if (r.length === 1) return r[0];
+    if (existe(n)) return null;   // "vaca" y "baca" suenan igual, pero las dos existen
+    r = p.answers.filter(function (a) { return a.keys.some(function (k) { return k.length >= 4 && igualSonido(n, k); }); });
+    return r.length === 1 ? r[0] : null;
+  }
+
+  // Errores de dedo, palabras sueltas y frases a medias. Solo se corrige sola la que gana con claridad; las demás se preguntan.
+  function corregir(p, raw, n) {
+    var res = { segura: null, opciones: [], varias: 0 }, grande = p.answers.length > 1500;
+    var nd = digits(n), sn = suena(n), sec = secuela(raw), len = n.length, real = existe(n);
+    var tope = len < 4 ? 0 : len < 6 ? 1 : len < 8 ? 2 : len < 12 ? 3 : 4;
+    if (grande && tope) tope--;
+    var cand = [];
+    if (tope) {
+      p.answers.forEach(function (a) {
+        if (grande && a.tier > 2) return;   // en listas enormes: nada de caer en títulos raros
+        var b = 99;
+        a.keys.forEach(function (k) {
+          // una respuesta de 3 letras o menos se escribe exacta: "león" no puede convertirse en "Leo"
+          if (k.length < 4 || digits(k) !== nd || Math.abs(k.length - len) > tope) return;
+          if (grande && romano(k) !== romano(n)) return;
+          var d = dist(n, k), sk = suena(k);
+          if (d > 1) d = Math.min(d, dist(sn, sk) + 0.5);
+          if (d > tope) return;
+          if (k[0] !== n[0] && sk[0] !== sn[0]) d += 0.75;   // casi nadie se equivoca en la primera letra
+          if (d < b) b = d;
         });
+        if (b < 99) cand.push({ a: a, d: b });
       });
-      if (hits.length === 1) return { a: hits[0], fixed: true };
+      cand.sort(function (x, y) { return x.d - y.d || x.a.tier - y.a.tier; });
+    }
+    if (cand.length) {
+      var m = cand[0], limite = len < 6 ? 1 : len < 10 ? 2 : 3;
+      if (grande && limite > 1) limite--;
+      var gana = cand.length === 1 || cand[1].d - m.d >= 1;
+      if (!real && m.d <= limite && gana && secuela(m.a.name) === sec) { res.segura = m.a; return res; }
+      res.opciones = cand.filter(function (c) { return c.d - m.d < 1.5; }).slice(0, 3).map(function (c) { return c.a; });
+    }
+
+    // Palabras de la respuesta, en cualquier orden y con erratas ("nadal rafael", "tarantno"), si solo le quedan a una.
+    var pal = toks(raw).filter(function (w) { return !STOP[w] && w.length >= 3; });
+    if (pal.some(function (w) { return w.length >= 4 && !/^\d+$/.test(w); })) {
+      var lista = grande ? p.answers.filter(function (a) { return a.tier <= 1; }) : p.answers;
+      // la forma exacta manda: solo si ninguna respuesta tiene esas palabras se buscan parecidas
+      var hits = conPalabras(lista, pal, false), erratas = !hits.length;
+      if (erratas) hits = conPalabras(lista, pal, true);
+      if (hits.length === 1) {
+        // si la palabra existe, o ya había algo parecido de otro tipo, se pregunta
+        if (!(erratas && (real || res.opciones.length > 1)) && (!res.opciones.length || res.opciones[0] === hits[0])) res.segura = hits[0];
+        else agregar(res, hits);
+        return res;
+      }
+      if (hits.length > 1) res.varias = hits.length;
     }
     // Inicio de la respuesta ("breath of the" -> "Breath of the Wild"), si no es ambiguo.
-    if (n.length >= 5) {
-      hits = p.answers.filter(function (x) {
-        return x.keys.some(function (k2) { return k2.indexOf(n) === 0 && digits(k2) === nd; });
+    if (len >= 5 && !res.varias && !res.opciones.length) {
+      var ini = p.answers.filter(function (x) {
+        return x.keys.some(function (k) { return k.indexOf(n) === 0 && digits(k) === nd; });
       });
-      if (hits.length === 1) return { a: hits[0], fixed: true };
+      if (ini.length === 1) res.segura = ini[0];
+      res.varias = ini.length > 1 ? ini.length : 0;
+      if (ini.length) return res;
     }
-    return null;
+    // Escribió de más: "raqueta de tenis profesional" -> "Raqueta de tenis"
+    if (pal.length > 1 && !res.opciones.length && !res.varias) {
+      var de = p.answers.filter(function (a) {
+        var t = toks(a.name).filter(function (w) { return !STOP[w]; });
+        return t.join("").length >= 4 && t.length * 2 >= pal.length && t.every(function (w) { return pal.indexOf(w) >= 0; });
+      });
+      if (de.length <= 3) agregar(res, de);
+    }
+    return res;
+  }
+  function agregar(res, lista) {
+    res.opciones = lista.concat(res.opciones.filter(function (a) { return lista.indexOf(a) < 0; })).slice(0, 3);
+  }
+  // Respuestas que contienen todas las palabras escritas (cada una en una palabra distinta).
+  function conPalabras(lista, pal, erratas) {
+    return lista.filter(function (a) {
+      var t = toks(a.name).concat(a.toks).filter(function (w, i, l) { return l.indexOf(w) === i; });
+      return pal.every(function (w) {
+        for (var i = 0; i < t.length; i++) {
+          if (t[i] === w || (erratas && casi(w, t[i]))) { t.splice(i, 1); return true; }
+        }
+        return false;
+      });
+    });
+  }
+  function casi(w, t) {
+    if (w.length < 4 || t.length < 4 || digits(w) !== digits(t)) return false;
+    if (suena(w) === suena(t)) return true;
+    return w.length >= 6 && w[0] === t[0] && Math.abs(w.length - t.length) <= 1 && dist(w, t) <= 1;
   }
 
   // Qué tanto se parece lo escrito a una clave (0 = nada). Más estricto que match: aquí nadie pudo revisar antes de enviar.
@@ -230,7 +346,7 @@
   // Para lo que quedó escrito al acabarse el tiempo: la respuesta exacta o, si no, la más parecida, solo si se parece de verdad.
   function matchFinal(p, raw) {
     var m = match(p, raw), n = norm(raw), grande = p.answers.length > 1500, mejor = null, ms = 0, hits = [], hs = 0;
-    if (m && !m.fixed) return m;
+    if (m && (!m.fixed || m.clara)) return m;
     if (n.length < 4) return null;
     // Un apellido o palabra que comparten varias respuestas ("uzumaki") no dice cuál era.
     if (p.answers.filter(function (a) { return (!grande || a.tier <= 1) && a.toks.indexOf(n) >= 0; }).length > 1) return null;
@@ -252,6 +368,6 @@
     return hits.length === 1 ? { a: hits[0], fixed: true } : null;
   }
 
-  root.CC = { add: add, build: build, cats: cats, order: order, match: match, matchFinal: matchFinal, norm: norm, english: english, EN: EN,
+  root.CC = { add: add, build: build, cats: cats, order: order, match: match, ayuda: ayuda, matchFinal: matchFinal, norm: norm, english: english, EN: EN,
     nameEN: nameEN, englishAuto: englishAuto, bilingue: bilingue, traducciones: traducciones, traduccionesPatron: traduccionesPatron, qEN: qEN };
 })(typeof window !== "undefined" ? window : globalThis);
