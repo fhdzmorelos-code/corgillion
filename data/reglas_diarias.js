@@ -141,3 +141,13 @@ CC.regla("pokemon", { since: "2026-12-01" }, [
   ["Nombra un Pokémon legendario o mítico de un solo tipo", {"leg": "cualquiera", "num_tipos": 1}],
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra H", {"empieza": "h"}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-02" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Vista Lince", {"habilidad": "Vista Lince"}],
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra N", {"empieza": "n"}],
+  ["Nombra un Pokémon de tipo Siniestro con 100 o más de ataque base", {"tipo": ["Siniestro"], "ataque_min": 100}],
+  ["Nombra un Pokémon que sea solamente de tipo Psíquico", {"tipo": ["Psíquico"], "num_tipos": 1}],
+  ["Nombra un Pokémon de la novena generación de un solo tipo", {"gen": 9, "num_tipos": 1}],
+  ["Nombra un Pokémon de tipo Roca que también tenga otro tipo", {"tipo": ["Roca"], "num_tipos": 2}],
+  ["Nombra un Pokémon de tipo Hielo que pese 100 kilos o más", {"tipo": ["Hielo"], "peso_min": 100}]
+]);

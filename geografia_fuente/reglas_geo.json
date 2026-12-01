@@ -93,6 +93,14 @@
     ["Nombra un río que pase por Alemania", {"tipo": "rio", "pais": "DEU", "fama_min": 25, "excluir": ["Vesdre"]}],
     ["Nombra una montaña o un volcán de Italia o de Suiza", {"tipo": "montana", "pais": ["ITA", "CHE"], "fama_min": 25, "excluir": ["Ferdinandea", "Monte Cassino"]}],
     ["Nombra un país que tenga frontera terrestre con Kenia, Zambia o Argelia", {"tipo": "pais", "frontera_con": ["KEN", "ZMB", "DZA"]}]
+   ]},
+  {"since": "2026-12-02", "filas": [
+    ["Nombra una ciudad de Arabia Saudita, de Emiratos Árabes Unidos o de Irak", {"tipo": "ciudad", "pais": ["SAU", "ARE", "IRQ"]}],
+    ["Nombra una capital nacional cuyo nombre en español empiece con la letra C o con la letra D", {"tipo": "capital", "empieza": ["c", "d"]}],
+    ["Nombra un país cuyo nombre en español tenga exactamente ocho letras", {"tipo": "pais", "letras": 8}],
+    ["Nombra un río de más de 1,000 kilómetros que pase por Rusia", {"tipo": "rio", "pais": "RUS", "medida_min": 1000}],
+    ["Nombra una montaña o un volcán de África", {"tipo": "montana", "continente": "África", "fama_min": 25, "excluir": ["Biblical Mount Sinai", "Cinturón de Pliegues del Cabo"]}],
+    ["Nombra un país de Asia con más de 30 millones de habitantes", {"tipo": "pais", "continente": "Asia", "pob_min": 30000000}]
    ]}
 ],
  "completar": [

@@ -46,6 +46,9 @@
  ]},
   {"since": "2026-11-30", "filas": [
     ["Nombra un videojuego de Electronic Arts (EA)", {"empresa": "Q173941"}]
+   ]},
+  {"since": "2026-12-02", "filas": [
+    ["Nombra un videojuego publicado por Sony (PlayStation)", {"editora": ["Q18594", "Q41187", "Q54150925", "Q7562488"]}]
    ]}
 ],
  "completar": [

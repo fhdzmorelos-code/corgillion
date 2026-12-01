@@ -74,6 +74,9 @@
    ]},
   {"since": "2026-12-01", "filas": [
     ["Nombra una película dirigida por Guillermo del Toro, Alfonso Cuarón o Alejandro G. Iñárritu", {"director": ["Guillermo del Toro", "Alfonso Cuarón", "Alejandro G. Iñárritu"]}]
+   ]},
+  {"since": "2026-12-02", "filas": [
+    ["Nombra una película de aventuras (Adventure en IMDb, 1,000+ votos)", {"genero": "Adventure"}]
    ]}
 ],
  "completar": [
