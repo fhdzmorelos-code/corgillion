@@ -101,8 +101,16 @@
     ["Nombra un río de más de 1,000 kilómetros que pase por Rusia", {"tipo": "rio", "pais": "RUS", "medida_min": 1000}],
     ["Nombra una montaña o un volcán de África", {"tipo": "montana", "continente": "África", "fama_min": 25, "excluir": ["Biblical Mount Sinai", "Cinturón de Pliegues del Cabo"]}],
     ["Nombra un país de Asia con más de 30 millones de habitantes", {"tipo": "pais", "continente": "Asia", "pob_min": 30000000}]
-   ]}
-],
+   ]},
+  {"since": "2026-12-04", "filas": [
+   ["Nombra un lago de Asia", {"tipo": "lago", "continente": "Asia", "fama_min": 25}],
+   ["Nombra una ciudad de México cuyo nombre empiece con la letra M o con la letra G", {"tipo": "ciudad", "pais": "MEX", "empieza": ["m", "g"]}],
+   ["Nombra una montaña o un volcán de Estados Unidos", {"tipo": "montana", "pais": "USA", "fama_min": 20}],
+   ["Nombra un país que tenga frontera terrestre con Sudáfrica, Ucrania o Perú", {"tipo": "pais", "frontera_con": ["ZAF", "UKR", "PER"]}],
+   ["Nombra una capital nacional cuyo nombre en español tenga dos palabras o más", {"tipo": "capital", "palabras_min": 2}],
+   ["Nombra un país que sea miembro de la Unión Europea y de la OTAN", {"tipo": "pais", "ue": true, "otan": true}]
+  ]}
+ ],
  "completar": [
   ["Nombra una ciudad de Argentina", {"tipo": "ciudad", "pais": "ARG"}],
   ["Nombra una isla de Asia", {"tipo": "isla", "continente": "Asia", "fama_min": 30}],

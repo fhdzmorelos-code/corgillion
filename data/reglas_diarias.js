@@ -151,3 +151,13 @@ CC.regla("pokemon", { since: "2026-12-02" }, [
   ["Nombra un Pokémon de tipo Roca que también tenga otro tipo", {"tipo": ["Roca"], "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Hielo que pese 100 kilos o más", {"tipo": ["Hielo"], "peso_min": 100}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-04" }, [
+  ["Nombra un Pokémon de tipo Planta que también tenga otro tipo", {"tipo": ["Planta"], "num_tipos": 2}],
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra K", {"empieza": "k"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Insomnio", {"habilidad": "Insomnio"}],
+  ["Nombra un Pokémon de la tercera generación con dos tipos", {"gen": 3, "num_tipos": 2}],
+  ["Nombra un Pokémon de tipo Agua con 100 o más de defensa base", {"tipo": ["Agua"], "defensa_min": 100}],
+  ["Nombra un Pokémon de color blanco de la cuarta generación o posterior", {"color": "Blanco", "gen_min": 4}],
+  ["Nombra un Pokémon de tipo Normal que pese 100 kilos o más", {"tipo": ["Normal"], "peso_min": 100}]
+]);

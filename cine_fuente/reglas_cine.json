@@ -77,8 +77,11 @@
    ]},
   {"since": "2026-12-02", "filas": [
     ["Nombra una película de aventuras (Adventure en IMDb, 1,000+ votos)", {"genero": "Adventure"}]
-   ]}
-],
+   ]},
+  {"since": "2026-12-04", "filas": [
+   ["Nombra una película en la que actúe Johnny Depp", {"reparto": "Q37175"}]
+  ]}
+ ],
  "completar": [
   ["Nombra una película de Pixar", {"productora": "Q127552", "genero": "Animation"}],
   ["Nombra una película del Universo Cinematográfico de Marvel (MCU)", {"universo": "Q642878"}],
