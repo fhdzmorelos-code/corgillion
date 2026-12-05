@@ -161,3 +161,13 @@ CC.regla("pokemon", { since: "2026-12-04" }, [
   ["Nombra un Pokémon de color blanco de la cuarta generación o posterior", {"color": "Blanco", "gen_min": 4}],
   ["Nombra un Pokémon de tipo Normal que pese 100 kilos o más", {"tipo": ["Normal"], "peso_min": 100}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-06" }, [
+  ["Nombra un Pokémon de tipo Fuego que pese 100 kilos o más", {"tipo": ["Fuego"], "peso_min": 100}],
+  ["Nombra un Pokémon que pueda tener la habilidad Sincronía", {"habilidad": "Sincronía"}],
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra V", {"empieza": "v"}],
+  ["Nombra un Pokémon de la séptima generación de un solo tipo", {"gen": 7, "num_tipos": 1}],
+  ["Nombra un Pokémon de color rosa que no sea de tipo Hada", {"color": "Rosa", "sin_tipo": ["Hada"]}],
+  ["Nombra un Pokémon de tipo Hada con 100 o más de defensa especial base", {"tipo": ["Hada"], "defensa_esp_min": 100}],
+  ["Nombra un Pokémon de tipo Volador que mida dos metros o más", {"tipo": ["Volador"], "alt_min": 2}]
+]);

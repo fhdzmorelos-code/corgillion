@@ -109,6 +109,14 @@
    ["Nombra un país que tenga frontera terrestre con Sudáfrica, Ucrania o Perú", {"tipo": "pais", "frontera_con": ["ZAF", "UKR", "PER"]}],
    ["Nombra una capital nacional cuyo nombre en español tenga dos palabras o más", {"tipo": "capital", "palabras_min": 2}],
    ["Nombra un país que sea miembro de la Unión Europea y de la OTAN", {"tipo": "pais", "ue": true, "otan": true}]
+  ]},
+  {"since": "2026-12-06", "filas": [
+    ["Nombra un río que pase por Brasil", {"tipo": "rio", "pais": "BRA"}],
+    ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra L o con la letra M", {"tipo": "ciudad", "pais": "USA", "empieza": ["l", "m"]}],
+    ["Nombra un país que tenga frontera terrestre con Bolivia, Serbia o Tanzania", {"tipo": "pais", "frontera_con": ["BOL", "SRB", "TZA"]}],
+    ["Nombra una capital nacional cuyo nombre en español empiece con una vocal", {"tipo": "capital", "empieza": ["a", "e", "i", "o", "u"]}],
+    ["Nombra un lago de Sudamérica", {"tipo": "lago", "continente": "Sudamérica"}],
+    ["Nombra un país con menos de 50,000 kilómetros cuadrados de superficie", {"tipo": "pais", "sup_max": 50000}]
   ]}
  ],
  "completar": [

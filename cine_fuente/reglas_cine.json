@@ -80,6 +80,9 @@
    ]},
   {"since": "2026-12-04", "filas": [
    ["Nombra una película en la que actúe Johnny Depp", {"reparto": "Q37175"}]
+  ]},
+  {"since": "2026-12-06", "filas": [
+    ["Nombra una película en la que actúe Salma Hayek", {"reparto": "Q125106"}]
   ]}
  ],
  "completar": [

@@ -49,7 +49,10 @@
    ]},
   {"since": "2026-12-02", "filas": [
     ["Nombra un videojuego publicado por Sony (PlayStation)", {"editora": ["Q18594", "Q41187", "Q54150925", "Q7562488"]}]
-   ]}
+   ]},
+  {"since": "2026-12-06", "filas": [
+    ["Nombra un videojuego de Activision", {"empresa": "Q200491"}]
+  ]}
 ],
  "completar": [
   ["Nombra un juego de la saga The Legend of Zelda", {"saga": "Q12393"}],
