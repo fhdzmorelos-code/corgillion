@@ -6,26 +6,26 @@
   var app = document.getElementById("app");
 
   var TIERS = [
-    { n: "Tierrita", en: "Dirt", p: 10, s: 2, say: "Solo tierrita…", sayEn: "Just dirt…" },
-    { n: "Piedrita", en: "Pebble", p: 20, s: 3, say: "Una piedrita.", sayEn: "A pebble." },
-    { n: "Hueso", en: "Bone", p: 35, s: 5, say: "¡Un hueso!", sayEn: "A bone!" },
-    { n: "Fósil", en: "Fossil", p: 60, s: 8, say: "¡Un fósil!", sayEn: "A fossil!" },
-    { n: "Tesoro", en: "Treasure", p: 80, s: 11, say: "¡Un tesoro!", sayEn: "A treasure!" },
+    { n: "Nubecita", en: "Cloudlet", p: 10, s: 2, say: "Una nubecita…", sayEn: "Just a cloudlet…" },
+    { n: "Pluma", en: "Feather", p: 20, s: 3, say: "Una pluma.", sayEn: "A feather." },
+    { n: "Hueso", en: "Bone", p: 35, s: 5, say: "¡Un hueso volador!", sayEn: "A flying bone!" },
+    { n: "Estrella", en: "Star", p: 60, s: 8, say: "¡Una estrella!", sayEn: "A star!" },
+    { n: "Cometa", en: "Comet", p: 80, s: 11, say: "¡Un cometa!", sayEn: "A comet!" },
     { n: "Hueso de Oro", en: "Golden Bone", p: 100, s: 15, say: "¡¡HUESO DE ORO!!", sayEn: "GOLDEN BONE!!" }
   ];
   // Ícono pixelado de cada categoría (ver Corgi.icon).
   var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta" };
   function catIcon(id, size) { return CAT_ICON[id] ? Corgi.icon(CAT_ICON[id], size) : ""; }
   var QTIME = 25, RUN = 7, CLOCK = 45, FULL = 7000, SKIP_PEN = 5;
-  var PX = 4, GROUND = 300, PXM = 0.26, DOG = 72;
+  var PX = 4;
 
   var MODES = {
     diario: { n: "Diario", en: "Daily", d: "7 consignas, las mismas para todos hoy. Un solo intento.",
       de: "7 prompts, the same for everyone today. One try.", finite: true },
     clasico: { n: "Libre", en: "Free play", d: "7 consignas al azar que cambian en cada intento.",
       de: "7 random prompts that change every time.", finite: true },
-    sinfinal: { n: "Sin final", en: "Endless", d: "Consignas sin parar. Cava hasta que te retires.",
-      de: "Prompts nonstop. Dig until you retire.", finite: false },
+    sinfinal: { n: "Sin final", en: "Endless", d: "Consignas sin parar. Vuela hasta que te retires.",
+      de: "Prompts nonstop. Fly until you retire.", finite: false },
     contra: { n: "Contrarreloj", en: "Time attack", d: "0:45 en el reloj. Lo raro suma hasta +15 s; pasar resta 5 s.",
       de: "0:45 on the clock. Rare answers add up to +15 s; skipping costs 5 s.", finite: false }
   };
@@ -34,7 +34,7 @@
 
   // ---------- guardado ----------
   var KEY = "corgicava.v2";
-  var save = { corgi: 0, best: {}, daily: {} };
+  var save = { corgi: 0, vehiculo: 0, best: {}, daily: {} };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* sin guardado */ }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* sin guardado */ } }
   SFX.setOn(save.sound !== false);
@@ -145,6 +145,10 @@
       return '<button class="pick' + (i === save.corgi ? " on" : "") + '" data-corgi="' + i +
         '" title="' + esc(vd(i)) + '">' + Corgi.svg(i, 48) + "<span>" + esc(x.name) + "</span></button>";
     }).join("");
+    var vehs = Corgi.vehiculos.map(function (x, i) {
+      return '<button class="pick veh' + (i === (save.vehiculo || 0) ? " on" : "") + '" data-veh="' + i + '">' +
+        Corgi.flyer(save.corgi, i, 36) + "<span>" + esc(L(x.name, x.en)) + "</span></button>";
+    }).join("");
     var cats = CC.order.map(function (id) {
       var c = CC.cats[id], d = save.daily[id];
       var modes = Object.keys(MODES).map(function (m) {
@@ -170,19 +174,20 @@
 
     show(
       '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + "<span>" + GAME_NAME + "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
-      L("Cuanto más rara tu respuesta, más hondo cava tu corgi.", "The rarer your answer, the deeper your corgi digs.") + "</p></header>" +
+      L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p></header>" +
       '<main class="home"><div class="col side">' +
       '<section class="panel kennel"><h2>' + L("Tu corgi", "Your corgi") + "</h2>" +
-      '<div class="bubble">' + L("¡Guau! Soy ", "Woof! I'm ") + esc(v.name) + L(". ¿Cavamos?", ". Shall we dig?") + "</div>" +
-      '<div class="stage">' + Corgi.svg(save.corgi, 192, "idle") + '<div class="mound"></div></div>' +
-      '<p class="vdesc">' + esc(vd(save.corgi)) + '</p><div class="picks">' + picks + "</div></section>" + whoPanel() +
+      '<div class="bubble">' + L("¡Guau! Soy ", "Woof! I'm ") + esc(v.name) + L(". ¿Volamos?", ". Shall we fly?") + "</div>" +
+      '<div class="stage">' + Corgi.flyer(save.corgi, save.vehiculo, 132, "idle") + "</div>" +
+      '<p class="vdesc">' + esc(vd(save.corgi)) + '</p><div class="picks">' + picks + "</div>" +
+      '<h3 class="picks-t">' + L("Vuela en", "Ride") + '</h3><div class="picks vehs">' + vehs + "</div></section>" + whoPanel() +
       '<section class="panel how"><h2>' + L("Cómo se juega", "How to play") + "</h2><p>" +
       L("Cada consigna pide nombrar algo y tiene muchas respuestas válidas. Las obvias valen poco; las que casi nadie diría, mucho. " +
         "Si escribes con erratas, el corgi corrige la respuesta; si duda, te pregunta cuál querías. También entiende respuestas en inglés.",
         "Each prompt asks you to name something, and it has lots of valid answers. Obvious ones are worth little; the ones almost nobody " +
         "would say are worth a lot. If you make a typo, the corgi fixes it; if it isn't sure, it asks which one you meant. The answer bank is in Spanish, " +
         "but common words and most names also work in English.") + "</p>" +
-      "<table><tr><th>" + L("Hallazgo", "Find") + "</th><th>" + L("Puntos", "Points") + "</th><th>" + L("Cava", "Digs") + "</th><th>" +
+      "<table><tr><th>" + L("Hallazgo", "Find") + "</th><th>" + L("Puntos", "Points") + "</th><th>" + L("Sube", "Climbs") + "</th><th>" +
       L("Reloj", "Clock") + "</th></tr>" + legend + "</table></section>" +
       recordsPanel() +
       '</div><div class="col">' + cats + "</div></main>"
@@ -191,7 +196,7 @@
     flush();
   }
 
-  // Tus récords: lo más hondo que has cavado en cada categoría y modo.
+  // Tus récords: lo más alto que has volado en cada categoría y modo.
   function recordsPanel() {
     var t = today();
     var head = "<tr><th></th>" + Object.keys(MODES).map(function (m) { return "<th>" + mn(m) + "</th>"; }).join("") + "</tr>";
@@ -207,26 +212,35 @@
       "</p></section>";
   }
 
-  // La columna del corgi acompaña al bajar: se queda fija y, si es más alta que la ventana, se fija por su parte de abajo.
+  // La columna del corgi acompaña al bajar por la página: se queda fija y, si es más alta que la ventana, se fija por su parte de abajo.
   function stickSide() {
     var el = document.querySelector(".home .side");
     if (el) el.style.top = Math.min(16, window.innerHeight - el.offsetHeight - 16) + "px";
   }
 
-  // ---------- subsuelo dibujado (pantalla completa) ----------
-  var LAYERS = [
-    { from: 0, c: ["#a9713f", "#b88049", "#986234"] },
-    { from: 1000, c: ["#87572f", "#95633a", "#784b27"] },
-    { from: 2500, c: ["#6b6f7a", "#7a7e89", "#5b5f69"] },
-    { from: 4000, c: ["#4a3f66", "#574a77", "#3d3356"] },
-    { from: 5500, c: ["#7a2a22", "#8e352b", "#64201a"] },
-    { from: 7000, c: ["#2a2433", "#352e40", "#201b28"] },
-    { from: 10000, c: ["#1f4a4a", "#285858", "#173a3a"] },
-    { from: 14000, c: ["#b5541c", "#cf6a26", "#8f3f12"] }
-  ];
+  // ---------- El cielo hacia arriba (pantalla completa) ----------
+  // Colores del cielo por altura, encima de los del momento del día: se oscurece hasta el espacio.
+  var ALTO = [[2700, "#3f7fe0"], [4600, "#2d58c4"], [6000, "#233a96"], [7000, "#1a2366"], [8200, "#0f1238"],
+    [12000, "#0b0a24"], [16000, "#170a2e"], [20500, "#05040f"]];
+  // Nombres de las zonas que va cruzando el globo
+  var ZONAS = [[500, "Papalotes", "Kites"], [2100, "Mar de nubes", "Sea of clouds"], [3600, "Ruta de los aviones", "Airliner lane"],
+    [6100, "Auroras", "Auroras"], [7000, "Borde del espacio", "Edge of space"], [9000, "Satélites", "Satellites"],
+    [11500, "La Luna", "The Moon"], [14500, "Planetas", "Planets"], [19000, "Galaxia", "Galaxy"]];
   var rgbMemo = {};
   function rgb(h) {
     return rgbMemo[h] || (rgbMemo[h] = [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]);
+  }
+  // Globo lejano de 7 x 8 (s = tamaño de cada punto)
+  var MINI = ["..###..", ".#l###.", "#l#####", "#######", ".#####.", "..###..", "..r.r..", "..bbb.."];
+  function globito(px, x, y, col, s) {
+    s = s || 1;
+    MINI.forEach(function (fila, j) {
+      for (var i = 0; i < fila.length; i++) {
+        var ch = fila[i];
+        if (ch === ".") continue;
+        px(x + i * s, y + j * s, ch === "#" ? col : ch === "l" ? Corgi.mezcla(col, "#ffffff", 0.45) : ch === "r" ? "#5a4636" : "#8a5a33", s, s);
+      }
+    });
   }
 
   // ---------- Cielo y colores según la hora en que se juega ----------
@@ -294,135 +308,274 @@
   function paintWorld() {
     var cv = $("strata");
     if (!cv) return;
-    var W = Math.ceil(Math.max(window.innerWidth, 1040) / PX) + 2;
-    var H = Math.ceil((GROUND + worldDepth() * PXM + 700) / PX);
-    var G0 = GROUND / PX, r = seeded("estratos-corgi"), x, y, i, n;
+    var W = Math.ceil(Math.max(window.innerWidth, 1040) / PX) + 2, H = Math.ceil(mundoAlto() / PX);
+    var S0 = Math.round(sueloY() / PX), r = seeded("cielo-alto"), x, y, i, n, k;
+    var techo = techoAlt() + TECHO / PXM;
     cv.width = W; cv.height = H;
     cv.style.width = W * PX + "px"; cv.style.height = H * PX + "px"; cv.style.marginLeft = -(W * PX / 2) + "px";
     $("world").style.height = H * PX + "px";
     var c = cv.getContext("2d"), img = c.createImageData(W, H), d = img.data;
-    function px(a, b, col, w, h) {
-      var k = rgb(col);
-      for (var yy = b; yy < b + (h || 1); yy++) {
-        for (var xx = a; xx < a + (w || 1); xx++) {
-          if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
-          var o = (yy * W + xx) * 4;
-          d[o] = k[0]; d[o + 1] = k[1]; d[o + 2] = k[2]; d[o + 3] = 255;
+    function pxa(a, b, col, w, h, al) {
+      var q = rgb(col);
+      if (al == null) al = 1;
+      for (var yy = b; yy < b + (h || 1); yy++) for (var xx = a; xx < a + (w || 1); xx++) {
+        if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+        var o = (yy * W + xx) * 4;
+        if (al >= 1) { d[o] = q[0]; d[o + 1] = q[1]; d[o + 2] = q[2]; }
+        else { d[o] += (q[0] - d[o]) * al; d[o + 1] += (q[1] - d[o + 1]) * al; d[o + 2] += (q[2] - d[o + 2]) * al; }
+        d[o + 3] = 255;
+      }
+    }
+    function px(a, b, col, w, h) { pxa(a, b, col, w, h, 1); }
+    function alt(fila) { return (S0 - fila) * PX / PXM; }
+    function filaDe(m) { return Math.round(S0 - m * PXM / PX); }
+    function entre(m0, m1) { return filaDe(m0 + r() * (m1 - m0)); }
+    function hay(m) { return m <= techo; }
+
+    // degradado: los colores del momento del día cerca del suelo y, más arriba, cada vez más oscuro
+    var cielo = HORA.cielo, paradas = [];
+    for (i = 0; i < cielo.length; i++) paradas.push([i * 420, cielo[cielo.length - 1 - i]]);
+    var osc = HORA.estrellas ? 0.65 : HORA.tinte ? 0.25 : 0;
+    ALTO.forEach(function (p) { paradas.push([p[0], osc ? Corgi.mezcla(p[1], cielo[0], osc) : p[1]]); });
+    function colorEn(m) {
+      for (var j = 1; j < paradas.length; j++) if (m <= paradas[j][0]) {
+        var p0 = paradas[j - 1], p1 = paradas[j];
+        return Corgi.mezcla(p0[1], p1[1], (m - p0[0]) / (p1[0] - p0[0]));
+      }
+      return paradas[paradas.length - 1][1];
+    }
+    var prev = null, memo = {};
+    for (y = 0; y < S0; y++) {
+      var esc2 = Math.max(0, Math.floor(alt(y) / 160)), col = memo[esc2] || (memo[esc2] = colorEn(esc2 * 160));
+      px(0, y, col, W, 1);
+      if (prev && col !== prev) for (x = y % 2; x < W; x += 2) px(x, y, prev);   // borde tramado entre franjas
+      prev = col;
+    }
+
+    // estrellas: de noche desde abajo; de día aparecen al subir
+    function densidad(m) { return Math.max(HORA.estrellas ? 0.5 * Math.min(1, m / 400) : 0, Math.min(1, Math.max(0, (m - 5000) / 3000))); }
+    for (i = 0, n = Math.floor(W * S0 / 40); i < n; i++) {
+      x = Math.floor(r() * W); y = Math.floor(r() * S0);
+      if (r() > densidad(alt(y))) continue;
+      var b = r();
+      pxa(x, y, b < 0.7 ? "#ffffff" : b < 0.85 ? "#c9d6ff" : "#ffe9a8", 1, 1, 0.45 + r() * 0.55);
+      if (r() < 0.04) ["#8fa3e0"].forEach(function (cc) { pxa(x - 1, y, cc, 1, 1, 0.7); pxa(x + 1, y, cc, 1, 1, 0.7); pxa(x, y - 1, cc, 1, 1, 0.7); pxa(x, y + 1, cc, 1, 1, 0.7); });
+    }
+    // sol o luna, cerca del suelo
+    dibujaAstro(px, Math.floor(W * 0.8), filaDe(HORA.astro === "luna" ? 1500 : 1300));
+
+    var nb = HORA.nube;
+    function nube(a, b2, w, al) {
+      pxa(a + 2, b2, nb[0], w - 4, 1, al); pxa(a + 1, b2 + 1, nb[0], w - 2, 1, al); pxa(a, b2 + 2, nb[0], w, 2, al);
+      pxa(a + 3, b2 - 1, nb[0], Math.max(2, Math.floor(w / 3)), 1, al); pxa(a + Math.floor(w / 2), b2 - 2, nb[0], Math.max(2, Math.floor(w / 4)), 2, al);
+      pxa(a, b2 + 4, nb[1], w, 1, al); pxa(a + 1, b2 + 5, nb[2], w - 2, 1, al);
+    }
+    // papalotes cerca del suelo
+    for (i = 0; i < W / 45; i++) {
+      x = Math.floor(r() * W); y = entre(150, 800);
+      var kc = ["#e8423f", "#ffd43b", "#4dabf7", "#69db7c"][i % 4];
+      px(x + 1, y, kc); px(x, y + 1, kc, 3, 1); px(x + 1, y + 2, kc); px(x + 1, y + 1, "#ffffff");
+      for (k = 0; k < 9; k++) pxa(x + 1 + Math.round(Math.sin(k * 0.9) * 1.5), y + 3 + k, "#1b1f3b", 1, 1, 0.55);
+    }
+    // nubes sueltas
+    for (i = 0; i < W / 5; i++) {
+      var mn2 = 500 + r() * 4700;
+      if (HORA.estrellas && r() < 0.5) continue;
+      nube(Math.floor(r() * (W + 20)) - 20, filaDe(mn2), 10 + Math.floor(r() * 24), mn2 > 3600 ? 0.55 : 0.95);
+    }
+    // mar de nubes: una franja que cruza todo el ancho
+    if (hay(2100)) {
+      for (x = 0; x < W; x++) {
+        var top = filaDe(2100) + Math.round(Math.sin(x * 0.09) * 3 + Math.sin(x * 0.031 + 1) * 4);
+        pxa(x, top, nb[0], 1, 8, 0.93); pxa(x, top + 8, nb[1], 1, 2, 0.93); pxa(x, top + 10, nb[2], 1, 1, 0.8);
+      }
+    }
+    // pájaros en bandada
+    for (i = 0; i < W / 40; i++) {
+      var bx = Math.floor(r() * W), by = entre(250, 2600);
+      for (k = 0; k < 3 + Math.floor(r() * 4); k++) {
+        var px0 = bx + k * 4 + Math.floor(r() * 2), py0 = by + Math.abs(k - 2) * 2;
+        [[-2, -1], [-1, 0], [0, -1], [1, 0], [2, -1]].forEach(function (p) { pxa(px0 + p[0], py0 + p[1], "#1b1f3b", 1, 1, 0.75); });
+      }
+    }
+    // otros globos, lejos
+    var colores = ["#e8423f", "#4dabf7", "#ffd43b", "#69db7c", "#cc5de8", "#ff922b"];
+    for (i = 0; i < W / 30; i++) globito(px, Math.floor(r() * W), entre(700, 4300), colores[i % colores.length], r() < 0.25 ? 2 : 1);
+    // aviones con su estela
+    for (i = 0; i < W / 120; i++) {
+      var ax = Math.floor(r() * W), ay = entre(3300, 5600), dir = r() < 0.5 ? 1 : -1, largo = 50 + Math.floor(r() * 110);
+      for (k = 0; k < largo; k++) pxa(ax - dir * (8 + k), ay + 1, nb[0], 1, 2, 0.55 * (1 - k / largo));
+      px(ax - 6, ay, "#e9eef5", 12, 3); px(ax - 6, ay + 3, "#b7c1cd", 12, 1);
+      px(ax + (dir > 0 ? 5 : -7), ay + 1, "#1b1f3b", 2, 1);
+      px(ax - (dir > 0 ? 6 : -4), ay - 2, "#e8423f", 2, 2); px(ax - 2, ay + 2, "#b7c1cd", 4, 3);
+    }
+    // cirros altos
+    for (i = 0; i < W / 6; i++) {
+      var cx2 = Math.floor(r() * W), cy2 = entre(4300, 6900), cl = 18 + Math.floor(r() * 50);
+      for (k = 0; k < cl; k++) pxa(cx2 + k, cy2 + Math.round(k * 0.08), nb[0], 1, 1, 0.45 * Math.sin(Math.PI * k / cl));
+    }
+    // auroras
+    [[6200, 0], [6900, 2.1]].forEach(function (a) {
+      if (!hay(a[0])) return;
+      for (x = 0; x < W; x++) {
+        if (x % 2 && r() < 0.5) continue;
+        var yc = filaDe(a[0]) + Math.round(Math.sin(x * 0.045 + a[1]) * 8 + Math.sin(x * 0.017) * 14);
+        for (k = 0; k < 22; k++) {
+          var t2 = k / 22;
+          pxa(x, yc - k, t2 < 0.55 ? "#5dffb0" : "#c86bff", 1, 1, (1 - t2) * 0.5 * (0.65 + 0.35 * Math.sin(x * 0.3 + k)));
         }
       }
+    });
+    // estrellas fugaces
+    for (i = 0; i < W / 30; i++) {
+      var sm = 7500 + r() * 12500;
+      if (!hay(sm)) continue;
+      var fx = Math.floor(r() * W), fy = filaDe(sm), fl = 6 + Math.floor(r() * 12);
+      for (k = 0; k < fl; k++) pxa(fx - k, fy - Math.round(k * 0.5), "#ffffff", 1, 1, 1 - k / fl);
     }
-    var sky = HORA.cielo, nb = HORA.nube;
-    for (y = 0; y < G0; y++) px(0, y, sky[Math.min(sky.length - 1, Math.floor(y / (G0 / sky.length)))], W, 1);
-    dibujaEstrellas(px, seeded("estrellas-juego"), W, G0 - 14);
-    var ast = lugarAstro(W - 30, G0, 38); dibujaAstro(px, ast[0], ast[1]);
-    for (i = 0; i < Math.ceil(W / 40); i++) {
-      x = Math.floor(r() * W); y = 30 + Math.floor(r() * 30); n = 8 + Math.floor(r() * 10);
-      if (HORA.estrellas && i % 3) continue;   // de noche, menos nubes
-      px(x, y, nb[0], n, 2); px(x + 2, y - 1, nb[0], n - 5, 1); px(x + 1, y + 2, nb[1], n - 3, 1);
+    // satélites
+    for (i = 0; i < W / 90; i++) {
+      var sm2 = 8200 + r() * 3200;
+      if (!hay(sm2)) continue;
+      var sx = Math.floor(r() * W), sy = filaDe(sm2);
+      px(sx, sy, "#c9d1d8", 3, 2); px(sx - 4, sy, "#3b6fd8", 3, 2); px(sx + 4, sy, "#3b6fd8", 3, 2); px(sx + 1, sy - 2, "#c9d1d8", 1, 2);
     }
-    // colinas y arbolitos en el horizonte
-    for (x = 0; x < W; x++) {
-      var hh1 = Math.round(5 + Math.sin(x * 0.045) * 3 + Math.sin(x * 0.11 + 1) * 1.5);
-      px(x, G0 - hh1 - 3, tono("#8fd07c"), 1, hh1 + 3);
-      var hh2 = Math.round(2 + Math.sin(x * 0.08 + 2) * 2 + Math.sin(x * 0.19) * 1);
-      if (hh2 > 0) px(x, G0 - hh2, tono("#6cbf58"), 1, hh2);
-    }
-    for (i = 0; i < Math.ceil(W / 60); i++) {
-      x = 4 + Math.floor(r() * (W - 8)); y = G0 - 8 - Math.floor(r() * 3);
-      px(x + 1, y + 3, tono("#6b4425"), 1, 3); px(x, y, tono("#3f8f3f"), 3, 3); px(x + 1, y - 1, tono("#3f8f3f")); px(x, y, tono("#5fae4d"));
-    }
-    var wob = [];
-    for (x = 0; x < W; x++) wob[x] = Math.round(Math.sin(x * 0.21) * 2 + Math.sin(x * 0.07) * 2 + (r() - 0.5) * 1.5);
-    function layerAt(a, b) {
-      var m = ((b + wob[a]) * PX - GROUND) / PXM;
-      for (var k = LAYERS.length - 1; k > 0; k--) if (m >= LAYERS[k].from) return k;
-      return 0;
-    }
-    for (x = 0; x < W; x++) {
-      var prev = -1;
-      for (y = G0; y < H; y++) {
-        var k = layerAt(x, y), cols = LAYERS[k].c, q = r();
-        px(x, y, k !== prev && prev >= 0 ? cols[2] : q < 0.68 ? cols[0] : q < 0.84 ? cols[1] : cols[2]);
-        if (k !== prev && prev >= 0) px(x, y - 1, LAYERS[prev].c[2]);
-        prev = k;
+    // luna
+    function bola(cx3, cy3, R, col, sombra) {
+      for (var yy = -R; yy <= R; yy++) for (var xx = -R; xx <= R; xx++) {
+        var dd = Math.sqrt(xx * xx + yy * yy);
+        if (dd > R + 0.3) continue;
+        px(cx3 + xx, cy3 + yy, dd > R - 1 ? "#1b1f3b" : xx + yy > R * 0.6 ? sombra : col);
       }
     }
-    // vetas de sedimento para que la tierra no se vea plana
-    for (i = 0, n = Math.floor(W * (H - G0) / 45); i < n; i++) {
-      x = Math.floor(r() * W); y = G0 + 4 + Math.floor(r() * (H - G0 - 6));
-      var kv = layerAt(x, y), lv = 3 + Math.floor(r() * 7), cv2 = r() < 0.6 ? LAYERS[kv].c[2] : LAYERS[kv].c[1];
-      for (var m2 = 0; m2 < lv; m2++) if (layerAt(x + m2, y) === kv) px(x + m2, y, cv2);
+    if (hay(11500)) {
+      var lx = Math.floor(W * 0.72), ly = filaDe(11500);
+      bola(lx, ly, 22, "#e6e2cf", "#b9b39b");
+      [[-8, -6, 4], [6, 3, 5], [-3, 9, 3], [10, -9, 3], [-12, 5, 2]].forEach(function (cr) { bola(lx + cr[0], ly + cr[1], cr[2], "#c9c3aa", "#a9a38a"); });
     }
-    // raíces bajo el pasto
-    for (i = 0; i < W / 5; i++) {
-      x = Math.floor(r() * W); n = 3 + Math.floor(r() * 9);
-      for (y = 0; y < n; y++) { px(x, G0 + 3 + y, "#5d3b1e"); if (r() < 0.4) x += r() < 0.5 ? -1 : 1; }
+    // planeta con anillos y un planeta rojo
+    if (hay(14500)) {
+      var qx = Math.floor(W * 0.24), qy = filaDe(14500);
+      for (x = -24; x <= 24; x++) { var ry = Math.round(5 * Math.sqrt(1 - (x * x) / 576)); px(qx + x, qy - ry, "#e7c98e"); }
+      bola(qx, qy, 13, "#f0a35e", "#c47a3a");
+      for (x = -24; x <= 24; x++) { var ry2 = Math.round(5 * Math.sqrt(1 - (x * x) / 576)); if (Math.abs(x) > 12 || ry2 > 0) px(qx + x, qy + ry2, "#e7c98e"); }
     }
-    // detalles enterrados según la capa
-    var deco = [
-      function (a, b) { px(a, b, "#d2a877", 2, 1); px(a, b + 1, "#7c4a27", 2, 1); },
-      function (a, b) {
-        if (r() < 0.6) { px(a, b, "#9aa3ad", 3, 2); px(a, b, "#c9d1d8", 2, 1); px(a + 1, b + 2, "#5b3a22", 2, 1); }
-        else { px(a, b, "#f1e7d0", 4, 1); px(a - 1, b - 1, "#f1e7d0"); px(a - 1, b + 1, "#f1e7d0"); px(a + 4, b - 1, "#f1e7d0"); px(a + 4, b + 1, "#f1e7d0"); }
-      },
-      function (a, b) {
-        var t = r();
-        if (t < 0.4) { for (var m = 0; m < 4; m++) px(a + m, b + (m % 2 ? m - 1 : m), "#3f434c"); }
-        else if (t < 0.75) { px(a, b, "#f6c12d", 2, 2); px(a, b, "#fff1a8"); px(a + 2, b + 1, "#b98510"); }
-        else { px(a, b, "#d9e2ea", 2, 1); px(a + 1, b + 1, "#aab4bf", 2, 1); }
-      },
-      function (a, b) {
-        var col = r() < 0.5 ? ["#7fe3ff", "#d6f7ff", "#3ba6c9"] : ["#f28fd0", "#ffd9f1", "#b34f93"];
-        px(a + 1, b, col[0]); px(a, b + 1, col[0], 3, 1); px(a + 1, b + 2, col[2]); px(a + 1, b + 1, col[1]);
-      },
-      function (a, b) {
-        if (r() < 0.6) { px(a, b, "#ff8a2a", 4, 1); px(a + 1, b + 1, "#ff8a2a", 3, 1); px(a + 1, b, "#ffe066", 2, 1); }
-        else px(a, b, "#3a100c", 2, 1);
-      },
-      function (a, b) { px(a, b, "#6f5aa8", 1, 3); px(a + 1, b + 1, "#a892e6"); px(a - 1, b + 2, "#17121d", 3, 1); },
-      function (a, b) {
-        if (r() < 0.5) { px(a, b, "#bfeee0", 3, 1); px(a, b + 1, "#bfeee0"); px(a + 2, b + 1, "#bfeee0"); px(a, b + 2, "#bfeee0", 3, 1); px(a + 1, b + 1, "#0f2a2a"); }
-        else { px(a, b, "#7fd8bd", 5, 1); px(a + 1, b - 1, "#7fd8bd"); px(a + 3, b + 1, "#7fd8bd"); }
-      },
-      function (a, b) { px(a, b, "#ffe066", 3, 2); px(a + 1, b, "#fffbe0"); px(a - 1, b + 2, "#ff8a2a", 4, 1); }
-    ];
-    for (i = 0, n = Math.floor(W * H / 240); i < n; i++) {
-      x = 2 + Math.floor(r() * (W - 8)); y = G0 + 5 + Math.floor(r() * (H - G0 - 10));
-      var kk = layerAt(x, y);
-      if (layerAt(x + 4, y + 3) === kk && layerAt(x, y - 2) === kk) deco[kk](x, y);
+    if (hay(16800)) bola(Math.floor(W * 0.8), filaDe(16800), 6, "#e8603f", "#b1432a");
+    // nebulosas y galaxia
+    for (i = 0; i < 46; i++) {
+      var nm = 15000 + r() * 4600;
+      if (!hay(nm)) continue;
+      var nx = Math.floor(r() * W), ny = filaDe(nm), nr = 6 + Math.floor(r() * 14), ncol = ["#c86bff", "#ff6bb5", "#5ad1ff"][i % 3];
+      for (y = -nr; y <= nr; y++) for (x = -nr; x <= nr; x++) if (x * x + y * y < nr * nr && r() < 0.6) pxa(nx + x, ny + y, ncol, 1, 1, 0.07);
     }
-    // pasto y flores
+    if (hay(19000)) {
+      var gx = Math.floor(W * 0.56), gy = filaDe(19000);
+      for (k = 0; k < 700; k++) {
+        var brazo = k % 2, ang = k * 0.012 * 3 + brazo * Math.PI, rad = k * 0.04;
+        pxa(gx + Math.round(Math.cos(ang) * rad * 1.6), gy + Math.round(Math.sin(ang) * rad * 0.7), k % 5 ? "#e2d4ff" : "#ffffff", 1, 1, 0.75 - k / 1400);
+      }
+      pxa(gx - 1, gy - 1, "#fffbe0", 3, 3, 1);
+    }
+
+    // el suelo: colinas, árboles, casitas, campos y la plataforma de despegue
     for (x = 0; x < W; x++) {
-      px(x, G0, tono(r() < 0.5 ? "#6cc24a" : "#5bb04a")); px(x, G0 + 1, tono("#4a9a3c")); px(x, G0 + 2, r() < 0.6 ? tono("#3f8a35") : "#5d3b1e");
-      if (r() < 0.25) px(x, G0 - 1, tono("#6cc24a"));
-      if (r() < 0.04) { px(x, G0 - 2, tono(["#ffffff", "#ffcf3f", "#f28fb8"][Math.floor(r() * 3)])); px(x, G0 - 1, tono("#3f8a35")); }
+      var h1 = Math.round(6 + Math.sin(x * 0.045) * 3 + Math.sin(x * 0.11 + 1) * 1.5);
+      px(x, S0 - h1 - 3, tono("#8fd07c"), 1, h1 + 3);
+      var h2 = Math.round(2 + Math.sin(x * 0.08 + 2) * 2 + Math.sin(x * 0.19) * 1);
+      if (h2 > 0) px(x, S0 - h2, tono("#6cbf58"), 1, h2);
     }
+    var CX = Math.floor(W / 2);
+    for (i = 0; i < W / 26; i++) {
+      x = 4 + Math.floor(r() * (W - 8));
+      if (Math.abs(x - CX) < 16) continue;
+      if (r() < 0.6) {
+        y = S0 - 5 - Math.floor(r() * 3);
+        px(x + 1, y + 3, tono("#6b4425"), 1, 3); px(x, y, tono("#3f8f3f"), 3, 3); px(x + 1, y - 1, tono("#3f8f3f")); px(x, y, tono("#5fae4d"));
+      } else {
+        y = S0 - 5;
+        px(x, y, tono("#fff3df"), 5, 4); px(x - 1, y - 1, tono("#e8423f"), 7, 1); px(x, y - 2, tono("#e8423f"), 5, 1); px(x + 1, y - 3, tono("#c2352f"), 3, 1);
+        px(x + 2, y + 2, tono("#6b4425"), 1, 2); px(x + 3, y + 1, tono("#8fd3ff"));
+      }
+    }
+    for (y = S0; y < H; y++) {
+      var fondo = y - S0;
+      for (x = 0; x < W; x++) {
+        var q2 = r();
+        var base = fondo < 3 ? (q2 < 0.5 ? "#6cc24a" : "#5bb04a") : Math.floor((fondo + Math.floor(x / 37) * 3) / 6) % 2 ? "#4a9a3c" : "#55a843";
+        if (fondo >= 3 && Math.floor(x / 37) % 5 === 2 && fondo > 8) base = Math.floor(fondo / 3) % 2 ? "#d9b54a" : "#c9a33e";
+        px(x, y, tono(q2 < 0.1 ? Corgi.mezcla(base, "#1b1f3b", 0.12) : base));
+      }
+    }
+    for (x = 0; x < W; x++) {
+      if (r() < 0.3) px(x, S0 - 1, tono("#6cc24a"));
+      if (r() < 0.04) { px(x, S0 - 2, tono(["#ffffff", "#ffcf3f", "#f28fb8"][Math.floor(r() * 3)])); px(x, S0 - 1, tono("#3f8a35")); }
+    }
+    px(CX - 11, S0 - 1, "#1b1f3b", 22, 1); px(CX - 10, S0, "#a8743f", 20, 2); px(CX - 10, S0 + 2, "#7a4a22", 20, 1);
+    px(CX - 9, S0 + 3, "#5a3a1c", 1, 3); px(CX + 8, S0 + 3, "#5a3a1c", 1, 3);
+    px(CX + 12, S0 - 9, "#5a3a1c", 1, 9); px(CX + 13, S0 - 9, "#e8423f", 4, 2); px(CX + 13, S0 - 7, "#ffffff", 3, 1);
     c.putImageData(img, 0, 0);
 
-    var ticks = "";
-    for (i = 1; i <= Math.floor(worldDepth() / 1000); i++) {
-      ticks += '<span class="tick" style="top:' + (GROUND + i * 1000 * PXM) + 'px">' + i + " km</span>";
-    }
-    $("ticks").innerHTML = ticks;
+    var t = "";
+    for (i = 1; i * 1000 <= techoAlt(); i++) t += '<span class="tick" style="top:' + (sueloY() - i * 1000 * PXM) + 'px">' + i + " km</span>";
+    ZONAS.forEach(function (z) {
+      if (z[0] <= techoAlt() + 500) t += '<span class="zona" style="top:' + (sueloY() - z[0] * PXM - 34) + 'px">' + L(z[1], z[2]) + "</span>";
+    });
+    $("ticks").innerHTML = t;
   }
 
-  function burst(tier) {
+  // ---------- Efectos de la subida ----------
+  function quitar(el, ms) { setTimeout(function () { el.remove(); }, ms); }
+  // humo o arcoíris que deja el globo por donde pasa
+  function estela(desde, hasta, n0, ms, tier) {
     if (reduce) return;
-    var shaft = $("world"), dg = $("digger");
-    if (!shaft || !dg) return;
-    var cols = [["#9a6237", "#7c4a27", "#b98152"], ["#9a6237", "#9aa3ad", "#7c4a27"], ["#9a6237", "#fff6e6", "#7c4a27"],
-      ["#59c2a4", "#9a6237", "#a5ecd6"], ["#c58bea", "#f6c12d", "#9a6237"], ["#ffcf3f", "#fff7c2", "#f6c12d"]][tier];
-    var cx = dg.offsetLeft + DOG / 2, cy = dg.offsetTop + DOG * 0.55, n = 14 + tier * 4;
+    var w = $("world"), x0 = derivaHasta(n0), x1 = derivaHasta(n0 + 1);
+    var y0 = flyTop(desde) + FLY_H - 14, y1 = flyTop(hasta) + FLY_H - 14, n = 8 + tier * 4;
+    var cols = tier >= 4 ? ["#ff5a5a", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#9775fa"]
+      : tier >= 3 ? ["#ffffff", "#e8fbff", "#ffe9a8"] : ["#ffffff", "#e6eef8"];
     for (var i = 0; i < n; i++) {
-      var s = document.createElement("i"), side = i % 2 ? 1 : -1;
-      s.className = "clod";
+      var p = i / n, ey = 1 - Math.pow(1 - p, 2.4), ex = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
+      var s = document.createElement("i");
+      s.className = "humo" + (tier >= 5 ? " oro" : "");
+      s.style.left = "calc(50% + " + Math.round(x0 + (x1 - x0) * ex + (Math.random() - 0.5) * 18) + "px)";
+      s.style.top = Math.round(y0 + (y1 - y0) * ey) + "px";
+      s.style.background = cols[i % cols.length];
+      s.style.setProperty("--t", Math.round(10 + Math.random() * 10 + tier * 3) + "px");
+      s.style.animationDelay = Math.round(p * ms) + "ms";
+      w.appendChild(s);
+      quitar(s, p * ms + 1900);
+    }
+  }
+  // rayas de viento que pasan hacia abajo: se siente la velocidad
+  function viento(tier, ms) {
+    if (reduce || tier < 2) return;
+    var cap = $("efectos"), n = (tier - 1) * 9;
+    for (var i = 0; i < n; i++) {
+      var l = document.createElement("i");
+      l.className = "linea" + (tier >= 5 ? " oro" : "");
+      l.style.left = (3 + Math.random() * 94) + "%";
+      l.style.height = Math.round(40 + Math.random() * 90 + tier * 14) + "px";
+      l.style.animationDuration = Math.round(420 + Math.random() * 360 - tier * 40) + "ms";
+      l.style.animationDelay = Math.round(Math.random() * ms * 0.85) + "ms";
+      cap.appendChild(l);
+      quitar(l, ms + 1000);
+    }
+  }
+  // al llegar: chispas y confeti alrededor del globo
+  function confeti(tier) {
+    if (reduce || tier < 3) return;
+    var fl = $("flyer"), w = $("world"), n = tier * 9;
+    var cols = tier >= 5 ? ["#ffcf3f", "#fff7c2", "#ffa94d", "#ffffff"] : ["#ff5a5a", "#ffe066", "#69db7c", "#4dabf7", "#cc5de8", "#ffffff"];
+    var cx = fl.offsetLeft + FLY_W / 2, cy = fl.offsetTop + 60;
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement("i"), ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 120;
+      s.className = "chispa";
       s.style.left = cx + "px"; s.style.top = cy + "px";
       s.style.background = cols[i % cols.length];
-      s.style.setProperty("--dx", (side * (24 + Math.random() * 70)) + "px");
-      s.style.setProperty("--dy", (-20 - Math.random() * 90) + "px");
-      s.style.animationDelay = (Math.random() * 520) + "ms";
-      shaft.appendChild(s);
-      (function (el) { setTimeout(function () { el.remove(); }, 1500); })(s);
+      s.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      s.style.setProperty("--dy", Math.round(Math.sin(ang) * dist * 0.8 - 30) + "px");
+      s.style.animationDelay = Math.round(Math.random() * 250) + "ms";
+      w.appendChild(s);
+      quitar(s, 1700);
     }
   }
 
@@ -444,7 +597,7 @@
     }
     G = {
       cat: cat, mode: mode, deck: deck, idx: 0, results: [], score: 0, shown: 0,
-      clock: CLOCK, qLeft: QTIME, phase: "ask", last: performance.now()
+      clock: CLOCK, qLeft: QTIME, phase: "ask", last: performance.now(), semilla: Math.random().toString(36).slice(2), x: 0
     };
     if (resume) { G.results = resume.results.slice(); G.score = resume.score; G.shown = G.score; G.idx = G.results.length; }
     if (G.idx >= deck.length && MODES[mode].finite) return finish();
@@ -453,9 +606,34 @@
     timer = setInterval(tick, 100);
   }
 
-  function worldDepth() { return MODES[G.mode].finite ? FULL : 20000; }
-  function depthPx(pts) { return Math.min(pts * 10, worldDepth()) * PXM; }
-  function yFor(pts) { return GROUND - 58 + depthPx(pts); }
+  var PXM = 0.5, SUELO = 230, TECHO = 640, FLY_W = 120, FLY_H = 200;
+  function techoAlt() { return MODES[G.mode].finite ? FULL : 20000; }
+  function altPx(pts) { return Math.min(pts * 10, techoAlt()) * PXM; }
+  function mundoAlto() { return TECHO + techoAlt() * PXM + SUELO; }
+  function sueloY() { return mundoAlto() - SUELO; }
+  function flyTop(pts) { return sueloY() - altPx(pts) - FLY_H + 12; }
+  // Después de cada consigna el viento corre el globo un poco a un lado: así no sube en línea recta.
+  function derivaHasta(n) {
+    var x = 0, rr = seeded("deriva-" + G.semilla);
+    for (var i = 0; i < n; i++) x = Math.max(-170, Math.min(170, x + (rr() - 0.5) * 230));
+    return x;
+  }
+  // La cámara deja ver el suelo al principio y luego sigue al globo, que queda arriba de la caja de la consigna.
+  function camara(pts) {
+    var vh = window.innerHeight;
+    return Math.round(Math.max(vh - 250 - sueloY(), Math.min(150, vh * 0.2) - flyTop(pts)));
+  }
+  function colocar(pts, ms) {
+    var fl = $("flyer"), w = $("world");
+    if (!fl) return;
+    var x = derivaHasta(G.results.length);
+    fl.style.transition = ms ? "top " + ms + "ms cubic-bezier(.33, 0, .15, 1), left " + ms + "ms cubic-bezier(.45, 0, .55, 1)" : "none";
+    w.style.transition = ms ? "transform " + (ms + 300) + "ms cubic-bezier(.45, 0, .2, 1) 140ms" : "none";
+    fl.style.top = flyTop(pts) + "px";
+    fl.style.left = "calc(50% + " + Math.round(x - FLY_W / 2) + "px)";
+    w.style.transform = "translateY(" + camara(pts) + "px)";
+    G.x = x;
+  }
   function cumul(n) {
     var s = 0;
     for (var i = 0; i < n; i++) s += G.results[i].pts;
@@ -466,8 +644,9 @@
     var c = CC.cats[G.cat], fin = MODES[G.mode].finite;
     show(
       '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas>' +
-      '<div id="ticks"></div><div class="tunnel" id="tunnel"></div><div id="relics"></div>' +
-      '<div class="digger" id="digger">' + Corgi.svg(save.corgi, DOG) + '</div><div class="found" id="found"></div></div></div>' +
+      '<div id="ticks"></div><div id="relics"></div>' +
+      '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(save.corgi, save.vehiculo, FLY_W) + '</div></div>' +
+      '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>' +
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
       '">' + engrane(18) + "</button></div>" +
@@ -480,7 +659,7 @@
     document.body.classList.add("jugando");
     paintWorld();
     G.results.forEach(function (r, i) { if (r.tier >= 0) relic(r.tier, cumul(i + 1), i); });
-    drawShaft(); drawDepth(G.score); ask();
+    colocar(G.score, 0); drawDepth(G.score); ask();
   }
 
   function dot(r, fresh) {
@@ -534,13 +713,13 @@
     $("zone").innerHTML =
       '<form id="form" autocomplete="off"><input id="ans" type="text" maxlength="60" spellcheck="false" ' +
       'placeholder="' + L("Escribe tu respuesta", "Type your answer") + '" aria-label="' + L("Tu respuesta", "Your answer") + '">' +
-      '<button class="btn" type="submit">' + L("Cavar", "Dig") + "</button></form>" +
+      '<button class="btn" type="submit">' + L("Volar", "Fly") + "</button></form>" +
       '<div class="fb" id="fb">' + L("Piensa en algo que casi nadie diría.", "Think of something almost nobody would say.") + "</div>" +
       '<button class="btn ghost small" data-go="skip">' + L("Pasar esta consigna", "Skip this prompt") + (G.mode === "contra" ? " (-" + SKIP_PEN + " s)" : "") + "</button>";
     $("ans").focus();
     // las consignas de cine arman sus miles de respuestas al primer uso: se adelanta mientras se lee la consigna
     setTimeout(function () { void p.answers; }, 60);
-    $("digger").className = "digger";
+    $("flyer").className = "flyer";
     drawTimer();
   }
 
@@ -588,8 +767,8 @@
       var h = CC.ayuda(G.deck[G.idx], raw), ops = h.opciones;
       SFX.miss();
       pedirOtra(raw, ops, h.varias);
-      var dg = $("digger");
-      dg.className = "digger"; void dg.offsetWidth; dg.className = "digger sad";
+      var fl = $("flyer");
+      fl.className = "flyer"; void fl.offsetWidth; fl.className = "flyer sad";
       return;
     }
     resolve(m, raw);
@@ -614,11 +793,14 @@
     input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
   }
 
+  // Lo atrapado se queda flotando a un lado del camino, a la altura donde se encontró.
   function relic(tier, pts, i) {
     var el = document.createElement("div");
-    el.className = "relic" + (i % 2 ? " right" : "");
-    el.style.top = (yFor(pts) + DOG - 26) + "px";
-    el.innerHTML = Corgi.item(tier, 24);
+    el.className = "relic";
+    el.style.top = (flyTop(pts) + 74) + "px";
+    el.style.left = "calc(50% + " + Math.round(derivaHasta(i + 1) + (i % 2 ? 96 : -96) - 14) + "px)";
+    el.style.animationDelay = "0s, " + (i % 5) * 0.4 + "s";
+    el.innerHTML = Corgi.item(tier, 28);
     $("relics").appendChild(el);
   }
 
@@ -641,37 +823,46 @@
     }
     drawTrail();
 
-    var dg = $("digger"), found = $("found");
+    var fl = $("flyer"), found = $("found");
     if (!m) {
-      dg.className = "digger sad";
+      fl.className = "flyer sad";
       SFX.miss();
       $("zone").innerHTML = '<div class="digging">' + esc(porque(raw)) + "…</div>";
-      return setTimeout(function () { if (G === g) reveal(r); }, reduce ? 0 : 550);
+      return setTimeout(function () { if (G === g) reveal(r); }, reduce ? 0 : 650);
     }
-    // 1) el corgi se clava y cava  2) baja por el túnel  3) sale con lo que encontró
-    $("zone").innerHTML = '<div class="digging"><span>' + L("Cavando", "Digging") + "</span><i></i><i></i><i></i></div>";
-    dg.className = "digger dig";
-    $("scene").className = "scene rumble";
-    burst(tier);
-    SFX.dig();
-    drawShaft();
-    countDepth(from, G.score, 1000);
+    // 1) se enciende el quemador y el globo sube meciéndose  2) la cámara lo sigue  3) atrapa lo que encontró
+    var dur = reduce ? 0 : 1250 + tier * 300, n0 = G.results.length - 1;
+    $("zone").innerHTML = '<div class="digging"><span>' + L("Subiendo", "Climbing") + "</span><i></i><i></i><i></i></div>";
+    fl.className = "flyer up t" + tier;
+    $("scene").className = "scene" + (tier >= 4 ? " sacudida" : "");
+    SFX.sube(tier);
+    var mas = document.createElement("b");
+    mas.className = "mas t-" + tier; mas.textContent = "+" + (r.pts * 10).toLocaleString(LANG === "en" ? "en-US" : "es-MX") + " m";
+    fl.appendChild(mas); quitar(mas, dur + 900);
+    if (tier >= 5 && !reduce) { var ry = document.createElement("i"); ry.className = "rayos"; fl.appendChild(ry); quitar(ry, dur + 1600); }
+    estela(from, G.score, n0, dur, tier);
+    viento(tier, dur);
+    colocar(G.score, dur);
+    countDepth(from, G.score, dur);
     setTimeout(function () {
       if (G !== g) return;
-      $("scene").className = "scene" + (tier >= 4 ? " flash" : "");
-      dg.className = "digger cheer";
+      $("scene").className = "scene" + (tier >= 4 ? " flash" : "") + (tier >= 5 ? " zoom" : "");
+      fl.className = "flyer cheer";
+      confeti(tier);
       SFX.found(tier);
-      found.style.top = (yFor(G.score) - 46) + "px";
+      // a un lado del globo, hacia donde hay más espacio
+      found.style.top = (flyTop(G.score) + 20) + "px";
+      found.style.left = "calc(50% + " + Math.round(G.x + (G.x > 60 ? -190 : 190)) + "px)";
       found.className = "found show t-" + tier;
       found.innerHTML = Corgi.item(tier, 60) + "<b>" + L(t.say, t.sayEn) + "</b>" + (tier >= 3 ? "<s></s><s></s><s></s><s></s>" : "");
       relic(tier, G.score, G.results.length - 1);
       reveal(r);
-    }, reduce ? 0 : 1100);
+    }, dur);
   }
 
   // Tres respuestas al azar que valían Hueso o menos, para cuando fallas o pasas
   function sugerencias(p) {
-    // cada lugar sale de un nivel al azar (Tierrita, Piedrita o Hueso) y dentro de él una respuesta al azar,
+    // cada lugar sale de un nivel al azar (Nubecita, Pluma o Hueso) y dentro de él una respuesta al azar,
     // para que no salgan siempre las mismas ni tres Huesos rarísimos en las listas enormes
     var por = [[], [], []], elegidas = [];
     p.answers.forEach(function (a) { if (a.tier <= 2) por[a.tier].push(a); });
@@ -768,7 +959,7 @@
         (r.typed ? '<div class="rv-fix">' + L("Escribiste «" + esc(r.typed) + "»; lo tomé como «" + esc(nom) + "».",
           "You typed “" + esc(r.typed) + "”; I took it as “" + esc(nom) + "”.") + "</div>" : "") +
         (r.en && LANG !== "en" ? '<div class="rv-fix">«' + esc(r.en) + "» en español es «" + esc(r.ans) + "».</div>" : "") +
-        '<div class="rv-row">' + chip(r.tier) + '<span class="rv-pts">+' + r.pts + L(" pts · baja ", " pts · down ") + r.pts * 10 + " m" +
+        '<div class="rv-row">' + chip(r.tier) + '<span class="rv-pts">+' + r.pts + L(" pts · sube ", " pts · up ") + r.pts * 10 + " m" +
         (G.mode === "contra" ? " · +" + t.s + " s" : "") + "</span></div>" +
         '<div class="rv-desc" id="rvDesc" hidden></div>'
       : '<div class="rv-ans miss">' + esc(porque(r.why)) + '</div><div class="rv-row">' + chip(-1) +
@@ -795,13 +986,6 @@
       G.deck = G.deck.concat(bolsa(G.cat, 1));
     }
     ask();
-  }
-
-  function drawShaft() {
-    var y = yFor(G.score);
-    $("tunnel").style.height = (y + DOG - GROUND) + "px";
-    $("digger").style.top = y + "px";
-    $("world").style.transform = "translateY(" + (-depthPx(G.score)) + "px)";
   }
 
   function drawDepth(pts) {
@@ -847,12 +1031,12 @@
   function shareText(o) {
     return GAME_NAME + " - " + cn(o.cat) + " - " + mn(o.mode) + (o.mode === "diario" ? " " + (o.fecha || today()) : "") + "\n" +
       o.results.map(function (r, i) { return (i + 1) + ". " + (r.tier < 0 ? L("nada", "nothing") : tn(r.tier)); }).join("\n") + "\n" +
-      L("Cavé ", "I dug ") + meters(o.score) + " (" + o.score + " pts)";
+      L("Volé ", "I flew ") + meters(o.score) + " (" + o.score + " pts)";
   }
 
   // ---------- Curva de campana del resultado ----------
   // Todavía no hay puntajes de otros jugadores: la curva se estima con lo que suele sacar una persona en cada consigna.
-  var TIPICO = [0.18, 0.34, 0.2, 0.13, 0.08, 0.04, 0.03];   // nada, Tierrita, Piedrita, Hueso, Fósil, Tesoro, Hueso de Oro
+  var TIPICO = [0.18, 0.34, 0.2, 0.13, 0.08, 0.04, 0.03];   // nada, Nubecita, Pluma, Hueso, Estrella, Cometa, Hueso de Oro
   function repartoTipico(n) {
     var d = [1];
     for (var k = 0; k < n; k++) {
@@ -901,7 +1085,7 @@
     }
     var tx = X(o.score), ty = Y(alto(o.score)), q = pct(o.score);
     var ancla = tx < 60 ? "start" : tx > W - 60 ? "end" : "middle";
-    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + L("Curva estimada de puntajes; cavaste más hondo que ", "Estimated score curve; you beat ") + frase(q) +
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + L("Curva estimada de puntajes; volaste más alto que ", "Estimated score curve; you beat ") + frase(q) +
       L(" de los jugadores", " of players") + '">' +
       '<path class="curva-area" d="' + area + '"/><path class="curva-linea" d="' + linea + '"/>' +
       '<line class="curva-base" x1="16" x2="' + (W - 16) + '" y1="' + (H - pie) + '" y2="' + (H - pie) + '"/>' + eje +
@@ -910,8 +1094,8 @@
       '<circle class="curva-punto" cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="7"/>' +
       '<text class="curva-tu-txt" x="' + tx.toFixed(1) + '" y="' + Math.max(12, ty - 14).toFixed(1) + '" text-anchor="' + ancla + '">' + L("TÚ", "YOU") + "</text></svg>";
     return {
-      html: '<section class="panel curva"><h2>' + L("¿Qué tan hondo cavaste?", "How deep did you dig?") + "</h2>" +
-        '<p class="curva-txt">' + L("Cavaste más hondo que <b>", "You beat <b>") + frase(q) + L("</b> de los jugadores.", "</b> of players.") + "</p>" +
+      html: '<section class="panel curva"><h2>' + L("¿Qué tan alto volaste?", "How high did you fly?") + "</h2>" +
+        '<p class="curva-txt">' + L("Volaste más alto que <b>", "You beat <b>") + frase(q) + L("</b> de los jugadores.", "</b> of players.") + "</p>" +
         '<div class="curva-box" id="curva">' + svg + '<div class="curva-tip" id="curvaTip" hidden></div></div>' +
         '<p class="nota">' + L("Es una estimación: todavía no hay puntajes de otros jugadores, así que la curva sale de cómo le suele ir a una persona en ",
           "This is an estimate: there are no scores from other players yet, so the curve comes from how a typical person does on ") +
@@ -923,7 +1107,7 @@
           var r = box.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width * W;
           var pts = Math.round(Math.max(0, Math.min(max, (fx - 16) / (W - 32) * max)) / 5) * 5;
           tip.hidden = false;
-          tip.textContent = meters(pts) + L(": más hondo que ", ": beats ") + frase(pct(pts));
+          tip.textContent = meters(pts) + L(": más alto que ", ": beats ") + frase(pct(pts));
           tip.style.left = Math.max(90, Math.min(r.width - 90, e.clientX - r.left)) + "px";
           guia.setAttribute("x1", X(pts)); guia.setAttribute("x2", X(pts)); guia.style.opacity = 1;
         });
@@ -940,10 +1124,10 @@
     var hits = o.results.filter(function (r) { return r.tier >= 0; }).length;
     var avg = hits ? o.score / hits : 0;
     if (!o.stored) SFX.done(hits > 0, !!o.record);
-    var say = !hits ? L("Hoy no encontré nada… ¡otra vez!", "Found nothing this time… again!")
-      : avg >= 75 ? L("¡GUAU! ¡Puro tesoro enterrado!", "WOOF! Nothing but buried treasure!")
-      : avg >= 45 ? L("¡Buen hoyo! Olí cosas muy raras.", "Nice hole! I sniffed out some rare stuff.")
-      : L("Cavé un poco. La próxima, algo más raro.", "I dug a little. Next time, something rarer.");
+    var say = !hits ? L("Hoy no despegué… ¡otra vez!", "Didn't take off this time… again!")
+      : avg >= 75 ? L("¡GUAU! ¡Llegué hasta las estrellas!", "WOOF! I reached the stars!")
+      : avg >= 45 ? L("¡Buen vuelo! Vi cosas muy raras allá arriba.", "Nice flight! I saw some rare stuff up there.")
+      : L("Volé un poquito. La próxima, algo más raro.", "I flew a little. Next time, something rarer.");
     var rows = o.results.map(function (r, i) {
       return '<tr style="--i:' + i + '"><td>' + esc(qt(r.q)) + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + "</td><td>" +
         chip(r.tier) + "</td><td>+" + r.pts + "</td></tr>";
@@ -956,8 +1140,8 @@
       '<header class="bar"><button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button>" +
       '<h1 style="--c:' + c.color + '">' + catIcon(o.cat, 22) + esc(cn(o.cat)) + " · " + mn(o.mode) + "</h1><span></span></header>" +
       '<main class="results">' +
-      '<section class="panel score"><div class="stage">' + Corgi.svg(save.corgi, 168, hits ? "happy" : "sadloop") +
-      '<div class="mound"></div></div><div><div class="bubble">' + say + "</div>" +
+      '<section class="panel score"><div class="stage">' + Corgi.flyer(save.corgi, save.vehiculo, 120, hits ? "happy" : "sadloop") +
+      '</div><div><div class="bubble">' + say + "</div>" +
       '<div class="big" id="big">0 m</div><div class="haul">' + haul + "</div>" +
       '<div class="sub">' + o.score + " pts · " + hits + L(" de ", " of ") + o.results.length + L(" consignas", " prompts") +
       (fin ? L(" · máximo ", " · max ") + meters(700) : "") + (o.record ? ' · <b class="rec">' + L("NUEVO RÉCORD", "NEW RECORD") + "</b>" : "") + "</div>" +
@@ -966,7 +1150,7 @@
       (o.mode !== "diario" ? '<button class="btn" data-go="again">' + L("Jugar de nuevo", "Play again") + "</button>" : "") +
       '<button class="btn alt" data-go="share">' + L("Copiar resultado", "Copy result") + "</button></div></div></section>" +
       curva.html +
-      '<section class="panel"><h2>' + L("Tu excavación", "Your dig") + "</h2>" +
+      '<section class="panel"><h2>' + L("Tu vuelo", "Your flight") + "</h2>" +
       (rows ? '<table class="rt"><tr><th>' + L("Consigna", "Prompt") + "</th><th>" + L("Tu respuesta", "Your answer") + "</th><th>" +
         L("Hallazgo", "Find") + "</th><th>Pts</th></tr>" + rows + "</table>" : "<p>" + L("No respondiste ninguna consigna.", "You didn't answer any prompt.") + "</p>") +
       "</section></main>"
@@ -1165,6 +1349,7 @@
     if (!el) return;
     SFX.click();
     if (el.dataset.corgi) { save.corgi = +el.dataset.corgi; persist(); return home(); }
+    if (el.dataset.veh) { save.vehiculo = +el.dataset.veh; persist(); return home(); }
     if (el.dataset.bcat) { boardView.cat = el.dataset.bcat; return board(); }
     if (el.dataset.bmode) { boardView.modo = el.dataset.bmode; return board(); }
     if (el.dataset.mode) return begin(el.dataset.cat, el.dataset.mode);
@@ -1253,148 +1438,54 @@
   paintGear();
 
 
-  // ---------- Fondo de la página: cielo pintado y tierra con textura ----------
+  // ---------- Fondo de la página: cielo con nubes y globos lejanos ----------
   function pixelCanvas(w, h) {
     var cv = document.createElement("canvas");
     cv.width = w; cv.height = h;
     var c = cv.getContext("2d");
     return { cv: cv, c: c, px: function (x, y, col, ww, hh) { c.fillStyle = col; c.fillRect(x * PX, y * PX, (ww || 1) * PX, (hh || 1) * PX); } };
   }
-  var SKY_H = 152, GRASS_H = 24;
   function paintBackdrop() {
-    var W = Math.ceil(Math.max(window.innerWidth, 1100) / PX), H = Math.ceil((SKY_H + GRASS_H) / PX), G = SKY_H / PX;
-    var r = seeded("cielo-corgi"), x, y, i, n;
-    var top = pixelCanvas(W * PX, H * PX), px = top.px;
-    var bands = HORA.cielo, nb = HORA.nube;
-    for (y = 0; y < G; y++) px(0, y, bands[Math.min(bands.length - 1, Math.floor(y / (G / bands.length)))], W, 1);
-    dibujaEstrellas(px, seeded("estrellas-menu"), W, G - 10);
-    // sol (o luna)
-    var ast = lugarAstro(W, G, 9), sx = ast[0], sy = ast[1];
+    var W = Math.ceil(window.innerWidth / PX) + 1, H = Math.ceil(window.innerHeight / PX) + 1, G0 = H - 12;
+    var r = seeded("cielo-corgi"), x, y, i;
+    var top = pixelCanvas(W * PX, H * PX), px = top.px, bands = HORA.cielo, nb = HORA.nube;
+    for (y = 0; y < H; y++) px(0, y, bands[Math.min(bands.length - 1, Math.floor(y / (H / bands.length)))], W, 1);
+    dibujaEstrellas(px, seeded("estrellas-menu"), W, G0 - 10);
+    var ast = lugarAstro(W, G0, 14), sx = ast[0], sy = ast[1];
     dibujaAstro(px, sx, sy);
-    // nubes
     function nube(a, b, w) {
       px(a + 2, b, nb[0], w - 4, 1); px(a + 1, b + 1, nb[0], w - 2, 1); px(a, b + 2, nb[0], w, 2);
-      px(a + 3, b - 1, nb[0], Math.max(2, Math.floor(w / 3)), 1); px(a, b + 4, nb[1], w, 1); px(a + 1, b + 5, nb[2], w - 2, 1);
+      px(a + 3, b - 1, nb[0], Math.max(2, Math.floor(w / 3)), 1); px(a + Math.floor(w / 2), b - 2, nb[0], Math.max(2, Math.floor(w / 4)), 2);
+      px(a, b + 4, nb[1], w, 1); px(a + 1, b + 5, nb[2], w - 2, 1);
     }
-    for (i = 0; i < Math.ceil(W / 45); i++) {
-      x = Math.floor(r() * (W - 20)); y = 4 + Math.floor(r() * 16);
+    for (i = 0; i < Math.ceil(W * H / 1800); i++) {
+      x = Math.floor(r() * (W - 10)); y = 4 + Math.floor(r() * (G0 - 16));
       if (Math.abs(x - sx) < 16 && Math.abs(y - sy) < 10) continue;
-      if (HORA.estrellas && i % 3) continue;   // de noche, menos nubes
-      nube(x, y, 10 + Math.floor(r() * 12));
+      if (HORA.estrellas && i % 3) continue;
+      nube(x, y, 10 + Math.floor(r() * 16));
     }
-    // colinas lejanas y cercanas
+    var colores = ["#e8423f", "#4dabf7", "#ffd43b", "#69db7c", "#cc5de8", "#ff922b"];
+    for (i = 0; i < Math.ceil(W / 75); i++) globito(px, Math.floor(r() * (W - 8)), 8 + Math.floor(r() * (G0 - 30)), colores[i % colores.length], r() < 0.3 ? 2 : 1);
     for (x = 0; x < W; x++) {
-      var h1 = Math.round(5 + Math.sin(x * 0.045) * 3 + Math.sin(x * 0.11 + 1) * 1.5);
-      px(x, G - h1 - 3, tono("#8fd07c"), 1, h1 + 3);
-      var h2 = Math.round(2 + Math.sin(x * 0.08 + 2) * 2 + Math.sin(x * 0.19) * 1);
-      if (h2 > 0) px(x, G - h2, tono("#6cbf58"), 1, h2);
-    }
-    // árboles pequeños sobre las colinas
-    for (i = 0; i < Math.ceil(W / 70); i++) {
-      x = 4 + Math.floor(r() * (W - 8)); y = G - 7 - Math.floor(r() * 3);
-      px(x + 1, y + 3, tono("#6b4425"), 1, 3); px(x, y, tono("#3f8f3f"), 3, 3); px(x + 1, y - 1, tono("#3f8f3f")); px(x, y, tono("#5fae4d"));
-    }
-    // pasto con matas y flores
-    for (x = 0; x < W; x++) {
-      px(x, G, tono(r() < 0.5 ? "#7ed957" : "#6cc24a")); px(x, G + 1, tono("#5bb04a")); px(x, G + 2, tono(r() < 0.5 ? "#4a9a3c" : "#5bb04a"));
-      px(x, G + 3, tono("#3f8a35"), 1, 2); px(x, G + 5, r() < 0.55 ? tono("#3f8a35") : "#6b4425", 1, 1);
-      if (r() < 0.3) px(x, G - 1, tono("#6cc24a"));
-      if (r() < 0.08) px(x, G - 2, tono("#7ed957"));
-      if (r() < 0.035) { px(x, G - 2, tono(["#ffffff", "#ffcf3f", "#f28fb8", "#b48cff"][Math.floor(r() * 4)])); px(x, G - 1, tono("#3f8a35")); }
-    }
-
-    // tierra por capas, como en el juego: cuanto más bajas en la página, más honda y rara la roca.
-    // Cada capa es una franja que se repite a lo ancho; la última se repite hasta el fondo.
-    var T = 128, BH = 100, tr = seeded("tierra-corgi");
-    var PALS = [
-      ["#9a6237", "#a36a3d", "#8f5a31", "#ad7446"],
-      ["#87572f", "#95633a", "#784b27", "#8d5c33"],
-      ["#6b6f7a", "#7a7e89", "#5b5f69", "#73777f"],
-      ["#4a3f66", "#574a77", "#3d3356", "#514570"],
-      ["#7a2a22", "#8e352b", "#64201a", "#83302a"],
-      ["#2a2433", "#352e40", "#201b28", "#2f2939"]
-    ];
-    function band(k) {
-      var c = pixelCanvas(T * PX, BH * PX), tp = c.px, pal = PALS[k], nx = PALS[k + 1];
-      function wrap(a, b, col, w, h) {
-        for (var yy = 0; yy < (h || 1); yy++) for (var xx = 0; xx < (w || 1); xx++) {
-          var by = b + yy; if (by >= 0 && by < BH) tp((a + xx + T) % T, by, col);
-        }
-      }
-      for (var yy = 0; yy < BH; yy += 2) for (var xx = 0; xx < T; xx += 2) {
-        var q = tr();
-        tp(xx, yy, pal[q < 0.55 ? 0 : q < 0.75 ? 1 : q < 0.92 ? 2 : 3], 2, 2);
-        if (tr() < 0.25) tp(xx + (tr() < 0.5 ? 0 : 1), yy + (tr() < 0.5 ? 0 : 1), pal[Math.floor(tr() * 4)]);
-      }
-      [18, 52, 80].forEach(function (v0, vi) {
-        for (var a = 0; a < T; a++) {
-          var vy = v0 + Math.round(Math.sin(a * Math.PI * 2 / T + vi) * 2 + Math.sin(a * Math.PI * 4 / T + 1));
-          wrap(a, vy, pal[2]); if (a % 3) wrap(a, vy + 1, pal[2]);
-        }
-      });
-      var a, b2, m;
-      function spots(n) { return Array.apply(null, Array(n)).map(function () { return [Math.floor(tr() * T), 3 + Math.floor(tr() * (BH - 12))]; }); }
-      if (k <= 1) {
-        spots(k ? 14 : 22).forEach(function (s2) {
-          if (tr() < 0.5) wrap(s2[0], s2[1], k ? "#6e5440" : "#8a6a4f", 2, 1);
-          else { wrap(s2[0], s2[1], "#7d838c", 3, 2); wrap(s2[0], s2[1], "#b9c1ca", 2, 1); }
-        });
-        spots(k ? 4 : 2).forEach(function (s2) {
-          a = s2[0]; b2 = s2[1];
-          wrap(a, b2, "#f1e7d0", 4, 1); wrap(a - 1, b2 - 1, "#f1e7d0"); wrap(a - 1, b2 + 1, "#f1e7d0"); wrap(a + 4, b2 - 1, "#f1e7d0"); wrap(a + 4, b2 + 1, "#f1e7d0");
-        });
-        if (!k) spots(3).forEach(function (s2) { for (m = 0; m < 5; m++) { wrap(s2[0], s2[1] + m, "#6b4425"); if (tr() < 0.4) s2[0] += tr() < 0.5 ? -1 : 1; } });
-        if (k) spots(2).forEach(function (s2) { wrap(s2[0], s2[1], "#d9cbb0", 3, 1); wrap(s2[0], s2[1] + 1, "#d9cbb0"); wrap(s2[0] + 2, s2[1] + 1, "#d9cbb0"); wrap(s2[0], s2[1] + 2, "#d9cbb0", 3, 1); });
-        spots(2).forEach(function (s2) { wrap(s2[0], s2[1], "#f6c12d", 2, 1); wrap(s2[0], s2[1], "#fff1a8"); });
-      } else if (k === 2) {
-        spots(10).forEach(function (s2) { for (m = 0; m < 4; m++) wrap(s2[0] + m, s2[1] + (m % 2), "#3f434c"); });
-        spots(8).forEach(function (s2) { wrap(s2[0], s2[1], "#1f2126", 2, 2); wrap(s2[0] + 2, s2[1] + 1, "#1f2126"); });
-        spots(5).forEach(function (s2) { wrap(s2[0], s2[1], "#d9e2ea", 2, 1); wrap(s2[0] + 1, s2[1] + 1, "#aab4bf", 2, 1); });
-        spots(2).forEach(function (s2) { wrap(s2[0], s2[1], "#f6c12d", 2, 2); wrap(s2[0], s2[1], "#fff1a8"); });
-      } else if (k === 3) {
-        spots(9).forEach(function (s2) {
-          var col = tr() < 0.5 ? ["#7fe3ff", "#d6f7ff", "#3ba6c9"] : ["#f28fd0", "#ffd9f1", "#b34f93"];
-          wrap(s2[0] + 1, s2[1], col[0]); wrap(s2[0], s2[1] + 1, col[0], 3, 1); wrap(s2[0] + 1, s2[1] + 2, col[2]); wrap(s2[0] + 1, s2[1] + 1, col[1]);
-        });
-        spots(8).forEach(function (s2) { wrap(s2[0], s2[1], "#2f2847", 3, 1); });
-      } else if (k === 4) {
-        spots(10).forEach(function (s2) {
-          if (tr() < 0.6) { wrap(s2[0], s2[1], "#ff8a2a", 4, 1); wrap(s2[0] + 1, s2[1] + 1, "#ff8a2a", 3, 1); wrap(s2[0] + 1, s2[1], "#ffe066", 2, 1); }
-          else wrap(s2[0], s2[1], "#3a100c", 2, 1);
-        });
-      } else {
-        spots(8).forEach(function (s2) { wrap(s2[0], s2[1], "#6f5aa8", 1, 3); wrap(s2[0] + 1, s2[1] + 1, "#a892e6"); wrap(s2[0] - 1, s2[1] + 2, "#17121d", 3, 1); });
-        spots(6).forEach(function (s2) { wrap(s2[0], s2[1], "#ffe066", 1, 1); });
-      }
-      // borde ondulado hacia la capa siguiente
-      if (nx) {
-        for (a = 0; a < T; a++) {
-          var e = BH - 6 + Math.round(Math.sin(a * Math.PI * 2 / T) * 2 + Math.sin(a * Math.PI * 4 / T + 1));
-          for (m = e; m < BH; m++) { var q2 = tr(); tp(a, m, nx[q2 < 0.6 ? 0 : q2 < 0.85 ? 1 : 3]); }
-          tp(a, e, nx[2]); tp(a, e - 1, pal[2]);
-        }
-      }
-      return c.cv.toDataURL();
-    }
-
-    var y0 = SKY_H + GRASS_H, imgs = ["url(" + top.cv.toDataURL() + ")"], reps = ["no-repeat"], poss = ["top center"];
-    for (i = 0; i < PALS.length; i++) {
-      imgs.push("url(" + band(i) + ")");
-      var last = i === PALS.length - 1;
-      reps.push(last ? "repeat" : "repeat-x");
-      poss.push("0 " + (y0 + i * BH * PX) + "px");
+      var h1 = Math.round(6 + Math.sin(x * 0.045) * 3 + Math.sin(x * 0.11 + 1) * 1.5);
+      px(x, G0 - h1, tono("#8fd07c"), 1, H);
+      var h2 = Math.round(3 + Math.sin(x * 0.08 + 2) * 2 + Math.sin(x * 0.19) * 1);
+      px(x, G0 - h2 + 4, tono("#6cbf58"), 1, H);
+      px(x, G0 + 6, tono(r() < 0.5 ? "#5bb04a" : "#55a843"), 1, H);
     }
     var b = document.body.style;
-    b.backgroundImage = imgs.join(", ");
-    b.backgroundRepeat = reps.join(", ");
-    b.backgroundPosition = poss.join(", ");
-    b.backgroundColor = PALS[PALS.length - 1][0];
+    b.backgroundImage = "url(" + top.cv.toDataURL() + ")";
+    b.backgroundRepeat = "no-repeat";
+    b.backgroundPosition = "center top";
+    b.backgroundAttachment = "fixed";
+    b.backgroundSize = "100% 100%";
+    b.backgroundColor = bands[bands.length - 1];
   }
 
   var rz = null;
   window.addEventListener("resize", function () {
     clearTimeout(rz);
-    rz = setTimeout(function () { paintBackdrop(); stickSide(); if (G && $("strata")) paintWorld(); }, 200);
+    rz = setTimeout(function () { paintBackdrop(); stickSide(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } }, 200);
   });
 
   aplicarHora();
@@ -1403,7 +1494,7 @@
   setInterval(function () {
     if (HORAS[momento()] === HORA) return;
     aplicarHora();
-    try { paintBackdrop(); if (G && $("strata")) paintWorld(); } catch (e) { /* se queda el cielo anterior */ }
+    try { paintBackdrop(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } } catch (e) { /* se queda el cielo anterior */ }
   }, 60000);
   window.CorgiCava = { home: home, start: start, state: function () { return G; } };
   home();

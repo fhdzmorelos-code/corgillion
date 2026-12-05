@@ -35,7 +35,7 @@
   var BASE = HALF.map(function (h) { return h + h.split("").reverse().join(""); });
 
   var COMMON = {
-    O: "#1c1410", P: "#f2a7a0", E: "#1c1410", H: "#ffffff", N: "#1c1410",
+    O: "#1b1f3b", P: "#f2a7a0", E: "#1b1f3b", H: "#ffffff", N: "#1b1f3b",
     T: "#e8607a", B: "#f4a58f", S: "#e9dcc4"
   };
 
@@ -53,7 +53,7 @@
     },
     {
       name: "Brady", desc: "Sable con casco plateado estilo Patriots",
-      pal: { F: "#b8763a", D: "#8a5527", L: "#cf8f52", C: "#5b3a22", W: "#f7ead2", h: "#c4cbd2", d: "#8f979f", n: "#0c2340", r: "#c60c30", w: "#ffffff", m: "#0c2340", x: "#1c1410" },
+      pal: { F: "#b8763a", D: "#8a5527", L: "#cf8f52", C: "#5b3a22", W: "#f7ead2", h: "#c4cbd2", d: "#8f979f", n: "#0c2340", r: "#c60c30", w: "#ffffff", m: "#0c2340", x: "#1b1f3b" },
       acc: [
         [1, 8, "xxxxxxxx"], [2, 6, "xhhhhwhhhhhx"], [3, 4, "xhhhhhwhhhhhhhhx"], [4, 3, "xhnnrhhhhhhhhrnnhx"],
         [5, 2, "xhhwnnhhhhhhhhnnwhhx"], [6, 2, "xhxhhhhhhhhhhhhhhxhx"], [7, 2, "xddddddddddddddddddx"],
@@ -76,30 +76,30 @@
     }
   ];
 
-  // Hallazgos por nivel de rareza (0 = tierrita … 5 = hueso de oro).
+  // Lo que el corgi atrapa en el aire, por nivel de rareza (0 = nubecita … 5 = hueso de oro).
   var ITEMS = [
     {
-      pal: { O: "#1c1410", B: "#9a6237", D: "#7c4a27", L: "#b98152" },
-      rows: ["....OOOO....", "..OOBLBBOO..", ".OBLBDBBBBO.", "OBBBBBBDBLBO", "OBDBBLBBBBBO", "OBBBBDBBBDBO", ".OBBBBBBBBO.", "..OOOOOOOO.."]
+      pal: { O: "#1b1f3b", W: "#ffffff", S: "#c9d8ea" },
+      rows: ["............", "....OOOO....", "..OOWWWWO...", ".OWWWWWWWOO.", "OWWWWWWWWWWO", "OWWWWWWWWSWO", ".OSSWWWSSSO.", "..OOOOOOOO.."]
     },
     {
-      pal: { O: "#1c1410", G: "#9aa3ad", D: "#6f7882", L: "#c9d1d8" },
-      rows: ["....OOOO....", "..OOGLLGOO..", ".OGLLGGGGGO.", "OGLGGGGGDGGO", "OGGGGGGGGDGO", "OGGDGGGGDDGO", ".OGDDGGDDGO.", "..OOOOOOOO.."]
+      pal: { O: "#1b1f3b", P: "#f78fae", L: "#ffd9e5" },
+      rows: [".........OO.", "........OPLO", ".......OPPLO", "......OPPLO.", ".....OPPLPO.", "....OPPLPO..", "...OPPLPO...", "..OPLPPO....", ".OLOOOO.....", "O..........."]
     },
     {
-      pal: { O: "#1c1410", W: "#fff6e6", S: "#d9cbb0" },
+      pal: { O: "#1b1f3b", W: "#fff6e6", S: "#d9cbb0" },
       rows: [".OO......OO.", "OWWO....OWWO", "OWWWOOOOWWWO", ".OWWWWWWWWO.", ".OWSSSSSSWO.", "OWWSOOOOSWWO", "OWSO....OSWO", ".OO......OO."]
     },
     {
-      pal: { O: "#1c1410", S: "#59c2a4", K: "#1f6f5b", L: "#a5ecd6" },
-      rows: ["...OOOOOO...", "..OSLLSSSO..", ".OSLKKKKSSO.", "OSLKSSSSKSSO", "OSKSSKKSSKSO", "OSKSKSSKSKSO", "OSKSSKSKSKSO", "OSSKSSSKSSO.", ".OSSKKKSSO..", "..OOOOOOO..."]
+      pal: { O: "#1b1f3b", Y: "#7fdcf2", L: "#e8fbff" },
+      rows: [".....OO.....", "....OYYO....", "....OYLO....", "OOOOOYLYOOOO", "OYYYYLLYYYYO", ".OYYYLYYYYO.", "..OYYYYYYO..", "..OYYOOYYO..", ".OYYO..OYYO.", ".OOO....OOO."]
     },
     {
-      pal: { O: "#1c1410", H: "#9c5a2a", D: "#6e3b17", Y: "#f6c12d", L: "#fff1a8", J: "#c58bea" },
-      rows: [".OOOOOOOOOO.", "OHHHHYYHHHHO", "OHDDHYYHDDHO", "OOOOOYYOOOOO", "OYLJYLYJYLYO", "OOOOOOOOOOOO", "OHHHHYYHHHHO", "OHDDHYYHDDHO", "OHHHHHHHHHHO", "OOOOOOOOOOOO"]
+      pal: { O: "#1b1f3b", P: "#b98af0", Q: "#efe2ff", Y: "#ffa94d", L: "#fff2c2" },
+      rows: ["P...........", ".PP.........", "..PPP.......", "...PQPP.....", "....PQQPOO..", ".....PQOYYO.", "......OYLLYO", "......OYLLYO", ".......OYYO.", "........OO.."]
     },
     {
-      pal: { O: "#1c1410", W: "#ffcf3f", S: "#d99a12", L: "#fff7c2" },
+      pal: { O: "#1b1f3b", W: "#ffcf3f", S: "#d99a12", L: "#fff7c2" },
       rows: [".OO......OO.", "OLWO....OLWO", "OLWWOOOOWWWO", ".OLLLWWWWWO.", ".OWSSSSSSWO.", "OWWSOOOOSWWO", "OWSO....OSWO", ".OO......OO."]
     }
   ];
@@ -107,22 +107,22 @@
   // Íconos de categoría (12x12).
   var ICONS = {
     pokeball: {
-      pal: { O: "#1c1410", R: "#e3363b", L: "#ff9a9a", W: "#ffffff", S: "#cfd6de" },
+      pal: { O: "#1b1f3b", R: "#e3363b", L: "#ff9a9a", W: "#ffffff", S: "#cfd6de" },
       rows: ["....OOOO....", "..OORRRROO..", ".ORRLLRRRRO.", ".ORLRRRRRRO.", "ORRROOOORRRO", "OOOOWWWWOOOO",
         "OWWWOOOOWWWO", "OSWWWWWWWWSO", ".OSWWWWWWSO.", ".OSSWWWWSSO.", "..OOSSSSOO..", "....OOOO...."]
     },
     trofeo: {
-      pal: { O: "#1c1410", Y: "#f6c12d", L: "#fff1a8", D: "#b98510", B: "#7a4a28" },
+      pal: { O: "#1b1f3b", Y: "#f6c12d", L: "#fff1a8", D: "#b98510", B: "#7a4a28" },
       rows: ["..OOOOOOOO..", "OOOYLYYYYOOO", "OYOYLYYYYOYO", "OYOYLYYYDOYO", ".OOYYYYYDOO.", "..OYYYYYDO..",
         "...OYYYDO...", "....OYDO....", "....OYDO....", "...OOOOOO...", "..OBBBBBBO..", "..OOOOOOOO.."]
     },
     planeta: {
-      pal: { O: "#1c1410", B: "#3f8fd6", L: "#8fd3ff", G: "#5bb04a", D: "#3f8a35" },
+      pal: { O: "#1b1f3b", B: "#3f8fd6", L: "#8fd3ff", G: "#5bb04a", D: "#3f8a35" },
       rows: ["....OOOO....", "..OOLBGGOO..", ".OLBGGGBBBO.", ".OBGGDBBBGO.", "OBBGGBBBGGBO", "OBBBDBBBGDBO",
         "OBGGBBBBBBBO", "OBGDGBBGGBBO", ".OBGGBBGDBO.", ".OBBBBBBBBO.", "..OOBBBBOO..", "....OOOO...."]
     },
     balon: {
-      pal: { O: "#1c1410", W: "#ffffff", K: "#1c1410", S: "#d5dbe2" },
+      pal: { O: "#1b1f3b", W: "#ffffff", K: "#1b1f3b", S: "#d5dbe2" },
       rows: ["....OOOO....", "..OOWWWWOO..", ".OWWWKKWWWO.", ".OWWKKKKWWO.", "OKWWWKKWWWKO", "OKKWWWWWWKKO",
         "OWWKWWWWKWWO", "OWKKKWWKKKSO", ".OWKWWWWKSO.", ".OWWWKKWSSO.", "..OOSKKSOO..", "....OOOO...."]
     }
@@ -155,6 +155,114 @@
       VARIANTS[v].name + '">' + rects(g, Object.assign({}, COMMON, VARIANTS[v].pal)) + "</svg>";
   }
 
+  // ---------- Vehículos: en qué sube el corgi ----------
+  // Todo se dibuja en una cuadrícula de 48 x 80; el corgi (24 x 24) va en x = 12.
+  var INK = "#1b1f3b";
+  function mezcla(a, b, k) {
+    var o = "#";
+    for (var i = 1; i < 7; i += 2) {
+      var v = Math.round(parseInt(a.substr(i, 2), 16) * (1 - k) + parseInt(b.substr(i, 2), 16) * k);
+      o += (v < 16 ? "0" : "") + v.toString(16);
+    }
+    return o;
+  }
+  function px(x, y, col, w, h, cls) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + (w || 1) + '" height="' + (h || 1) + '" fill="' + col + '"' + (cls ? ' class="' + cls + '"' : "") + "/>";
+  }
+  // Globo aerostático: medio ancho de cada fila (en celdas de 2 x 2) y gajos que se curvan con la forma.
+  var PERFIL = [3, 5, 7, 8, 9, 10, 10, 11, 11, 11, 11, 11, 10, 10, 9, 9, 8, 7, 6, 5, 4, 3];
+  function envoltura(franjas, boca) {
+    var out = "", n = PERFIL.length, gajos = Math.max(8, franjas.length * 2);
+    function dentro(r, c) { return r >= 0 && r < n && c >= -PERFIL[r] && c < PERFIL[r]; }
+    for (var r = 0; r < n; r++) {
+      var w = PERFIL[r];
+      for (var c = -w; c < w; c++) {
+        var col, t = (c + 0.5) / w;
+        if (!dentro(r - 1, c) || !dentro(r + 1, c) || !dentro(r, c - 1) || !dentro(r, c + 1)) col = INK;
+        else if (r >= n - 2) col = boca;
+        else {
+          var g = Math.floor((Math.asin(Math.max(-1, Math.min(1, t))) / Math.PI + 0.5) * gajos);
+          col = franjas[g % franjas.length];
+          if (t < -0.55 || (r < 5 && t < -0.2)) col = mezcla(col, "#ffffff", 0.35);
+          else if (t > 0.6 || r > n - 6) col = mezcla(col, INK, 0.22);
+        }
+        out += px((12 + c) * 2, r * 2, col, 2, 2);
+      }
+    }
+    // brillo en la parte de arriba
+    out += px(13, 8, "#ffffff", 2, 4) + px(15, 6, "#ffffff", 2, 2);
+    return out;
+  }
+  function canasta() {
+    var out = px(11, 63, INK, 26, 1) + px(10, 64, INK, 1, 14) + px(37, 64, INK, 1, 14) + px(11, 78, INK, 26, 1);
+    out += px(11, 64, "#7a4a22", 26, 2);
+    for (var y = 66; y < 78; y += 2) for (var x = 11; x < 37; x += 2) out += px(x, y, (x + y) % 4 ? "#c98b4c" : "#a86b33", 2, 2);
+    return out;
+  }
+  function cuerdas(x0, x1, y0, y1) {
+    var out = "", n = y1 - y0;
+    for (var i = 0; i <= n; i++) out += px(Math.round(x0 + (x1 - x0) * i / n), y0 + i, "#5a4636");
+    return out;
+  }
+  function llama() {
+    return '<g class="llama">' + px(22, 44, "#ff6b3d", 4, 5) + px(23, 43, "#ffb347", 2, 6) + px(23, 46, "#fff2a8", 2, 2) + px(21, 46, "#ff6b3d", 1, 2) + px(26, 46, "#ff6b3d", 1, 2) + "</g>" +
+      px(21, 48, "#3a3f5c", 6, 2);
+  }
+  function globoAerostatico(franjas, boca) {
+    return function (corgi) {
+      return envoltura(franjas, boca) + cuerdas(18, 12, 44, 63) + cuerdas(29, 35, 44, 63) + llama() +
+        '<g transform="translate(12 48)">' + corgi + "</g>" + canasta();
+    };
+  }
+  function racimo(corgi) {
+    var bolas = [[24, 9, 6, "#ff922b"], [14, 16, 7, "#ff6b6b"], [33, 15, 7, "#4dabf7"], [10, 29, 6, "#69db7c"], [37, 28, 6, "#cc5de8"], [23, 24, 7, "#ffd43b"]];
+    var out = "";
+    bolas.forEach(function (b) { out += cuerdas(b[0], 24, b[1] + b[2], 49); });
+    bolas.forEach(function (b) {
+      for (var y = b[1] - b[2]; y <= b[1] + b[2]; y++) for (var x = b[0] - b[2]; x <= b[0] + b[2]; x++) {
+        var d = Math.sqrt((x - b[0]) * (x - b[0]) + (y - b[1]) * (y - b[1]));
+        if (d > b[2] + 0.4) continue;
+        out += px(x, y, d > b[2] - 0.7 ? INK : x - b[0] < -2 && y - b[1] < -1 ? mezcla(b[3], "#ffffff", 0.4) : x - b[0] > 2 ? mezcla(b[3], INK, 0.2) : b[3]);
+      }
+      out += px(b[0] - 1, b[2] + b[1] + 1, INK, 3, 1);
+    });
+    return out + '<g transform="translate(12 50)">' + corgi + "</g>";
+  }
+  function paraguas(corgi) {
+    var out = "", cols = ["#e8423f", "#fff3df"];
+    for (var y = 14; y <= 32; y++) {
+      var hw = Math.round(22 * Math.sqrt(Math.max(0, 1 - Math.pow((32 - y) / 18, 2))));
+      for (var x = 24 - hw; x < 24 + hw; x++) {
+        var borde = x === 24 - hw || x === 24 + hw - 1 || y === 14 || (y === 32 && Math.floor((x - 2) / 4) % 2 === 0);
+        var g = Math.floor((Math.atan2(x - 23.5, 34 - y) / Math.PI + 0.5) * 8);
+        out += px(x, y, borde ? INK : y < 18 && x < 24 ? mezcla(cols[g % 2], "#ffffff", 0.3) : cols[g % 2]);
+      }
+    }
+    out += px(23, 10, INK, 2, 4) + px(23, 33, "#3a3f5c", 2, 15) + px(25, 46, "#3a3f5c", 2, 2) + px(27, 44, "#3a3f5c", 1, 3);
+    return out + '<g transform="translate(12 50)">' + corgi + "</g>";
+  }
+  var VEHICULOS = [
+    { name: "Clásico", en: "Classic", draw: globoAerostatico(["#e8423f", "#fff3df"], "#8a2a22") },
+    { name: "Arcoíris", en: "Rainbow", draw: globoAerostatico(["#ff5a5a", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#9775fa"], "#3a3f5c") },
+    { name: "Globitos", en: "Balloons", draw: racimo },
+    { name: "Paraguas", en: "Umbrella", draw: paraguas }
+  ];
+  function corgiRects(v) {
+    v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var g = BASE.map(function (r) { return r.split(""); });
+    VARIANTS[v].acc.forEach(function (a) {
+      for (var i = 0; i < a[2].length; i++) if (a[2][i] !== ".") g[a[0]][a[1] + i] = a[2][i];
+    });
+    return rects(g, Object.assign({}, COMMON, VARIANTS[v].pal, { O: INK, E: INK, N: INK }));
+  }
+  // El corgi en su vehículo: ancho en píxeles; el alto sale de la proporción 48 x 80.
+  function flyer(v, veh, ancho, cls) {
+    var k = ((veh || 0) % VEHICULOS.length + VEHICULOS.length) % VEHICULOS.length;
+    return '<svg class="flyer-svg ' + (cls || "") + '" width="' + ancho + '" height="' + Math.round(ancho * 80 / 48) +
+      '" viewBox="0 0 48 80" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % 5) + 5) % 5].name + '">' +
+      VEHICULOS[k].draw(corgiRects(v)) + "</svg>";
+  }
+
   function item(tier, size, cls) {
     var it = ITEMS[tier], w = 12, h = it.rows.length;
     return '<svg class="item ' + (cls || "") + '" width="' + size + '" height="' + Math.round(size * h / w) +
@@ -169,5 +277,5 @@
       rects(it.rows.map(function (r) { return r.split(""); }), it.pal) + "</svg>";
   }
 
-  root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS };
+  root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla };
 })(typeof window !== "undefined" ? window : globalThis);

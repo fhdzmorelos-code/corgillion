@@ -84,6 +84,15 @@
       noise(0.18, 0.18, 0.9, "highpass", 1200);
     },
 
+    // el quemador ruge y el globo sube: cuanto más raro, más largo y más agudo
+    sube: function (tier) {
+      tier = tier || 0;
+      noise(0.55 + tier * 0.12, 0.2, 0, "lowpass", 380, 1500 + tier * 300);
+      noise(0.3, 0.08, 0.05, "bandpass", 900, 2400);
+      tone(150, 0.6 + tier * 0.15, "triangle", 0.12, 0.08, 330 + tier * 110);
+      for (var i = 0; i < 3 + tier; i++) tone(440 + i * 70 + tier * 30, 0.07, "square", 0.045, 0.3 + i * 0.08);
+    },
+
     // lo que encuentra: cuanto más raro, más largo y brillante
     found: function (tier) {
       var i;
