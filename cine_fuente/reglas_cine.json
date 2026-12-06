@@ -2446,6 +2446,179 @@
      }
     ]
    ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Drew Barrymore",
+     {
+      "reparto": "Q676094"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jennifer Lopez",
+     {
+      "reparto": "Q40715"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Timothée Chalamet",
+     {
+      "reparto": "Q19877770"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Florence Pugh",
+     {
+      "reparto": "Q22277803"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Saoirse Ronan",
+     {
+      "reparto": "Q228603"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jessica Chastain",
+     {
+      "reparto": "Q229313"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Rachel McAdams",
+     {
+      "reparto": "Q190386"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ewan McGregor",
+     {
+      "reparto": "Q165518"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jude Law",
+     {
+      "reparto": "Q160432"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Colin Firth",
+     {
+      "reparto": "Q162492"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Hugh Grant",
+     {
+      "reparto": "Q163286"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Orlando Bloom",
+     {
+      "reparto": "Q44467"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Chris Pratt",
+     {
+      "reparto": "Q503706"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jason Momoa",
+     {
+      "reparto": "Q315271"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe John Travolta",
+     {
+      "reparto": "Q80938"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Sean Connery",
+     {
+      "reparto": "Q4573"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Kurt Russell",
+     {
+      "reparto": "Q103157"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Michael B. Jordan",
+     {
+      "reparto": "Q3308007"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Zoe Saldaña",
+     {
+      "reparto": "Q190162"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Octavia Spencer",
+     {
+      "reparto": "Q229254"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Demián Bichir",
+     {
+      "reparto": "Q449940"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Kate Hudson",
+     {
+      "reparto": "Q169946"
+     }
+    ],
+    [
+     "Nombra a alguien que haya actuado en una película dirigida por Christopher Nolan",
+     {
+      "persona": "reparto",
+      "director": "Christopher Nolan"
+     }
+    ],
+    [
+     "Nombra a alguien que haya actuado en una película dirigida por Quentin Tarantino",
+     {
+      "persona": "reparto",
+      "director": "Quentin Tarantino"
+     }
+    ],
+    [
+     "Nombra a alguien que haya actuado en una película dirigida por Wes Anderson",
+     {
+      "persona": "reparto",
+      "director": "Wes Anderson"
+     }
+    ],
+    [
+     "Nombra a alguien que haya dirigido una película de superhéroes",
+     {
+      "persona": "director",
+      "wd_genero": "Q1535153"
+     }
+    ],
+    [
+     "Nombra a alguien que haya dirigido una comedia (Comedy en IMDb, 1,000+ votos)",
+     {
+      "persona": "director",
+      "genero": "Comedy"
+     }
+    ]
+   ]
   }
  ],
  "completar": [
