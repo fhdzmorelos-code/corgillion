@@ -178,6 +178,9 @@ td { padding: 8px; border-bottom: 3px dashed rgba(27, 31, 59, .25); vertical-ali
 
 .world { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
 .world canvas { position: absolute; left: 50%; top: 0; }
+.world canvas.vivo { z-index: 1; pointer-events: none; }
+#cieloVivo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; image-rendering: pixelated; }
+body.jugando #cieloVivo { display: none; }
 .tick {
   position: absolute; left: calc(50% - 320px); width: 640px; z-index: 1;
   border-top: 3px dashed rgba(255, 255, 255, .35);

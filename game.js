@@ -370,13 +370,6 @@
       pxa(a + 3, b2 - 1, nb[0], Math.max(2, Math.floor(w / 3)), 1, al); pxa(a + Math.floor(w / 2), b2 - 2, nb[0], Math.max(2, Math.floor(w / 4)), 2, al);
       pxa(a, b2 + 4, nb[1], w, 1, al); pxa(a + 1, b2 + 5, nb[2], w - 2, 1, al);
     }
-    // papalotes cerca del suelo
-    for (i = 0; i < W / 45; i++) {
-      x = Math.floor(r() * W); y = entre(150, 800);
-      var kc = ["#e8423f", "#ffd43b", "#4dabf7", "#69db7c"][i % 4];
-      px(x + 1, y, kc); px(x, y + 1, kc, 3, 1); px(x + 1, y + 2, kc); px(x + 1, y + 1, "#ffffff");
-      for (k = 0; k < 9; k++) pxa(x + 1 + Math.round(Math.sin(k * 0.9) * 1.5), y + 3 + k, "#1b1f3b", 1, 1, 0.55);
-    }
     // nubes sueltas
     for (i = 0; i < W / 5; i++) {
       var mn2 = 500 + r() * 4700;
@@ -390,56 +383,50 @@
         pxa(x, top, nb[0], 1, 8, 0.93); pxa(x, top + 8, nb[1], 1, 2, 0.93); pxa(x, top + 10, nb[2], 1, 1, 0.8);
       }
     }
-    // pájaros en bandada
-    for (i = 0; i < W / 40; i++) {
-      var bx = Math.floor(r() * W), by = entre(250, 2600);
-      for (k = 0; k < 3 + Math.floor(r() * 4); k++) {
-        var px0 = bx + k * 4 + Math.floor(r() * 2), py0 = by + Math.abs(k - 2) * 2;
-        [[-2, -1], [-1, 0], [0, -1], [1, 0], [2, -1]].forEach(function (p) { pxa(px0 + p[0], py0 + p[1], "#1b1f3b", 1, 1, 0.75); });
-      }
-    }
-    // otros globos, lejos
-    var colores = ["#e8423f", "#4dabf7", "#ffd43b", "#69db7c", "#cc5de8", "#ff922b"];
-    for (i = 0; i < W / 30; i++) globito(px, Math.floor(r() * W), entre(700, 4300), colores[i % colores.length], r() < 0.25 ? 2 : 1);
-    // aviones con su estela
-    for (i = 0; i < W / 120; i++) {
-      var ax = Math.floor(r() * W), ay = entre(3300, 5600), dir = r() < 0.5 ? 1 : -1, largo = 50 + Math.floor(r() * 110);
-      for (k = 0; k < largo; k++) pxa(ax - dir * (8 + k), ay + 1, nb[0], 1, 2, 0.55 * (1 - k / largo));
-      px(ax - 6, ay, "#e9eef5", 12, 3); px(ax - 6, ay + 3, "#b7c1cd", 12, 1);
-      px(ax + (dir > 0 ? 5 : -7), ay + 1, "#1b1f3b", 2, 1);
-      px(ax - (dir > 0 ? 6 : -4), ay - 2, "#e8423f", 2, 2); px(ax - 2, ay + 2, "#b7c1cd", 4, 3);
-    }
     // cirros altos
     for (i = 0; i < W / 6; i++) {
       var cx2 = Math.floor(r() * W), cy2 = entre(4300, 6900), cl = 18 + Math.floor(r() * 50);
       for (k = 0; k < cl; k++) pxa(cx2 + k, cy2 + Math.round(k * 0.08), nb[0], 1, 1, 0.45 * Math.sin(Math.PI * k / cl));
     }
-    // auroras
-    [[6200, 0], [6900, 2.1]].forEach(function (a) {
-      if (!hay(a[0])) return;
-      for (x = 0; x < W; x++) {
-        if (x % 2 && r() < 0.5) continue;
-        var yc = filaDe(a[0]) + Math.round(Math.sin(x * 0.045 + a[1]) * 8 + Math.sin(x * 0.017) * 14);
-        for (k = 0; k < 22; k++) {
-          var t2 = k / 22;
-          pxa(x, yc - k, t2 < 0.55 ? "#5dffb0" : "#c86bff", 1, 1, (1 - t2) * 0.5 * (0.65 + 0.35 * Math.sin(x * 0.3 + k)));
-        }
+    // Vía Láctea: una franja inclinada de polvo de estrellas (de noche cerca del suelo y siempre en el espacio)
+    function viaLactea(base) {
+      for (var j = 0; j < W * 9; j++) {
+        var vx = Math.floor(r() * W), off = (r() + r() + r() - 1.5) * 14, vy = Math.round(base + (vx - W / 2) * 0.32 + off);
+        pxa(vx, vy, r() < 0.8 ? "#ffffff" : "#ffe9c4", 1, 1, (0.18 + r() * 0.4) * (1 - Math.abs(off) / 22));
       }
-    });
-    // estrellas fugaces
-    for (i = 0; i < W / 30; i++) {
-      var sm = 7500 + r() * 12500;
-      if (!hay(sm)) continue;
-      var fx = Math.floor(r() * W), fy = filaDe(sm), fl = 6 + Math.floor(r() * 12);
-      for (k = 0; k < fl; k++) pxa(fx - k, fy - Math.round(k * 0.5), "#ffffff", 1, 1, 1 - k / fl);
+      for (var h = 0; h < 70; h++) {
+        var hx = Math.floor(r() * W), hy = Math.round(base + (hx - W / 2) * 0.32 + (r() - 0.5) * 16), hr = 4 + Math.floor(r() * 7), hc = ["#9b7bff", "#5ad1ff", "#ff8ad1"][h % 3];
+        for (var yy = -hr; yy <= hr; yy++) for (var xx = -hr; xx <= hr; xx++) if (xx * xx + yy * yy < hr * hr && r() < 0.5) pxa(hx + xx, hy + yy, hc, 1, 1, 0.05);
+      }
     }
-    // satélites
-    for (i = 0; i < W / 90; i++) {
-      var sm2 = 8200 + r() * 3200;
-      if (!hay(sm2)) continue;
-      var sx = Math.floor(r() * W), sy = filaDe(sm2);
-      px(sx, sy, "#c9d1d8", 3, 2); px(sx - 4, sy, "#3b6fd8", 3, 2); px(sx + 4, sy, "#3b6fd8", 3, 2); px(sx + 1, sy - 2, "#c9d1d8", 1, 2);
+    if (HORA.estrellas) viaLactea(filaDe(2700));
+    if (hay(9200)) viaLactea(filaDe(9200));
+    // constelaciones: líneas tenues entre estrellas brillantes (las estrellas titilan en la capa viva)
+    var CONST = [
+      [[0, 0], [7, 2], [13, 3], [19, 6], [21, 13], [30, 13], [31, 5]],          // cazo de la Osa Mayor
+      [[0, 0], [6, 5], [12, 1], [18, 6], [24, 0]],                              // Casiopea
+      [[4, 0], [14, 1], [7, 8], [9, 9], [11, 10], [3, 18], [15, 17]],          // Orión
+      [[6, 0], [6, 16], [0, 7], [12, 8], [8, 11]],                              // Cruz del Sur
+      [[0, 6], [5, 0], [11, 3], [16, 9], [11, 14], [5, 12]]                     // León (más o menos)
+    ];
+    var brillantes = [];
+    function linea(x0, y0, x1, y1, col, al) {
+      var n2 = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+      for (var q = 0; q <= n2; q++) pxa(Math.round(x0 + (x1 - x0) * q / n2), Math.round(y0 + (y1 - y0) * q / n2), col, 1, 1, al);
     }
+    function constelaciones(m0, m1, cuantas) {
+      for (var j = 0; j < cuantas; j++) {
+        var f = CONST[Math.floor(r() * CONST.length)], ox = 10 + Math.floor(r() * (W - 60)), oy = entre(m0, m1), esc3 = 1.4 + r() * 0.8;
+        var pts = f.map(function (p) { return [ox + Math.round(p[0] * esc3), oy + Math.round(p[1] * esc3)]; });
+        var lineas = f === CONST[2] ? [[0, 2], [1, 4], [2, 3], [3, 4], [2, 5], [4, 6]] : f === CONST[3] ? [[0, 1], [2, 3]] : pts.map(function (p, q) { return [q, q + 1]; }).slice(0, -1);
+        if (f === CONST[0]) lineas.push([3, 6]);
+        if (f === CONST[4]) lineas.push([5, 0]);
+        lineas.forEach(function (l) { linea(pts[l[0]][0], pts[l[0]][1], pts[l[1]][0], pts[l[1]][1], "#bcd0ff", 0.16); });
+        pts.forEach(function (p) { px(p[0], p[1], "#ffffff"); brillantes.push(p); });
+      }
+    }
+    if (HORA.estrellas) constelaciones(1100, 3800, Math.ceil(W / 160));
+    if (hay(7600)) constelaciones(7600, Math.min(techo, 17000), Math.ceil(W / 70));
     // luna
     function bola(cx3, cy3, R, col, sombra) {
       for (var yy = -R; yy <= R; yy++) for (var xx = -R; xx <= R; xx++) {
@@ -514,6 +501,9 @@
     px(CX - 9, S0 + 3, "#5a3a1c", 1, 3); px(CX + 8, S0 + 3, "#5a3a1c", 1, 3);
     px(CX + 12, S0 - 9, "#5a3a1c", 1, 9); px(CX + 13, S0 - 9, "#e8423f", 4, 2); px(CX + 13, S0 - 7, "#ffffff", 3, 1);
     c.putImageData(img, 0, 0);
+    VIVO.mundo = armarMundoVivo({ W: W, S0: S0, filaDe: filaDe, entre: entre, hay: hay, densidad: densidad, brillantes: brillantes,
+      luna: hay(11500) ? [lx, ly, 22] : null, planeta: hay(14500) ? [qx, qy] : null,
+      lunaBaja: HORA.astro === "luna" ? [Math.floor(W * 0.8), filaDe(1500), 4] : null });
 
     var t = "";
     for (i = 1; i * 1000 <= techoAlt(); i++) t += '<span class="tick" style="top:' + (sueloY() - i * 1000 * PXM) + 'px">' + i + " km</span>";
@@ -521,6 +511,281 @@
       if (z[0] <= techoAlt() + 500) t += '<span class="zona" style="top:' + (sueloY() - z[0] * PXM - 34) + 'px">' + L(z[1], z[2]) + "</span>";
     });
     $("ticks").innerHTML = t;
+  }
+
+  // ---------- Cielo vivo: lo que se mueve encima del cielo pintado ----------
+  // Una capa transparente de baja resolución (cada punto = 4 px) que se redibuja ~30 veces por segundo.
+  // En la partida va dentro del mundo y solo dibuja lo que está a la vista; en el inicio cubre la ventana.
+  var VIVO = { mundo: null, inicio: null, fugaces: [], ult: 0, t0: performance.now() };
+  var RGBA = {};
+  function capaVivo(cv, W, H) {
+    var k = cv._capa;
+    if (!k || k.W !== W || k.H !== H) {
+      cv.width = W; cv.height = H;
+      var c = cv.getContext("2d"), img = c.createImageData(W, H);
+      k = cv._capa = { W: W, H: H, c: c, img: img, d: new Uint32Array(img.data.buffer) };
+    }
+    k.d.fill(0);
+    return k;
+  }
+  // un punto con transparencia; si ya había algo más opaco ahí, se queda lo de antes
+  function punto(k, x, y, col, a) {
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= k.W || y >= k.H || a <= 0.02) return;
+    var q = RGBA[col] || (RGBA[col] = rgb(col)), i = y * k.W + x, av = Math.min(255, Math.round(a * 255));
+    if ((k.d[i] >>> 24) >= av) return;
+    k.d[i] = ((av << 24) | (q[2] << 16) | (q[1] << 8) | q[0]) >>> 0;
+  }
+  function bloque(k, x, y, w, h, col, a) { for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) punto(k, x + i, y + j, col, a); }
+  function nubeViva(k, a, b, w, al) {
+    var nb = HORA.nube;
+    bloque(k, a + 2, b, w - 4, 1, nb[0], al); bloque(k, a + 1, b + 1, w - 2, 1, nb[0], al); bloque(k, a, b + 2, w, 2, nb[0], al);
+    bloque(k, a + 3, b - 1, Math.max(2, Math.floor(w / 3)), 1, nb[0], al); bloque(k, a + Math.floor(w / 2), b - 2, Math.max(2, Math.floor(w / 4)), 2, nb[0], al);
+    bloque(k, a, b + 4, w, 1, nb[1], al); bloque(k, a + 1, b + 5, w - 2, 1, nb[2], al);
+  }
+  function globitoVivo(k, x, y, col, s) {
+    MINI.forEach(function (fila, j) {
+      for (var i = 0; i < fila.length; i++) {
+        var ch = fila[i];
+        if (ch !== ".") bloque(k, x + i * s, y + j * s, s, s, ch === "#" ? col : ch === "l" ? Corgi.mezcla(col, "#ffffff", 0.45) : ch === "r" ? "#5a4636" : "#8a5a33", 1);
+      }
+    });
+  }
+  function ciclo(x0, v, t, ancho) { var a = (x0 + v * t) % ancho; return a < 0 ? a + ancho : a; }
+  // estrella que titila: casi siempre un punto; a ratos brilla y saca cuatro picos
+  function titilar(k, x, y, t, ph, sp, grande) {
+    var s = 0.5 + 0.5 * Math.sin(t * sp + ph), a = s * s * s;
+    punto(k, x, y, "#ffffff", 0.35 + a * 0.65);
+    if (a > 0.55) {
+      var b = (a - 0.55) * 2.2;
+      punto(k, x - 1, y, "#cfe0ff", b); punto(k, x + 1, y, "#cfe0ff", b); punto(k, x, y - 1, "#cfe0ff", b); punto(k, x, y + 1, "#cfe0ff", b);
+      if (grande) { punto(k, x - 2, y, "#9fb8ff", b * 0.6); punto(k, x + 2, y, "#9fb8ff", b * 0.6); punto(k, x, y - 2, "#9fb8ff", b * 0.6); punto(k, x, y + 2, "#9fb8ff", b * 0.6); }
+    }
+  }
+  function pajaros(k, x, y, n, t, ph, dir) {
+    var ala = Math.floor(t * 7 + ph) % 2;
+    for (var i = 0; i < n; i++) {
+      var bx = x - dir * i * 5, by = y + Math.abs(i - 1) * 2 + Math.round(Math.sin(t * 2 + i + ph));
+      var forma = ala ? [[-2, -1], [-1, 0], [1, 0], [2, -1]] : [[-2, 1], [-1, 0], [1, 0], [2, 1]];
+      punto(k, bx, by, "#1b1f3b", 0.85);
+      forma.forEach(function (p) { punto(k, bx + p[0], by + p[1], "#1b1f3b", 0.8); });
+    }
+  }
+  function fugaz(k, f, t, oy) {
+    var e = (t - f.t0) / f.vida;
+    if (e > 1) return false;
+    var hx = f.x + f.dx * e * f.vida, hy = f.y + f.dy * e * f.vida, op = e < 0.15 ? e / 0.15 : 1 - (e - 0.15) / 0.85;
+    for (var i = 0; i < f.largo; i++) {
+      var q = i / f.largo;
+      punto(k, hx - f.dx / f.v * i, hy - f.dy / f.v * i - oy, i < 2 ? "#ffffff" : q < 0.5 ? "#e8f1ff" : "#9fb8ff", op * (1 - q));
+    }
+    punto(k, hx, hy - oy + 1, "#cfe0ff", op * 0.5); punto(k, hx, hy - oy - 1, "#cfe0ff", op * 0.5);
+    return true;
+  }
+  function nuevaFugaz(W, y0, y1, t) {
+    var dir = Math.random() < 0.5 ? 1 : -1, v = 90 + Math.random() * 90, ang = 0.35 + Math.random() * 0.35;
+    return { x: Math.random() * W, y: y0 + Math.random() * (y1 - y0), dx: dir * v * Math.cos(ang), dy: v * Math.sin(ang), v: v,
+      largo: 10 + Math.floor(Math.random() * 14), vida: 0.45 + Math.random() * 0.5, t0: t };
+  }
+
+  // Objetos vivos del cielo de la partida, en celdas del lienzo grande (se arman al pintarlo)
+  function armarMundoVivo(o) {
+    var r = seeded("vivo-" + momento()), W = o.W, i, M = { W: W, S0: o.S0, est: [], nubes: [], aves: [], globos: [], papalotes: [], aviones: [],
+      sats: [], cometas: [], luces: [], auroras: [], extra: o };
+    for (i = 0; i < W * o.S0 / 230; i++) {
+      var y = Math.floor(r() * o.S0), m = (o.S0 - y) * PX / PXM;
+      if (r() < o.densidad(m) * 0.9) M.est.push([Math.floor(r() * W), y, r() * 6.28, 0.6 + r() * 2.2, r() < 0.12]);
+    }
+    o.brillantes.forEach(function (p) { M.est.push([p[0], p[1], r() * 6.28, 0.8 + r() * 1.5, true]); });
+    M.est.sort(function (a, b) { return a[1] - b[1]; });
+    for (i = 0; i < W / 14; i++) M.nubes.push([r() * (W + 80), o.entre(400, 5200), 10 + Math.floor(r() * 22), (r() < 0.5 ? -1 : 1) * (0.6 + r() * 2.2), 0.75 + r() * 0.2]);
+    if (!HORA.estrellas) for (i = 0; i < W / 45; i++) M.aves.push([r() * W, o.entre(200, 2800), 3 + Math.floor(r() * 4), (r() < 0.5 ? -1 : 1) * (5 + r() * 6), r() * 6]);
+    var colores = ["#e8423f", "#4dabf7", "#ffd43b", "#69db7c", "#cc5de8", "#ff922b"];
+    for (i = 0; i < W / 28; i++) M.globos.push([r() * W, o.entre(600, 4500), colores[i % colores.length], r() < 0.25 ? 2 : 1, r() * 6]);
+    if (!HORA.estrellas) for (i = 0; i < W / 50; i++) M.papalotes.push([Math.floor(r() * W), o.entre(150, 800), colores[i % 4], r() * 6]);
+    for (i = 0; i < Math.max(2, W / 130); i++) M.aviones.push([o.entre(3300, 5800), (r() < 0.5 ? -1 : 1) * (14 + r() * 10), r() * 400]);
+    for (i = 0; i < W / 60; i++) if (o.hay(8000)) M.sats.push([r() * W, o.entre(8000, 11500), (r() < 0.5 ? -1 : 1) * (2 + r() * 4), r() * 6]);
+    for (i = 0; i < 5; i++) if (o.hay(9000)) M.cometas.push([r() * W, o.entre(9000, 19500), (r() < 0.5 ? -1 : 1) * (1.5 + r() * 2.5), r() * 6]);
+    if (HORA.estrellas) for (i = 0; i < W / 4; i++) M.luces.push([r() * W, o.S0 - 2 - Math.floor(r() * 28) + (r() < 0.5 ? Math.floor(r() * 40) : 0), r() * 6.28, 1 + r() * 2]);
+    if (o.hay(6000)) M.auroras.push([o.filaDe(6200), 0, 1], [o.filaDe(6900), 2.1, 0.9]);
+    if (HORA.estrellas) M.auroras.push([o.filaDe(3000), 4.2, 0.45]);
+    M.ovni = o.hay(9600) ? o.filaDe(9600) : null;
+    M.estacion = o.hay(10400) ? o.filaDe(10400) : null;
+    M.astro = o.hay(13200) ? o.filaDe(13200) : null;
+    return M;
+  }
+
+  function dibujarMundoVivo(t) {
+    var M = VIVO.mundo, w = $("world"), cv = $("vivo");
+    if (!M || !w || !cv) return;
+    var tr = getComputedStyle(w).transform, ty = 0;
+    if (tr && tr !== "none") ty = parseFloat(tr.split(",")[5]) || 0;
+    var top = Math.floor(-ty / PX), H = Math.ceil(window.innerHeight / PX) + 2, bot = top + H, W = M.W, o = M.extra, i, a;
+    cv.style.top = top * PX + "px"; cv.style.width = W * PX + "px"; cv.style.height = H * PX + "px"; cv.style.marginLeft = -(W * PX / 2) + "px";
+    var k = capaVivo(cv, W, H);
+    function ve(y, m) { return y > top - (m || 30) && y < bot + (m || 30); }
+
+    // estrellas que titilan (la lista va ordenada por altura: se brinca lo que no se ve)
+    for (i = 0; i < M.est.length; i++) {
+      var s = M.est[i];
+      if (s[1] < top) continue;
+      if (s[1] >= bot) break;
+      titilar(k, s[0], s[1] - top, t, s[2], s[3], s[4]);
+    }
+    // auroras que ondulan
+    M.auroras.forEach(function (au) {
+      if (!ve(au[0], 50)) return;
+      for (var x = 0; x < W; x++) {
+        var yc = au[0] + Math.sin(x * 0.045 + au[1] + t * 0.35) * 8 + Math.sin(x * 0.017 - t * 0.18) * 14 - top;
+        var brillo = (0.55 + 0.45 * Math.sin(x * 0.08 - t * 1.3 + au[1])) * au[2];
+        for (var h = 0; h < 24; h += 1) {
+          var q = h / 24, al = (1 - q) * 0.42 * brillo * (0.7 + 0.3 * Math.sin(x * 0.31 + h * 0.5 + t * 3));
+          punto(k, x, yc - h, q < 0.5 ? "#5dffb0" : q < 0.8 ? "#7fd8ff" : "#c86bff", al);
+        }
+      }
+    });
+    // luna con halo que respira
+    [o.luna, o.lunaBaja].forEach(function (L) {
+      if (!L || !ve(L[1], 60)) return;
+      var pulso = 0.6 + 0.4 * Math.sin(t * 0.9);
+      for (var rr = L[2] + 2; rr < L[2] + 10; rr++) {
+        var al = 0.18 * pulso * (1 - (rr - L[2] - 2) / 8);
+        for (var g = 0; g < 6.28; g += 1 / rr) punto(k, L[0] + Math.cos(g) * rr, L[1] - top + Math.sin(g) * rr, "#fff6d0", al);
+      }
+    });
+    // planeta con su lunita que da vueltas
+    if (o.planeta && ve(o.planeta[1], 40)) {
+      var ang = t * 0.5, mx = o.planeta[0] + Math.cos(ang) * 30, my = o.planeta[1] + Math.sin(ang) * 8 - top;
+      bloque(k, mx, my, 2, 2, Math.sin(ang) > 0 ? "#d9e2ea" : "#8f99a8", 1);
+    }
+    // nubes que pasan
+    M.nubes.forEach(function (n) { if (ve(n[1])) nubeViva(k, Math.round(ciclo(n[0], n[3], t, W + 80) - 40), n[1] - top, n[2], n[4]); });
+    // papalotes que se mecen
+    M.papalotes.forEach(function (p) {
+      if (!ve(p[1])) return;
+      var x = p[0] + Math.round(Math.sin(t * 0.9 + p[3]) * 3), y = p[1] - top + Math.round(Math.sin(t * 1.4 + p[3]));
+      punto(k, x + 1, y, p[2], 1); bloque(k, x, y + 1, 3, 1, p[2], 1); punto(k, x + 1, y + 2, p[2], 1); punto(k, x + 1, y + 1, "#ffffff", 1);
+      for (var j = 0; j < 10; j++) punto(k, x + 1 + Math.sin(t * 3 + j * 0.8 + p[3]) * 1.6, y + 3 + j, "#1b1f3b", 0.6);
+    });
+    // globos que flotan
+    M.globos.forEach(function (g) {
+      if (!ve(g[1])) return;
+      globitoVivo(k, Math.round(ciclo(g[0], 0.8 * (g[4] > 3 ? 1 : -1), t, W + 20) - 10), Math.round(g[1] - top + Math.sin(t * 0.6 + g[4]) * 3), g[2], g[3]);
+    });
+    // pájaros que aletean
+    M.aves.forEach(function (b) { if (ve(b[1])) pajaros(k, ciclo(b[0], b[3], t, W + 60) - 30, b[1] - top, b[2], t, b[4], b[3] > 0 ? 1 : -1); });
+    // aviones con estela
+    M.aviones.forEach(function (p) {
+      if (!ve(p[0], 10)) return;
+      var dir = p[1] > 0 ? 1 : -1, x = Math.round(ciclo(p[2], p[1], t, W + 260) - 130), y = p[0] - top;
+      if (dir < 0) x = W - x;
+      for (var j = 0; j < 110; j++) { punto(k, x - dir * (8 + j), y + 1, "#ffffff", 0.55 * (1 - j / 110)); punto(k, x - dir * (8 + j), y + 2, "#ffffff", 0.4 * (1 - j / 110)); }
+      bloque(k, x - 6, y, 12, 3, "#e9eef5", 1); bloque(k, x - 6, y + 3, 12, 1, "#b7c1cd", 1); bloque(k, x - 2, y + 2, 4, 3, "#b7c1cd", 1);
+      bloque(k, x + (dir > 0 ? 5 : -7), y + 1, 2, 1, "#1b1f3b", 1); bloque(k, x - (dir > 0 ? 6 : -4), y - 2, 2, 2, "#e8423f", 1);
+      if (Math.floor(t * 2) % 2) punto(k, x - dir * 6, y - 3, "#ff5a5a", 1);
+    });
+    // satélites con luz que parpadea
+    M.sats.forEach(function (s) {
+      if (!ve(s[1])) return;
+      var x = Math.round(ciclo(s[0], s[2], t, W + 20) - 10), y = s[1] - top;
+      bloque(k, x, y, 3, 2, "#c9d1d8", 1); bloque(k, x - 4, y, 3, 2, "#3b6fd8", 1); bloque(k, x + 4, y, 3, 2, "#3b6fd8", 1); bloque(k, x + 1, y - 2, 1, 2, "#c9d1d8", 1);
+      if (Math.sin(t * 4 + s[3]) > 0.6) punto(k, x + 1, y - 3, "#ff5a5a", 1);
+    });
+    // estación espacial
+    if (M.estacion != null && ve(M.estacion)) {
+      var ex = Math.round(ciclo(W * 0.2, 3, t, W + 60) - 30), ey = M.estacion - top;
+      bloque(k, ex - 10, ey, 21, 1, "#8f99a8", 1); bloque(k, ex - 2, ey - 2, 5, 5, "#e9eef5", 1); bloque(k, ex - 1, ey - 1, 3, 3, "#b7c1cd", 1);
+      [-10, -7, 5, 8].forEach(function (d) { bloque(k, ex + d, ey - 4, 3, 9, "#2d58c4", 1); bloque(k, ex + d, ey - 4, 3, 1, "#7fb2ff", 1); });
+      if (Math.floor(t * 1.5) % 2) { punto(k, ex - 11, ey, "#5dffb0", 1); punto(k, ex + 11, ey, "#ff5a5a", 1); }
+    }
+    // un ovni que pasea y a ratos baja su rayo
+    if (M.ovni != null && ve(M.ovni, 40)) {
+      var ux = Math.round(W / 2 + Math.sin(t * 0.25) * W * 0.36), uy = Math.round(M.ovni - top + Math.sin(t * 1.3) * 4);
+      if (Math.sin(t * 0.45) > 0.55) for (var bj = 0; bj < 26; bj++) bloque(k, ux - 3 - Math.floor(bj / 4), uy + 3 + bj, 7 + Math.floor(bj / 2), 1, "#c8ff9a", 0.22 * (1 - bj / 26));
+      bloque(k, ux - 3, uy - 3, 7, 3, "#9fe6f5", 0.9); bloque(k, ux - 2, uy - 4, 5, 1, "#9fe6f5", 0.9);
+      bloque(k, ux - 7, uy, 15, 2, "#8f99a8", 1); bloque(k, ux - 5, uy + 2, 11, 1, "#5d6577", 1);
+      for (var lu = 0; lu < 4; lu++) punto(k, ux - 6 + lu * 4, uy + 1, (Math.floor(t * 6) + lu) % 4 === 0 ? "#ffe066" : "#ff5a5a", 1);
+    }
+    // corgi astronauta que flota a la deriva
+    if (M.astro != null && ve(M.astro, 30)) {
+      var axx = Math.round(W * 0.33 + Math.sin(t * 0.15) * 30), ayy = Math.round(M.astro - top + Math.sin(t * 0.4) * 6);
+      for (var cy = -4; cy <= 4; cy++) for (var cx = -4; cx <= 4; cx++) {
+        var dd = cx * cx + cy * cy;
+        if (dd <= 18) punto(k, axx + cx, ayy + cy, dd > 12 ? "#e9eef5" : dd > 6 ? "#9fe6f5" : "#e08a3c", 1);
+      }
+      punto(k, axx - 1, ayy - 1, "#1b1f3b", 1); punto(k, axx + 1, ayy - 1, "#1b1f3b", 1); punto(k, axx, ayy + 1, "#1b1f3b", 1);
+      bloque(k, axx - 3, ayy + 5, 7, 5, "#e9eef5", 1); bloque(k, axx - 5 + Math.round(Math.sin(t) ), ayy + 6, 2, 2, "#e9eef5", 1); bloque(k, axx + 4, ayy + 6 - Math.round(Math.sin(t)), 2, 2, "#e9eef5", 1);
+      bloque(k, axx - 2, ayy + 10, 2, 2, "#e9eef5", 1); bloque(k, axx + 1, ayy + 10, 2, 2, "#e9eef5", 1); punto(k, axx + 3, ayy - 4, "#ffe066", Math.sin(t * 3) > 0 ? 1 : 0.3);
+    }
+    // cometas con cola brillante
+    M.cometas.forEach(function (c) {
+      if (!ve(c[1], 40)) return;
+      var x = ciclo(c[0], c[2], t, W + 80) - 40, y = c[1] - top + Math.sin(t * 0.2 + c[3]) * 3, dir = c[2] > 0 ? 1 : -1;
+      for (var j = 0; j < 34; j++) { var q = j / 34; punto(k, x - dir * j, y - j * 0.35, q < 0.3 ? "#e8fbff" : "#7fdcf2", 0.85 * (1 - q)); punto(k, x - dir * j, y - j * 0.35 + 1, "#7fdcf2", 0.4 * (1 - q)); }
+      bloque(k, x - 1, y - 1, 3, 3, "#ffffff", 1);
+    });
+    // luciérnagas sobre el pasto, de noche
+    M.luces.forEach(function (l) {
+      if (!ve(l[1])) return;
+      var b2 = Math.max(0, Math.sin(t * l[3] + l[2])), al = b2 * b2 * b2 * b2;
+      var x = l[0] + Math.sin(t * 0.7 + l[2]) * 2, y = l[1] - top + Math.cos(t * 0.5 + l[2]) * 2;
+      punto(k, x, y, "#e6ff7a", al); if (al > 0.5) { punto(k, x + 1, y, "#b8ff4a", al * 0.4); punto(k, x - 1, y, "#b8ff4a", al * 0.4); }
+    });
+    // estrellas fugaces: más seguido de noche y en el espacio
+    var mArriba = (o.S0 - top) * PX / PXM, dens = o.densidad(Math.max(0, mArriba - 300));
+    if (dens > 0.15 && Math.random() < (0.25 + 1.4 * dens) * 0.033) VIVO.fugaces.push(nuevaFugaz(W, top, top + H * 0.55, t));
+    VIVO.fugaces = VIVO.fugaces.filter(function (f) { return fugaz(k, f, t, top); });
+    k.c.putImageData(k.img, 0, 0);
+  }
+
+  // Fondo del inicio: nubes que pasan, globos que suben, pájaros y, de noche, estrellas, fugaces y luciérnagas
+  function armarInicioVivo() {
+    var W = Math.ceil(window.innerWidth / PX) + 1, H = Math.ceil(window.innerHeight / PX) + 1, r = seeded("vivo-inicio-" + momento()), i;
+    var V = { W: W, H: H, nubes: [], globos: [], aves: [], est: [], luces: [] };
+    var colores = ["#e8423f", "#4dabf7", "#ffd43b", "#69db7c", "#cc5de8", "#ff922b"];
+    for (i = 0; i < W * H / 2600; i++) V.nubes.push([r() * (W + 80), 4 + r() * (H - 30), 10 + Math.floor(r() * 18), (r() < 0.5 ? -1 : 1) * (0.8 + r() * 2.5), HORA.estrellas ? 0.6 : 0.9]);
+    for (i = 0; i < W / 45; i++) V.globos.push([r() * W, r() * (H + 40), colores[i % colores.length], r() < 0.3 ? 2 : 1, 1.5 + r() * 3, r() * 6]);
+    if (!HORA.estrellas) for (i = 0; i < W / 70; i++) V.aves.push([r() * W, 10 + r() * (H * 0.5), 3 + Math.floor(r() * 3), (r() < 0.5 ? -1 : 1) * (5 + r() * 6), r() * 6]);
+    if (HORA.estrellas) {
+      for (i = 0; i < W * H / 150; i++) V.est.push([Math.floor(r() * W), Math.floor(r() * (H - 24)), r() * 6.28, 0.6 + r() * 2.2, r() < 0.1]);
+      for (i = 0; i < W / 6; i++) V.luces.push([r() * W, H - 4 - Math.floor(r() * 14), r() * 6.28, 1 + r() * 2]);
+    }
+    return V;
+  }
+  function dibujarInicioVivo(t) {
+    var cv = $("cieloVivo");
+    if (!cv) return;
+    var V = VIVO.inicio;
+    if (!V || V.W !== Math.ceil(window.innerWidth / PX) + 1 || V.H !== Math.ceil(window.innerHeight / PX) + 1) V = VIVO.inicio = armarInicioVivo();
+    var k = capaVivo(cv, V.W, V.H);
+    V.est.forEach(function (s) { titilar(k, s[0], s[1], t, s[2], s[3], s[4]); });
+    if (HORA.astro === "luna") {
+      var ast = lugarAstro(V.W, V.H - 12, 14), pulso = 0.6 + 0.4 * Math.sin(t * 0.9);
+      for (var rr = 7; rr < 15; rr++) for (var g = 0; g < 6.28; g += 1 / rr) punto(k, ast[0] + Math.cos(g) * rr, ast[1] + 2 + Math.sin(g) * rr, "#fff6d0", 0.17 * pulso * (1 - (rr - 7) / 8));
+    }
+    V.nubes.forEach(function (n) { nubeViva(k, Math.round(ciclo(n[0], n[3], t, V.W + 80) - 40), Math.round(n[1]), n[2], n[4]); });
+    V.globos.forEach(function (g) {
+      var y = V.H + 20 - ciclo(g[1], g[4], t, V.H + 50), x = g[0] + Math.sin(t * 0.5 + g[5]) * 4;
+      globitoVivo(k, Math.round(x), Math.round(y), g[2], g[3]);
+    });
+    V.aves.forEach(function (b) { pajaros(k, ciclo(b[0], b[3], t, V.W + 60) - 30, b[1], b[2], t, b[4], b[3] > 0 ? 1 : -1); });
+    V.luces.forEach(function (l) {
+      var b2 = Math.max(0, Math.sin(t * l[3] + l[2])), al = b2 * b2 * b2 * b2;
+      punto(k, l[0] + Math.sin(t * 0.7 + l[2]) * 2, l[1] + Math.cos(t * 0.5 + l[2]) * 2, "#e6ff7a", al);
+    });
+    if (HORA.estrellas && Math.random() < 0.9 * 0.033) VIVO.fugaces.push(nuevaFugaz(V.W, 0, V.H * 0.5, t));
+    VIVO.fugaces = VIVO.fugaces.filter(function (f) { return fugaz(k, f, t, 0); });
+    k.c.putImageData(k.img, 0, 0);
+  }
+  function animarCielo(now) {
+    requestAnimationFrame(animarCielo);
+    if (document.hidden || now - VIVO.ult < 33) return;
+    VIVO.ult = now;
+    var t = (now - VIVO.t0) / 1000;
+    try {
+      if (G && $("vivo")) dibujarMundoVivo(t);
+      else if (!G) dibujarInicioVivo(t);
+    } catch (e) { /* si algo falla, el cielo queda quieto */ }
   }
 
   // ---------- Efectos de la subida ----------
@@ -643,7 +908,7 @@
   function renderGame() {
     var c = CC.cats[G.cat], fin = MODES[G.mode].finite;
     show(
-      '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas>' +
+      '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
       '<div id="ticks"></div><div id="relics"></div>' +
       '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(save.corgi, save.vehiculo, FLY_W) + '</div></div>' +
       '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>' +
@@ -1458,14 +1723,14 @@
       px(a + 3, b - 1, nb[0], Math.max(2, Math.floor(w / 3)), 1); px(a + Math.floor(w / 2), b - 2, nb[0], Math.max(2, Math.floor(w / 4)), 2);
       px(a, b + 4, nb[1], w, 1); px(a + 1, b + 5, nb[2], w - 2, 1);
     }
-    for (i = 0; i < Math.ceil(W * H / 1800); i++) {
+    for (i = 0; i < Math.ceil(W * H / 3600); i++) {
       x = Math.floor(r() * (W - 10)); y = 4 + Math.floor(r() * (G0 - 16));
       if (Math.abs(x - sx) < 16 && Math.abs(y - sy) < 10) continue;
       if (HORA.estrellas && i % 3) continue;
       nube(x, y, 10 + Math.floor(r() * 16));
     }
     var colores = ["#e8423f", "#4dabf7", "#ffd43b", "#69db7c", "#cc5de8", "#ff922b"];
-    for (i = 0; i < Math.ceil(W / 75); i++) globito(px, Math.floor(r() * (W - 8)), 8 + Math.floor(r() * (G0 - 30)), colores[i % colores.length], r() < 0.3 ? 2 : 1);
+    if (reduce) for (i = 0; i < Math.ceil(W / 75); i++) globito(px, Math.floor(r() * (W - 8)), 8 + Math.floor(r() * (G0 - 30)), colores[i % colores.length], r() < 0.3 ? 2 : 1);
     for (x = 0; x < W; x++) {
       var h1 = Math.round(6 + Math.sin(x * 0.045) * 3 + Math.sin(x * 0.11 + 1) * 1.5);
       px(x, G0 - h1, tono("#8fd07c"), 1, H);
@@ -1493,9 +1758,15 @@
   // si cambia el momento del día mientras juegas (por ejemplo, anochece), se repinta el cielo
   setInterval(function () {
     if (HORAS[momento()] === HORA) return;
-    aplicarHora();
+    aplicarHora(); VIVO.inicio = null;
     try { paintBackdrop(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } } catch (e) { /* se queda el cielo anterior */ }
   }, 60000);
+  if (!reduce) {
+    var cvi = document.createElement("canvas");
+    cvi.id = "cieloVivo"; cvi.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(cvi, document.body.firstChild);
+    requestAnimationFrame(animarCielo);
+  }
   window.CorgiCava = { home: home, start: start, state: function () { return G; } };
   home();
 })();
