@@ -117,6 +117,14 @@
     ["Nombra una capital nacional cuyo nombre en español empiece con una vocal", {"tipo": "capital", "empieza": ["a", "e", "i", "o", "u"]}],
     ["Nombra un lago de Sudamérica", {"tipo": "lago", "continente": "Sudamérica"}],
     ["Nombra un país con menos de 50,000 kilómetros cuadrados de superficie", {"tipo": "pais", "sup_max": 50000}]
+  ]},
+  {"since": "2026-12-07", "filas": [
+    ["Nombra una ciudad de Sudáfrica", {"tipo": "ciudad", "pais": "ZAF"}],
+    ["Nombra una capital nacional cuyo nombre en español termine en la letra O", {"tipo": "capital", "termina": "o"}],
+    ["Nombra un río que pase por China", {"tipo": "rio", "pais": "CHN", "fama_min": 30}],
+    ["Nombra un país que tenga frontera terrestre con Hungría, Afganistán o Camerún", {"tipo": "pais", "frontera_con": ["HUN", "AFG", "CMR"]}],
+    ["Nombra un país de Asia con menos de 8 millones de habitantes", {"tipo": "pais", "continente": "Asia", "pob_max": 8000000}],
+    ["Nombra un país que tenga frontera terrestre con exactamente tres países", {"tipo": "pais", "fronteras_min": 3, "fronteras_max": 3}]
   ]}
  ],
  "completar": [

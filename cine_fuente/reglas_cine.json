@@ -1859,6 +1859,18 @@
      }
     ]
    ]
+  },
+  {
+   "since": "2026-12-07",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Robin Williams",
+     {
+      "tipo": "pelicula",
+      "reparto": "Q83338"
+     }
+    ]
+   ]
   }
  ],
  "completar": [

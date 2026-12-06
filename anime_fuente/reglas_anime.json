@@ -41,6 +41,9 @@
    ]},
   {"since": "2026-12-04", "filas": [
    ["Nombra un anime de aventuras (Adventure en AniList)", {"genero": "Adventure"}]
+  ]},
+  {"since": "2026-12-07", "filas": [
+   ["Nombra un anime de acción (Action en AniList)", {"genero": "Action"}]
   ]}
  ],
  "completar": [

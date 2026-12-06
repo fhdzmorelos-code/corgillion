@@ -171,3 +171,13 @@ CC.regla("pokemon", { since: "2026-12-06" }, [
   ["Nombra un Pokémon de tipo Hada con 100 o más de defensa especial base", {"tipo": ["Hada"], "defensa_esp_min": 100}],
   ["Nombra un Pokémon de tipo Volador que mida dos metros o más", {"tipo": ["Volador"], "alt_min": 2}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-07" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Gula", {"habilidad": "Gula"}],
+  ["Nombra un Pokémon de tipo Eléctrico que también tenga otro tipo", {"tipo": ["Eléctrico"], "num_tipos": 2}],
+  ["Nombra un Pokémon de la segunda generación de un solo tipo", {"gen": 2, "num_tipos": 1}],
+  ["Nombra un Pokémon de color negro que no sea de tipo Siniestro", {"color": "Negro", "sin_tipo": ["Siniestro"]}],
+  ["Nombra un Pokémon de tipo Bicho que pese 50 kilos o más", {"tipo": ["Bicho"], "peso_min": 50}],
+  ["Nombra un Pokémon de tipo Tierra que mida dos metros o más", {"tipo": ["Tierra"], "alt_min": 2}],
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra O", {"empieza": "o"}]
+]);

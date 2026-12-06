@@ -3202,3 +3202,187 @@ CC.add("geografia", { since: "2026-12-06" }, [
     "Catedral Metropolitana de Buenos Aires;Palacio Barolo;Museo del Mañana/Museu do Amanhã;Arcos de Lapa/Lapa;Talampaya/Parque Nacional Talampaya;San Ignacio Miní/Misiones jesuíticas;Chapada Diamantina",
     "Puente de la Mujer;Floralis Genérica;Ilha Grande;Jericoacoara;Bonito"]
 ]);
+
+CC.add("clasica", { since: "2026-12-07" }, [
+  ["Nombra un platillo o un postre que lleve huevo como ingrediente",
+    "Huevos rancheros;Huevo estrellado/Huevo frito/Fried egg;Huevos revueltos/Scrambled eggs;Pastel/Torta/Cake;Omelette/Omelet/Tortilla francesa",
+    "Flan;Hot cakes/Hotcakes/Panqueques/Pancakes;Tortilla española/Tortilla de patatas/Tortilla de papas/Spanish omelette;Huevos a la mexicana;Mayonesa/Mayo/Mayonnaise;Galletas/Cookies;Huevo cocido/Huevo duro/Boiled egg;Pan francés/Torrejas/Torrijas/French toast",
+    "Merengue/Meringue;Carbonara/Espagueti a la carbonara/Spaghetti carbonara;Huevos benedictinos/Huevos Benedict/Eggs Benedict;Natillas/Custard;Crepas/Crepes;Waffles/Wafles/Gofres;Huevos divorciados;Chiles rellenos/Chile relleno;Pan de muerto;Rosca de reyes;Tiramisú/Tiramisu;Brownies/Brownie;Huevos motuleños",
+    "Quiche;Soufflé/Suflé/Souffle;Pastel de tres leches/Tres leches;Huevos ahogados;Shakshuka;Frittata;Crème brûlée/Creme brulee;Crema catalana;Huevos a la flamenca",
+    "Huevos rellenos/Huevos endiablados/Deviled eggs;Tamagoyaki;Huevo pochado/Huevo escalfado/Poached egg;Sabayón/Zabaglione;Profiteroles;Macarons/Macarrones;Okonomiyaki",
+    "Oyakodon;Huevo centenario/Century egg;Balut;Pan de yema"],
+
+  ["Nombra un animal cuyo nombre en español termine en la letra O",
+    "Perro/Dog;Gato/Cat;Pato/Duck;Toro/Bull;Mono/Chango/Monkey;Oso/Bear;Caballo/Horse",
+    "Cerdo/Puerco/Cochino/Marrano/Pig;Burro/Asno/Donkey;Conejo/Rabbit;Pollo/Chicken;Gallo/Rooster;Lobo/Wolf;Zorro/Fox;Canguro/Kangaroo;Camello/Camel;Cocodrilo/Crocodile;Hipopótamo/Hippo/Hippopotamus;Pulpo/Octopus;Loro/Perico/Parrot",
+    "Venado/Ciervo/Deer;Cangrejo/Crab;Mosquito/Zancudo/Mosco;Grillo/Cricket;Búho/Owl;Pingüino/Penguin;Flamenco/Flamingo;Ganso/Goose;Pavo/Turkey;Murciélago/Bat;Leopardo/Leopard;Gusano/Worm;Sapo/Toad;Erizo/Hedgehog;Borrego/Carnero/Sheep",
+    "Escarabajo/Beetle;Armadillo;Ornitorrinco/Platypus;Guepardo/Cheetah;Lagarto/Lizard;Cuervo/Crow/Raven;Canario/Canary;Topo/Mole;Piojo/Louse;Becerro/Ternero/Calf;Cordero/Lamb;Chivo/Cabrito/Goat;Búfalo/Buffalo;Dromedario/Dromedary;Reno/Reindeer",
+    "Caballito de mar/Hipocampo/Seahorse;Oso hormiguero/Anteater;Perezoso/Oso perezoso/Sloth;Zorrillo/Skunk;Pájaro carpintero/Carpintero/Woodpecker;Pez globo/Pufferfish;Bacalao/Cod;Langostino/Prawn;Abejorro/Bumblebee;Tábano/Horsefly;Dragón de Komodo/Komodo dragon;Potro/Colt;Mulo/Mule;Lobo marino/Sea lion",
+    "Mirlo/Blackbird;Jilguero/Goldfinch;Petirrojo/Robin;Pez payaso/Clownfish;Tiburón martillo/Hammerhead shark;Armiño/Ermine;Cerdo hormiguero/Oricteropo/Aardvark;Elefante marino/Elephant seal;Pejelagarto;Gamo/Fallow deer"],
+
+  ["Nombra algo que se pueda encontrar en un cuarto de lavado",
+    "Lavadora/Washing machine/Washer;Secadora/Dryer;Detergente/Jabón en polvo/Detergent;Ropa sucia/Dirty laundry",
+    "Suavizante/Suavizante de telas/Fabric softener;Cloro/Lejía/Blanqueador/Bleach;Cesto de ropa/Canasta de ropa/Cesto de ropa sucia/Laundry basket;Plancha/Iron;Burro de planchar/Tabla de planchar/Ironing board;Pinzas para ropa/Pinzas de ropa/Clothespins;Tendedero/Clothesline",
+    "Ganchos/Perchas/Colgadores/Hangers;Cubeta/Balde/Cubo/Bucket;Lavadero/Pileta;Jabón de barra/Bar soap;Escoba/Broom;Trapeador/Fregona/Mop;Toallas/Toalla/Towels;Calcetines/Calcetas/Socks",
+    "Quitamanchas/Stain remover;Almidón/Starch;Recogedor/Dustpan;Guantes de hule/Guantes de goma/Rubber gloves;Cepillo para ropa/Cepillo/Brush;Lazo/Mecate/Cuerda/Rope;Trapos/Jergas/Rags;Calentador de agua/Boiler/Water heater",
+    "Pelusa/Lint;Vaporizador de ropa/Vaporera/Steamer;Bolsa de red para ropa/Bolsa de lavado/Laundry bag;Hojas para secadora/Toallitas para secadora/Dryer sheets;Rodillo quitapelusas/Lint roller",
+    "Vinagre/Vinegar;Bicarbonato/Bicarbonato de sodio/Baking soda;Coladera/Desagüe/Drain"],
+
+  ["Nombra algo que se pueda ver con un microscopio",
+    "Bacteria/Bacterias;Célula/Células/Cell;Virus;Microbios/Microorganismos/Microbes",
+    "Glóbulos rojos/Eritrocitos/Red blood cells;Glóbulos blancos/Leucocitos/White blood cells;Ameba/Amiba/Amoeba;Moho/Mold;Polen/Pollen;Sangre/Blood;Hongos/Fungi;Paramecio/Paramecium",
+    "Espermatozoide/Espermatozoides/Sperm;Óvulo/Ovum;Levadura/Yeast;Ácaros/Ácaro/Mites;Algas/Alga/Algae;Plancton/Plankton;Núcleo/Núcleo celular/Nucleus;Cromosomas/Chromosomes;Tejido/Tejidos/Tissue;Pelo/Cabello/Hair",
+    "Tardígrado/Oso de agua/Tardigrade;Diatomeas/Diatoms;Esporas/Spores;Euglena;Plaquetas/Platelets;Neuronas/Neurona/Neurons;Protozoarios/Protozoos/Protozoa;Cristales/Crystals;Granos de arena/Arena/Sand",
+    "Estomas/Stomata;Cloroplastos/Chloroplasts;Mitocondrias/Mitocondria/Mitochondria;Pared celular/Cell wall;Rotíferos/Rotifers;Volvox;Hidra/Hydra;Escamas de mariposa/Butterfly scales",
+    "Copos de nieve/Copo de nieve/Snowflakes;Fibras/Fibers;Bacteriófagos/Fagos/Bacteriophages;Pulga de agua/Dafnia/Daphnia;Foraminíferos/Foraminifera;Radiolarios/Radiolarians"],
+
+  ["Nombra un instrumento musical cuyo nombre en español termine en la letra A",
+    "Guitarra/Guitar;Batería/Drums;Trompeta/Trumpet;Flauta/Flute",
+    "Armónica/Harmonica;Tuba;Arpa/Harp;Marimba;Maraca/Maracas;Gaita/Bagpipes;Viola;Pandereta/Tambourine",
+    "Guitarra eléctrica/Electric guitar;Mandolina/Mandolin;Ocarina;Lira/Lyre;Trompa/French horn;Cítara/Zither;Quena;Zampoña;Jarana;Vihuela;Campana/Bell;Balalaika/Balalaica;Conga/Congas",
+    "Bandurria;Kalimba;Celesta;Concertina;Dulzaina;Chirimía/Shawm;Melódica/Melodica;Tambora;Matraca;Castañuela/Castañuelas/Castanets;Darbuka/Darbouka;Guacharaca;Tabla",
+    "Cuíca/Cuica;Pianola/Player piano;Kora;Mbira;Cabasa;Carraca;Quijada/Quijada de burro;Güira/Guira",
+    "Zanfona/Hurdy-gurdy;Bombarda;Tiorba/Theorbo;Cornamusa;Txalaparta"],
+
+  ["Nombra una prenda típica o tradicional de algún país",
+    "Kimono/Quimono;Poncho;Sarape/Zarape;Sombrero charro/Sombrero mexicano",
+    "Sari;Huipil;Rebozo;Kilt/Falda escocesa;Guayabera;Boina/Beret;Turbante/Turban;Traje de charro",
+    "Hanbok;Qipao/Cheongsam;Dirndl;Lederhosen;Chilaba/Yilaba/Djellaba;Fez;Pollera;Sombrero vueltiao/Vueltiao;Chullo;Caftán/Kaftán/Kaftan;Ruana;Mantilla;Sombrero de paja toquilla/Sombrero Panamá/Panama hat;Sombrero cordobés",
+    "Kufiya/Keffiyeh;Dashiki;Kente;Áo dài/Ao dai;Barong tagalog/Barong;Yukata;Mantón de Manila;Peineta;Abaya;Hakama;Quechquémitl/Quexquémetl;Bombín/Sombrero bombín;Sarong",
+    "Gho;Deel;Kurta;Salwar kameez/Shalwar kameez;Dhoti;Kanga;Bunad;Bombacha de campo/Bombachas;Muumuu",
+    "Sampot;Hanfu;Gákti;Lavalava"],
+
+  ["Nombra un trabajo en el que se hable mucho en público",
+    "Maestro/Maestra/Profesor/Profesora/Teacher;Político/Política/Politician;Locutor/Locutora/Locutor de radio/Radio host;Abogado/Abogada/Lawyer",
+    "Presentador/Presentadora/Conductor de televisión/Conductor/TV host;Comediante/Humorista/Comedian;Sacerdote/Padre/Cura/Priest;Guía de turistas/Guía turístico/Tour guide;Vendedor/Vendedora/Salesperson;Actor/Actriz/Actress;Reportero/Reportera/Periodista/Reporter/Journalist",
+    "Conferencista/Ponente/Orador/Speaker;Narrador deportivo/Cronista deportivo/Comentarista/Sportscaster;Pastor/Predicador/Preacher;Presidente/President;Diputado/Diputada;Senador/Senadora/Senator;Animador/Animadora;Youtuber/Influencer/Streamer;Maestro de ceremonias/Master of ceremonies;Coach motivacional/Motivador/Coach;Fiscal/Prosecutor",
+    "Subastador/Subastadora/Auctioneer;Vocero/Vocera/Portavoz/Spokesperson;Pregonero;Merolico;Cuentacuentos/Cuentista/Storyteller;Intérprete/Interpreter;Mago/Ilusionista/Magician;Payaso/Clown;Instructor/Instructora;Catedrático",
+    "Alcalde/Alcaldesa/Presidente municipal/Mayor;Embajador/Embajadora/Ambassador;Rabino/Rabbi;Imán/Imam;Activista/Activist",
+    "Gritón de lotería;Edil"],
+
+  ["Nombra una empresa de tecnología de Estados Unidos",
+    "Apple;Microsoft;Google/Alphabet;Amazon;Meta/Facebook",
+    "Intel;Nvidia;IBM;Netflix;Tesla;Dell;HP/Hewlett-Packard;Oracle;Adobe",
+    "Cisco;Uber;Airbnb;AMD;Qualcomm;Twitter/X;PayPal;eBay;Yahoo;Zoom;OpenAI;SpaceX;Salesforce;Motorola;YouTube;Instagram;WhatsApp",
+    "Snap/Snapchat;Pinterest;Reddit;Dropbox;Texas Instruments;Xerox;Micron;Broadcom;Western Digital;Valve;Electronic Arts/EA;Epic Games;Discord;LinkedIn",
+    "Palantir;Anthropic;Intuit;Stripe;Lyft;DoorDash;Compaq;Sun Microsystems;AOL;Netscape",
+    "Fairchild Semiconductor;Atari;Palm;Gateway"]
+]);
+
+CC.add("pokemon", { since: "2026-12-07" }, [
+  ["Nombra un movimiento que pueda congelar o confundir al objetivo",
+    "Rayo Hielo/Ice Beam;Ventisca/Blizzard;Confusión/Confusion;Rayo Confuso/Confuse Ray",
+    "Puño Hielo/Ice Punch;Psicorrayo/Psybeam;Supersónico/Supersonic;Colmillo Hielo/Ice Fang;Fanfarronear/Swagger",
+    "Nieve Polvo/Powder Snow;Puño Dinámico/Dynamic Punch;Hidropulso/Water Pulse;Vendaval/Hurricane;Triataque/Tri Attack;Beso Dulce/Sweet Kiss",
+    "Liofilización/Freeze-Dry;Puño Mareo/Dizzy Punch;Danza Caos/Teeter Dance;Camelo/Flatter;Rayo Señal/Signal Beam",
+    "Treparrocas/Rock Climb;Cháchara/Chatter;Patada Hacha/Axe Kick;Mirada Heladora/Freezing Glare",
+    "Cautivapor/Strange Steam;Feerichoque/Magical Torque"],
+
+  ["Nombra un movimiento que pueda quitarle PS al propio Pokémon que lo usa",
+    "Doble Filo/Double-Edge;Explosión/Explosion;Autodestrucción/Self-Destruct;Derribo/Take Down",
+    "Envite Ígneo/Flare Blitz;Pájaro Osado/Brave Bird;Placaje Eléctrico/Volt Tackle;Forcejeo/Struggle;Patada Salto Alta/High Jump Kick;Sustituto/Substitute",
+    "Mazazo/Wood Hammer;Testarazo/Head Smash;Sumisión/Submission;Voltio Cruel/Wild Charge;Patada Salto/Jump Kick;Tambor/Belly Drum;Maldición/Curse",
+    "Legado/Memento;Deseo Cura/Healing Wish;Danza Lunar/Lunar Dance;Sacrificio/Final Gambit;Cabeza Sorpresa/Mind Blown;Metaláser/Steel Beam",
+    "Ariete/Head Charge;Luz Aniquiladora/Light of Ruin;Envite Acuático/Wave Crash;Estruendo Escama/Clangorous Soul;Bruma Explosiva/Misty Explosion;Patada Hacha/Axe Kick",
+    "Clorofiláser/Chloroblast;Plancha Voltaica/Supercell Slam;Autotomía/Shed Tail;Deslome/Fillet Away"],
+
+  ["Nombra un personaje que haya sido compañero de viaje o de clase de Ash en el anime de Pokémon",
+    "Misty/Kasumi;Brock/Takeshi",
+    "May/Aura/Haruka;Dawn/Maya/Hikari;Serena;Max/Masato",
+    "Iris;Cilan/Millo/Dent;Clemont/Lem/Citron;Bonnie/Clem/Eureka;Tracey/Tracey Sketchit/Kenji;Goh/Go",
+    "Lillie/Lylia;Chloe/Koharu",
+    "Kiawe/Kaki;Lana/Nereida/Suiren;Mallow/Lulú/Mao;Sophocles/Chris/Mamane",
+    ""]
+]);
+
+CC.add("deportes", { since: "2026-12-07" }, [
+  ["Nombra un futbolista que haya sido campeón del mundo con su selección",
+    "Lionel Messi/Messi;Pelé/Pele;Diego Maradona/Maradona;Zinedine Zidane/Zidane;Ronaldo Nazário/Ronaldo/R9;Kylian Mbappé/Mbappé",
+    "Ronaldinho;Andrés Iniesta/Iniesta;Xavi Hernández/Xavi;Iker Casillas/Casillas;Sergio Ramos;Roberto Carlos;Cafú/Cafu;Kaká/Kaka;Ángel Di María/Di María;Antoine Griezmann/Griezmann;Gianluigi Buffon/Buffon;Thomas Müller/Thomas Muller",
+    "Rivaldo;Carles Puyol/Puyol;Gerard Piqué/Piqué;David Villa;Fernando Torres;Sergio Busquets/Busquets;Cesc Fàbregas/Fàbregas;Andrea Pirlo/Pirlo;Fabio Cannavaro/Cannavaro;Francesco Totti/Totti;Alessandro Del Piero/Del Piero;Manuel Neuer/Neuer;Philipp Lahm/Lahm;Bastian Schweinsteiger/Schweinsteiger;Miroslav Klose/Klose;Toni Kroos/Kroos;Mario Götze/Götze;Emiliano Martínez/Dibu Martínez;Julián Álvarez;Enzo Fernández;Paul Pogba/Pogba;Thierry Henry/Henry;Franz Beckenbauer/Beckenbauer;Gerd Müller/Gerd Muller;Romário/Romario;Mario Kempes/Kempes",
+    "Lothar Matthäus/Matthäus;Jürgen Klinsmann/Klinsmann;Garrincha;Paolo Rossi;Dino Zoff/Zoff;Gennaro Gattuso/Gattuso;Didier Deschamps/Deschamps;Fabien Barthez/Barthez;Bobby Charlton;Bobby Moore;Geoff Hurst;Jairzinho;Rodrigo De Paul/De Paul;Hugo Lloris/Lloris;Mesut Özil/Özil;Bebeto;Jorge Valdano/Valdano",
+    "Mats Hummels/Hummels;Xabi Alonso;Lúcio/Lucio;Dunga;Daniel Passarella/Passarella;Jorge Burruchaga/Burruchaga;Alexis Mac Allister/Mac Allister;N'Golo Kanté/Kanté;Raphaël Varane/Varane;Marcel Desailly/Desailly;Lilian Thuram;Fabio Grosso;Alessandro Nesta/Nesta;Carlos Alberto Torres;Rivelino/Rivellino",
+    "Alcides Ghiggia/Ghiggia;Obdulio Varela;Juan Alberto Schiaffino/Schiaffino;Gordon Banks;Marco Tardelli/Tardelli;Mario Zagallo/Zagallo;Vavá/Vava;Tostão/Tostao"],
+
+  ["Nombra una selección que haya ganado la Copa América o la Eurocopa",
+    "Argentina;Brasil/Brazil;España/Spain;Uruguay",
+    "Alemania/Germany/Alemania Occidental/West Germany;Italia/Italy;Francia/France;Portugal;Chile;Colombia",
+    "Países Bajos/Holanda/Netherlands;Grecia/Greece;Paraguay;Perú/Peru;Dinamarca/Denmark",
+    "Unión Soviética/URSS/Soviet Union/USSR;Checoslovaquia/Czechoslovakia;Bolivia",
+    "",
+    ""],
+
+  ["Nombra una ciudad de México que tenga o haya tenido un equipo en la Primera División del fútbol mexicano",
+    "Ciudad de México/CDMX/México DF/Mexico City;Guadalajara;Monterrey",
+    "Toluca;Puebla;León;Pachuca;Torreón;Tijuana;Querétaro/Santiago de Querétaro",
+    "San Luis Potosí;Aguascalientes;Morelia;Ciudad Juárez/Juárez;Mazatlán;Veracruz;Zapopan;San Nicolás de los Garza/San Nicolás;Guadalupe",
+    "Tuxtla Gutiérrez/Tuxtla;Cancún;Irapuato;Celaya;Culiacán;Zacatepec;Tampico;Ciudad Madero/Madero",
+    "Nezahualcóyotl/Ciudad Nezahualcóyotl/Neza;La Piedad;Orizaba;Ciudad Victoria",
+    ""],
+
+  ["Nombra un jugador que haya sido MVP (Jugador Más Valioso) del Super Bowl",
+    "Tom Brady/Brady;Patrick Mahomes/Mahomes;Joe Montana/Montana;Peyton Manning",
+    "Eli Manning;John Elway/Elway;Terry Bradshaw/Bradshaw;Troy Aikman/Aikman;Jerry Rice;Emmitt Smith;Aaron Rodgers/Rodgers;Drew Brees/Brees;Steve Young;Kurt Warner;Ray Lewis",
+    "Joe Namath/Namath;Roger Staubach/Staubach;Von Miller;Julian Edelman/Edelman;Nick Foles/Foles;Joe Flacco/Flacco;Hines Ward;Jalen Hurts/Hurts;Cooper Kupp/Kupp;Marcus Allen;Bart Starr;Franco Harris;Lynn Swann;Desmond Howard;Terrell Davis",
+    "Jim Plunkett/Plunkett;Phil Simms/Simms;Doug Williams;John Riggins/Riggins;Richard Dent;Larry Csonka/Csonka;Deion Branch;Santonio Holmes;Malcolm Smith;Dexter Jackson;Len Dawson;Mark Rypien/Rypien",
+    "Ottis Anderson;Larry Brown;Fred Biletnikoff/Biletnikoff;Harvey Martin;Randy White;Chuck Howley;Jake Scott",
+    ""],
+
+  ["Nombra una jugada, una regla o un término del fútbol americano",
+    "Touchdown/Anotación/TD;Gol de campo/Field goal;Pase/Pass;Tacleada/Tacleo/Tackle",
+    "Intercepción/Interception;Balón suelto/Fumble;Captura/Sack;Primera y diez/Primer down/First down;Punto extra/Extra point;Patada de despeje/Despeje/Punt;Patada de salida/Kickoff;Safety/Autoanotación",
+    "Conversión de dos puntos/Two-point conversion;Blitz;Snap/Centro;Huddle;Ave María/Hail Mary;Zona de anotación/End zone/Diagonales;Tiempo fuera/Timeout;Castigo/Penalty/Falta;Oportunidad/Down;Fuera de lugar/Offside;Holding/Sujeción",
+    "Patada corta/Onside kick;Touchback;Pick six;Interferencia de pase/Pass interference;Reto/Challenge;Play action;Escopeta/Shotgun;Audible;Quarterback sneak/QB sneak;Rodilla al suelo/Kneel down;Pase de pantalla/Screen pass;Pañuelo/Bandera/Flag",
+    "Despeje fingido/Fake punt;Rudeza innecesaria/Unnecessary roughness;Retraso de juego/Delay of game;Salida en falso/False start;Advertencia de los dos minutos/Two-minute warning;Cuarta oportunidad/Fourth down",
+    "Tush push;No huddle;Wildcat/Formación Wildcat;Flea flicker"],
+
+  ["Nombra un jugador que haya jugado en los Pistons de Detroit (actual o histórico)",
+    "Isiah Thomas;Dennis Rodman/Rodman;Grant Hill;Ben Wallace",
+    "Chauncey Billups/Billups;Richard Hamilton/Rip Hamilton;Rasheed Wallace;Joe Dumars/Dumars;Bill Laimbeer/Laimbeer;Allen Iverson/Iverson;Blake Griffin;Cade Cunningham",
+    "Tayshaun Prince;Andre Drummond/Drummond;Derrick Rose;Jerry Stackhouse/Stackhouse;Vinnie Johnson;Adrian Dantley/Dantley;Dave Bing;Bob Lanier/Lanier;Chris Webber;Jalen Duren;Jaden Ivey;Ausar Thompson",
+    "Mark Aguirre;John Salley;Lindsey Hunter;Tobias Harris;Reggie Jackson;Brandon Jennings;Greg Monroe;Josh Smith;Rodney Stuckey;Ben Gordon;Jerami Grant;Kentavious Caldwell-Pope/Caldwell-Pope;Tim Hardaway Jr.;Malik Beasley",
+    "Antonio McDyess/McDyess;Rick Mahorn;James Edwards;Terry Mills;Kelly Tripucka;Stanley Johnson;Marcus Morris;Isaiah Stewart;Killian Hayes;Bojan Bogdanović/Bogdanovic;Saddiq Bey",
+    "Dave DeBusschere/DeBusschere;Bob McAdoo/McAdoo;George Yardley;Earl Lloyd"],
+
+  ["Nombra un equipo de las Grandes Ligas de béisbol que juegue en la Liga Americana",
+    "Yankees de Nueva York/Yankees/Yanquis/New York Yankees;Medias Rojas de Boston/Red Sox/Boston Red Sox;Astros de Houston/Astros/Houston Astros",
+    "Rangers de Texas/Texas Rangers;Azulejos de Toronto/Blue Jays/Toronto Blue Jays;Angelinos de Los Ángeles/Angels/Los Angeles Angels/Angelinos de Anaheim;Marineros de Seattle/Mariners/Seattle Mariners;Medias Blancas de Chicago/White Sox/Chicago White Sox",
+    "Tigres de Detroit/Tigers/Detroit Tigers;Orioles de Baltimore/Orioles/Baltimore Orioles;Reales de Kansas City/Royals/Kansas City Royals;Guardianes de Cleveland/Guardians/Cleveland Guardians/Indios de Cleveland/Cleveland Indians",
+    "Mellizos de Minnesota/Twins/Minnesota Twins;Rays de Tampa Bay/Rays/Mantarrayas/Tampa Bay Rays;Atléticos/Athletics/Atléticos de Oakland/Oakland Athletics/A's",
+    "",
+    ""]
+]);
+
+CC.add("geografia", { since: "2026-12-07" }, [
+  ["Nombra una ciudad mexicana que esté en la frontera con Estados Unidos",
+    "Tijuana;Ciudad Juárez/Juárez;Mexicali;Nuevo Laredo",
+    "Reynosa;Matamoros;Nogales;Piedras Negras",
+    "Tecate;Ciudad Acuña/Acuña;San Luis Río Colorado;Agua Prieta;Ojinaga",
+    "Naco;Sonoyta/Sonoita;Puerto Palomas/Palomas;Ciudad Miguel Alemán/Miguel Alemán;Los Algodones/Algodones;Ciudad Camargo/Camargo",
+    "Nueva Ciudad Guerrero;Ciudad Mier/Mier;Sásabe/El Sásabe;Boquillas del Carmen/Boquillas",
+    "Colombia/Colombia Nuevo León"],
+
+  ["Nombra un municipio del Estado de México",
+    "Toluca;Ecatepec/Ecatepec de Morelos;Nezahualcóyotl/Neza/Ciudad Nezahualcóyotl;Naucalpan/Naucalpan de Juárez",
+    "Tlalnepantla/Tlalnepantla de Baz;Texcoco;Metepec;Chalco;Cuautitlán Izcalli/Izcalli;Atizapán de Zaragoza/Atizapán;Huixquilucan;Teotihuacán/San Juan Teotihuacán",
+    "Chimalhuacán;Ixtapaluca;Tecámac;Valle de Chalco/Valle de Chalco Solidaridad;Nicolás Romero;Coacalco/Coacalco de Berriozábal;Tultitlán;Valle de Bravo;Tepotzotlán;Zumpango;La Paz/Los Reyes La Paz;Lerma;Cuautitlán",
+    "Ixtapan de la Sal;Malinalco;Zinacantepec;Atlacomulco;Huehuetoca;Acolman;Tenancingo;El Oro;Amecameca;Tultepec;Teoloyucan;Chicoloapan;Ocoyoacac;San Mateo Atenco;Jilotepec",
+    "Tejupilco;Tenango del Valle;Almoloya de Juárez;Ixtlahuaca;Temascaltepec;Villa del Carbón;Tonatico;Chiconcuac;Otumba;Tlalmanalco;Atenco",
+    "Ozumba;Ecatzingo;Luvianos;Zacazonapan;Papalotla;Sultepec"],
+
+  ["Nombra un lugar o monumento famoso de Turquía",
+    "Santa Sofía/Hagia Sophia/Ayasofya;Capadocia/Cappadocia;Mezquita Azul/Blue Mosque/Mezquita del Sultán Ahmed;Palacio de Topkapi/Topkapi",
+    "Gran Bazar/Grand Bazaar;Pamukkale;Éfeso/Ephesus;Troya/Troy;Bósforo/Estrecho del Bósforo/Bosphorus;Torre de Gálata/Galata Tower",
+    "Cisterna Basílica/Basilica Cistern/Yerebatan;Plaza Taksim/Taksim;Palacio de Dolmabahçe/Dolmabahce;Monte Ararat/Ararat;Mezquita de Süleymaniye/Suleymaniye;Bazar de las Especias/Bazar egipcio/Spice Bazaar;Göreme/Goreme;Mausoleo de Atatürk/Anıtkabir/Anitkabir;Hierápolis/Hierapolis",
+    "Monte Nemrut/Nemrut Dağ;Göbekli Tepe/Gobekli Tepe;Templo de Artemisa/Temple of Artemis;Mausoleo de Halicarnaso/Mausoleum at Halicarnassus;Biblioteca de Celso/Library of Celsus;Hipódromo de Constantinopla/Hippodrome of Constantinople;Puente de Gálata/Galata Bridge;Cuerno de Oro/Golden Horn;Ölüdeniz/Oludeniz;Castillo de Bodrum/Bodrum Castle",
+    "Aspendos;Monasterio de Sumela/Sumela;Çatalhöyük/Catalhoyuk;Ani;Pérgamo/Pergamon;Afrodisias/Aphrodisias;Iglesia de Chora/Kariye;Derinkuyu/Ciudad subterránea de Derinkuyu;Torre de la Doncella/Kız Kulesi/Maiden's Tower",
+    "Janto/Xanthos;Safranbolu;Lago Van/Lake Van;Hattusa/Hattusas;Palacio de Ishak Pasha/Ishak Pasha Palace;Sagalassos;Kekova"],
+
+  ["Nombra un lugar o monumento famoso de Rusia",
+    "Kremlin/Kremlin de Moscú;Plaza Roja/Red Square;Catedral de San Basilio/San Basilio/Saint Basil's Cathedral;Museo del Hermitage/Hermitage",
+    "Teatro Bolshói/Bolshoi;Mausoleo de Lenin/Lenin's Mausoleum;Lago Baikal/Baikal;Palacio de Invierno/Winter Palace;Transiberiano/Ferrocarril Transiberiano/Trans-Siberian Railway;Metro de Moscú/Moscow Metro;Kamchatka/Península de Kamchatka",
+    "Peterhof/Palacio de Peterhof;Catedral de San Isaac/Saint Isaac's Cathedral;Iglesia del Salvador sobre la Sangre Derramada/Church of the Savior on Spilled Blood;Monte Elbrus/Elbrus;Catedral de Cristo Salvador/Cathedral of Christ the Saviour;Avenida Nevski/Nevsky Prospect;Fortaleza de Pedro y Pablo/Peter and Paul Fortress;Calle Arbat/Arbat;GUM/Almacenes GUM;Estadio Luzhnikí/Luzhniki;La Madre Patria llama/Estatua de la Madre Patria/The Motherland Calls",
+    "Palacio de Catalina/Catherine Palace;Cámara de Ámbar/Sala de Ámbar/Amber Room;Torre Ostankino/Ostankino;Monasterio Novodévichi/Novodevichy;Kizhi;Islas Solovetsky/Solovkí/Solovetsky;Valle de los Géiseres/Valley of Geysers;Crucero Aurora/Aurora;Anillo de Oro/Golden Ring;Catedral de Kazán/Kazan Cathedral;Kremlin de Kazán/Kazan Kremlin",
+    "Siete Hermanas/Rascacielos de Stalin/Seven Sisters;Parque Gorki/Gorky Park;Teatro Mariinski/Mariinsky;Pilares de Manpupuner/Manpupuner;Plaza del Palacio/Palace Square;Jinete de bronce/Bronze Horseman;Lavra de la Trinidad y San Sergio/Sérguiev Posad/Trinity Lavra",
+    "Dargavs;Kronstadt;Palacio de Pávlovsk/Pavlovsk;Isla de Wrangel/Wrangel Island;Pilares del Lena/Lena Pillars"]
+]);
