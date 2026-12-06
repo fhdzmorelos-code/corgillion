@@ -136,7 +136,6 @@ svg.corgi, svg.item, canvas { image-rendering: pixelated; display: block; }
 .pick:hover { transform: translateY(-4px); }
 .pick.on { background: var(--accent); box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
 
-.catbox { padding: 0; overflow: hidden; }
 .cat-head { background: var(--c); padding: 18px 20px; border-bottom: var(--px) solid var(--ink); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .18); }
 .cat-head h2 { font-size: 22px; margin: 0 0 8px; }
 .cat-head p { margin: 0; }
@@ -419,8 +418,6 @@ svg.icon { image-rendering: pixelated; display: inline-block; flex: none; filter
 .cat-head {
   background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .12) 0 12px, transparent 12px 24px);
 }
-.catbox .mode { border-top-width: 10px; border-top-color: var(--c); }
-.catbox .mode:hover { background: #f2f7ff; }
 
 /* ---------- columna del corgi que acompaña al bajar por la página y panel de récords ---------- */
 .home .side { position: sticky; align-self: start; }
@@ -451,3 +448,106 @@ svg.icon { image-rendering: pixelated; display: inline-block; flex: none; filter
 .curva-guia { stroke: var(--ink); stroke-opacity: .45; stroke-width: 2; stroke-dasharray: 4 4; opacity: 0; }
 .curva-tip { position: absolute; top: 0; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 4px 10px; font-size: 20px; white-space: nowrap; pointer-events: none; }
 .curva .nota { margin: 8px 0 0; font-size: 19px; opacity: .75; }
+
+.boletos { margin-top: 8px; animation: rise .45s var(--ease) both; }
+.mi-cab { border-left: 10px solid var(--c); padding-left: 12px; margin-bottom: 14px; }
+.mi-cab h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; margin: 0 0 6px; }
+.mi-cab p { margin: 0; }
+/* ---------- menú: carrusel de globos ---------- */
+.carrusel { position: relative; height: 470px; display: flex; align-items: center; justify-content: space-between; touch-action: pan-y; user-select: none; }
+.pista { position: absolute; inset: 0 70px; }
+.giro { position: relative; z-index: 5; font-size: 22px; padding: 14px 18px; }
+.gcat {
+  position: absolute; left: 50%; top: 14px; width: 240px; margin-left: -120px; padding: 0; background: none; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink);
+  transition: transform .55s var(--spring), opacity .4s, filter .4s; transform-origin: 50% 60%;
+}
+.gcat b { font-family: var(--head); font-weight: 400; font-size: 15px; text-transform: uppercase; background: var(--c); border: 3px solid var(--ink); padding: 6px 10px; box-shadow: 4px 4px 0 rgba(27, 31, 59, .45); }
+.gcat-mece { position: relative; display: block; transform-origin: 50% 8%; animation: mece 3.6s ease-in-out infinite; }
+.gcat-icono { position: absolute; left: 50%; bottom: 10px; width: 64px; height: 64px; margin-left: -32px; display: grid; place-items: center; }
+.gcat-icono svg.icon { transform-origin: 50% 70%; }
+.gcat-icono i { position: absolute; width: 6px; height: 6px; background: #fff; box-shadow: 0 0 0 2px rgba(27, 31, 59, .35); opacity: 0; animation: chispita 1.8s ease-out infinite; }
+.gcat-icono i:nth-child(1) { left: -6px; top: 4px; }
+.gcat-icono i:nth-child(2) { right: -8px; top: 16px; animation-delay: .6s; }
+.gcat-icono i:nth-child(3) { left: 8px; top: -14px; animation-delay: 1.2s; }
+@keyframes chispita { 0% { opacity: 0; transform: scale(.3) rotate(45deg); } 25% { opacity: 1; transform: scale(1.1) rotate(45deg); } 60%, 100% { opacity: 0; transform: translateY(-14px) scale(.4) rotate(45deg); } }
+/* cada categoría con su propia animación */
+.gcat[data-carr="clasica"] .gcat-icono svg.icon { animation: trofeo 2.2s var(--ease) infinite; }
+.gcat[data-carr="pokemon"] .gcat-icono svg.icon { animation: captura 2.6s ease-in-out infinite; }
+.gcat[data-carr="deportes"] .gcat-icono svg.icon { animation: rebote 1.3s cubic-bezier(.3, 0, .7, 1) infinite; }
+.gcat[data-carr="geografia"] .gcat-icono svg.icon { animation: gira 5s linear infinite; }
+.gcat[data-carr="geografia"] .gcat-icono::after { content: ""; position: absolute; width: 8px; height: 8px; background: #e6e2cf; box-shadow: 0 0 0 2px var(--ink); animation: orbita 3s linear infinite; }
+.gcat:not([data-off="0"]):not(:hover) .gcat-icono svg.icon, .gcat:not([data-off="0"]):not(:hover) .gcat-icono i { animation-play-state: paused; }
+@keyframes trofeo { 0%, 55%, 100% { transform: none; filter: drop-shadow(2px 2px 0 rgba(27, 31, 59, .45)); } 10% { transform: translateY(-10px) scale(1.15) rotate(-10deg); } 20% { transform: translateY(-12px) scale(1.15) rotate(10deg); filter: drop-shadow(0 0 8px #fff3a0) brightness(1.3); } 32% { transform: translateY(0) rotate(-4deg); } 42% { transform: rotate(2deg); } }
+@keyframes captura { 0%, 40%, 100% { transform: none; } 46% { transform: rotate(-22deg); } 52% { transform: rotate(18deg); } 58% { transform: rotate(-12deg); } 64% { transform: rotate(8deg); } 70% { transform: rotate(0); } 78% { transform: scale(1.12); filter: brightness(1.4) drop-shadow(0 0 6px #fff); } 86% { transform: none; } }
+@keyframes rebote { 0%, 100% { transform: translateY(-22px) rotate(0); } 45% { transform: translateY(0) rotate(160deg) scale(1, 1); } 50% { transform: translateY(2px) rotate(180deg) scale(1.2, .8); } 55% { transform: translateY(0) rotate(200deg) scale(1, 1); } }
+@keyframes gira { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+@keyframes orbita { 0% { transform: rotate(0) translateX(38px) rotate(0); } 100% { transform: rotate(360deg) translateX(38px) rotate(-360deg); } }
+.gcat[data-off="0"] { transform: translateY(0) scale(1.1); z-index: 3; }
+.gcat[data-off="0"] .gcat-mece { animation-duration: 2.2s; }
+.gcat[data-off="0"] .llama { opacity: 1; animation: quemador 2.2s steps(1) infinite; }
+.gcat[data-off="-1"] { transform: translate(-290px, 56px) scale(.66); opacity: .8; z-index: 2; filter: saturate(.8); }
+.gcat[data-off="1"] { transform: translate(290px, 56px) scale(.66); opacity: .8; z-index: 2; filter: saturate(.8); }
+.gcat[data-off="2"], .gcat[data-off="-2"] { transform: translate(0, -30px) scale(.45); opacity: .35; z-index: 1; filter: blur(1px) saturate(.6); }
+.gcat:hover .gcat-mece { animation-duration: 1s; }
+.gcat:focus-visible { outline: none; }
+.gcat:focus-visible b { outline: var(--px) solid #fff; }
+.bol-fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.boleto {
+  display: flex; text-align: left; padding: 0; cursor: pointer; color: var(--ink); font-family: var(--body); font-size: 19px;
+  background: #fff; border: var(--px) solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+  animation: volteo .55s var(--spring) both; animation-delay: calc(var(--i) * .08s);
+  transition: transform .2s var(--spring), box-shadow .2s;
+}
+.bol-talon { flex: none; width: 44px; display: grid; place-items: center; background: var(--m); border-right: var(--px) dashed var(--ink); }
+.bol-talon b { font-family: var(--head); font-weight: 400; font-size: 16px; }
+.bol-cuerpo { display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 12px; min-height: 150px; }
+.bol-cuerpo .mode-n { font-size: 12px; }
+.boleto:nth-child(odd):hover { transform: rotate(-2deg) translateY(-6px); box-shadow: 8px 9px 0 var(--ink); }
+.boleto:nth-child(even):hover { transform: rotate(2deg) translateY(-6px); box-shadow: 8px 9px 0 var(--ink); }
+.boleto.despega { animation: arranca .5s cubic-bezier(.5, 0, .9, .5) forwards; }
+@keyframes volteo { from { opacity: 0; transform: perspective(500px) rotateX(-80deg) translateY(-20px); } }
+@keyframes arranca { 30% { transform: rotate(-4deg) scale(1.05); } to { transform: translate(40px, -480px) rotate(14deg); opacity: 0; } }
+
+/* ---------- inicio: cómo se juega y récords, debajo del carrusel ---------- */
+.info-fila { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; margin-top: 24px; }
+.how h2, .recs h2 { margin-bottom: 26px; }
+.pasos { list-style: none; padding: 0; margin: 0 0 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pasos li {
+  position: relative; background: #fff; border: 3px solid var(--ink); padding: 30px 10px 12px; text-align: center;
+  font-size: 18px; line-height: 1.05; box-shadow: 4px 4px 0 rgba(27, 31, 59, .35);
+  animation: rise .5s var(--ease) both; animation-delay: calc(var(--i) * .1s + .2s);
+}
+.pasos li::before {
+  content: counter(list-item); position: absolute; top: -22px; left: 50%; margin-left: -19px; width: 38px; height: 44px;
+  display: grid; place-items: center; font-family: var(--head); font-size: 14px;
+  border: 3px solid var(--ink); border-radius: 50% 50% 46% 46% / 54% 54% 46% 46%;
+  background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, .7) 0 10%, transparent 11%), var(--accent);
+  box-shadow: inset -5px -6px 0 rgba(0, 0, 0, .15); animation: bob 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.8s);
+}
+.pasos li:nth-child(2)::before { background-color: #4dabf7; }
+.pasos li:nth-child(3)::before { background-color: #ffcf3f; }
+.pasos b { display: block; font-family: var(--head); font-weight: 400; font-size: 10px; text-transform: uppercase; line-height: 1.4; margin-bottom: 6px; }
+.niveles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.nivel {
+  display: grid; grid-template-columns: 38px 1fr; gap: 0 8px; align-items: center; background: var(--t);
+  border: 3px solid var(--ink); padding: 6px 8px; box-shadow: 3px 3px 0 rgba(27, 31, 59, .3);
+  animation: rise .45s var(--ease) both; animation-delay: calc(var(--i) * .06s + .3s); transition: transform .2s var(--spring);
+}
+.nivel svg { grid-row: span 2; margin: 0 auto; animation: float 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * -.4s); }
+.nivel b { font-family: var(--head); font-weight: 400; font-size: 9px; text-transform: uppercase; }
+.nivel span { font-size: 16px; }
+.nivel:hover { transform: translateY(-3px) rotate(-1deg); }
+.nivel:hover svg { animation: tiembla .5s ease-in-out infinite; }
+.how-nota { margin: 14px 0 0; font-size: 18px; opacity: .8; }
+.rec-tabla { display: grid; grid-template-columns: 34px repeat(4, 1fr); gap: 6px; align-items: center; }
+.rec-cab { font-family: var(--head); font-size: 8px; text-transform: uppercase; text-align: center; line-height: 1.4; }
+.rec-cat { display: grid; place-items: center; }
+.rec-celda {
+  position: relative; overflow: hidden; min-height: 36px; display: grid; place-items: center; padding: 4px 4px 9px;
+  background: #fff; border: 3px solid var(--ink); font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.rec-celda i { position: absolute; left: 0; bottom: 0; height: 6px; width: var(--p); background: var(--m); border-top: 2px solid var(--ink); animation: barra .9s var(--ease) both .4s; }
+.rec-celda.vacia { color: rgba(27, 31, 59, .4); background: rgba(255, 255, 255, .6); }
+.rec-celda.vacia i { display: none; }
+@keyframes barra { from { width: 0; } }

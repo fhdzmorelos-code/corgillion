@@ -263,6 +263,12 @@
       VEHICULOS[k].draw(corgiRects(v)) + "</svg>";
   }
 
+  // Globo sin corgi (para el menú): franjas del color de la categoría y la canasta vacía.
+  function globo(franjas, ancho, cls) {
+    return '<svg class="globo-svg ' + (cls || "") + '" width="' + ancho + '" height="' + Math.round(ancho * 80 / 48) +
+      '" viewBox="0 0 48 80" shape-rendering="crispEdges" aria-hidden="true">' +
+      envoltura(franjas, mezcla(franjas[0], INK, 0.45)) + cuerdas(18, 12, 44, 63) + cuerdas(29, 35, 44, 63) + llama() + canasta() + "</svg>";
+  }
   function item(tier, size, cls) {
     var it = ITEMS[tier], w = 12, h = it.rows.length;
     return '<svg class="item ' + (cls || "") + '" width="' + size + '" height="' + Math.round(size * h / w) +
@@ -277,5 +283,5 @@
       rects(it.rows.map(function (r) { return r.split(""); }), it.pal) + "</svg>";
   }
 
-  root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla };
+  root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla, globo: globo };
 })(typeof window !== "undefined" ? window : globalThis);

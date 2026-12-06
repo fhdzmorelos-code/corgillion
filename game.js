@@ -138,9 +138,88 @@
 
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
+  // ---------- Menú de categorías: carrusel de globos ----------
+  // Cada categoría es un globo; el del centro crece y abajo salen sus modos como boletos.
+  var COLOR_MODO = { diario: "#ffcf3f", clasico: "#ff7a59", sinfinal: "#4dabf7", contra: "#e8423f" };
+  function extraModo(id, m) {
+    var d = save.daily[id], t = today();
+    if (m === "diario") {
+      if (d && d.date === t && d.done) return L("Hoy: ", "Today: ") + meters(d.score);
+      if (d && d.date === t) return L("En curso", "In progress");
+      if (Online.enabled && !save.player) return L("Pide entrar", "Sign in first");
+      return L("Nuevo hoy", "New today");
+    }
+    return bestOf(id, m) ? L("Récord ", "Best ") + meters(bestOf(id, m)) : L("Sin récord", "No record");
+  }
+  function catSel() { return CC.cats[save.menuCat] ? save.menuCat : CC.order[0]; }
+
+  function desfase(i, k, n) { var off = ((i - k) % n + n) % n; return off > n / 2 ? off - n : off; }
+  function boletos(id) {
+    return '<section class="panel boletos" id="boletos" style="--c:' + CC.cats[id].color + '"><div class="mi-cab"><h2>' + catIcon(id, 24) +
+      "<span>" + esc(cn(id)) + "</span></h2><p>" + esc(cd(id)) + '</p></div><div class="bol-fila">' +
+      Object.keys(MODES).map(function (m, i) {
+        return '<button class="boleto" data-cat="' + id + '" data-mode="' + m + '" style="--m:' + COLOR_MODO[m] + ";--i:" + i + '">' +
+          '<span class="bol-talon"><b>' + (i + 1) + "</b></span><span class=\"bol-cuerpo\"><span class=\"mode-n\">" + mn(m) +
+          '</span><span class="mode-d">' + L(MODES[m].d, MODES[m].de) + '</span><span class="mode-x">' + extraModo(id, m) + "</span></span></button>";
+      }).join("") + "</div></section>";
+  }
+  function menuGlobos() {
+    var sel = catSel(), n = CC.order.length, k = CC.order.indexOf(sel);
+    var gl = CC.order.map(function (id, i) {
+      return '<button class="gcat" data-carr="' + id + '" data-off="' + desfase(i, k, n) + '" style="--c:' + CC.cats[id].color + '">' +
+        '<span class="gcat-mece">' + Corgi.globo([CC.cats[id].color, "#fff6e6"], 204) + '<span class="gcat-icono"><i></i><i></i><i></i>' + catIcon(id, 44) + "</span></span>" +
+        "<b>" + esc(cn(id)) + "</b></button>";
+    }).join("");
+    return '<section class="carrusel" id="carrusel"><button class="btn giro izq" data-giro="-1" aria-label="' + L("Anterior", "Previous") + '">&lsaquo;</button>' +
+      '<div class="pista">' + gl + '</div><button class="btn giro der" data-giro="1" aria-label="' + L("Siguiente", "Next") + '">&rsaquo;</button></section>' + boletos(sel);
+  }
+  function elegirGlobo(id) {
+    save.menuCat = id; persist();
+    var n = CC.order.length, k = CC.order.indexOf(id);
+    document.querySelectorAll(".gcat").forEach(function (b, i) { b.setAttribute("data-off", desfase(i, k, n)); });
+    SFX.sube(0);
+    var b = $("boletos");
+    if (b) b.outerHTML = boletos(id);
+  }
+  function girar(dir) {
+    var n = CC.order.length, k = CC.order.indexOf(catSel());
+    elegirGlobo(CC.order[(k + dir + n) % n]);
+  }
+
+  function montarMenu() {
+    var c = $("carrusel");
+    if (!c) return;
+    // rueda del ratón y arrastrar para girar el carrusel
+    var espera = 0, x0 = null;
+    c.addEventListener("wheel", function (e) {
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(d) < 8) return;
+      e.preventDefault();
+      if (Date.now() < espera) return;
+      espera = Date.now() + 380; girar(d > 0 ? 1 : -1);
+    }, { passive: false });
+    c.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    c.addEventListener("pointerup", function (e) {
+      if (x0 != null && Math.abs(e.clientX - x0) > 50) { c._arrastre = true; girar(e.clientX < x0 ? 1 : -1); }
+      x0 = null;
+    });
+    c.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); girar(-1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); girar(1); }
+    });
+  }
+  // el globo o boleto del modo sale volando antes de empezar
+  function despegar(el) {
+    if (reduce || !(el.classList.contains("gmodo") || el.classList.contains("boleto"))) return begin(el.dataset.cat, el.dataset.mode);
+    if (el.classList.contains("despega")) return;
+    el.classList.add("despega");
+    SFX.sube(2);
+    setTimeout(function () { begin(el.dataset.cat, el.dataset.mode); }, 480);
+  }
+
   function home() {
     stopTimer(); G = null; vista = home;
-    var v = Corgi.variants[save.corgi], t = today();
+    var v = Corgi.variants[save.corgi];
     var picks = Corgi.variants.map(function (x, i) {
       return '<button class="pick' + (i === save.corgi ? " on" : "") + '" data-corgi="' + i +
         '" title="' + esc(vd(i)) + '">' + Corgi.svg(i, 48) + "<span>" + esc(x.name) + "</span></button>";
@@ -149,28 +228,7 @@
       return '<button class="pick veh' + (i === (save.vehiculo || 0) ? " on" : "") + '" data-veh="' + i + '">' +
         Corgi.flyer(save.corgi, i, 36) + "<span>" + esc(L(x.name, x.en)) + "</span></button>";
     }).join("");
-    var cats = CC.order.map(function (id) {
-      var c = CC.cats[id], d = save.daily[id];
-      var modes = Object.keys(MODES).map(function (m) {
-        var extra;
-        if (m === "diario") {
-          if (d && d.date === t && d.done) extra = L("Hoy: ", "Today: ") + meters(d.score);
-          else if (d && d.date === t) extra = L("En curso", "In progress");
-          else if (Online.enabled && !save.player) extra = L("Pide entrar", "Sign in first");
-          else extra = L("Nuevo hoy", "New today");
-        } else {
-          extra = bestOf(id, m) ? L("Récord ", "Best ") + meters(bestOf(id, m)) : L("Sin récord", "No record");
-        }
-        return '<button class="mode" data-cat="' + id + '" data-mode="' + m + '">' +
-          '<span class="mode-n">' + mn(m) + '</span><span class="mode-d">' + L(MODES[m].d, MODES[m].de) +
-          '</span><span class="mode-x">' + extra + "</span></button>";
-      }).join("");
-      return '<section class="panel catbox" style="--c:' + c.color + '"><div class="cat-head"><h2>' + catIcon(id, 28) + "<span>" + esc(cn(id)) + "</span>" +
-        "</h2><p>" + esc(cd(id)) + '</p></div><div class="modegrid">' + modes + "</div></section>";
-    }).join("");
-    var legend = TIERS.map(function (x, i) {
-      return "<tr><td>" + chip(i) + "</td><td>" + x.p + " pts</td><td>" + x.p * 10 + " m</td><td>+" + x.s + " s</td></tr>";
-    }).join("");
+    var cats = menuGlobos();
 
     show(
       '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + "<span>" + GAME_NAME + "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
@@ -181,35 +239,49 @@
       '<div class="stage">' + Corgi.flyer(save.corgi, save.vehiculo, 132, "idle") + "</div>" +
       '<p class="vdesc">' + esc(vd(save.corgi)) + '</p><div class="picks">' + picks + "</div>" +
       '<h3 class="picks-t">' + L("Vuela en", "Ride") + '</h3><div class="picks vehs">' + vehs + "</div></section>" + whoPanel() +
-      '<section class="panel how"><h2>' + L("Cómo se juega", "How to play") + "</h2><p>" +
-      L("Cada consigna pide nombrar algo y tiene muchas respuestas válidas. Las obvias valen poco; las que casi nadie diría, mucho. " +
-        "Si escribes con erratas, el corgi corrige la respuesta; si duda, te pregunta cuál querías. También entiende respuestas en inglés.",
-        "Each prompt asks you to name something, and it has lots of valid answers. Obvious ones are worth little; the ones almost nobody " +
-        "would say are worth a lot. If you make a typo, the corgi fixes it; if it isn't sure, it asks which one you meant. The answer bank is in Spanish, " +
-        "but common words and most names also work in English.") + "</p>" +
-      "<table><tr><th>" + L("Hallazgo", "Find") + "</th><th>" + L("Puntos", "Points") + "</th><th>" + L("Sube", "Climbs") + "</th><th>" +
-      L("Reloj", "Clock") + "</th></tr>" + legend + "</table></section>" +
-      recordsPanel() +
-      '</div><div class="col">' + cats + "</div></main>"
+      '</div><div class="col">' + cats + '<div class="info-fila">' + comoSeJuega() + recordsPanel() + "</div></div></main>"
     );
     stickSide();
+    montarMenu();
     flush();
+  }
+
+  // Cómo se juega: tres pasos y lo que puedes atrapar en el aire
+  function comoSeJuega() {
+    var pasos = [
+      [L("Lee la consigna", "Read the prompt"), L("Cada una tiene muchas respuestas válidas.", "Each one has lots of valid answers.")],
+      [L("Piensa en algo raro", "Think of something rare"), L("Lo obvio vale poco; lo que casi nadie diría, mucho.", "Obvious answers are worth little; the ones almost nobody says, a lot.")],
+      [L("¡Sube!", "Climb!"), L("Cada punto son 10 m. Desde muy arriba se ve el espacio.", "Each point is 10 m. Up high you'll reach space.")]
+    ];
+    var niveles = TIERS.map(function (x, i) {
+      return '<li class="nivel t-' + i + '" style="--i:' + i + '">' + Corgi.item(i, 32) + "<b>" + tn(i) + "</b><span>" +
+        x.p + " pts · " + x.p * 10 + " m · +" + x.s + " s</span></li>";
+    }).join("");
+    return '<section class="panel how"><h2>' + L("Cómo se juega", "How to play") + '</h2><ol class="pasos">' +
+      pasos.map(function (p, i) { return '<li style="--i:' + i + '"><b>' + p[0] + "</b><span>" + p[1] + "</span></li>"; }).join("") +
+      '</ol><h3 class="picks-t">' + L("Lo que atrapas en el aire", "What you catch in the air") + '</h3><ul class="niveles">' + niveles + "</ul>" +
+      '<p class="how-nota">' + L("Si escribes con erratas, el corgi corrige la respuesta; si duda, te pregunta cuál querías. También entiende respuestas en inglés.",
+        "If you make a typo, the corgi fixes it; if it isn't sure, it asks which one you meant. Common words and most names also work in English.") + "</p></section>";
   }
 
   // Tus récords: lo más alto que has volado en cada categoría y modo.
   function recordsPanel() {
     var t = today();
-    var head = "<tr><th></th>" + Object.keys(MODES).map(function (m) { return "<th>" + mn(m) + "</th>"; }).join("") + "</tr>";
-    var rows = CC.order.map(function (id) {
+    var modos = Object.keys(MODES);
+    var celdas = '<span></span>' + modos.map(function (m) { return '<span class="rec-cab">' + mn(m) + "</span>"; }).join("");
+    CC.order.forEach(function (id) {
       var d = save.daily[id];
-      return '<tr><td class="rec-cat" title="' + esc(cn(id)) + '">' + catIcon(id, 22) + "</td>" + Object.keys(MODES).map(function (m) {
+      celdas += '<span class="rec-cat" title="' + esc(cn(id)) + '">' + catIcon(id, 24) + "</span>";
+      modos.forEach(function (m) {
         var v = m === "diario" ? (d && d.date === t && d.done ? d.score : 0) : bestOf(id, m);
-        return "<td>" + (v ? meters(v) : "—") + "</td>";
-      }).join("") + "</tr>";
-    }).join("");
-    return '<section class="panel recs"><h2>' + L("Tus récords", "Your records") + "</h2><table>" + head + rows + "</table>" +
-      '<p class="recs-note">' + L("El diario muestra lo de hoy; los demás, tu mejor marca.", "The daily shows today's score; the rest show your best.") +
-      "</p></section>";
+        var tope = MODES[m].finite ? 700 : Math.max(700, v);
+        celdas += '<span class="rec-celda' + (v ? "" : " vacia") + '" style="--m:' + COLOR_MODO[m] + ";--p:" + Math.round(100 * v / tope) + '%">' +
+          (v ? meters(v) : "—") + "<i></i></span>";
+      });
+    });
+    return '<section class="panel recs"><h2>' + L("Tus récords", "Your records") + '</h2><div class="rec-tabla">' + celdas + "</div>" +
+      '<p class="recs-note">' + L("El diario muestra lo de hoy; los demás, tu mejor altura. La barra llega al tope en 7,000 m.",
+        "The daily shows today's score; the rest show your best height. The bar fills at 7,000 m.") + "</p></section>";
   }
 
   // La columna del corgi acompaña al bajar por la página: se queda fija y, si es más alta que la ventana, se fija por su parte de abajo.
@@ -1617,7 +1689,13 @@
     if (el.dataset.veh) { save.vehiculo = +el.dataset.veh; persist(); return home(); }
     if (el.dataset.bcat) { boardView.cat = el.dataset.bcat; return board(); }
     if (el.dataset.bmode) { boardView.modo = el.dataset.bmode; return board(); }
-    if (el.dataset.mode) return begin(el.dataset.cat, el.dataset.mode);
+    if (el.dataset.giro) return girar(+el.dataset.giro);
+    if (el.dataset.carr) {
+      var cr = $("carrusel");
+      if (cr && cr._arrastre) { cr._arrastre = false; return; }
+      return el.getAttribute("data-off") === "0" ? document.querySelector(".boleto") && document.querySelector(".boleto").focus() : elegirGlobo(el.dataset.carr);
+    }
+    if (el.dataset.mode) return despegar(el);
     switch (el.dataset.go) {
       case "login": return loginScreen(home);
       case "logout": save.player = null; persist(); return home();
@@ -1750,7 +1828,7 @@
   var rz = null;
   window.addEventListener("resize", function () {
     clearTimeout(rz);
-    rz = setTimeout(function () { paintBackdrop(); stickSide(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } }, 200);
+    rz = setTimeout(function () { paintBackdrop(); stickSide();  if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } }, 200);
   });
 
   aplicarHora();
