@@ -333,9 +333,6 @@
     ["Nombra un Pokémon cuyo nombre en español tenga exactamente cinco letras", function (p) { return letras(p) === 5; }],
     ["Nombra un Pokémon cuyo nombre en español tenga once letras o más", function (p) { return letras(p) >= 11; }],
 
-    ["Nombra un Pokémon que pueda tener la habilidad Levitación", function (p) { return tiene(p, "Levitación"); }],
-    ["Nombra un Pokémon que pueda tener la habilidad Intimidación", function (p) { return tiene(p, "Intimidación"); }],
-    ["Nombra un Pokémon que pueda tener la habilidad Presión", function (p) { return tiene(p, "Presión"); }],
     ["Nombra un Pokémon que habite en cavernas", function (p) { return p.habitat === "caverna"; }],
     ["Nombra un Pokémon que habite en el mar o en agua salada", function (p) { return p.habitat === "mar" || p.habitat === "agua salada"; }],
     ["Nombra un Pokémon que habite en montañas", function (p) { return p.habitat === "montaña"; }]

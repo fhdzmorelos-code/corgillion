@@ -13,14 +13,12 @@ CC.regla("pokemon", { since: "2026-11-19" }, [
   ["Nombra un Pokémon cuyo nombre en español termine en la letra R", {"termina": "r"}],
   ["Nombra un Pokémon de color verde que no sea de tipo Planta", {"color": "Verde", "sin_tipo": ["Planta"]}],
   ["Nombra un Pokémon de tipo Hada de la quinta generación o anteriores", {"tipo": ["Hada"], "gen_max": 5}],
-  ["Nombra un Pokémon que pueda tener la habilidad Mudar", {"habilidad": "Mudar"}],
   ["Nombra un Pokémon que habite en el bosque", {"habitat": "bosque"}]
 ]);
 
 CC.regla("pokemon", { since: "2026-11-20" }, [
   ["Nombra un Pokémon de tipo Agua que pese 100 kilos o más", {"tipo": ["Agua"], "peso_min": 100}],
   ["Nombra un Pokémon que sea de tipo Planta y Veneno a la vez", {"tipos": ["Planta", "Veneno"]}],
-  ["Nombra un Pokémon que pueda tener la habilidad Nado Rápido", {"habilidad": "Nado Rápido"}],
   ["Nombra un Pokémon que habite en la ciudad", {"habitat": "ciudad"}],
   ["Nombra un Pokémon cuyo nombre en español termine en la letra A", {"termina": "a"}],
   ["Nombra un Pokémon con 110 o más de ataque especial base que no sea legendario ni mítico", {"ataque_esp_min": 110, "leg": "no"}],
@@ -32,7 +30,6 @@ CC.regla("pokemon", { since: "2026-11-21" }, [
   ["Nombra un Pokémon de tipo Tierra que también tenga otro tipo", {"tipo": ["Tierra"], "num_tipos": 2}],
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra C", {"empieza": "c"}],
   ["Nombra un Pokémon de color gris", {"color": "Gris"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Robustez", {"habilidad": "Robustez"}],
   ["Nombra un Pokémon que habite en praderas", {"habitat": "pradera"}],
   ["Nombra un Pokémon de tipo Roca con 100 o más de defensa base", {"tipo": ["Roca"], "defensa_min": 100}],
   ["Nombra un Pokémon con 100 o más de PS base que no sea legendario ni mítico", {"ps_min": 100, "leg": "no"}]
@@ -40,7 +37,6 @@ CC.regla("pokemon", { since: "2026-11-21" }, [
 
 CC.regla("pokemon", { since: "2026-11-22" }, [
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra P", {"empieza": "p"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Clorofila", {"habilidad": "Clorofila"}],
   ["Nombra un Pokémon con 110 o más de defensa especial base que no sea legendario ni mítico", {"defensa_esp_min": 110, "leg": "no"}],
   ["Nombra un Pokémon cuyas estadísticas base sumen 600 o más", {"total_min": 600}],
   ["Nombra un Pokémon de tipo Hielo que también tenga otro tipo", {"tipo": ["Hielo"], "num_tipos": 2}],
@@ -50,7 +46,6 @@ CC.regla("pokemon", { since: "2026-11-22" }, [
 
 CC.regla("pokemon", { since: "2026-11-23" }, [
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra B", {"empieza": "b"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Absorbe Agua", {"habilidad": "Absorbe Agua"}],
   ["Nombra un Pokémon de tipo Lucha que también tenga otro tipo", {"tipo": ["Lucha"], "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Planta que mida un metro o más", {"tipo": ["Planta"], "alt_min": 1}],
   ["Nombra un Pokémon de la tercera generación de un solo tipo", {"gen": 3, "num_tipos": 1}],
@@ -61,7 +56,6 @@ CC.regla("pokemon", { since: "2026-11-23" }, [
 CC.regla("pokemon", { since: "2026-11-24" }, [
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra D", {"empieza": "d"}],
   ["Nombra un Pokémon cuyo nombre en español termine en la letra N", {"termina": "n"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Fuerza Mental", {"habilidad": "Fuerza Mental"}],
   ["Nombra un Pokémon de tipo Bicho que también tenga otro tipo", {"tipo": ["Bicho"], "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Dragón que pese 100 kilos o más", {"tipo": ["Dragón"], "peso_min": 100}],
   ["Nombra un Pokémon de la cuarta generación con dos tipos", {"gen": 4, "num_tipos": 2}],
@@ -71,7 +65,6 @@ CC.regla("pokemon", { since: "2026-11-24" }, [
 
 CC.regla("pokemon", { since: "2026-11-25" }, [
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra L", {"empieza": "l"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Cuerpo Llama", {"habilidad": "Cuerpo Llama"}],
   ["Nombra un Pokémon de tipo Tierra que pese 100 kilos o más", {"tipo": ["Tierra"], "peso_min": 100}],
   ["Nombra un Pokémon que sea de tipo Normal y Volador a la vez", {"tipos": ["Normal", "Volador"]}],
   ["Nombra un Pokémon de tipo Agua con 90 o más de velocidad base", {"tipo": ["Agua"], "velocidad_min": 90}],
@@ -83,7 +76,6 @@ CC.regla("pokemon", { since: "2026-11-26" }, [
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra A", {"empieza": "a"}],
   ["Nombra un Pokémon de la sexta generación con dos tipos", {"gen": 6, "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Normal con 100 o más de ataque base", {"tipo": ["Normal"], "ataque_min": 100}],
-  ["Nombra un Pokémon que pueda tener la habilidad Electricidad Estática", {"habilidad": "Electricidad Estática"}],
   ["Nombra un Pokémon de tipo Roca que pese 20 kilos o menos", {"tipo": ["Roca"], "peso_max": 20}],
   ["Nombra un Pokémon de tipo Volador que no sea de tipo Normal", {"tipo": ["Volador"], "sin_tipo": ["Normal"]}],
   ["Nombra un Pokémon de tipo Siniestro que también tenga otro tipo", {"tipo": ["Siniestro"], "num_tipos": 2}],
@@ -91,7 +83,6 @@ CC.regla("pokemon", { since: "2026-11-26" }, [
 ]);
 
 CC.regla("pokemon", { since: "2026-11-27" }, [
-  ["Nombra un Pokémon que pueda tener la habilidad Levitación", {"habilidad": "Levitación"}],
   ["Nombra un Pokémon de tipo Lucha que pese 50 kilos o menos", {"tipo": ["Lucha"], "peso_max": 50}],
   ["Nombra un Pokémon que habite en el mar", {"habitat": "mar"}],
   ["Nombra un Pokémon de color amarillo", {"color": "Amarillo"}],
@@ -104,7 +95,6 @@ CC.regla("pokemon", { since: "2026-11-27" }, [
 CC.regla("pokemon", { since: "2026-11-28" }, [
   ["Nombra un Pokémon de tipo Dragón que también tenga otro tipo", {"tipo": ["Dragón"], "num_tipos": 2}],
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra R", {"empieza": "r"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Espesura", {"habilidad": "Espesura"}],
   ["Nombra un Pokémon de tipo Planta con 100 o más de ataque especial base", {"tipo": ["Planta"], "ataque_esp_min": 100}],
   ["Nombra un Pokémon de la séptima generación con dos tipos", {"gen": 7, "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Fantasma que mida un metro o más", {"tipo": ["Fantasma"], "alt_min": 1}],
@@ -113,7 +103,6 @@ CC.regla("pokemon", { since: "2026-11-28" }, [
 
 CC.regla("pokemon", { since: "2026-11-29" }, [
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra E", {"empieza": "e"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Mar Llamas", {"habilidad": "Mar Llamas"}],
   ["Nombra un Pokémon de tipo Psíquico que pese 10 kilos o menos", {"tipo": ["Psíquico"], "peso_max": 10}],
   ["Nombra un Pokémon de la octava generación de un solo tipo", {"gen": 8, "num_tipos": 1}],
   ["Nombra un Pokémon de tipo Tierra con 100 o más de ataque base", {"tipo": ["Tierra"], "ataque_min": 100}],
@@ -123,17 +112,14 @@ CC.regla("pokemon", { since: "2026-11-29" }, [
 ]);
 
 CC.regla("pokemon", { since: "2026-11-30" }, [
-  ["Nombra un Pokémon que pueda tener la habilidad Torrente", {"habilidad": "Torrente"}],
   ["Nombra un Pokémon de tipo Veneno que también tenga otro tipo", {"tipo": ["Veneno"], "num_tipos": 2}],
   ["Nombra un Pokémon de la novena generación con dos tipos", {"gen": 9, "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Acero con 100 o más de ataque base", {"tipo": ["Acero"], "ataque_min": 100}],
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra F", {"empieza": "f"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Cabeza Roca", {"habilidad": "Cabeza Roca"}],
   ["Nombra un Pokémon que sea solamente de tipo Planta y no sea de la primera ni de la segunda generación", {"tipo": ["Planta"], "num_tipos": 1, "gen_min": 3}]
 ]);
 
 CC.regla("pokemon", { since: "2026-12-01" }, [
-  ["Nombra un Pokémon que pueda tener la habilidad Enjambre", {"habilidad": "Enjambre"}],
   ["Nombra un Pokémon de tipo Fantasma que también tenga otro tipo", {"tipo": ["Fantasma"], "num_tipos": 2}],
   ["Nombra un Pokémon que sea solamente de tipo Fuego", {"tipo": ["Fuego"], "num_tipos": 1}],
   ["Nombra un Pokémon de tipo Bicho con 90 o más de ataque base", {"tipo": ["Bicho"], "ataque_min": 90}],
@@ -143,7 +129,6 @@ CC.regla("pokemon", { since: "2026-12-01" }, [
 ]);
 
 CC.regla("pokemon", { since: "2026-12-02" }, [
-  ["Nombra un Pokémon que pueda tener la habilidad Vista Lince", {"habilidad": "Vista Lince"}],
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra N", {"empieza": "n"}],
   ["Nombra un Pokémon de tipo Siniestro con 100 o más de ataque base", {"tipo": ["Siniestro"], "ataque_min": 100}],
   ["Nombra un Pokémon que sea solamente de tipo Psíquico", {"tipo": ["Psíquico"], "num_tipos": 1}],
@@ -155,7 +140,6 @@ CC.regla("pokemon", { since: "2026-12-02" }, [
 CC.regla("pokemon", { since: "2026-12-04" }, [
   ["Nombra un Pokémon de tipo Planta que también tenga otro tipo", {"tipo": ["Planta"], "num_tipos": 2}],
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra K", {"empieza": "k"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Insomnio", {"habilidad": "Insomnio"}],
   ["Nombra un Pokémon de la tercera generación con dos tipos", {"gen": 3, "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Agua con 100 o más de defensa base", {"tipo": ["Agua"], "defensa_min": 100}],
   ["Nombra un Pokémon de color blanco de la cuarta generación o posterior", {"color": "Blanco", "gen_min": 4}],
@@ -164,7 +148,6 @@ CC.regla("pokemon", { since: "2026-12-04" }, [
 
 CC.regla("pokemon", { since: "2026-12-06" }, [
   ["Nombra un Pokémon de tipo Fuego que pese 100 kilos o más", {"tipo": ["Fuego"], "peso_min": 100}],
-  ["Nombra un Pokémon que pueda tener la habilidad Sincronía", {"habilidad": "Sincronía"}],
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra V", {"empieza": "v"}],
   ["Nombra un Pokémon de la séptima generación de un solo tipo", {"gen": 7, "num_tipos": 1}],
   ["Nombra un Pokémon de color rosa que no sea de tipo Hada", {"color": "Rosa", "sin_tipo": ["Hada"]}],
@@ -173,7 +156,6 @@ CC.regla("pokemon", { since: "2026-12-06" }, [
 ]);
 
 CC.regla("pokemon", { since: "2026-12-07" }, [
-  ["Nombra un Pokémon que pueda tener la habilidad Gula", {"habilidad": "Gula"}],
   ["Nombra un Pokémon de tipo Eléctrico que también tenga otro tipo", {"tipo": ["Eléctrico"], "num_tipos": 2}],
   ["Nombra un Pokémon de la segunda generación de un solo tipo", {"gen": 2, "num_tipos": 1}],
   ["Nombra un Pokémon de color negro que no sea de tipo Siniestro", {"color": "Negro", "sin_tipo": ["Siniestro"]}],

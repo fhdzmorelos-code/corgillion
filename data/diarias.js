@@ -619,14 +619,6 @@ CC.add("pokemon", { since: "2026-11-21" }, [
     "Huesomerang/Bonemerang;Hueso Palo/Bone Club;Taladradora/Drill Run;Terratemblor/Bulldoze;Púas/Spikes;Bucle Arena/Sand Tomb;Ataque Óseo/Bone Rush",
     "Pataleta/Stomping Tantrum;Fuerza Equina/High Horsepower;Filo del Abismo/Precipice Blades;Chapoteo Lodo/Mud Sport;Mil Flechas/Thousand Arrows;Mil Temblores/Thousand Waves",
     "Fuerza Telúrica/Land's Wrath;Recogearena/Shore Up;Arenas Ardientes/Scorching Sands;Fertilizante/Rototiller",
-    ""],
-
-  ["Nombra un miembro del Alto Mando de cualquier región",
-    "Lance;Bruno;Agatha;Lorelei",
-    "Koga;Karen;Mento/Will;Sixto/Sidney;Fátima/Phoebe;Nívea/Glacia;Dracón/Drake",
-    "Alecrán/Aaron;Gaia/Bertha;Fausto/Flint;Delos/Lucian;Malva;Acerola",
-    "Anís/Shauntal;Lotto/Marshal;Aza/Grimsley;Catleya/Caitlin;Narciso/Siebold;Tileo/Wikstrom;Drácena/Drasna;Kaudan/Hala;Mayla/Olivia;Kahili",
-    "Lario/Molayne;Cayena/Rika;Pola/Poppy;Laureano/Larry",
     ""]
 ]);
 
@@ -2096,14 +2088,6 @@ CC.add("pokemon", { since: "2026-11-28" }, [
     "Profesor Sicomoro/Sicomoro/Sycamore;Profesor Kukui/Kukui;Profesora Magnolia/Magnolia",
     "Profesora Sada/Sada;Profesor Turo/Turo;Profesor Laventon/Laventon",
     "",
-    ""],
-
-  ["Nombra un miembro del Alto Mando de alguna región Pokémon (en los juegos)",
-    "Lance;Lorelei;Bruno;Agatha",
-    "Koga;Karen;Will;Sidney;Phoebe;Glacia;Drake",
-    "Aaron;Bertha;Flint;Lucian;Shauntal;Grimsley;Caitlin;Marshal",
-    "Malva;Siebold;Wikstrom;Drasna;Hala;Olivia;Acerola;Kahili",
-    "Rika;Poppy;Larry;Hassel",
     ""]
 ]);
 
