@@ -962,6 +962,255 @@
      }
     ]
    ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Jennifer Lawrence",
+     {
+      "reparto": "Q189490"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Sandra Bullock",
+     {
+      "reparto": "Q40791"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Nicole Kidman",
+     {
+      "reparto": "Q37459"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Cate Blanchett",
+     {
+      "reparto": "Q80966"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Anne Hathaway",
+     {
+      "reparto": "Q36301"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Margot Robbie",
+     {
+      "reparto": "Q1924847"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Matt Damon",
+     {
+      "reparto": "Q175535"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Christian Bale",
+     {
+      "reparto": "Q45772"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Joaquin Phoenix",
+     {
+      "reparto": "Q185140"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Al Pacino",
+     {
+      "reparto": "Q41163"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jack Nicholson",
+     {
+      "reparto": "Q39792"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Harrison Ford",
+     {
+      "reparto": "Q81328"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ben Stiller",
+     {
+      "reparto": "Q47100"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Dwayne Johnson",
+     {
+      "reparto": "Q10738"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jackie Chan",
+     {
+      "reparto": "Q36970"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Penélope Cruz",
+     {
+      "reparto": "Q39666"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Antonio Banderas",
+     {
+      "reparto": "Q41548"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Javier Bardem",
+     {
+      "reparto": "Q134895"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ricardo Darín",
+     {
+      "reparto": "Q463860"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Eugenio Derbez",
+     {
+      "reparto": "Q3304492"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Mark Wahlberg",
+     {
+      "reparto": "Q164119"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Tom Hardy",
+     {
+      "reparto": "Q208026"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jennifer Aniston",
+     {
+      "reparto": "Q32522"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Cameron Diaz",
+     {
+      "reparto": "Q44380"
+     }
+    ],
+    [
+     "Nombra una serie estrenada en los años 2010 (1,000+ votos en IMDb)",
+     {
+      "tipo": "serie",
+      "anio_min": 2010,
+      "anio_max": 2019
+     }
+    ],
+    [
+     "Nombra una serie estrenada en 2020 o después (1,000+ votos en IMDb)",
+     {
+      "tipo": "serie",
+      "anio_min": 2020
+     }
+    ],
+    [
+     "Nombra una serie española (1,000+ votos en IMDb)",
+     {
+      "tipo": "serie",
+      "pais": "ESP"
+     }
+    ],
+    [
+     "Nombra una serie mexicana (1,000+ votos en IMDb)",
+     {
+      "tipo": "serie",
+      "pais": "MEX"
+     }
+    ],
+    [
+     "Nombra una serie japonesa que no sea animada (1,000+ votos en IMDb)",
+     {
+      "tipo": "serie",
+      "pais": "JPN",
+      "sin_genero": [
+       "Animation"
+      ]
+     }
+    ],
+    [
+     "Nombra una serie de fantasía (Fantasy en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Fantasy"
+     }
+    ],
+    [
+     "Nombra una serie de misterio (Mystery en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Mystery"
+     }
+    ],
+    [
+     "Nombra una serie animada de comedia (Animation y Comedy en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": [
+       "Animation",
+       "Comedy"
+      ]
+     }
+    ],
+    [
+     "Nombra una serie familiar (Family en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Family"
+     }
+    ],
+    [
+     "Nombra una serie documental (Documentary en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Documentary"
+     }
+    ],
+    [
+     "Nombra una serie histórica (History en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "History"
+     }
+    ],
+    [
+     "Nombra a alguien que haya dirigido una película de terror (1,000+ votos en IMDb)",
+     {
+      "persona": "director",
+      "genero": "Horror"
+     }
+    ],
+    [
+     "Nombra a alguien que haya actuado en una película o serie de Star Wars",
+     {
+      "persona": "reparto",
+      "tipo": "todo",
+      "franquicia": "Q462"
+     }
+    ]
+   ]
   }
  ],
  "completar": [
