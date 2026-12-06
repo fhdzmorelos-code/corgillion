@@ -501,13 +501,6 @@
      }
     ],
     [
-     "Nombra una serie surcoreana (1,000+ votos en IMDb)",
-     {
-      "tipo": "serie",
-      "pais": "KOR"
-     }
-    ],
-    [
      "Nombra una serie británica (1,000+ votos en IMDb)",
      {
       "tipo": "serie",
@@ -676,12 +669,6 @@
      }
     ],
     [
-     "Nombra una película deportiva (Sport en IMDb, 1,000+ votos)",
-     {
-      "genero": "Sport"
-     }
-    ],
-    [
      "Nombra una película biográfica (Biography en IMDb, 1,000+ votos)",
      {
       "genero": "Biography"
@@ -698,6 +685,280 @@
      {
       "basada": true,
       "premio": "oscar"
+     }
+    ]
+   ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Morgan Freeman",
+     {
+      "reparto": "Q48337"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Samuel L. Jackson",
+     {
+      "reparto": "Q172678"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Julia Roberts",
+     {
+      "reparto": "Q40523"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Nicolas Cage",
+     {
+      "reparto": "Q42869"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Adam Sandler",
+     {
+      "reparto": "Q132952"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Eddie Murphy",
+     {
+      "reparto": "Q43874"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Arnold Schwarzenegger",
+     {
+      "reparto": "Q2685"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Sylvester Stallone",
+     {
+      "reparto": "Q40026"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ryan Gosling",
+     {
+      "reparto": "Q193815"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Hugh Jackman",
+     {
+      "reparto": "Q129591"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Diego Luna",
+     {
+      "reparto": "Q313044"
+     }
+    ],
+    [
+     "Nombra una serie de Amazon Prime Video",
+     {
+      "tipo": "serie",
+      "cadena": "Q4740856"
+     }
+    ],
+    [
+     "Nombra una serie de Apple TV+",
+     {
+      "tipo": "serie",
+      "cadena": "Q62446736"
+     }
+    ],
+    [
+     "Nombra una serie de Nickelodeon",
+     {
+      "tipo": "serie",
+      "cadena": "Q154958"
+     }
+    ],
+    [
+     "Nombra una serie de la BBC One",
+     {
+      "tipo": "serie",
+      "cadena": "Q191472"
+     }
+    ],
+    [
+     "Nombra una serie de FX o AMC",
+     {
+      "tipo": "serie",
+      "cadena": [
+       "Q651228",
+       "Q294660"
+      ]
+     }
+    ],
+    [
+     "Nombra una serie de la cadena NBC",
+     {
+      "tipo": "serie",
+      "cadena": "Q13974"
+     }
+    ],
+    [
+     "Nombra una serie de la cadena CBS",
+     {
+      "tipo": "serie",
+      "cadena": "Q43380"
+     }
+    ],
+    [
+     "Nombra una serie de la cadena FOX",
+     {
+      "tipo": "serie",
+      "cadena": "Q166419"
+     }
+    ],
+    [
+     "Nombra una película de Walt Disney Pictures",
+     {
+      "productora": "Q191224"
+     }
+    ],
+    [
+     "Nombra una película de A24",
+     {
+      "productora": "Q16248298"
+     }
+    ],
+    [
+     "Nombra una película de Blumhouse",
+     {
+      "productora": "Q16984664",
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película o serie de Star Wars",
+     {
+      "tipo": "todo",
+      "franquicia": "Q462"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Peter Jackson o James Cameron",
+     {
+      "director": [
+       "Peter Jackson",
+       "James Cameron"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por David Fincher o Denis Villeneuve",
+     {
+      "director": [
+       "David Fincher",
+       "Denis Villeneuve"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Francis Ford Coppola",
+     {
+      "director": "Francis Ford Coppola"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Spike Lee",
+     {
+      "director": "Spike Lee"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Ron Howard",
+     {
+      "director": "Ron Howard"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Robert Rodriguez",
+     {
+      "director": "Robert Rodriguez"
+     }
+    ],
+    [
+     "Nombra una película dirigida por M. Night Shyamalan o Wes Anderson",
+     {
+      "director": [
+       "M. Night Shyamalan",
+       "Wes Anderson"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por John Carpenter o Wes Craven",
+     {
+      "director": [
+       "John Carpenter",
+       "Wes Craven"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Akira Kurosawa",
+     {
+      "director": "Akira Kurosawa"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Federico Fellini o Ingmar Bergman",
+     {
+      "director": [
+       "Federico Fellini",
+       "Ingmar Bergman"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Oliver Stone o Brian De Palma",
+     {
+      "director": [
+       "Oliver Stone",
+       "Brian De Palma"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Michael Bay o Zack Snyder",
+     {
+      "director": [
+       "Michael Bay",
+       "Zack Snyder"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Richard Linklater o Rob Reiner",
+     {
+      "director": [
+       "Richard Linklater",
+       "Rob Reiner"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Roman Polanski",
+     {
+      "director": "Roman Polanski"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Joel y Ethan Coen",
+     {
+      "director": [
+       "Joel Coen",
+       "Ethan Coen"
+      ]
      }
     ]
    ]

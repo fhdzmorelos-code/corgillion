@@ -14,6 +14,8 @@ Cada tanda agrega entre 20 y 40 consignas nuevas y se publica sola. Úsalo así 
 - Ideas escritas a mano (van en `data/cine_mano.js`, mismo formato que el resto: `["Nombra…", n0, n1, n2, n3, n4, n5]`):
   - personajes de series y películas famosas (Friends, The Office, Breaking Bad, Stranger Things, Harry Potter, Star Wars…),
   - caricaturas, telenovelas, frases, objetos o lugares de una saga. Mínimo 25 respuestas, sin inventar.
+  - Si `data/cine_mano.js` no existe, créalo con `CC.add("cine", null, [ ...filas... ]);` y cárgalo en `index.html`
+    justo después de `data/cine_modo.js`. Agrégalo también a `IGNORAR`… no: este SÍ debe validarse (no lo agregues a IGNORAR).
 
 ## 2. Probar las reglas
 - Escribe un archivo `lote.json` con `[[texto, regla], ...]` y corre `python -X utf8 probar_lote.py lote.json`.
