@@ -249,5 +249,13 @@ CC.traducciones({
   "Nombra una película dirigida por Robert Zemeckis": "Name a movie directed by Robert Zemeckis",
   "Nombra una película dirigida por Chris Columbus o John Hughes": "Name a movie directed by Chris Columbus or John Hughes",
   "Nombra una película dirigida por Paul Thomas Anderson o Sofia Coppola": "Name a movie directed by Paul Thomas Anderson or Sofia Coppola",
-  "Nombra una película dirigida por Jon Favreau o Taika Waititi": "Name a movie directed by Jon Favreau or Taika Waititi"
+  "Nombra una película dirigida por Jon Favreau o Taika Waititi": "Name a movie directed by Jon Favreau or Taika Waititi",
+  "Nombra un personaje de Grey's Anatomy (Anatomía de Grey)": "Name a Grey's Anatomy character",
+  "Nombra un personaje de Modern Family": "Name a Modern Family character",
+  "Nombra un villano de las películas de James Bond": "Name a villain from the James Bond movies",
+  "Nombra un personaje de las películas de James Bond que no sea villano": "Name a character from the James Bond movies who isn't a villain",
+  "Nombra un personaje de Ted Lasso": "Name a Ted Lasso character",
+  "Nombra un personaje de las caricaturas de Hanna-Barbera": "Name a Hanna-Barbera cartoon character",
+  "Nombra un personaje de Glee": "Name a Glee character",
+  "Nombra un personaje de Rugrats (Aventuras en pañales)": "Name a Rugrats character"
 });
