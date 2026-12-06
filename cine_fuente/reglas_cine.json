@@ -2062,6 +2062,189 @@
      }
     ]
    ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Angelina Jolie",
+     {
+      "reparto": "Q13909"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ben Affleck",
+     {
+      "reparto": "Q483118"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Bruce Willis",
+     {
+      "reparto": "Q2680"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe George Clooney",
+     {
+      "reparto": "Q23844"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Amy Adams",
+     {
+      "reparto": "Q481832"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Paul Rudd",
+     {
+      "reparto": "Q276525"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Mark Ruffalo",
+     {
+      "reparto": "Q41422"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Gary Oldman",
+     {
+      "reparto": "Q83492"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Anthony Hopkins",
+     {
+      "reparto": "Q65932"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Michael Caine",
+     {
+      "reparto": "Q123351"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Willem Dafoe",
+     {
+      "reparto": "Q188772"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Woody Harrelson",
+     {
+      "reparto": "Q201279"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jamie Foxx",
+     {
+      "reparto": "Q171905"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Idris Elba",
+     {
+      "reparto": "Q342604"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Kevin Hart",
+     {
+      "reparto": "Q618352"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Seth Rogen",
+     {
+      "reparto": "Q220308"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Channing Tatum",
+     {
+      "reparto": "Q212064"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ana de Armas",
+     {
+      "reparto": "Q698173"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Sigourney Weaver",
+     {
+      "reparto": "Q102124"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ian McKellen",
+     {
+      "reparto": "Q170510"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jeff Bridges",
+     {
+      "reparto": "Q174843"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Ang Lee o Luc Besson",
+     {
+      "director": [
+       "Ang Lee",
+       "Luc Besson"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por David Lynch o Terry Gilliam",
+     {
+      "director": [
+       "David Lynch",
+       "Terry Gilliam"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Billy Wilder",
+     {
+      "director": "Billy Wilder"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Stanley Kubrick o Sergio Leone",
+     {
+      "director": [
+       "Stanley Kubrick",
+       "Sergio Leone"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Mel Brooks o Judd Apatow",
+     {
+      "director": [
+       "Mel Brooks",
+       "Judd Apatow"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Paul Verhoeven o Gore Verbinski",
+     {
+      "director": [
+       "Paul Verhoeven",
+       "Gore Verbinski"
+      ]
+     }
+    ]
+   ]
   }
  ],
  "completar": [
