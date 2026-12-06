@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Corgillion</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="theme-color" content="#2a7ee8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Corgillion">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -65,5 +73,13 @@
 <script src="config.js?v=11"></script>
 <script src="online.js?v=11"></script>
 <script src="game.js?v=46"></script>
+<script>
+// Guarda el juego en el teléfono para jugar sin internet (ver sw.js). En localhost no, para no ver archivos viejos
+// mientras se edita, salvo con ?sw=1 en la dirección.
+if ("serviceWorker" in navigator) {
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]sw=1/.test(location.search)) navigator.serviceWorker.register("sw.js");
+  else navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); if (rs.length) caches.delete("corgillion"); });
+}
+</script>
 </body>
 </html>
