@@ -2245,6 +2245,207 @@
      }
     ]
    ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una película de ciencia ficción de los años 2010 (Sci-Fi en IMDb, 1,000+ votos)",
+     {
+      "genero": "Sci-Fi",
+      "anio_min": 2010,
+      "anio_max": 2019
+     }
+    ],
+    [
+     "Nombra una comedia de los años 2000 (Comedy en IMDb, 1,000+ votos)",
+     {
+      "genero": "Comedy",
+      "anio_min": 2000,
+      "anio_max": 2009
+     }
+    ],
+    [
+     "Nombra una comedia de los años 80 (Comedy en IMDb, 1,000+ votos)",
+     {
+      "genero": "Comedy",
+      "anio_min": 1980,
+      "anio_max": 1989
+     }
+    ],
+    [
+     "Nombra una película de terror de los años 2000 (Horror en IMDb, 1,000+ votos)",
+     {
+      "genero": "Horror",
+      "anio_min": 2000,
+      "anio_max": 2009
+     }
+    ],
+    [
+     "Nombra una película de terror de los años 90 (Horror en IMDb, 1,000+ votos)",
+     {
+      "genero": "Horror",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una película animada estrenada en 2010 o después (Animation en IMDb, 1,000+ votos)",
+     {
+      "genero": "Animation",
+      "anio_min": 2010
+     }
+    ],
+    [
+     "Nombra un thriller de los años 90 (Thriller en IMDb, 1,000+ votos)",
+     {
+      "genero": "Thriller",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una película de crimen de los años 70 (Crime en IMDb, 1,000+ votos)",
+     {
+      "genero": "Crime",
+      "anio_min": 1970,
+      "anio_max": 1979
+     }
+    ],
+    [
+     "Nombra una película de fantasía de los años 2000 (Fantasy en IMDb, 1,000+ votos)",
+     {
+      "genero": "Fantasy",
+      "anio_min": 2000,
+      "anio_max": 2009
+     }
+    ],
+    [
+     "Nombra una película de aventuras de los años 80 (Adventure en IMDb, 1,000+ votos)",
+     {
+      "genero": "Adventure",
+      "anio_min": 1980,
+      "anio_max": 1989
+     }
+    ],
+    [
+     "Nombra una película de guerra de antes de 1970 (War en IMDb, 1,000+ votos)",
+     {
+      "genero": "War",
+      "anio_max": 1969
+     }
+    ],
+    [
+     "Nombra una película biográfica estrenada en 2010 o después (Biography en IMDb, 1,000+ votos)",
+     {
+      "genero": "Biography",
+      "anio_min": 2010
+     }
+    ],
+    [
+     "Nombra un documental con calificación de 8.0 o más (Documentary en IMDb, 1,000+ votos)",
+     {
+      "genero": "Documentary",
+      "calif_min": 8.0
+     }
+    ],
+    [
+     "Nombra una película familiar de los años 90 (Family en IMDb, 1,000+ votos)",
+     {
+      "genero": "Family",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una película de acción estrenada en 2020 o después (Action en IMDb, 1,000+ votos)",
+     {
+      "genero": "Action",
+      "anio_min": 2020
+     }
+    ],
+    [
+     "Nombra una serie de guerra (War en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "War"
+     }
+    ],
+    [
+     "Nombra una serie del oeste (Western en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Western"
+     }
+    ],
+    [
+     "Nombra una serie de aventuras (Adventure en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Adventure"
+     }
+    ],
+    [
+     "Nombra una serie biográfica (Biography en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Biography"
+     }
+    ],
+    [
+     "Nombra una serie animada con calificación de 8.0 o más (Animation en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Animation",
+      "calif_min": 8.0
+     }
+    ],
+    [
+     "Nombra una serie de ciencia ficción con calificación de 8.0 o más (Sci-Fi en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Sci-Fi",
+      "calif_min": 8.0
+     }
+    ],
+    [
+     "Nombra una serie de drama de los años 2010 (Drama en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Drama",
+      "anio_min": 2010,
+      "anio_max": 2019
+     }
+    ],
+    [
+     "Nombra una película con la palabra «muerte» o «death» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "muerte",
+       "death"
+      ]
+     }
+    ],
+    [
+     "Nombra una película con la palabra «casa» o «house» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "casa",
+       "house"
+      ]
+     }
+    ],
+    [
+     "Nombra una película con la palabra «hombre» o «man» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "hombre",
+       "man"
+      ]
+     }
+    ]
+   ]
   }
  ],
  "completar": [
