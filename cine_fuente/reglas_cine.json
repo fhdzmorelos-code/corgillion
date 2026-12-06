@@ -1433,6 +1433,219 @@
      }
     ]
    ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una película con la palabra «amor» o «love» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "amor",
+       "love"
+      ]
+     }
+    ],
+    [
+     "Nombra una película con la palabra «noche» o «night» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "noche",
+       "night"
+      ]
+     }
+    ],
+    [
+     "Nombra una película con la palabra «rey» o «king» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "rey",
+       "king"
+      ]
+     }
+    ],
+    [
+     "Nombra una película con la palabra «guerra» o «war» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "guerra",
+       "war",
+       "wars"
+      ]
+     }
+    ],
+    [
+     "Nombra una película con la palabra «sangre» o «blood» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "sangre",
+       "blood"
+      ]
+     }
+    ],
+    [
+     "Nombra una película con la palabra «perro» o «dog» en el título (1,000+ votos en IMDb)",
+     {
+      "contiene": [
+       "perro",
+       "perros",
+       "dog",
+       "dogs"
+      ]
+     }
+    ],
+    [
+     "Nombra una película cuyo título tenga 8 palabras o más (1,000+ votos en IMDb)",
+     {
+      "palabras_min": 8
+     }
+    ],
+    [
+     "Nombra una película que dure más de tres horas (1,000+ votos en IMDb)",
+     {
+      "duracion_min": 181
+     }
+    ],
+    [
+     "Nombra una película estrenada en 2025 (1,000+ votos en IMDb)",
+     {
+      "anio_min": 2025,
+      "anio_max": 2025
+     }
+    ],
+    [
+     "Nombra una película de terror de los años 2010 (Horror en IMDb, 1,000+ votos)",
+     {
+      "genero": "Horror",
+      "anio_min": 2010,
+      "anio_max": 2019
+     }
+    ],
+    [
+     "Nombra una comedia de los años 90 (Comedy en IMDb, 1,000+ votos)",
+     {
+      "genero": "Comedy",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una película animada de los años 90 (Animation en IMDb, 1,000+ votos)",
+     {
+      "genero": "Animation",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una película de acción de los años 80 (Action en IMDb, 1,000+ votos)",
+     {
+      "genero": "Action",
+      "anio_min": 1980,
+      "anio_max": 1989
+     }
+    ],
+    [
+     "Nombra un western estrenado antes de 1970 (Western en IMDb, 1,000+ votos)",
+     {
+      "genero": "Western",
+      "anio_max": 1969
+     }
+    ],
+    [
+     "Nombra una película de ciencia ficción de antes del 2000 (Sci-Fi en IMDb, 1,000+ votos)",
+     {
+      "genero": "Sci-Fi",
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra a alguien que haya dirigido una película animada (1,000+ votos en IMDb)",
+     {
+      "persona": "director",
+      "genero": "Animation"
+     }
+    ],
+    [
+     "Nombra a alguien que haya dirigido una película de ciencia ficción (1,000+ votos en IMDb)",
+     {
+      "persona": "director",
+      "genero": "Sci-Fi"
+     }
+    ],
+    [
+     "Nombra a alguien que haya actuado en una película de James Bond",
+     {
+      "persona": "reparto",
+      "saga": [
+       "Q2484680",
+       "Q26451486"
+      ]
+     }
+    ],
+    [
+     "Nombra una serie con más de 200 episodios (según IMDb)",
+     {
+      "tipo": "serie",
+      "episodios_min": 201
+     }
+    ],
+    [
+     "Nombra una serie con 15 temporadas o más (según IMDb)",
+     {
+      "tipo": "serie",
+      "temporadas_min": 15
+     }
+    ],
+    [
+     "Nombra una miniserie de crimen (Crime en IMDb, 1,000+ votos)",
+     {
+      "tipo": "miniserie",
+      "genero": "Crime"
+     }
+    ],
+    [
+     "Nombra una serie de acción (Action en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Action"
+     }
+    ],
+    [
+     "Nombra una serie surcoreana de Netflix",
+     {
+      "tipo": "serie",
+      "pais": "KOR",
+      "cadena": "Q907311"
+     }
+    ],
+    [
+     "Nombra una serie de Netflix hablada en español",
+     {
+      "tipo": "serie",
+      "idioma": "es",
+      "cadena": "Q907311"
+     }
+    ],
+    [
+     "Nombra una serie de comedia de los años 90 (Comedy en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Comedy",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una serie de drama con calificación de 8.0 o más (Drama en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Drama",
+      "calif_min": 8.0
+     }
+    ]
+   ]
   }
  ],
  "completar": [
