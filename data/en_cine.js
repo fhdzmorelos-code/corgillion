@@ -175,5 +175,13 @@ CC.traducciones({
   "Nombra una película de terror de los años 80 (Horror en IMDb, 1,000+ votos)": "Name a 1980s horror movie (Horror on IMDb, 1,000+ votes)",
   "Nombra una película con calificación de 7.5 o más estrenada en 2020 o después (1,000+ votos en IMDb)": "Name a movie rated 7.5 or higher released in 2020 or later (1,000+ IMDb votes)",
   "Nombra una película española hablada en español (1,000+ votos en IMDb)": "Name a Spanish movie in Spanish (1,000+ IMDb votes)",
-  "Nombra una película china o de Hong Kong hablada en chino (1,000+ votos en IMDb)": "Name a Chinese or Hong Kong movie in Chinese (1,000+ IMDb votes)"
+  "Nombra una película china o de Hong Kong hablada en chino (1,000+ votos en IMDb)": "Name a Chinese or Hong Kong movie in Chinese (1,000+ IMDb votes)",
+  "Nombra un personaje animado de Disney que no sea princesa ni villano": "Name an animated Disney character who isn't a princess or a villain",
+  "Nombra una criatura mágica del mundo de Harry Potter": "Name a magical creature from the Harry Potter world",
+  "Nombra una casa noble de Juego de Tronos o La casa del dragón": "Name a noble house from Game of Thrones or House of the Dragon",
+  "Nombra un personaje de La casa de papel": "Name a Money Heist (La casa de papel) character",
+  "Nombra un personaje de Avatar: La leyenda de Aang": "Name a character from Avatar: The Last Airbender",
+  "Nombra un personaje de The Walking Dead": "Name a character from The Walking Dead",
+  "Nombra un personaje de Peaky Blinders": "Name a Peaky Blinders character",
+  "Nombra un objeto o artefacto mágico de Harry Potter": "Name a magical object or artifact from Harry Potter"
 });
