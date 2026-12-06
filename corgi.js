@@ -219,10 +219,17 @@
         '<g transform="translate(12 48)">' + corgi + "</g>" + canasta();
     };
   }
-  function racimo(corgi) {
+  // Pata levantada que sostiene los hilos o el paraguas (el corgi va en x = 6; la pata queda en x = 29..32, y = 42..65)
+  function pata(pal) {
+    var F = pal.F, W = pal.W || "#fff6e6";
+    return px(26, 62, INK, 4, 1) + px(25, 63, INK, 1, 2) + px(26, 63, F, 6, 2) + px(26, 65, INK, 6, 1) +
+      px(29, 45, INK, 1, 17) + px(30, 45, F, 2, 18) + px(32, 45, INK, 1, 18) + px(31, 46, pal.D || F, 1, 16) +
+      px(29, 42, INK, 4, 1) + px(28, 43, INK, 1, 3) + px(33, 43, INK, 1, 3) + px(29, 43, W, 4, 2) + px(29, 45, W, 4, 1) + px(30, 44, pal.S || "#e9dcc4", 1, 1);
+  }
+  function racimo(corgi, pal) {
     var bolas = [[24, 9, 6, "#ff922b"], [14, 16, 7, "#ff6b6b"], [33, 15, 7, "#4dabf7"], [10, 29, 6, "#69db7c"], [37, 28, 6, "#cc5de8"], [23, 24, 7, "#ffd43b"]];
     var out = "";
-    bolas.forEach(function (b) { out += cuerdas(b[0], 24, b[1] + b[2], 49); });
+    bolas.forEach(function (b) { out += cuerdas(b[0], 31, b[1] + b[2], 43); });
     bolas.forEach(function (b) {
       for (var y = b[1] - b[2]; y <= b[1] + b[2]; y++) for (var x = b[0] - b[2]; x <= b[0] + b[2]; x++) {
         var d = Math.sqrt((x - b[0]) * (x - b[0]) + (y - b[1]) * (y - b[1]));
@@ -231,20 +238,21 @@
       }
       out += px(b[0] - 1, b[2] + b[1] + 1, INK, 3, 1);
     });
-    return out + '<g transform="translate(12 50)">' + corgi + "</g>";
+    return out + '<g transform="translate(6 50)">' + corgi + "</g>" + pata(pal);
   }
-  function paraguas(corgi) {
-    var out = "", cols = ["#e8423f", "#fff3df"];
-    for (var y = 14; y <= 32; y++) {
-      var hw = Math.round(22 * Math.sqrt(Math.max(0, 1 - Math.pow((32 - y) / 18, 2))));
-      for (var x = 24 - hw; x < 24 + hw; x++) {
-        var borde = x === 24 - hw || x === 24 + hw - 1 || y === 14 || (y === 32 && Math.floor((x - 2) / 4) % 2 === 0);
-        var g = Math.floor((Math.atan2(x - 23.5, 34 - y) / Math.PI + 0.5) * 8);
-        out += px(x, y, borde ? INK : y < 18 && x < 24 ? mezcla(cols[g % 2], "#ffffff", 0.3) : cols[g % 2]);
+  // Paraguas abierto que el corgi sostiene con la pata levantada
+  function paraguas(corgi, pal) {
+    var out = "", cols = ["#e8423f", "#fff3df"], cx = 30.5, R = 17;
+    for (var y = 12; y <= 29; y++) {
+      var hw = Math.round(R * Math.sqrt(Math.max(0, 1 - Math.pow((29 - y) / 17, 2))));
+      for (var x = Math.round(cx - hw); x < Math.round(cx + hw); x++) {
+        var borde = x === Math.round(cx - hw) || x === Math.round(cx + hw) - 1 || y === 12 || (y === 29 && Math.floor((x - 1) / 4) % 2 === 0);
+        var g = Math.floor((Math.atan2(x - cx + 0.5, 31 - y) / Math.PI + 0.5) * 8);
+        out += px(x, y, borde ? INK : y < 16 && x < cx ? mezcla(cols[g % 2], "#ffffff", 0.3) : cols[g % 2]);
       }
     }
-    out += px(23, 10, INK, 2, 4) + px(23, 33, "#3a3f5c", 2, 15) + px(25, 46, "#3a3f5c", 2, 2) + px(27, 44, "#3a3f5c", 1, 3);
-    return out + '<g transform="translate(12 50)">' + corgi + "</g>";
+    out += px(30, 8, INK, 2, 4) + px(30, 30, "#3a3f5c", 2, 13);
+    return out + '<g transform="translate(6 50)">' + corgi + "</g>" + pata(pal);
   }
   var VEHICULOS = [
     { name: "Clásico", en: "Classic", draw: globoAerostatico(["#e8423f", "#fff3df"], "#8a2a22") },
@@ -252,6 +260,7 @@
     { name: "Globitos", en: "Balloons", draw: racimo },
     { name: "Paraguas", en: "Umbrella", draw: paraguas }
   ];
+  function palDe(v) { v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length; return Object.assign({}, COMMON, VARIANTS[v].pal); }
   function corgiRects(v) {
     v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
     var g = BASE.map(function (r) { return r.split(""); });
@@ -265,7 +274,7 @@
     var k = ((veh || 0) % VEHICULOS.length + VEHICULOS.length) % VEHICULOS.length;
     return '<svg class="flyer-svg ' + (cls || "") + '" width="' + ancho + '" height="' + Math.round(ancho * 80 / 48) +
       '" viewBox="0 0 48 80" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % 5) + 5) % 5].name + '">' +
-      VEHICULOS[k].draw(corgiRects(v)) + "</svg>";
+      VEHICULOS[k].draw(corgiRects(v), palDe(v)) + "</svg>";
   }
 
   // Globo sin corgi (para el menú): franjas del color de la categoría y la canasta vacía.

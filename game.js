@@ -945,6 +945,10 @@
   }
 
   var PXM = 0.5, SUELO = 230, TECHO = 640, FLY_W = 120, FLY_H = 200;
+  // En el celular todo es más chico: el globo, cuánto se corre a los lados y dónde salen los hallazgos
+  function chico() { return window.innerWidth < 700; }
+  function medirFlyer() { FLY_W = chico() ? 84 : 120; FLY_H = Math.round(FLY_W * 80 / 48); }
+  function derivaMax() { return Math.max(20, Math.min(170, window.innerWidth / 2 - FLY_W / 2 - 50)); }
   function techoAlt() { return MODES[G.mode].finite ? FULL : 20000; }
   function altPx(pts) { return Math.min(pts * 10, techoAlt()) * PXM; }
   function mundoAlto() { return TECHO + techoAlt() * PXM + SUELO; }
@@ -953,13 +957,17 @@
   // Después de cada consigna el viento corre el globo un poco a un lado: así no sube en línea recta.
   function derivaHasta(n) {
     var x = 0, rr = seeded("deriva-" + G.semilla);
-    for (var i = 0; i < n; i++) x = Math.max(-170, Math.min(170, x + (rr() - 0.5) * 230));
+    var tope = derivaMax(), paso = tope * 1.35;
+    for (var i = 0; i < n; i++) x = Math.max(-tope, Math.min(tope, x + (rr() - 0.5) * paso));
     return x;
   }
   // La cámara deja ver el suelo al principio y luego sigue al globo, que queda arriba de la caja de la consigna.
   function camara(pts) {
     var vh = window.innerHeight;
-    return Math.round(Math.max(vh - 250 - sueloY(), Math.min(150, vh * 0.2) - flyTop(pts)));
+    // el suelo queda justo encima de la caja de la consigna y el globo debajo de la barra de arriba
+    var ask = document.querySelector(".ask"), hud = document.querySelector(".hud");
+    var abajo = ask ? ask.offsetHeight + 34 : 250, arriba = hud ? hud.getBoundingClientRect().bottom + 12 : Math.min(150, vh * 0.2);
+    return Math.round(Math.max(vh - abajo - sueloY(), arriba - flyTop(pts)));
   }
   function colocar(pts, ms) {
     var fl = $("flyer"), w = $("world");
@@ -979,6 +987,7 @@
   }
 
   function renderGame() {
+    medirFlyer();
     var c = CC.cats[G.cat], fin = MODES[G.mode].finite;
     show(
       '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
@@ -1136,7 +1145,8 @@
     var el = document.createElement("div");
     el.className = "relic";
     el.style.top = (flyTop(pts) + 74) + "px";
-    el.style.left = "calc(50% + " + Math.round(derivaHasta(i + 1) + (i % 2 ? 96 : -96) - 14) + "px)";
+    var lado = chico() ? 58 : 96;
+    el.style.left = "calc(50% + " + Math.round(derivaHasta(i + 1) + (i % 2 ? lado : -lado) - 14) + "px)";
     el.style.animationDelay = "0s, " + (i % 5) * 0.4 + "s";
     el.innerHTML = Corgi.item(tier, 28);
     $("relics").appendChild(el);
@@ -1189,8 +1199,9 @@
       confeti(tier);
       SFX.found(tier);
       // a un lado del globo, hacia donde hay más espacio
-      found.style.top = (flyTop(G.score) + 20) + "px";
-      found.style.left = "calc(50% + " + Math.round(G.x + (G.x > 60 ? -190 : 190)) + "px)";
+      // a un lado del globo, hacia donde hay más espacio; en el celular, arriba de él
+      found.style.top = (flyTop(G.score) + (chico() ? -40 : 20)) + "px";
+      found.style.left = "calc(50% + " + Math.round(chico() ? G.x * 0.4 : G.x + (G.x > 60 ? -190 : 190)) + "px)";
       found.className = "found show t-" + tier;
       found.innerHTML = Corgi.item(tier, 60) + "<b>" + L(t.say, t.sayEn) + "</b>" + (tier >= 3 ? "<s></s><s></s><s></s><s></s>" : "");
       relic(tier, G.score, G.results.length - 1);
@@ -1829,8 +1840,18 @@
   var rz = null;
   window.addEventListener("resize", function () {
     clearTimeout(rz);
-    rz = setTimeout(function () { paintBackdrop(); stickSide();  if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } }, 200);
+    rz = setTimeout(function () { paintBackdrop(); stickSide(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } }, 200);
   });
+
+  // En el celular, el teclado tapa lo que está pegado abajo: la caja de la consigna sube lo que ocupe el teclado
+  if (window.visualViewport) {
+    var teclado = function () {
+      var vv = window.visualViewport, k = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      document.documentElement.style.setProperty("--teclado", Math.round(k) + "px");
+    };
+    window.visualViewport.addEventListener("resize", teclado);
+    window.visualViewport.addEventListener("scroll", teclado);
+  }
 
   aplicarHora();
   try { paintBackdrop(); } catch (e) { /* si falla, queda el fondo de styles.css */ }
