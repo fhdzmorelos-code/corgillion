@@ -1871,6 +1871,197 @@
      }
     ]
    ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una serie de Showtime",
+     {
+      "tipo": "serie",
+      "cadena": "Q23589"
+     }
+    ],
+    [
+     "Nombra una serie de Starz",
+     {
+      "tipo": "serie",
+      "cadena": "Q2422698"
+     }
+    ],
+    [
+     "Nombra una serie de Hulu",
+     {
+      "tipo": "serie",
+      "cadena": [
+       "Q1630304",
+       "Q108409114"
+      ]
+     }
+    ],
+    [
+     "Nombra una serie de Paramount+",
+     {
+      "tipo": "serie",
+      "cadena": "Q27903045"
+     }
+    ],
+    [
+     "Nombra una serie de MTV",
+     {
+      "tipo": "serie",
+      "cadena": "Q43359"
+     }
+    ],
+    [
+     "Nombra una serie de Comedy Central",
+     {
+      "tipo": "serie",
+      "cadena": "Q131439"
+     }
+    ],
+    [
+     "Nombra una serie de Adult Swim",
+     {
+      "tipo": "serie",
+      "cadena": "Q379052"
+     }
+    ],
+    [
+     "Nombra una serie de The CW",
+     {
+      "tipo": "serie",
+      "cadena": "Q212252"
+     }
+    ],
+    [
+     "Nombra una serie de Antena 3 o de Las Estrellas",
+     {
+      "tipo": "serie",
+      "cadena": [
+       "Q571833",
+       "Q80478"
+      ]
+     }
+    ],
+    [
+     "Nombra una serie del Universo Cinematográfico de Marvel",
+     {
+      "tipo": "serie",
+      "universo": "Q642878"
+     }
+    ],
+    [
+     "Nombra una película o serie del universo de Disney Channel (películas originales y series de acción real)",
+     {
+      "tipo": "todo",
+      "universo": "Q95407917"
+     }
+    ],
+    [
+     "Nombra una película o serie de Scooby-Doo",
+     {
+      "tipo": "todo",
+      "franquicia": "Q205683"
+     }
+    ],
+    [
+     "Nombra una película de Walt Disney Animation Studios",
+     {
+      "saga": "Q56070713"
+     }
+    ],
+    [
+     "Nombra una película estrenada en 2024 (1,000+ votos en IMDb)",
+     {
+      "anio_min": 2024,
+      "anio_max": 2024
+     }
+    ],
+    [
+     "Nombra una película estrenada en 2023 (1,000+ votos en IMDb)",
+     {
+      "anio_min": 2023,
+      "anio_max": 2023
+     }
+    ],
+    [
+     "Nombra una película animada de los años 2000 (Animation en IMDb, 1,000+ votos)",
+     {
+      "genero": "Animation",
+      "anio_min": 2000,
+      "anio_max": 2009
+     }
+    ],
+    [
+     "Nombra una película romántica de los años 2000 (Romance en IMDb, 1,000+ votos)",
+     {
+      "genero": "Romance",
+      "anio_min": 2000,
+      "anio_max": 2009
+     }
+    ],
+    [
+     "Nombra una película de terror de antes de 1980 (Horror en IMDb, 1,000+ votos)",
+     {
+      "genero": "Horror",
+      "anio_max": 1979
+     }
+    ],
+    [
+     "Nombra una película de acción con calificación de 8.0 o más (Action en IMDb, 1,000+ votos)",
+     {
+      "genero": "Action",
+      "calif_min": 8.0
+     }
+    ],
+    [
+     "Nombra una serie deportiva (Sport en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Sport"
+     }
+    ],
+    [
+     "Nombra una serie de concursos (Game-Show en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Game-Show"
+     }
+    ],
+    [
+     "Nombra un programa de entrevistas o late show (Talk-Show en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Talk-Show"
+     }
+    ],
+    [
+     "Nombra una serie de música o musical (Music o Musical en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero_alguno": [
+       "Music",
+       "Musical"
+      ]
+     }
+    ],
+    [
+     "Nombra una serie romántica (Romance en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Romance"
+     }
+    ],
+    [
+     "Nombra una serie de suspenso (Thriller en IMDb, 1,000+ votos)",
+     {
+      "tipo": "serie",
+      "genero": "Thriller"
+     }
+    ]
+   ]
   }
  ],
  "completar": [
