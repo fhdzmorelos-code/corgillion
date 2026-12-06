@@ -1646,6 +1646,219 @@
      }
     ]
    ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Kate Winslet",
+     {
+      "reparto": "Q202765"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Charlize Theron",
+     {
+      "reparto": "Q80046"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Viola Davis",
+     {
+      "reparto": "Q229181"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Halle Berry",
+     {
+      "reparto": "Q1033016"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Michelle Pfeiffer",
+     {
+      "reparto": "Q159778"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jodie Foster",
+     {
+      "reparto": "Q41351"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Julianne Moore",
+     {
+      "reparto": "Q80405"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Kristen Stewart",
+     {
+      "reparto": "Q126599"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Gwyneth Paltrow",
+     {
+      "reparto": "Q34460"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Reese Witherspoon",
+     {
+      "reparto": "Q44063"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Kevin Costner",
+     {
+      "reparto": "Q11930"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Mel Gibson",
+     {
+      "reparto": "Q42229"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Russell Crowe",
+     {
+      "reparto": "Q129817"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Bradley Cooper",
+     {
+      "reparto": "Q205707"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Matthew McConaughey",
+     {
+      "reparto": "Q188955"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jake Gyllenhaal",
+     {
+      "reparto": "Q133313"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ryan Reynolds",
+     {
+      "reparto": "Q192682"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Steve Carell",
+     {
+      "reparto": "Q216221"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Owen Wilson",
+     {
+      "reparto": "Q161916"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Vin Diesel",
+     {
+      "reparto": "Q178166"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Shah Rukh Khan",
+     {
+      "reparto": "Q9535"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Benicio del Toro",
+     {
+      "reparto": "Q193668"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Pedro Pascal",
+     {
+      "reparto": "Q14752155"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Oscar Isaac",
+     {
+      "reparto": "Q336788"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Emma Thompson",
+     {
+      "reparto": "Q168724"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Bill Murray",
+     {
+      "reparto": "Q29250"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Sam Raimi o Guy Ritchie",
+     {
+      "director": [
+       "Sam Raimi",
+       "Guy Ritchie"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Danny Boyle o Steven Soderbergh",
+     {
+      "director": [
+       "Danny Boyle",
+       "Steven Soderbergh"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Robert Zemeckis",
+     {
+      "director": "Robert Zemeckis"
+     }
+    ],
+    [
+     "Nombra una película dirigida por Chris Columbus o John Hughes",
+     {
+      "director": [
+       "Chris Columbus",
+       "John Hughes"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Paul Thomas Anderson o Sofia Coppola",
+     {
+      "director": [
+       "Paul Thomas Anderson",
+       "Sofia Coppola"
+      ]
+     }
+    ],
+    [
+     "Nombra una película dirigida por Jon Favreau o Taika Waititi",
+     {
+      "director": [
+       "Jon Favreau",
+       "Taika Waititi"
+      ]
+     }
+    ]
+   ]
   }
  ],
  "completar": [
