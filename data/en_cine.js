@@ -134,5 +134,13 @@ CC.traducciones({
   "Nombra una serie documental (Documentary en IMDb, 1,000+ votos)": "Name a documentary series (Documentary on IMDb, 1,000+ votes)",
   "Nombra una serie histórica (History en IMDb, 1,000+ votos)": "Name a historical series (History on IMDb, 1,000+ votes)",
   "Nombra a alguien que haya dirigido una película de terror (1,000+ votos en IMDb)": "Name someone who directed a horror movie (1,000+ IMDb votes)",
-  "Nombra a alguien que haya actuado en una película o serie de Star Wars": "Name someone who acted in a Star Wars movie or series"
+  "Nombra a alguien que haya actuado en una película o serie de Star Wars": "Name someone who acted in a Star Wars movie or series",
+  "Nombra un personaje de Rick y Morty": "Name a Rick and Morty character",
+  "Nombra un personaje de How I Met Your Mother (Cómo conocí a tu madre)": "Name a How I Met Your Mother character",
+  "Nombra un personaje del Universo Cinematográfico de Marvel": "Name a Marvel Cinematic Universe character",
+  "Nombra un personaje de cualquier película de Pixar": "Name a character from any Pixar movie",
+  "Nombra un personaje de Mi villano favorito o de los Minions": "Name a character from Despicable Me or the Minions",
+  "Nombra un personaje de Gravity Falls": "Name a Gravity Falls character",
+  "Nombra un personaje de Hora de aventura": "Name an Adventure Time character",
+  "Nombra un hechizo de Harry Potter": "Name a Harry Potter spell"
 });
