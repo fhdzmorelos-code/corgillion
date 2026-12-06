@@ -209,5 +209,13 @@ CC.traducciones({
   "Nombra una serie surcoreana de Netflix": "Name a South Korean Netflix series",
   "Nombra una serie de Netflix hablada en español": "Name a Spanish-language Netflix series",
   "Nombra una serie de comedia de los años 90 (Comedy en IMDb, 1,000+ votos)": "Name a 1990s comedy series (Comedy on IMDb, 1,000+ votes)",
-  "Nombra una serie de drama con calificación de 8.0 o más (Drama en IMDb, 1,000+ votos)": "Name a drama series rated 8.0 or higher (Drama on IMDb, 1,000+ votes)"
+  "Nombra una serie de drama con calificación de 8.0 o más (Drama en IMDb, 1,000+ votos)": "Name a drama series rated 8.0 or higher (Drama on IMDb, 1,000+ votes)",
+  "Nombra un personaje de Seinfeld": "Name a Seinfeld character",
+  "Nombra un personaje de ¡Oye, Arnold! (Hey Arnold!)": "Name a Hey Arnold! character",
+  "Nombra un personaje de Los padrinos mágicos": "Name a Fairly OddParents character",
+  "Nombra un personaje de Phineas y Ferb": "Name a Phineas and Ferb character",
+  "Nombra un personaje de Las crónicas de Narnia": "Name a character from The Chronicles of Narnia",
+  "Nombra un personaje de Piratas del Caribe": "Name a Pirates of the Caribbean character",
+  "Nombra un personaje de los X-Men": "Name an X-Men character",
+  "Nombra un personaje del universo de Batman (películas, series o cómics)": "Name a character from the Batman universe (movies, series or comics)"
 });
