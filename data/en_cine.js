@@ -282,5 +282,14 @@ CC.traducciones({
   "Nombra un programa de entrevistas o late show (Talk-Show en IMDb, 1,000+ votos)": "Name a talk show or late-night show (Talk-Show on IMDb, 1,000+ votes)",
   "Nombra una serie de música o musical (Music o Musical en IMDb, 1,000+ votos)": "Name a music or musical series (Music or Musical on IMDb, 1,000+ votes)",
   "Nombra una serie romántica (Romance en IMDb, 1,000+ votos)": "Name a romance series (Romance on IMDb, 1,000+ votes)",
-  "Nombra una serie de suspenso (Thriller en IMDb, 1,000+ votos)": "Name a thriller series (Thriller on IMDb, 1,000+ votes)"
+  "Nombra una serie de suspenso (Thriller en IMDb, 1,000+ votos)": "Name a thriller series (Thriller on IMDb, 1,000+ votes)",
+  "Nombra un personaje de Star Trek": "Name a Star Trek character",
+  "Nombra un personaje de Lost (Perdidos)": "Name a Lost character",
+  "Nombra un personaje de Los Soprano": "Name a character from The Sopranos",
+  "Nombra un personaje de Los locos Addams o Merlina": "Name a character from The Addams Family or Wednesday",
+  "Nombra un personaje de Bridgerton": "Name a Bridgerton character",
+  "Nombra un personaje de Bluey": "Name a Bluey character",
+  "Nombra un personaje de Los juegos del hambre": "Name a Hunger Games character",
+  "Nombra un personaje de Crepúsculo": "Name a Twilight character",
+  "Nombra un personaje de Rápidos y furiosos (Fast & Furious)": "Name a Fast & Furious character"
 });
