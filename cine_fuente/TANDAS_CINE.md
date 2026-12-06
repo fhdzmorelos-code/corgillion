@@ -20,6 +20,7 @@ Cada tanda agrega entre 20 y 40 consignas nuevas y se publica sola. Úsalo así 
 ## 2. Probar las reglas
 - Escribe un archivo `lote.json` con `[[texto, regla], ...]` y corre `python -X utf8 probar_lote.py lote.json`.
 - Quita las que salgan con `XX` (menos de 15 respuestas) y revisa que los ejemplos de nivel 0 tengan sentido.
+- Ojo con `pais` solo: Wikidata cuenta coproducciones (sale "Blade Runner" como china). Combínalo con `idioma` y revisa el nivel 0; si sigue raro, no la uses.
 - Texto: "Nombra una película …" / "Nombra una serie …"; si la regla depende de IMDb, aclara "(1,000+ votos en IMDb)".
 
 ## 3. Guardar y generar

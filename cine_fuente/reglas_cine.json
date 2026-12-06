@@ -645,12 +645,6 @@
      }
     ],
     [
-     "Nombra una película francesa (1,000+ votos en IMDb)",
-     {
-      "pais": "FRA"
-     }
-    ],
-    [
      "Nombra una película de Bollywood o de la India (1,000+ votos en IMDb)",
      {
       "pais": "IND"
@@ -1208,6 +1202,234 @@
       "persona": "reparto",
       "tipo": "todo",
       "franquicia": "Q462"
+     }
+    ]
+   ]
+  },
+  {
+   "since": null,
+   "cat": "cine",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Audrey Hepburn",
+     {
+      "reparto": "Q42786"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Marilyn Monroe",
+     {
+      "reparto": "Q4616"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Humphrey Bogart",
+     {
+      "reparto": "Q16390"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Cary Grant",
+     {
+      "reparto": "Q83410"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe James Stewart",
+     {
+      "reparto": "Q102462"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Clint Eastwood",
+     {
+      "reparto": "Q43203"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jason Statham",
+     {
+      "reparto": "Q169963"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Liam Neeson",
+     {
+      "reparto": "Q58444"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Zac Efron",
+     {
+      "reparto": "Q45229"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Emma Watson",
+     {
+      "reparto": "Q39476"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Daniel Radcliffe",
+     {
+      "reparto": "Q38119"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Tom Holland",
+     {
+      "reparto": "Q2023710"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Chris Hemsworth",
+     {
+      "reparto": "Q54314"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Chris Evans",
+     {
+      "reparto": "Q178348"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Robert Downey Jr.",
+     {
+      "reparto": "Q165219"
+     }
+    ],
+    [
+     "Nombra una película de James Bond (007)",
+     {
+      "saga": [
+       "Q2484680",
+       "Q26451486"
+      ]
+     }
+    ],
+    [
+     "Nombra una película o serie de Star Trek",
+     {
+      "tipo": "todo",
+      "franquicia": "Q1092"
+     }
+    ],
+    [
+     "Nombra una película o serie de Godzilla",
+     {
+      "tipo": "todo",
+      "franquicia": "Q28859760"
+     }
+    ],
+    [
+     "Nombra una película de Lucasfilm",
+     {
+      "productora": "Q242446"
+     }
+    ],
+    [
+     "Nombra una película de Universal Pictures",
+     {
+      "productora": "Q168383"
+     }
+    ],
+    [
+     "Nombra una película de Paramount Pictures",
+     {
+      "productora": "Q159846"
+     }
+    ],
+    [
+     "Nombra una película de Sony Pictures Animation",
+     {
+      "productora": "Q1416835"
+     }
+    ],
+    [
+     "Nombra una película original de Netflix",
+     {
+      "productora": [
+       "Q907311",
+       "Q104414180"
+      ]
+     }
+    ],
+    [
+     "Nombra una película de la lista de las 100 mejores del siglo XXI de la BBC",
+     {
+      "saga": "Q26705935"
+     }
+    ],
+    [
+     "Nombra una película de los años 60 (1,000+ votos en IMDb)",
+     {
+      "anio_min": 1960,
+      "anio_max": 1969
+     }
+    ],
+    [
+     "Nombra una película de los años 2010 (1,000+ votos en IMDb)",
+     {
+      "anio_min": 2010,
+      "anio_max": 2019
+     }
+    ],
+    [
+     "Nombra una película brasileña (1,000+ votos en IMDb)",
+     {
+      "pais": "BRA"
+     }
+    ],
+    [
+     "Nombra una película de crimen (Crime en IMDb, 1,000+ votos)",
+     {
+      "genero": "Crime"
+     }
+    ],
+    [
+     "Nombra un thriller (Thriller en IMDb, 1,000+ votos)",
+     {
+      "genero": "Thriller"
+     }
+    ],
+    [
+     "Nombra una película familiar (Family en IMDb, 1,000+ votos)",
+     {
+      "genero": "Family"
+     }
+    ],
+    [
+     "Nombra una película de terror de los años 80 (Horror en IMDb, 1,000+ votos)",
+     {
+      "genero": "Horror",
+      "anio_min": 1980,
+      "anio_max": 1989
+     }
+    ],
+    [
+     "Nombra una película con calificación de 7.5 o más estrenada en 2020 o después (1,000+ votos en IMDb)",
+     {
+      "calif_min": 7.5,
+      "anio_min": 2020
+     }
+    ],
+    [
+     "Nombra una película española hablada en español (1,000+ votos en IMDb)",
+     {
+      "pais": "ESP",
+      "idioma": "es"
+     }
+    ],
+    [
+     "Nombra una película china o de Hong Kong hablada en chino (1,000+ votos en IMDb)",
+     {
+      "pais": [
+       "CHN",
+       "HKG"
+      ],
+      "idioma": "zh"
      }
     ]
    ]
