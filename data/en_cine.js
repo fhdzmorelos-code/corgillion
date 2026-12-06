@@ -351,5 +351,11 @@ CC.traducciones({
   "Nombra una serie de drama de los años 2010 (Drama en IMDb, 1,000+ votos)": "Name a 2010s drama series (Drama on IMDb, 1,000+ votes)",
   "Nombra una película con la palabra «muerte» o «death» en el título (1,000+ votos en IMDb)": "Name a movie with the word “death” (or “muerte”) in the title (1,000+ IMDb votes)",
   "Nombra una película con la palabra «casa» o «house» en el título (1,000+ votos en IMDb)": "Name a movie with the word “house” (or “casa”) in the title (1,000+ IMDb votes)",
-  "Nombra una película con la palabra «hombre» o «man» en el título (1,000+ votos en IMDb)": "Name a movie with the word “man” (or “hombre”) in the title (1,000+ IMDb votes)"
+  "Nombra una película con la palabra «hombre» o «man» en el título (1,000+ votos en IMDb)": "Name a movie with the word “man” (or “hombre”) in the title (1,000+ IMDb votes)",
+  "Nombra un personaje de The Boys o Gen V": "Name a character from The Boys or Gen V",
+  "Nombra un personaje de El juego del calamar": "Name a Squid Game character",
+  "Nombra un personaje de The Witcher": "Name a character from The Witcher",
+  "Nombra un personaje de Succession": "Name a Succession character",
+  "Nombra un personaje de Gossip Girl": "Name a Gossip Girl character",
+  "Nombra un personaje de Volver al futuro": "Name a Back to the Future character"
 });
