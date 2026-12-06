@@ -87,5 +87,15 @@ CC.traducciones({
   "Nombra una película dirigida por Michael Bay o Zack Snyder": "Name a movie directed by Michael Bay or Zack Snyder",
   "Nombra una película dirigida por Richard Linklater o Rob Reiner": "Name a movie directed by Richard Linklater or Rob Reiner",
   "Nombra una película dirigida por Roman Polanski": "Name a movie directed by Roman Polanski",
-  "Nombra una película dirigida por Joel y Ethan Coen": "Name a movie directed by Joel and Ethan Coen"
+  "Nombra una película dirigida por Joel y Ethan Coen": "Name a movie directed by Joel and Ethan Coen",
+  "Nombra un personaje de Friends": "Name a Friends character",
+  "Nombra un personaje de The Office (versión de Estados Unidos)": "Name a character from The Office (US version)",
+  "Nombra un personaje de Breaking Bad": "Name a Breaking Bad character",
+  "Nombra un personaje de Stranger Things": "Name a Stranger Things character",
+  "Nombra un personaje de The Big Bang Theory": "Name a character from The Big Bang Theory",
+  "Nombra un personaje de Futurama": "Name a Futurama character",
+  "Nombra un personaje de Padre de familia (Family Guy)": "Name a Family Guy character",
+  "Nombra un personaje de South Park": "Name a South Park character",
+  "Nombra un personaje de un programa de Chespirito (El Chavo, El Chapulín Colorado, Chespirito…)": "Name a character from a Chespirito show (El Chavo, El Chapulín Colorado, Chespirito…)",
+  "Nombra un personaje de El señor de los anillos o El hobbit": "Name a character from The Lord of the Rings or The Hobbit"
 });
