@@ -239,7 +239,9 @@ for b in R["bloques"]:
         f, n, _, _ = fila(texto, regla)
         if n < MIN or n > MAX: print("FUERA DE RANGO (%d): %s" % (n, texto)); fuera += 1; continue
         print("%6d  %s" % (n, texto)); filas.append(f)
-    salida["bloques"].append({"since": b.get("since"), "filas": filas})
+    bl = {"since": b.get("since"), "filas": filas}
+    if b.get("cat"): bl["cat"] = b["cat"]      # "cine": solo en Cine y series (sin "cat": también en Clásica)
+    salida["bloques"].append(bl)
 for texto, regla in R.get("completar", []):
     f, n, _, _ = fila(texto, regla)
     print("%6d  (completa) %s" % (n, texto)); salida["completar"].append(f)

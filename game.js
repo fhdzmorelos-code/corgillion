@@ -14,7 +14,7 @@
     { n: "Hueso de Oro", en: "Golden Bone", p: 100, s: 15, say: "¡¡HUESO DE ORO!!", sayEn: "GOLDEN BONE!!" }
   ];
   // Ícono pixelado de cada categoría (ver Corgi.icon).
-  var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta" };
+  var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta", cine: "claqueta" };
   function catIcon(id, size) { return CAT_ICON[id] ? Corgi.icon(CAT_ICON[id], size) : ""; }
   var QTIME = 25, RUN = 7, CLOCK = 45, FULL = 7000, SKIP_PEN = 5;
   var PX = 4;
@@ -50,7 +50,8 @@
     clasica: ["Classic", "A bit of everything: everyday things, science, movies, games, sports and geography."],
     pokemon: ["Pokémon", "Only Pokémon: types, regions, generations, characters and items."],
     deportes: ["Sports", "Soccer, American football, basketball and a bit of everything else."],
-    geografia: ["Geography", "Countries, capitals, borders, languages, cities, rivers, mountains and more."]
+    geografia: ["Geography", "Countries, capitals, borders, languages, cities, rivers, mountains and more."],
+    cine: ["Movies & TV", "Films, series, actors, directors, cartoons and characters."]
   };
   function cn(id) { return LANG === "en" && CAT_EN[id] ? CAT_EN[id][0] : CC.cats[id].name; }
   function cd(id) { return LANG === "en" && CAT_EN[id] ? CAT_EN[id][1] : CC.cats[id].desc; }

@@ -43,11 +43,15 @@
     var N = root[nombre], R = root[nombre + "_REGLAS"];
     if (!N || !R) { return; }
     R.bloques.forEach(function (b) {
-      CC.add(CAT, b.since ? { since: b.since } : null, []);
-      b.filas.forEach(function (f) {
-        var pr = { id: CAT + ":" + f[0], cat: CAT, q: f[0], since: b.since || null };
-        perezosa(pr, N, f, null);
-        CC.cats[CAT].prompts.push(pr);
+      // las de cine van también en Cine y series; un bloque con "cat" va solo en esa categoría
+      var cats = b.cat ? [b.cat] : nombre === "CC_CINE" && CC.cats.cine ? [CAT, "cine"] : [CAT];
+      cats.forEach(function (cat) {
+        CC.add(cat, b.since ? { since: b.since } : null, []);
+        b.filas.forEach(function (f) {
+          var pr = { id: cat + ":" + f[0], cat: cat, q: f[0], since: b.since || null };
+          perezosa(pr, N, f, null);
+          CC.cats[cat].prompts.push(pr);
+        });
       });
     });
     (R.completar || []).forEach(function (f) {
