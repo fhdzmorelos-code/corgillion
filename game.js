@@ -856,7 +856,8 @@
     VIVO.ult = now;
     var t = (now - VIVO.t0) / 1000;
     try {
-      if (G && $("vivo")) dibujarMundoVivo(t);
+      if (G && $("viaje")) dibujarViaje(t);
+      else if (G && $("vivo")) dibujarMundoVivo(t);
       else if (!G) dibujarInicioVivo(t);
     } catch (e) { /* si algo falla, el cielo queda quieto */ }
   }
@@ -866,6 +867,7 @@
   // humo o arcoíris que deja el globo por donde pasa
   function estela(desde, hasta, n0, ms, tier) {
     if (reduce) return;
+    if (G.viaje) return estelaViaje(desde, hasta, ms, tier);
     var w = $("world"), x0 = derivaHasta(n0), x1 = derivaHasta(n0 + 1);
     var y0 = flyTop(desde) + FLY_H - 14, y1 = flyTop(hasta) + FLY_H - 14, n = 8 + tier * 4;
     var cols = tier >= 4 ? ["#ff5a5a", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#9775fa"]
@@ -890,8 +892,9 @@
     for (var i = 0; i < n; i++) {
       var l = document.createElement("i");
       l.className = "linea" + (tier >= 5 ? " oro" : "");
-      l.style.left = (3 + Math.random() * 94) + "%";
-      l.style.height = Math.round(40 + Math.random() * 90 + tier * 14) + "px";
+      // en los viajes las rayas pasan de lado
+      l.style[G.viaje ? "top" : "left"] = (3 + Math.random() * 94) + "%";
+      l.style[G.viaje ? "width" : "height"] = Math.round(40 + Math.random() * 90 + tier * 14) + "px";
       l.style.animationDuration = Math.round(420 + Math.random() * 360 - tier * 40) + "ms";
       l.style.animationDelay = Math.round(Math.random() * ms * 0.85) + "ms";
       cap.appendChild(l);
@@ -901,9 +904,9 @@
   // al llegar: chispas y confeti alrededor del globo
   function confeti(tier) {
     if (reduce || tier < 3) return;
-    var fl = $("flyer"), w = $("world"), n = tier * 9;
+    var fl = $("flyer"), w = $(G.viaje ? "efectos" : "world"), n = tier * 9;
     var cols = tier >= 5 ? ["#ffcf3f", "#fff7c2", "#ffa94d", "#ffffff"] : ["#ff5a5a", "#ffe066", "#69db7c", "#4dabf7", "#cc5de8", "#ffffff"];
-    var cx = fl.offsetLeft + FLY_W / 2, cy = fl.offsetTop + 60;
+    var cx = fl.offsetLeft + (G.viaje ? fl.offsetWidth : FLY_W) / 2, cy = fl.offsetTop + (G.viaje ? 10 : 60);
     for (var i = 0; i < n; i++) {
       var s = document.createElement("i"), ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 120;
       s.className = "chispa";
@@ -972,6 +975,7 @@
   function colocar(pts, ms) {
     var fl = $("flyer"), w = $("world");
     if (!fl) return;
+    if (G.viaje) return colocarViaje(pts, ms);
     var x = derivaHasta(G.results.length);
     fl.style.transition = ms ? "top " + ms + "ms cubic-bezier(.33, 0, .15, 1), left " + ms + "ms cubic-bezier(.45, 0, .55, 1)" : "none";
     w.style.transition = ms ? "transform " + (ms + 300) + "ms cubic-bezier(.45, 0, .2, 1) 140ms" : "none";
@@ -979,6 +983,104 @@
     fl.style.left = "calc(50% + " + Math.round(x - FLY_W / 2) + "px)";
     w.style.transform = "translateY(" + camara(pts) + "px)";
     G.x = x;
+  }
+  // ---------- Viajes (Geografía, Deportes, Cine y Pokémon): el mundo pasa de lado ----------
+  // El lienzo #viaje se redibuja en cada cuadro desde la posición de la cámara (en metros); el vehículo se queda quieto.
+  // #world solo lleva las etiquetas de las zonas y lo atrapado, y se corre de lado junto con el lienzo.
+  var VJ = { m: 0, desde: 0, hasta: 0, t0: 0, ms: 0, S: 100, S0: 100, dy: 0, vx: 80, arriba: 0, hud: 80, hechas: -1, zonas: [] };
+  function vjPx(m) { return Math.round(m * Viajes.CPM) * PX; }
+  // fila del suelo: justo encima de la caja de la consigna (que cambia de alto con cada consigna y al mostrar el resultado)
+  function sueloViaje() {
+    var T = Viajes.tema(G.cat), ask = document.querySelector(".ask");
+    var top = ask ? ask.getBoundingClientRect().top : window.innerHeight - 250;
+    return Math.round((top - 34 - (T.subir ? T.subir[chico() ? 1 : 0] : 0)) / PX);
+  }
+  function prepararViaje() {
+    var T = Viajes.tema(G.cat), cv = $("viaje"), fl = $("flyer");
+    if (!cv || !fl) return;
+    var W = Math.ceil(window.innerWidth / PX), H = Math.ceil(window.innerHeight / PX);
+    cv.style.width = W * PX + "px"; cv.style.height = H * PX + "px";
+    var hud = document.querySelector(".hud");
+    VJ.hud = hud ? Math.round(hud.getBoundingClientRect().bottom + 8) : 80;
+    VJ.S = VJ.S0 = sueloViaje(); VJ.dy = 0;
+    VJ.vx = Math.round(window.innerWidth * (chico() ? 0.28 : 0.3) / PX);
+    // el vehículo: centrado en la columna vx, con la parte de abajo a "alto" px del suelo
+    var dib = Corgi.viajeros[T.veh], esc = T.escala[chico() ? 1 : 0], w = dib.w * esc, h = Math.round(w * dib.h / dib.w);
+    fl.firstChild.innerHTML = Corgi.viajero(save.corgi, T.veh, w);
+    VJ.arriba = Math.max(VJ.hud + 40, VJ.S * PX - T.alto[chico() ? 1 : 0] - h);
+    fl.style.width = w + "px"; fl.style.left = Math.round(VJ.vx * PX - w / 2) + "px"; fl.style.top = VJ.arriba + "px";
+    // lo atrapado se vuelve a acomodar (cambia con el tamaño de la pantalla)
+    $("relics").innerHTML = "";
+    G.results.forEach(function (r, i) { if (r.tier >= 0) relic(r.tier, cumul(i + 1), i); });
+    VJ.hechas = -1;
+    zonasViaje();
+    dibujarViaje(0);
+  }
+  // nombres de las maravillas, deportes, barrios o regiones; se agregan más conforme se avanza (Sin final no tiene tope)
+  function zonasViaje() {
+    var T = Viajes.tema(G.cat), tope = Math.max(VJ.hasta, VJ.m) + 4000;
+    if (VJ.hechas >= tope - 2500) return;
+    VJ.hechas = tope;
+    var top = Math.max(VJ.hud, VJ.S0 * PX - 230), h = "";
+    VJ.zonas = T.zonas(tope);
+    VJ.zonas.forEach(function (z) {
+      h += '<span class="zona' + (T.centro ? " centro" : "") + '" style="left:' + (VJ.vx * PX + vjPx(z[0])) + "px;top:" + (T.centro ? VJ.S0 * PX + 10 : top) + 'px">' +
+        esc(L(z[1], z[2])) + "</span>";
+    });
+    $("ticks").innerHTML = h;
+  }
+  function colocarViaje(pts, ms) {
+    VJ.desde = VJ.m; VJ.hasta = pts * 10;
+    VJ.t0 = performance.now() + 140; VJ.ms = reduce ? 0 : ms;
+    if (!VJ.ms) VJ.m = VJ.hasta;
+    zonasViaje();
+    if (!VJ.ms || reduce) dibujarViaje(0);
+  }
+  function suave(f) { return f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; }
+  function dibujarViaje(t) {
+    var cv = $("viaje");
+    if (!cv) return;
+    if (VJ.ms) {
+      var f = Math.max(0, Math.min(1, (performance.now() - VJ.t0) / VJ.ms));
+      VJ.m = VJ.desde + (VJ.hasta - VJ.desde) * suave(f);
+      if (f >= 1) VJ.ms = 0;
+    }
+    var T = Viajes.tema(G.cat), W = Math.ceil(window.innerWidth / PX), H = Math.ceil(window.innerHeight / PX);
+    // el suelo se acomoda poco a poco si la caja de la consigna cambió de alto (de golpe si no hay animación)
+    var meta = sueloViaje();
+    if (meta !== VJ.S) VJ.S += reduce || !t ? meta - VJ.S : (meta > VJ.S ? 1 : -1) * Math.max(1, Math.round(Math.abs(meta - VJ.S) * 0.25));
+    var dy = (VJ.S - VJ.S0) * PX;
+    if (dy !== VJ.dy) { VJ.dy = dy; $("flyer").style.top = (VJ.arriba + dy) + "px"; }
+    Viajes.dibujar(G.cat, cv, { W: W, H: H, S: VJ.S, vx: VJ.vx, m: VJ.m, t: t, hora: HORA, noche: HORA === HORAS.noche,
+      tarde: HORA === HORAS.atardecer, tono: tono });
+    $("world").style.transform = "translate(" + -vjPx(VJ.m) + "px, " + dy + "px)";
+    // en Geografía el planeta es redondo: los nombres bajan con la curva
+    if (T.curva) {
+      var spans = $("ticks").children;
+      for (var i = 0; i < spans.length && i < VJ.zonas.length; i++) {
+        var dx = (VJ.zonas[i][0] - VJ.m) * Viajes.CPM;
+        if (Math.abs(dx) * PX > window.innerWidth * 1.5) continue;
+        spans[i].style.top = Math.round((VJ.S0 + T.curva(W, dx)) * PX + 10) + "px";
+      }
+    }
+  }
+  // polvo (o la estela del avión) que queda en el camino por donde pasó
+  function estelaViaje(desde, hasta, ms, tier) {
+    var w = $("world"), fl = $("flyer"), fw = fl.offsetWidth, fh = fl.offsetHeight, n = 6 + tier * 3, aire = G.cat === "geografia";
+    var m0 = desde * 10, m1 = hasta * 10;
+    var cols = tier >= 4 ? ["#ff5a5a", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#9775fa"] : aire ? ["#ffffff", "#e6eef8"] : ["#e8d6b0", "#d9c49a", "#ffffff"];
+    for (var i = 0; i < n; i++) {
+      var p = (i + 0.5) / n, m = m0 + (m1 - m0) * suave(p);
+      var s = document.createElement("i");
+      s.className = "humo" + (tier >= 5 ? " oro" : "");
+      s.style.left = Math.round(VJ.vx * PX + vjPx(m) - fw * 0.42 + (Math.random() - 0.5) * 10) + "px";
+      s.style.top = Math.round(VJ.arriba + (aire ? fh * 0.55 : fh - 14) + (Math.random() - 0.5) * 10) + "px";
+      s.style.background = cols[i % cols.length];
+      s.style.setProperty("--t", Math.round(8 + Math.random() * 8 + tier * 2) + "px");
+      s.style.animationDelay = Math.round(140 + p * ms) + "ms";
+      w.appendChild(s);
+      quitar(s, p * ms + 2100);
+    }
   }
   function cumul(n) {
     var s = 0;
@@ -989,11 +1091,16 @@
   function renderGame() {
     medirFlyer();
     var c = CC.cats[G.cat], fin = MODES[G.mode].finite;
+    // Geografía, Deportes, Cine y Pokémon tienen su propio viaje de lado; Clásica y las demás suben en globo
+    G.viaje = !!(window.Viajes && Viajes.tiene(G.cat));
     show(
-      '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
-      '<div id="ticks"></div><div id="relics"></div>' +
-      '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(save.corgi, save.vehiculo, FLY_W) + '</div></div>' +
-      '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>' +
+      (G.viaje
+        ? '<div class="scene viaje" id="scene"><canvas id="viaje"></canvas><div class="world" id="world"><div id="ticks"></div><div id="relics"></div></div>' +
+          '<div class="flyer" id="flyer"><div class="sway"></div></div><div class="found" id="found"></div><div class="efectos" id="efectos"></div></div>'
+        : '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
+          '<div id="ticks"></div><div id="relics"></div>' +
+          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(save.corgi, save.vehiculo, FLY_W) + '</div></div>' +
+          '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>') +
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
       '">' + engrane(18) + "</button></div>" +
@@ -1004,9 +1111,14 @@
       '<div class="q" id="q"></div><div id="zone"></div></section>'
     );
     document.body.classList.add("jugando");
-    paintWorld();
-    G.results.forEach(function (r, i) { if (r.tier >= 0) relic(r.tier, cumul(i + 1), i); });
+    if (G.viaje) VJ.m = VJ.hasta = G.score * 10, VJ.ms = 0;
+    else {
+      paintWorld();
+      G.results.forEach(function (r, i) { if (r.tier >= 0) relic(r.tier, cumul(i + 1), i); });
+    }
     colocar(G.score, 0); drawDepth(G.score); ask();
+    // el suelo del viaje queda justo encima de la caja de la consigna, que ya tiene su alto de verdad
+    if (G.viaje) prepararViaje();
   }
 
   function dot(r, fresh) {
@@ -1144,9 +1256,15 @@
   function relic(tier, pts, i) {
     var el = document.createElement("div");
     el.className = "relic";
-    el.style.top = (flyTop(pts) + 74) + "px";
-    var lado = chico() ? 58 : 96;
-    el.style.left = "calc(50% + " + Math.round(derivaHasta(i + 1) + (i % 2 ? lado : -lado) - 14) + "px)";
+    if (G.viaje) {
+      // en los viajes se queda flotando sobre el camino, donde se encontró
+      el.style.top = (VJ.arriba - 44 - (i % 2) * 26) + "px";
+      el.style.left = (VJ.vx * PX + vjPx(pts * 10) - 14) + "px";
+    } else {
+      el.style.top = (flyTop(pts) + 74) + "px";
+      var lado = chico() ? 58 : 96;
+      el.style.left = "calc(50% + " + Math.round(derivaHasta(i + 1) + (i % 2 ? lado : -lado) - 14) + "px)";
+    }
     el.style.animationDelay = "0s, " + (i % 5) * 0.4 + "s";
     el.innerHTML = Corgi.item(tier, 28);
     $("relics").appendChild(el);
@@ -1182,7 +1300,7 @@
     var dur = reduce ? 0 : 1250 + tier * 300, n0 = G.results.length - 1;
     $("zone").innerHTML = '<div class="digging"><span>' + L("Subiendo", "Climbing") + "</span><i></i><i></i><i></i></div>";
     fl.className = "flyer up t" + tier;
-    $("scene").className = "scene" + (tier >= 4 ? " sacudida" : "");
+    $("scene").className = "scene" + (G.viaje ? " viaje" : "") + (tier >= 4 ? " sacudida" : "");
     SFX.sube(tier);
     var mas = document.createElement("b");
     mas.className = "mas t-" + tier; mas.textContent = "+" + (r.pts * 10).toLocaleString(LANG === "en" ? "en-US" : "es-MX") + " m";
@@ -1194,14 +1312,21 @@
     countDepth(from, G.score, dur);
     setTimeout(function () {
       if (G !== g) return;
-      $("scene").className = "scene" + (tier >= 4 ? " flash" : "") + (tier >= 5 ? " zoom" : "");
+      $("scene").className = "scene" + (G.viaje ? " viaje" : "") + (tier >= 4 ? " flash" : "") + (tier >= 5 ? " zoom" : "");
       fl.className = "flyer cheer";
       confeti(tier);
       SFX.found(tier);
       // a un lado del globo, hacia donde hay más espacio
       // a un lado del globo, hacia donde hay más espacio; en el celular, arriba de él
-      found.style.top = (flyTop(G.score) + (chico() ? -40 : 20)) + "px";
-      found.style.left = "calc(50% + " + Math.round(chico() ? G.x * 0.4 : G.x + (G.x > 60 ? -190 : 190)) + "px)";
+      if (G.viaje) {
+        // arriba del vehículo en el celular; a su derecha en pantallas grandes
+        var fw = $("flyer").offsetWidth, fcx = VJ.vx * PX;
+        found.style.top = Math.max(VJ.hud, (chico() ? VJ.arriba - 120 : VJ.arriba - 30) + VJ.dy) + "px";
+        found.style.left = (chico() ? Math.max(104, Math.min(window.innerWidth - 104, fcx)) : fcx + fw / 2 + 150) + "px";
+      } else {
+        found.style.top = (flyTop(G.score) + (chico() ? -40 : 20)) + "px";
+        found.style.left = "calc(50% + " + Math.round(chico() ? G.x * 0.4 : G.x + (G.x > 60 ? -190 : 190)) + "px)";
+      }
       found.className = "found show t-" + tier;
       found.innerHTML = Corgi.item(tier, 60) + "<b>" + L(t.say, t.sayEn) + "</b>" + (tier >= 3 ? "<s></s><s></s><s></s><s></s>" : "");
       relic(tier, G.score, G.results.length - 1);
@@ -1840,7 +1965,7 @@
   var rz = null;
   window.addEventListener("resize", function () {
     clearTimeout(rz);
-    rz = setTimeout(function () { paintBackdrop(); stickSide(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } }, 200);
+    rz = setTimeout(function () { paintBackdrop(); stickSide(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } if (G && $("viaje")) { prepararViaje(); colocar(G.score, 0); } }, 200);
   });
 
   // En el celular, el teclado tapa lo que está pegado abajo: la caja de la consigna sube lo que ocupe el teclado
@@ -1859,7 +1984,11 @@
   setInterval(function () {
     if (HORAS[momento()] === HORA) return;
     aplicarHora(); VIVO.inicio = null;
-    try { paintBackdrop(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } } catch (e) { /* se queda el cielo anterior */ }
+    try {
+      paintBackdrop();
+      if (G && $("strata")) { paintWorld(); colocar(G.score, 0); }
+      if (G && $("viaje")) dibujarViaje(0);
+    } catch (e) { /* se queda el cielo anterior */ }
   }, 60000);
   if (!reduce) {
     var cvi = document.createElement("canvas");

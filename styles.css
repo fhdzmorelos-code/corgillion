@@ -264,6 +264,36 @@ body.jugando #cieloVivo { display: none; }
 
 .relic { position: absolute; z-index: 2; animation: pop .4s var(--spring) both, float 3s ease-in-out infinite; filter: drop-shadow(2px 2px 0 rgba(27, 31, 59, .45)); }
 
+/* ---------- viajes de lado (Geografía, Deportes, Cine y Pokémon) ---------- */
+.scene.viaje { background: #2a7ee8; }
+#viaje { position: absolute; left: 0; top: 0; z-index: 0; image-rendering: pixelated; }
+.scene.viaje.zoom #viaje { animation: zoom .9s var(--spring) both; }
+.viaje .world { bottom: 0; z-index: 1; }
+.viaje .zona { right: auto; margin-left: -4px; border-left-width: 6px; }
+.viaje .zona.centro { margin-left: 0; transform: translateX(-50%); border-left-width: 3px; }
+.viaje .flyer { z-index: 3; }
+.viaje .flyer:not(.cheer):not(.sad) .sway { animation: none; }
+.viaje .flyer .sway { transform-origin: 50% 100%; }
+.viajero-svg { display: block; }
+.viajero-svg .fb { visibility: hidden; }
+/* patas y ruedas: dos cuadros que se alternan mientras avanza; la hélice gira siempre */
+.viaje .flyer.up .fa, .vj-avion .fa { animation: cuadroA .18s steps(1) infinite; }
+.viaje .flyer.up .fb, .vj-avion .fb { animation: cuadroB .18s steps(1) infinite; }
+.vj-avion .fa, .vj-avion .fb { animation-duration: .1s; }
+@keyframes cuadroA { 0% { visibility: visible; } 50% { visibility: hidden; } }
+@keyframes cuadroB { 0% { visibility: hidden; } 50% { visibility: visible; } }
+.vj-avion { animation: flota 2.3s ease-in-out infinite; }
+.vj-avion .bufanda { animation: bufanda .3s steps(2) infinite; }
+@keyframes bufanda { 50% { transform: translateY(1px); } }
+.viaje .flyer.up .vj-avion { animation: flota .7s ease-in-out infinite; }
+.viaje .flyer.up .vj-corre, .viaje .flyer.up .vj-bici, .viaje .flyer.up .vj-auto { animation: trote .36s steps(2) infinite; }
+.viaje .flyer.up .vj-corre { animation-duration: .18s; }
+@keyframes trote { 50% { transform: translateY(-3px); } }
+.viaje .linea { top: auto; left: auto; right: -300px; width: 80px; height: 3px; animation-name: lineaLado; }
+.viaje .linea.oro { height: 4px; }
+@keyframes lineaLado { 0% { opacity: .85; transform: translateX(0); } 100% { opacity: .85; transform: translateX(calc(-100vw - 400px)); } }
+.viaje .mas { left: 50%; top: -34px; margin-left: 0; }
+
 /* barra superior: salir, bitácora de colores y profundidad */
 .hud {
   position: fixed; top: 0; left: 0; right: 0; z-index: 10; pointer-events: none;

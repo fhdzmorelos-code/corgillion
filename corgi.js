@@ -297,5 +297,120 @@
       rects(it.rows.map(function (r) { return r.split(""); }), it.pal) + "</svg>";
   }
 
-  root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla, globo: globo };
+  // ---------- El corgi de perfil (mira a la derecha) para los viajes de Geografía, Deportes, Cine y Pokémon ----------
+  // 26 x 17; las patas tienen dos cuadros (fa y fb) que se alternan con CSS.
+  var LADO = [
+    "...............O...O......",
+    "..............OPO.OFO.....",
+    "..............OPFOOFFO....",
+    ".............OFFFFFFFFO...",
+    ".............OFFFFFEHFFO..",
+    ".............OFFFFFFFFWWOO",
+    ".OO.........OFFFFFFFWWWWWN",
+    "OFFO........OFFFFFFWWWWWOO",
+    ".OFFOOOOOOOOFFFFFFWWWOO...",
+    "..OFFFFFFFFFFFFFFWWWO.....",
+    "..OFFFFFFFFFFFFFWWWWO.....",
+    "..OLFFFFFFFFFFFWWWWWO.....",
+    "..ODDFFFFFFFFFFWWWWO......",
+    "...OWWWWWWWWWWWWWWO......."
+  ];
+  var PATAS = [
+    ["...OFFO.......OFFO........", "...OWWO.......OWWO........", "...OOOO.......OOOO........"],
+    ["..OFFO.........OFFO.......", ".OWWO...........OWWO......", ".OOO.............OOO......"]
+  ];
+  // accesorio de cada corgi visto de lado: [fila, columna, píxeles]
+  var ACC_LADO = [
+    [[8, 17, "aaaa"], [9, 17, "aba"], [10, 18, "a"]],
+    [[0, 14, ".yyyyyy."], [1, 13, "yyyllyyyy"], [2, 13, "dddddddddd"], [6, 16, "CC"]],
+    [[0, 14, "xhhhhhhx"], [1, 13, "xhnrhhhhhx"], [2, 13, "xddddddddddx"], [5, 24, "m"], [6, 24, "m"], [7, 23, "mm"]],
+    [[4, 14, "ggggggcEg"], [5, 18, "ggg"]],
+    [[0, 15, "o.o.o"], [1, 15, "ooroo"], [2, 15, "ozooo"]]
+  ];
+  function ladoRects(v, filas, dx, dy, desde, hasta) {
+    v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var g = filas.map(function (r) { return r.split(""); }), pal = Object.assign({}, COMMON, VARIANTS[v].pal, { O: INK, E: INK, N: INK });
+    ACC_LADO[v].forEach(function (a) {
+      if (!g[a[0]]) return;
+      for (var i = 0; i < a[2].length; i++) if (a[2][i] !== "." && a[1] + i < g[a[0]].length) g[a[0]][a[1] + i] = a[2][i];
+    });
+    if (desde != null) g = g.slice(desde, hasta);
+    return '<g transform="translate(' + dx + " " + (dy + (desde || 0)) + ')">' + rects(g, pal) + "</g>";
+  }
+  function ladoCompleto(v, dx, dy) {
+    return ladoRects(v, LADO, dx, dy) +
+      '<g class="fa">' + ladoRects(v, LADO.concat(PATAS[0]), dx, dy, 14, 17) + "</g>" +
+      '<g class="fb">' + ladoRects(v, LADO.concat(PATAS[1]), dx, dy, 14, 17) + "</g>";
+  }
+  function rueda(cx, cy, r, aro, rayo) {
+    var out = "";
+    for (var y = -r; y <= r; y++) for (var x = -r; x <= r; x++) {
+      var d = Math.sqrt(x * x + y * y);
+      if (d > r + 0.4) continue;
+      out += px(cx + x, cy + y, d > r - 1.2 ? INK : d > r - 2.2 ? aro : d < 1.2 ? "#c9d1d8" : rayo ? "rgba(0,0,0,0)" : "#3a3f5c");
+    }
+    if (rayo) {
+      out += '<g class="fa">' + px(cx, cy - r + 2, "#8f99a8", 1, 2 * r - 3) + px(cx - r + 2, cy, "#8f99a8", 2 * r - 3, 1) + "</g>";
+      out += '<g class="fb">';
+      for (var i = -r + 3; i <= r - 3; i++) out += px(cx + i, cy + i, "#8f99a8") + px(cx + i, cy - i, "#8f99a8");
+      out += "</g>";
+    } else {
+      out += '<g class="fa">' + px(cx - 1, cy - r + 2, "#c9d1d8", 2, 2) + "</g>" + '<g class="fb">' + px(cx - 1, cy + r - 3, "#c9d1d8", 2, 2) + "</g>";
+    }
+    return out;
+  }
+  var VIAJEROS = {
+    // Geografía: biplano con el corgi en la cabina y su bufanda al viento
+    avion: { w: 64, h: 34, draw: function (v) {
+      var R = "#e8423f", Rd = "#b02e2b", Cr = "#fff3df", Y = "#ffd43b", Yd = "#d9a514", out = "";
+      out += ladoRects(v, LADO, 20, 5, 0, 10);
+      out += '<g class="bufanda">' + px(24, 12, "#d8343a", 9, 2) + px(18, 11, "#d8343a", 6, 2) + px(14, 10, "#9c1f2b", 4, 2) + "</g>";
+      out += px(46, 10, INK, 1, 5) + px(47, 11, "#bfe8ff", 2, 4);
+      out += px(4, 5, INK, 1, 11) + px(5, 4, INK, 5, 1) + px(5, 5, R, 5, 10) + px(10, 7, INK, 1, 8) + px(6, 6, Cr, 2, 8);
+      out += px(6, 15, INK, 50, 1) + px(6, 16, R, 50, 7) + px(6, 23, INK, 50, 1) + px(5, 16, INK, 1, 7) + px(8, 18, Cr, 46, 2) + px(6, 21, Rd, 50, 2);
+      out += px(56, 16, INK, 1, 7) + px(57, 17, "#c9d1d8", 2, 5) + px(59, 18, INK, 1, 3);
+      out += '<g class="fa">' + px(58, 9, "#5d6577", 2, 8) + px(58, 21, "#5d6577", 2, 8) + "</g>" + '<g class="fb">' + px(58, 15, "#5d6577", 2, 5) + "</g>";
+      out += px(20, 22, INK, 26, 1) + px(20, 23, Y, 26, 2) + px(20, 25, Yd, 26, 1) + px(20, 26, INK, 26, 1);
+      out += px(30, 27, INK, 1, 3) + px(36, 27, INK, 1, 3) + rueda(30, 30, 3, "#3a3f5c") + rueda(36, 30, 3, "#3a3f5c");
+      out += px(1, 17, INK, 4, 1) + px(1, 18, R, 4, 3) + px(1, 21, INK, 4, 1);
+      return out;
+    } },
+    // Deportes: el corgi corre con las patas que se alternan
+    corre: { w: 26, h: 17, draw: function (v) { return ladoCompleto(v, 0, 0); } },
+    // Cine y series: convertible rojo
+    auto: { w: 64, h: 32, draw: function (v) {
+      var R = "#e8423f", Rd = "#a72a27", Rl = "#ff8a7a", out = "";
+      out += ladoRects(v, LADO, 18, 1, 0, 12);
+      out += px(34, 10, INK, 1, 6) + px(35, 9, "#bfe8ff", 3, 7) + px(38, 9, INK, 1, 7) + px(34, 9, INK, 4, 1);
+      out += px(31, 13, INK, 4, 1) + px(32, 12, "#3a3f5c", 2, 1);
+      out += px(4, 15, INK, 54, 1) + px(3, 16, INK, 1, 9) + px(58, 16, INK, 1, 2) + px(58, 18, INK, 3, 1) + px(61, 19, INK, 1, 6);
+      out += px(4, 16, R, 54, 2) + px(4, 18, R, 57, 6) + px(4, 17, Rl, 52, 1) + px(4, 22, Rd, 57, 2) + px(3, 25, INK, 59, 1);
+      out += px(59, 19, "#fff3b0", 2, 2) + px(4, 18, "#ff5a5a", 1, 2) + px(20, 19, Rd, 1, 4) + px(40, 19, Rd, 1, 4);
+      out += rueda(14, 25, 6, "#c9d1d8", true) + rueda(49, 25, 6, "#c9d1d8", true);
+      return out;
+    } },
+    // Pokémon: bicicleta; las patas pedalean
+    bici: { w: 48, h: 36, draw: function (v) {
+      var B = "#3b6fd8", out = "";
+      out += rueda(9, 28, 7, "#3a3f5c", true) + rueda(39, 28, 7, "#3a3f5c", true);
+      [[9, 28, 22, 28], [22, 28, 16, 16], [16, 16, 34, 16], [34, 16, 39, 28], [22, 28, 34, 16], [9, 28, 16, 16], [34, 16, 33, 11]].forEach(function (l) {
+        var n = Math.max(Math.abs(l[2] - l[0]), Math.abs(l[3] - l[1]));
+        for (var i = 0; i <= n; i++) out += px(Math.round(l[0] + (l[2] - l[0]) * i / n), Math.round(l[1] + (l[3] - l[1]) * i / n), B, 1, 1);
+      });
+      out += px(31, 10, INK, 5, 2) + px(13, 14, INK, 6, 2);
+      out += ladoRects(v, LADO, 2, 0, 0, 14);
+      out += '<g class="fa">' + px(17, 14, INK, 2, 8) + px(17, 21, INK, 6, 2) + px(22, 26, "#8f99a8", 1, 5) + "</g>";
+      out += '<g class="fb">' + px(17, 14, INK, 2, 12) + px(17, 25, INK, 5, 2) + px(20, 28, "#8f99a8", 5, 1) + "</g>";
+      out += px(21, 27, "#5d6577", 3, 3);
+      return out;
+    } }
+  };
+  function viajero(v, tipo, ancho) {
+    var o = VIAJEROS[tipo];
+    return '<svg class="viajero-svg vj-' + tipo + '" width="' + ancho + '" height="' + Math.round(ancho * o.h / o.w) + '" viewBox="0 0 ' + o.w + " " + o.h +
+      '" shape-rendering="crispEdges" role="img" aria-label="Corgi">' + o.draw(v) + "</svg>";
+  }
+
+  root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla, globo: globo,
+    viajero: viajero, viajeros: VIAJEROS };
 })(typeof window !== "undefined" ? window : globalThis);
