@@ -318,5 +318,13 @@ CC.traducciones({
   "Nombra una película dirigida por Billy Wilder": "Name a movie directed by Billy Wilder",
   "Nombra una película dirigida por Stanley Kubrick o Sergio Leone": "Name a movie directed by Stanley Kubrick or Sergio Leone",
   "Nombra una película dirigida por Mel Brooks o Judd Apatow": "Name a movie directed by Mel Brooks or Judd Apatow",
-  "Nombra una película dirigida por Paul Verhoeven o Gore Verbinski": "Name a movie directed by Paul Verhoeven or Gore Verbinski"
+  "Nombra una película dirigida por Paul Verhoeven o Gore Verbinski": "Name a movie directed by Paul Verhoeven or Gore Verbinski",
+  "Nombra un personaje de Kung Fu Panda": "Name a Kung Fu Panda character",
+  "Nombra un personaje de Madagascar o Los pingüinos de Madagascar": "Name a character from Madagascar or Penguins of Madagascar",
+  "Nombra un personaje de Cómo entrenar a tu dragón": "Name a How to Train Your Dragon character",
+  "Nombra un personaje de La era de hielo": "Name an Ice Age character",
+  "Nombra un personaje de Sobrenatural (Supernatural)": "Name a Supernatural character",
+  "Nombra un personaje de Doctor Who": "Name a Doctor Who character",
+  "Nombra un personaje de Dexter": "Name a Dexter character",
+  "Nombra un personaje de Sex and the City": "Name a Sex and the City character"
 });
