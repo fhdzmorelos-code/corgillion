@@ -69,10 +69,15 @@
   }
 
   function add(id, meta, rows) {
-    var prompts = rows.map(function (row, pi) {
-      var answers = build(row);   // los nombres en inglés se agregan al final (data/fin.js)
+    var anios = meta && meta.anios;
+    var prompts = rows.map(function (row) {
       // since: fecha (AAAA-MM-DD) desde la que la consigna existe en el juego; sin fecha, siempre
-      return { id: id + ":" + row[0], cat: id, q: row[0], answers: answers, since: (meta && meta.since) || null };
+      var p = { id: id + ":" + row[0], cat: id, q: row[0], answers: anios ? [] : build(row), since: (meta && meta.since) || null };
+      if (anios) {
+        p.anio = Number(row[1]);
+        QEN[p.q] = row[2];
+      }
+      return p;
     });
     if (cats[id]) {
       cats[id].prompts = cats[id].prompts.concat(prompts);

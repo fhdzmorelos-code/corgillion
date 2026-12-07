@@ -14,7 +14,7 @@
     { n: "Hueso de Oro", en: "Golden Bone", p: 100, s: 15, say: "¡¡HUESO DE ORO!!", sayEn: "GOLDEN BONE!!" }
   ];
   // Ícono pixelado de cada categoría (ver Corgi.icon).
-  var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta", cine: "claqueta" };
+  var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta", cine: "claqueta", historia: "relojArena" };
   function catIcon(id, size) { return CAT_ICON[id] ? Corgi.icon(CAT_ICON[id], size) : ""; }
   var QTIME = 25, RUN = 7, CLOCK = 45, FULL = 7000, SKIP_PEN = 5;
   var PX = 4;
@@ -39,7 +39,21 @@
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* sin guardado */ } }
   if (!(save.vehiculo >= 0 && save.vehiculo < Corgi.vehiculos.length)) save.vehiculo = 0;   // el paraguas ya no existe
   if (!(save.montura >= 0 && save.montura < Corgi.monturas.length)) save.montura = 0;
+  if (!save.montCat || typeof save.montCat !== "object") save.montCat = {};   // montura elegida en Geografía, Cine y Deportes
+  Corgi.setShiny(!!save.shiny);
   SFX.setOn(save.sound !== false);
+  // Con qué viaja el corgi en cada categoría: su montura elegida, el vehículo propio de la categoría
+  // o, en las que no tienen viaje de lado (Clásica y otras), el globo o lo que se eligió en "Vuela en".
+  function monturasDe(cat) { return Corgi.monturasCat[cat] || null; }
+  function idxMontura(cat) {
+    var l = monturasDe(cat), i = cat === "pokemon" ? save.montura : save.montCat[cat];
+    return l && i >= 0 && i < l.length ? i : 0;
+  }
+  function viajeroDe(cat) {
+    var T = Viajes.tema(cat), l = monturasDe(cat);
+    if (!T) return null;
+    return l ? l[idxMontura(cat)] : T.veh;
+  }
 
   // ---------- idioma (Ajustes) ----------
   // Las consignas y la interfaz se traducen; las respuestas siguen siendo las del banco en español,
@@ -53,7 +67,8 @@
     pokemon: ["Pokémon", "Only Pokémon: types, regions, generations, characters and items."],
     deportes: ["Sports", "Soccer, American football, basketball and a bit of everything else."],
     geografia: ["Geography", "Countries, capitals, borders, languages, cities, rivers, mountains and more."],
-    cine: ["Movies & TV", "Films, series, actors, directors, cartoons and characters."]
+    cine: ["Movies & TV", "Films, series, actors, directors, cartoons and characters."],
+    historia: ["History", "Guess the year of each event. The closer you get, the more points you earn."]
   };
   function cn(id) { return LANG === "en" && CAT_EN[id] ? CAT_EN[id][0] : CC.cats[id].name; }
   function cd(id) { return LANG === "en" && CAT_EN[id] ? CAT_EN[id][1] : CC.cats[id].desc; }
@@ -124,7 +139,9 @@
     return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
   }
   function meters(pts) { return Math.round(pts * 10).toLocaleString(LANG === "en" ? "en-US" : "es-MX") + " m"; }
-  function bestOf(cat, mode) { return (save.best[cat] || {})[mode] || 0; }
+  // Historia por año tiene sus propios récords y Diario.
+  function claveGuardado(cat) { return CC.cats[cat].guardado || cat; }
+  function bestOf(cat, mode) { return (save.best[claveGuardado(cat)] || {})[mode] || 0; }
   function chip(t) {
     return t < 0 ? '<span class="chip t-x">' + L("Nada", "Nothing") + "</span>"
       : '<span class="chip t-' + t + '">' + Corgi.item(t, 18) + tn(t) + "</span>";
@@ -141,15 +158,15 @@
 
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
-  // ---------- Menú de categorías: carrusel de globos ----------
-  // Cada categoría es un globo; el del centro crece y abajo salen sus modos como boletos.
+  // ---------- Menú de categorías: carrusel de íconos ----------
+  // Cada categoría es su ícono grande y animado; el del centro crece y abajo salen sus modos como boletos.
   var COLOR_MODO = { diario: "#ffcf3f", clasico: "#ff7a59", sinfinal: "#4dabf7", contra: "#e8423f" };
   function extraModo(id, m) {
-    var d = save.daily[id], t = today();
+    var d = save.daily[claveGuardado(id)], t = today();
     if (m === "diario") {
       if (d && d.date === t && d.done) return L("Hoy: ", "Today: ") + meters(d.score);
       if (d && d.date === t) return L("En curso", "In progress");
-      if (Online.enabled && !save.player) return L("Pide entrar", "Sign in first");
+      if (enLinea(id) && !save.player) return L("Pide entrar", "Sign in first");
       return L("Nuevo hoy", "New today");
     }
     return bestOf(id, m) ? L("Récord ", "Best ") + meters(bestOf(id, m)) : L("Sin récord", "No record");
@@ -161,16 +178,19 @@
     return '<section class="panel boletos" id="boletos" style="--c:' + CC.cats[id].color + '"><div class="mi-cab"><h2>' + catIcon(id, 24) +
       "<span>" + esc(cn(id)) + "</span></h2><p>" + esc(cd(id)) + '</p></div><div class="bol-fila">' +
       Object.keys(MODES).map(function (m, i) {
+        var desc = id === "historia" && m === "contra"
+          ? L("0:45 en el reloj. Acercarte suma hasta +15 s; pasar resta 5 s.", "0:45 on the clock. Close guesses add up to +15 s; skipping costs 5 s.")
+          : L(MODES[m].d, MODES[m].de);
         return '<button class="boleto" data-cat="' + id + '" data-mode="' + m + '" style="--m:' + COLOR_MODO[m] + ";--i:" + i + '">' +
           '<span class="bol-talon"><b>' + (i + 1) + "</b></span><span class=\"bol-cuerpo\"><span class=\"mode-n\">" + mn(m) +
-          '</span><span class="mode-d">' + L(MODES[m].d, MODES[m].de) + '</span><span class="mode-x">' + extraModo(id, m) + "</span></span></button>";
+          '</span><span class="mode-d">' + desc + '</span><span class="mode-x">' + extraModo(id, m) + "</span></span></button>";
       }).join("") + "</div></section>";
   }
   function menuGlobos() {
     var sel = catSel(), n = CC.order.length, k = CC.order.indexOf(sel);
     var gl = CC.order.map(function (id, i) {
       return '<button class="gcat" data-carr="' + id + '" data-off="' + desfase(i, k, n) + '" style="--c:' + CC.cats[id].color + '">' +
-        '<span class="gcat-mece">' + Corgi.globo([CC.cats[id].color, "#fff6e6"], 204) + '<span class="gcat-icono"><i></i><i></i><i></i>' + catIcon(id, 44) + "</span></span>" +
+        '<span class="gcat-mece"><span class="gcat-icono"><i></i><i></i><i></i><i></i>' + catIcon(id, 180) + "</span></span>" +
         "<b>" + esc(cn(id)) + "</b></button>";
     }).join("");
     return '<section class="carrusel" id="carrusel"><button class="btn giro izq" data-giro="-1" aria-label="' + L("Anterior", "Previous") + '">&lsaquo;</button>' +
@@ -179,10 +199,18 @@
   function elegirGlobo(id) {
     save.menuCat = id; persist();
     var n = CC.order.length, k = CC.order.indexOf(id);
-    document.querySelectorAll(".gcat").forEach(function (b, i) { b.setAttribute("data-off", desfase(i, k, n)); });
+    document.querySelectorAll(".gcat").forEach(function (b, i) {
+      var previo = Number(b.getAttribute("data-off")), nuevo = desfase(i, k, n);
+      // El globo que da la vuelta por detrás reaparece por el otro lado.
+      b.classList.toggle("gcat-salto", previo * nuevo < 0 && Math.abs(previo - nuevo) > 2);
+      b.setAttribute("data-off", nuevo);
+    });
     SFX.sube(0);
     var b = $("boletos");
     if (b) b.outerHTML = boletos(id);
+    var mc = $("monturas"), es = $("escenario");
+    if (mc) mc.outerHTML = panelMonturas(id);
+    if (es) es.outerHTML = escenario(id);
   }
   function girar(dir) {
     var n = CC.order.length, k = CC.order.indexOf(catSel());
@@ -220,6 +248,36 @@
     setTimeout(function () { begin(el.dataset.cat, el.dataset.mode); }, 480);
   }
 
+  // El corgi de "Tu corgi" se ve en lo que usa para viajar en la categoría del centro del carrusel.
+  function escenario(cat) {
+    var tipo = viajeroDe(cat);
+    if (!tipo) return '<div class="stage" id="escenario">' + Corgi.flyer(save.corgi, save.vehiculo, 132, "idle") + "</div>";
+    var w = Corgi.viajeros[tipo].w, ancho = w > 100 ? 210 : w > 80 ? 170 : 130;
+    return '<div class="stage stage-vj" id="escenario">' + Corgi.viajero(save.corgi, tipo, ancho) + "</div>";
+  }
+  // Debajo de los corgis: las monturas de esa categoría. Clásica (y las que suben en globo) eligen en qué vuelan;
+  // Historia tiene un solo vehículo y no muestra nada para elegir.
+  function panelMonturas(cat) {
+    var l = monturasDe(cat), html;
+    if (l) {
+      html = '<h3 class="picks-t">' + L("Viaja en", "Ride") + " · " + esc(cn(cat)) + '</h3><div class="picks mons">' +
+        l.map(function (id, i) {
+          var nom = Corgi.nombresMontura[id] || [id, id];
+          return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" data-mc="' + cat + '" data-mi="' + i + '">' +
+            Corgi.viajero(save.corgi, id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
+        }).join("") + "</div>";
+    } else if (Viajes.tema(cat)) {
+      html = '<p class="mont-nota">' + L("En " + cn(cat) + " viajas en su vehículo propio.", "In " + cn(cat) + " you ride its own vehicle.") + "</p>";
+    } else {
+      html = '<h3 class="picks-t">' + L("Vuela en", "Ride") + " · " + esc(cn(cat)) + '</h3><div class="picks vehs">' +
+        Corgi.vehiculos.map(function (x, i) {
+          return '<button class="pick veh' + (i === (save.vehiculo || 0) ? " on" : "") + '" data-veh="' + i + '">' +
+            Corgi.flyer(save.corgi, i, 36) + "<span>" + esc(L(x.name, x.en)) + "</span></button>";
+        }).join("") + "</div>";
+    }
+    return '<div id="monturas" class="mont-cat">' + html + "</div>";
+  }
+
   function home() {
     stopTimer(); G = null; vista = home;
     var v = Corgi.variants[save.corgi];
@@ -227,17 +285,7 @@
       return '<button class="pick' + (i === save.corgi ? " on" : "") + '" data-corgi="' + i +
         '" title="' + esc(vd(i)) + '">' + Corgi.svg(i, 48) + "<span>" + esc(x.name) + "</span></button>";
     }).join("");
-    var vehs = Corgi.vehiculos.map(function (x, i) {
-      return '<button class="pick veh' + (i === (save.vehiculo || 0) ? " on" : "") + '" data-veh="' + i + '">' +
-        Corgi.flyer(save.corgi, i, 36) + "<span>" + esc(L(x.name, x.en)) + "</span></button>";
-    }).join("");
-    // montura de la categoría Pokémon
-    var NOM_MON = ["Pidgeot", "Charizard", "Gyarados"];
-    var mons = Corgi.monturas.map(function (x, i) {
-      return '<button class="pick mon' + (i === save.montura ? " on" : "") + '" data-mon="' + i + '">' +
-        Corgi.viajero(save.corgi, x, 52) + "<span>" + NOM_MON[i] + "</span></button>";
-    }).join("");
-    var cats = menuGlobos();
+    var cats = menuGlobos(), sel = catSel();
 
     show(
       '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + "<span>" + GAME_NAME + "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
@@ -245,10 +293,9 @@
       '<main class="home"><div class="col side">' +
       '<section class="panel kennel"><h2>' + L("Tu corgi", "Your corgi") + "</h2>" +
       '<div class="bubble">' + L("¡Guau! Soy ", "Woof! I'm ") + esc(v.name) + L(". ¿Volamos?", ". Shall we fly?") + "</div>" +
-      '<div class="stage">' + Corgi.flyer(save.corgi, save.vehiculo, 132, "idle") + "</div>" +
+      escenario(sel) +
       '<p class="vdesc">' + esc(vd(save.corgi)) + '</p><div class="picks">' + picks + "</div>" +
-      '<h3 class="picks-t">' + L("Vuela en", "Ride") + '</h3><div class="picks vehs">' + vehs + "</div>" +
-      '<h3 class="picks-t">' + L("Montura en Pokémon", "Pokémon mount") + '</h3><div class="picks mons">' + mons + "</div></section>" + whoPanel() +
+      panelMonturas(sel) + "</section>" + whoPanel() +
       '</div><div class="col">' + cats + '<div class="info-fila">' + comoSeJuega() + recordsPanel() + "</div></div></main>"
     );
     stickSide();
@@ -280,7 +327,7 @@
     var modos = Object.keys(MODES);
     var celdas = '<span></span>' + modos.map(function (m) { return '<span class="rec-cab">' + mn(m) + "</span>"; }).join("");
     CC.order.forEach(function (id) {
-      var d = save.daily[id];
+      var d = save.daily[claveGuardado(id)];
       celdas += '<span class="rec-cat" title="' + esc(cn(id)) + '">' + catIcon(id, 24) + "</span>";
       modos.forEach(function (m) {
         var v = m === "diario" ? (d && d.date === t && d.done ? d.score : 0) : bestOf(id, m);
@@ -949,14 +996,14 @@
 
   // ---------- partida ----------
   function start(cat, mode, fecha) {
-    var p = pool(cat), t = fecha || today(), d = save.daily[cat], deck, resume = null;
+    var t = fecha || today(), clave = claveGuardado(cat), d = save.daily[clave], deck, resume = null;
     if (mode === "diario") {
       deck = dailyDeck(cat, t);
       if (d && d.date === t) {
         if (d.done) { return results({ cat: cat, mode: mode, results: d.results, score: d.score, stored: true, fecha: t }); }
         resume = d;
       } else {
-        save.daily[cat] = { date: t, results: [], score: 0, done: false };
+        save.daily[clave] = { date: t, results: [], score: 0, done: false };
         persist();
       }
     } else {
@@ -1029,10 +1076,12 @@
     cv.style.width = W * PX + "px"; cv.style.height = H * PX + "px";
     var hud = document.querySelector(".hud");
     VJ.hud = hud ? Math.round(hud.getBoundingClientRect().bottom + 8) : 80;
+    var epocas = $("epocasHistoria");
+    if (epocas) epocas.style.top = VJ.hud + "px";
     VJ.S = VJ.S0 = sueloViaje(); VJ.dy = 0;
     VJ.vx = Math.round(window.innerWidth * (chico() ? 0.28 : 0.3) / PX);
     // el vehículo: centrado en la columna vx, con la parte de abajo a "alto" px del suelo
-    var tipo = T.veh === "ave" ? Corgi.monturas[save.montura || 0] : T.veh;
+    var tipo = viajeroDe(G.cat);
     var dib = Corgi.viajeros[tipo], esc = T.escala[chico() ? 1 : 0], w = dib.w * esc, h = Math.round(w * dib.h / dib.w);
     fl.firstChild.innerHTML = Corgi.viajero(save.corgi, tipo, w);
     VJ.arriba = Math.max(VJ.hud + 40, VJ.S * PX - T.alto[chico() ? 1 : 0] - h);
@@ -1049,6 +1098,7 @@
   // nombres de las maravillas, deportes, barrios o regiones; se agregan más conforme se avanza (Sin final no tiene tope)
   function zonasViaje() {
     var T = Viajes.tema(G.cat), tope = Math.max(VJ.hasta, VJ.m) + 4000;
+    if (!T.zonas) return;
     if (VJ.hechas >= tope - 2500) return;
     VJ.hechas = tope;
     var top = Math.max(VJ.hud, VJ.S0 * PX - 230), h = "";
@@ -1067,6 +1117,16 @@
     if (!VJ.ms || reduce) dibujarViaje(0);
   }
   function suave(f) { return f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; }
+  function rotularViaje(T) {
+    var rotulos = T.rotulos(VJ.m), el = $("epocasHistoria").children;
+    for (var j = 0; j < 2; j++) {
+      var opacidad = j ? rotulos[2] : 1 - rotulos[2];
+      var n = L(rotulos[j][0], rotulos[j][1]);
+      if (el[j].textContent !== n) el[j].textContent = n;
+      el[j].style.opacity = opacidad;
+      el[j].hidden = opacidad < 0.03;
+    }
+  }
   function dibujarViaje(t) {
     var cv = $("viaje");
     if (!cv) return;
@@ -1085,6 +1145,7 @@
     Viajes.dibujar(G.cat, cv, { W: W, H: H, S: VJ.S, vx: VJ.vx, m: VJ.m, t: t, hora: HORA, noche: HORA === HORAS.noche,
       tarde: HORA === HORAS.atardecer, tono: tono, veh: VJ.veh });
     $("world").style.transform = "translate(" + -vjPx(VJ.m) + "px, " + dy + "px)";
+    if (T.rotulos) rotularViaje(T);
     // en Geografía el planeta es redondo: los nombres bajan con la curva
     if (T.curva) {
       var spans = $("ticks").children;
@@ -1122,12 +1183,12 @@
   function renderGame() {
     medirFlyer();
     var c = CC.cats[G.cat], fin = MODES[G.mode].finite;
-    // Geografía, Deportes, Cine y Pokémon tienen su propio viaje de lado; Clásica y las demás suben en globo
     G.viaje = !!(window.Viajes && Viajes.tiene(G.cat));
     show(
       (G.viaje
         ? '<div class="scene viaje" id="scene"><canvas id="viaje"></canvas><div class="world" id="world"><div id="ticks"></div><div id="relics"></div></div>' +
-          '<div class="flyer" id="flyer"><div class="sway"></div></div><div class="found" id="found"></div><div class="efectos" id="efectos"></div></div>'
+          '<div class="flyer" id="flyer"><div class="sway"></div></div><div class="found" id="found"></div><div class="efectos" id="efectos"></div>' +
+          (Viajes.tema(G.cat).rotulos ? '<div id="epocasHistoria" class="epocas-historia"><span hidden></span><span hidden></span></div>' : "") + "</div>"
         : '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
           '<div id="ticks"></div><div id="relics"></div>' +
           '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(save.corgi, save.vehiculo, FLY_W) + '</div></div>' +
@@ -1192,6 +1253,17 @@
     if (l.indexOf(p.id) < 0) { l.push(p.id); persist(); }
   }
 
+  function selectorAnio(anio) {
+    var limites = Historia.rango(anio), min = limites[0], max = limites[1], inicio = Math.round((min + max) / 2);
+    return '<div class="selector-anio"><input id="ans" type="text" inputmode="numeric" maxlength="16" value="' + inicio +
+      '" aria-label="' + L("Tu año", "Your year") + '" aria-describedby="fb">' +
+      '<input id="anioRango" type="range" min="' + min + '" max="' + max + '" step="1" value="' + inicio +
+      '" aria-label="' + L("Seleccionar año", "Select year") + '" aria-describedby="fb">' +
+      '<div class="extremos-anio" aria-hidden="true"><span>' + min + "</span><span>" + max + "</span></div></div>";
+  }
+
+  function ayudaAnio() { return L("Desliza o escribe el año.", "Drag or type the year."); }
+
   function ask() {
     var p = G.deck[G.idx];
     marcarVista(p);
@@ -1200,13 +1272,18 @@
     var q = $("q");
     q.textContent = qt(p.q);
     q.classList.remove("in"); void q.offsetWidth; q.classList.add("in");
+    G.anioElegido = false;
+    var campo = p.anio ? selectorAnio(p.anio)
+      : '<input id="ans" type="text" spellcheck="false" maxlength="60" placeholder="' + L("Escribe tu respuesta", "Type your answer") +
+        '" aria-label="' + L("Tu respuesta", "Your answer") + '">';
+    var ayuda = p.anio ? ayudaAnio()
+      : L("Piensa en algo que casi nadie diría.", "Think of something almost nobody would say.");
     $("zone").innerHTML =
-      '<form id="form" autocomplete="off"><input id="ans" type="text" maxlength="60" spellcheck="false" ' +
-      'placeholder="' + L("Escribe tu respuesta", "Type your answer") + '" aria-label="' + L("Tu respuesta", "Your answer") + '">' +
+      '<form id="form" autocomplete="off"' + (p.anio ? ' class="form-anio"' : "") + ">" + campo +
       '<button class="btn" type="submit">' + L("Volar", "Fly") + "</button></form>" +
-      '<div class="fb" id="fb">' + L("Piensa en algo que casi nadie diría.", "Think of something almost nobody would say.") + "</div>" +
+      '<div class="fb" id="fb" role="status">' + ayuda + "</div>" +
       '<button class="btn ghost small" data-go="skip">' + L("Pasar esta consigna", "Skip this prompt") + (G.mode === "contra" ? " (-" + SKIP_PEN + " s)" : "") + "</button>";
-    $("ans").focus();
+    $(p.anio ? "anioRango" : "ans").focus();
     // las consignas de cine arman sus miles de respuestas al primer uso: se adelanta mientras se lee la consigna
     setTimeout(function () { void p.answers; }, 60);
     $("flyer").className = "flyer";
@@ -1229,10 +1306,13 @@
     drawTimer();
   }
 
-  // Al acabarse el tiempo se manda lo que quedó escrito, solo si coincide o se parece de verdad a una respuesta.
+  // Al acabarse el tiempo se envía lo que dejó elegido o escrito el jugador.
   function enviarUltimo() {
     var input = $("ans"), raw = input ? input.value.trim() : "";
-    var m = raw ? CC.matchFinal(G.deck[G.idx], raw) : null;
+    if (!raw) return false;
+    var p = G.deck[G.idx];
+    if (p.anio && !G.anioElegido) return false;
+    var m = p.anio ? Historia.evaluar(raw, p.anio) : CC.matchFinal(p, raw);
     if (!m) return false;
     resolve(m, raw);
     return true;
@@ -1251,10 +1331,20 @@
   function submit() {
     if (!G || G.phase !== "ask") return;
     var input = $("ans"), raw = input.value.trim();
+    var p = G.deck[G.idx];
+    if (p.anio) {
+      var intento = Historia.evaluar(raw, p.anio);
+      if (intento) return resolve(intento, raw);
+      $("fb").className = "fb bad";
+      var rango = $("anioRango");
+      $("fb").textContent = L("Elige un año entre ", "Choose a year between ") + rango.min + L(" y ", " and ") + rango.max + ".";
+      input.focus();
+      return;
+    }
     if (!raw) return;
-    var m = CC.match(G.deck[G.idx], raw);
+    var m = CC.match(p, raw);
     if (!m) {
-      var h = CC.ayuda(G.deck[G.idx], raw), ops = h.opciones;
+      var h = CC.ayuda(p, raw), ops = h.opciones;
       SFX.miss();
       pedirOtra(raw, ops, h.varias);
       var fl = $("flyer");
@@ -1304,27 +1394,31 @@
   function resolve(m, raw) {
     var p = G.deck[G.idx], tier = m ? m.a.tier : -1, t = TIERS[tier], g = G;
     var r = {
-      q: p.q, tier: tier, pts: m ? t.p : 0,
+      q: p.q, tier: tier, pts: t ? t.p : 0,
       ans: m ? m.a.name : "", typed: m && m.fixed ? raw : "", en: m && m.en ? raw : "",
       why: m ? "" : raw, pen: 0
     };
+    if (p.anio) {
+      r.anio = p.anio;
+      r.diferencia = m ? m.diferencia : null;
+    }
     var from = G.score;
     G.phase = "dig";
     G.results.push(r); G.score += r.pts; G.acierto = m ? m.a : null;
-    if (m && G.mode === "contra") G.clock += t.s;
+    if (t && G.mode === "contra") G.clock += t.s;
     // en Contrarreloj, pasar una consigna cuesta segundos del reloj
     if (!m && raw === "Pasaste" && G.mode === "contra") { r.pen = SKIP_PEN; G.clock = Math.max(0, G.clock - SKIP_PEN); }
     if (G.mode === "diario") {
-      var d = save.daily[G.cat];
+      var d = save.daily[claveGuardado(G.cat)];
       d.results = G.results.slice(); d.score = G.score; persist();
     }
     drawTrail();
 
     var fl = $("flyer"), found = $("found");
-    if (!m) {
+    if (!t) {
       fl.className = "flyer sad";
       SFX.miss();
-      $("zone").innerHTML = '<div class="digging">' + esc(porque(raw)) + "…</div>";
+      $("zone").innerHTML = '<div class="digging">' + esc(m ? L("Fuera del rango", "Out of range") : porque(raw)) + "…</div>";
       return setTimeout(function () { if (G === g) reveal(r); }, reduce ? 0 : 650);
     }
     // 1) se enciende el quemador y el globo sube meciéndose  2) la cámara lo sigue  3) atrapa lo que encontró
@@ -1455,26 +1549,41 @@
     }).then(poner, function () { poner(null); });
   }
 
+  function diferenciaAnio(r) {
+    if (r.diferencia === 0) return L("Año exacto", "Exact year");
+    var anios = r.diferencia.toLocaleString(LANG === "en" ? "en-US" : "es-MX");
+    return anios + (r.diferencia === 1 ? L(" año de diferencia", " year off") : L(" años de diferencia", " years off"));
+  }
+
   function reveal(r) {
     var m = r.tier >= 0, t = TIERS[r.tier], nom = an(r.ans, G.acierto && G.acierto.keys, r.q);
     G.phase = "reveal";
     var last = MODES[G.mode].finite && G.idx + 1 >= G.deck.length;
-    var head = m
-      ? '<div class="rv-ans">' + esc(nom) + "</div>" +
+    var head;
+    if (r.anio) {
+      var ajuste = m && G.mode === "contra" ? " · +" + t.s + " s" : r.pen ? " · -" + r.pen + " s" : "";
+      head = '<div class="rv-ans rv-anio">' + L("Año correcto", "Correct year") + " " + esc(r.anio) + "</div>" +
+        '<div class="rv-row">' + chip(r.tier) + '<span class="rv-pts">+' + r.pts + " pts" + ajuste + "</span></div>" +
+        '<div class="rv-desc">' + (r.ans
+          ? L("Tu año", "Your year") + " " + esc(r.ans) + " · " + diferenciaAnio(r) : esc(porque(r.why))) + "</div>";
+    } else if (m) {
+      head = '<div class="rv-ans">' + esc(nom) + "</div>" +
         (r.typed ? '<div class="rv-fix">' + L("Escribiste «" + esc(r.typed) + "»; lo tomé como «" + esc(nom) + "».",
           "You typed “" + esc(r.typed) + "”; I took it as “" + esc(nom) + "”.") + "</div>" : "") +
         (r.en && LANG !== "en" ? '<div class="rv-fix">«' + esc(r.en) + "» en español es «" + esc(r.ans) + "».</div>" : "") +
         '<div class="rv-row">' + chip(r.tier) + '<span class="rv-pts">+' + r.pts + L(" pts · sube ", " pts · up ") + r.pts * 10 + " m" +
         (G.mode === "contra" ? " · +" + t.s + " s" : "") + "</span></div>" +
-        '<div class="rv-desc" id="rvDesc" hidden></div>'
-      : '<div class="rv-ans miss">' + esc(porque(r.why)) + '</div><div class="rv-row">' + chip(-1) +
+        '<div class="rv-desc" id="rvDesc" hidden></div>';
+    } else {
+      head = '<div class="rv-ans miss">' + esc(porque(r.why)) + '</div><div class="rv-row">' + chip(-1) +
         '<span class="rv-pts">+0 pts' + (r.pen ? " · -" + r.pen + " s" : "") + "</span></div>" +
         sugerencias(G.deck[G.idx]);
+    }
     $("zone").innerHTML =
       '<div class="reveal ' + (m ? "t-" + r.tier : "t-x") + '">' + head + "</div>" +
       '<button class="btn" id="next" data-go="next">' + (last ? L("Ver resultado", "See results") : L("Siguiente", "Next")) + "</button>";
     $("next").focus();
-    if (m && G.acierto) describir(G.acierto, r.q, $("rvDesc"));
+    if (m && G.acierto && !r.anio) describir(G.acierto, r.q, $("rvDesc"));
     drawTimer();
     if (G.mode === "contra") {
       var g = G;
@@ -1484,6 +1593,7 @@
 
   function next() {
     if (!G || G.phase !== "reveal") return;
+    if (G.mode === "contra" && G.clock <= 0) return finish();
     $("found").className = "found";
     G.idx++;
     if (G.idx >= G.deck.length) {
@@ -1513,16 +1623,16 @@
   function finish() {
     stopTimer();
     var g = G; G = null;
-    var prev = bestOf(g.cat, g.mode), record = false;
+    var clave = claveGuardado(g.cat), prev = bestOf(g.cat, g.mode), record = false;
     if (g.mode === "diario") {
-      var d = save.daily[g.cat];
+      var d = save.daily[clave];
       d.results = g.results; d.score = g.score; d.done = true;
     } else if (g.score > prev) {
-      (save.best[g.cat] = save.best[g.cat] || {})[g.mode] = g.score; record = true;
+      (save.best[clave] = save.best[clave] || {})[g.mode] = g.score; record = true;
     }
     persist();
     var pl = player();
-    if (pl) {
+    if (pl && enLinea(g.cat)) {
       if (g.mode === "diario") {
         send({ t: "diario", apodo: pl.apodo, cat: g.cat, pts: g.score, res: compact(g.results) });
       } else if (record) {
@@ -1530,7 +1640,7 @@
       }
     }
     results({ cat: g.cat, mode: g.mode, results: g.results, score: g.score, record: record,
-      fecha: g.mode === "diario" ? save.daily[g.cat].date : null });
+      fecha: g.mode === "diario" ? save.daily[clave].date : null });
   }
 
   function shareText(o) {
@@ -1631,13 +1741,19 @@
     if (!o.stored) SFX.done(hits > 0, !!o.record);
     var say = !hits ? L("Hoy no despegué… ¡otra vez!", "Didn't take off this time… again!")
       : avg >= 75 ? L("¡GUAU! ¡Llegué hasta las estrellas!", "WOOF! I reached the stars!")
+      : o.cat === "historia" ? L("¡Buen vuelo! Cada año cuenta.", "Nice flight! Every year counts.")
       : avg >= 45 ? L("¡Buen vuelo! Vi cosas muy raras allá arriba.", "Nice flight! I saw some rare stuff up there.")
       : L("Volé un poquito. La próxima, algo más raro.", "I flew a little. Next time, something rarer.");
     var rows = o.results.map(function (r, i) {
-      return '<tr style="--i:' + i + '"><td>' + esc(qt(r.q)) + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + "</td><td>" +
+      var anio = r.anio ? '<small class="rt-anio">' + L("Año correcto", "Correct year") + " " + esc(r.anio) +
+        (r.ans ? " · " + diferenciaAnio(r) : "") + "</small>" : "";
+      return '<tr style="--i:' + i + '"><td>' + esc(qt(r.q)) + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + anio + "</td><td>" +
         chip(r.tier) + "</td><td>+" + r.pts + "</td></tr>";
     }).join("");
-    var curva = campana(o);
+    var curva = o.cat === "historia" ? { html: "" } : campana(o);
+    var tema = window.Viajes && Viajes.tema(o.cat);
+    var viajero = o.cat === "historia" && tema ? Corgi.viajero(save.corgi, tema.veh, 150)
+      : Corgi.flyer(save.corgi, save.vehiculo, 120, hits ? "happy" : "sadloop");
     var haul = o.results.filter(function (r) { return r.tier >= 0; }).map(function (r, i) {
       return '<span style="--i:' + i + '">' + Corgi.item(r.tier, 40) + "</span>";
     }).join("");
@@ -1645,7 +1761,7 @@
       '<header class="bar"><button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button>" +
       '<h1 style="--c:' + c.color + '">' + catIcon(o.cat, 22) + esc(cn(o.cat)) + " · " + mn(o.mode) + "</h1><span></span></header>" +
       '<main class="results">' +
-      '<section class="panel score"><div class="stage">' + Corgi.flyer(save.corgi, save.vehiculo, 120, hits ? "happy" : "sadloop") +
+      '<section class="panel score"><div class="stage">' + viajero +
       '</div><div><div class="bubble">' + say + "</div>" +
       '<div class="big" id="big">0 m</div><div class="haul">' + haul + "</div>" +
       '<div class="sub">' + o.score + " pts · " + hits + L(" de ", " of ") + o.results.length + L(" consignas", " prompts") +
@@ -1687,6 +1803,7 @@
   // ---------- jugador, candado del diario y tabla de posiciones ----------
   var retryFn = null, loginAfter = null, boardView = { cat: "clasica", modo: "diario" }, boardTok = 0;
 
+  function enLinea(cat) { return Online.enabled && CC.cats[cat] && !CC.cats[cat].local; }
   function player() { return Online.enabled && save.player ? save.player : null; }
   function compact(res) {
     return res.map(function (r) { return { q: r.q, a: r.ans, t: r.tier, p: r.pts }; });
@@ -1696,7 +1813,7 @@
   function queue(job) { save.pending = (save.pending || []).concat([job]); persist(); }
   function send(job) {
     var p = player();
-    if (!p || p.apodo !== job.apodo) return;
+    if (!p || p.apodo !== job.apodo || !enLinea(job.cat)) return;
     var call = job.t === "diario" ? Online.terminar(p, job.cat, job.pts, job.res) : Online.record(p, job.cat, job.modo, job.pts);
     call.catch(function () { queue(job); });
   }
@@ -1767,6 +1884,7 @@
       save.player = { apodo: nick, pin: pin };
       // los récords que ya tenías en este navegador también suben a la tabla
       Object.keys(save.best).forEach(function (cat) {
+        if (!enLinea(cat)) return;
         Object.keys(save.best[cat]).forEach(function (modo) {
           if (save.best[cat][modo] > 0) queue({ t: "record", apodo: nick, cat: cat, modo: modo, pts: save.best[cat][modo] });
         });
@@ -1780,12 +1898,12 @@
 
   // Empezar una partida. El diario, con conexión, pasa antes por el servidor, que lleva la cuenta de quién ya lo jugó.
   function begin(cat, mode) {
-    if (mode !== "diario" || !Online.enabled) return start(cat, mode);
+    if (mode !== "diario" || !enLinea(cat)) return start(cat, mode);
     if (!save.player) return loginScreen(function () { begin(cat, mode); }, L("Para jugar el diario necesitas entrar.", "You need to sign in to play the daily."));
     var again = function () { begin(cat, mode); };
     wait(L("Consultando el diario de hoy…", "Checking today's daily…"));
     Online.fecha().then(function (fecha) {
-      var d = save.daily[cat];
+      var d = save.daily[claveGuardado(cat)];
       if (d && d.date === fecha) return start(cat, "diario", fecha);
       return Online.iniciar(save.player, cat).then(function (r) {
         if (r.ok) return start(cat, "diario", String(r.fecha || fecha).slice(0, 10));
@@ -1814,7 +1932,7 @@
   function board() {
     vista = board;
     var tok = ++boardTok, v = boardView, me = save.player && save.player.apodo;
-    var cats = CC.order.map(function (id) {
+    var cats = CC.order.filter(function (id) { return !CC.cats[id].local; }).map(function (id) {
       return '<button class="tab' + (id === v.cat ? " on" : "") + '" data-bcat="' + id + '">' + esc(cn(id)) + "</button>";
     }).join("");
     var modes = BOARD_MODES.map(function (m) {
@@ -1855,7 +1973,10 @@
     SFX.click();
     if (el.dataset.corgi) { save.corgi = +el.dataset.corgi; persist(); return home(); }
     if (el.dataset.veh) { save.vehiculo = +el.dataset.veh; persist(); return home(); }
-    if (el.dataset.mon) { save.montura = +el.dataset.mon; persist(); return home(); }
+    if (el.dataset.mc) {
+      if (el.dataset.mc === "pokemon") save.montura = +el.dataset.mi; else save.montCat[el.dataset.mc] = +el.dataset.mi;
+      persist(); return home();
+    }
     if (el.dataset.bcat) { boardView.cat = el.dataset.bcat; return board(); }
     if (el.dataset.bmode) { boardView.modo = el.dataset.bmode; return board(); }
     if (el.dataset.giro) return girar(+el.dataset.giro);
@@ -1886,6 +2007,22 @@
     if (e.target.id === "loginform") return doLogin();
     submit();
   });
+  app.addEventListener("input", function (e) {
+    var rango = $("anioRango"), campo = $("ans");
+    if (!rango || !G || G.phase !== "ask" || (e.target !== rango && e.target !== campo)) return;
+    G.anioElegido = true;
+    if (e.target === rango) campo.value = rango.value;
+    else {
+      var anio = Historia.leerAnio(campo.value.trim(), +rango.min, +rango.max);
+      if (anio === null) return;
+      rango.value = anio;
+    }
+    var fb = $("fb");
+    if (fb.classList.contains("bad")) {
+      fb.className = "fb";
+      fb.textContent = ayudaAnio();
+    }
+  });
 
   // sonido al pasar sobre un botón y al teclear la respuesta
   var lastBtn = null;
@@ -1907,6 +2044,7 @@
   function cerrarAjustes() { var c = $("ajustesCapa"); if (c) c.remove(); }
   function ajustes(otraVez) {
     cerrarAjustes();
+    if (!otraVez) verCodigo = false;
     var capa = document.createElement("div");
     capa.id = "ajustesCapa"; capa.className = "capa";
     capa.innerHTML = '<section class="panel ajustes' + (otraVez ? " quieta" : "") + '" role="dialog" aria-modal="true" aria-labelledby="ajTit">' +
@@ -1918,11 +2056,34 @@
       (LANG === "en" ? '<p class="aj-nota">The answer bank is in Spanish. Common words and most names also work in English, ' +
         "and answers show in English when the game knows the translation.</p>" : "") +
       '<p class="aj-nota"><a href="arte/viaje-pokemon/creditos.html" target="_blank" rel="noopener">' + L("Créditos del viaje Pokémon", "Pokémon journey credits") + "</a></p>" +
+      (verCodigo
+        ? '<form class="aj-codigo" id="ajCodigo"><input id="ajCodigoTxt" type="text" autocomplete="off" spellcheck="false" maxlength="30" placeholder="' +
+          L("Escribe un código", "Type a code") + '"><button class="btn small" type="submit">' + L("Usar", "Use") + '</button></form><p class="aj-nota" id="ajCodigoMsg" aria-live="polite"></p>'
+        : '<div class="aj-fila"><span>' + L("Códigos", "Codes") + '</span><div class="aj-ops"><button class="tab" type="button" data-aj="codigo">' + L("Código", "Code") + "</button></div></div>") +
       '<div class="acts"><button class="btn" type="button" data-aj="cerrar">' + L("Listo", "Done") + "</button></div></section>";
     document.body.appendChild(capa);
-    var on = capa.querySelector(".tab.on");
+    var on = verCodigo ? $("ajCodigoTxt") : capa.querySelector(".tab.on");
     if (on) on.focus();
   }
+  // Códigos secretos (Ajustes → Código). Por ahora solo "shiny": las monturas de Pokémon salen variocolor (se quita igual).
+  var verCodigo = false;
+  function usarCodigo(txt) {
+    var c = String(txt || "").trim().toLowerCase(), msg = $("ajCodigoMsg");
+    if (!c) return;
+    if (c === "shiny") {
+      save.shiny = !save.shiny; persist(); Corgi.setShiny(save.shiny);
+      if (msg) msg.textContent = save.shiny ? L("¡Monturas shiny activadas! ✨", "Shiny mounts on! ✨") : L("Monturas normales otra vez.", "Mounts back to normal.");
+      // el inicio se vuelve a pintar para que se vean las monturas nuevas
+      if (!G && vista) { var aviso = msg ? msg.textContent : ""; vista(); ajustes(true); msg = $("ajCodigoMsg"); if (msg) msg.textContent = aviso; }
+    } else if (msg) msg.textContent = L("Ese código no hace nada.", "That code does nothing.");
+    var t = $("ajCodigoTxt");
+    if (t) { t.value = ""; t.focus(); }
+  }
+  document.addEventListener("submit", function (e) {
+    if (e.target.id !== "ajCodigo") return;
+    e.preventDefault();
+    usarCodigo($("ajCodigoTxt").value);
+  });
   function cambiarIdioma(l) {
     if (l === LANG) return;
     LANG = l; save.lang = l; persist();
@@ -1942,6 +2103,7 @@
     if (b.dataset.aj === "cerrar") return cerrarAjustes();
     if (b.dataset.aj === "lang") cambiarIdioma(b.dataset.v);
     if (b.dataset.aj === "sound") { save.sound = b.dataset.v === "1"; SFX.setOn(save.sound); persist(); }
+    if (b.dataset.aj === "codigo") verCodigo = true;
     ajustes(true);
   });
   document.addEventListener("keydown", function (e) {

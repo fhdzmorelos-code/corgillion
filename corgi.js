@@ -126,6 +126,11 @@
       rows: ["OOOOOOOOOOO.", "OWWKKWWKKWO.", "OOOOOOOOOOOO", "OWWKKWWKKWWO", "OOOOOOOOOOOO", "ODDDDDDDDDDO",
         "ODLLLLDLLLDO", "ODDDDDDDDDDO", "ODLLLDLLLLDO", "ODDDDDDYYDDO", "ODDDDDDYYDDO", "OOOOOOOOOOOO"]
     },
+    relojArena: {
+      pal: { O: "#1b1f3b", M: "#b97848", L: "#ffd194", G: "#e3f3ee", S: "#f4b54d", D: "#ce7c3c" },
+      rows: [".OOOOOOOOOO.", ".OLLMMMMMMO.", "..OGGGGGGO..", "..OGSSSSGO..", "...OGSSGO...", "....OSGO....",
+        "....OGSO....", "...OGSGGO...", "..OGSDSSGO..", "..OSSSDDGO..", ".OLLMMMMMMO.", ".OOOOOOOOOO."]
+    },
     balon: {
       pal: { O: "#1b1f3b", W: "#ffffff", K: "#1b1f3b", S: "#d5dbe2" },
       rows: ["....OOOO....", "..OOWWWWOO..", ".OWWWKKWWWO.", ".OWWKKKKWWO.", "OKWWWKKWWWKO", "OKKWWWWWWKKO",
@@ -377,14 +382,17 @@
     var n = parseInt(c.slice(1), 16), t = [n >> 16, (n >> 8) & 255, n & 255].map(function (x) { return Math.min(255, Math.round(x * k)); });
     return "#" + ((1 << 24) | (t[0] << 16) | (t[1] << 8) | t[2]).toString(16).slice(1);
   }
+  // Con el código "shiny" (Ajustes) las monturas salen en su versión variocolor: paleta 6 de data/monturas.js.
+  var SHINY = false;
+  function setShiny(b) { SHINY = !!b; }
   function montura(v, nombre) {
     v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var key = nombre + v;
-    if (MON_SPR[key]) return MON_SPR[key];
     var e = root.MONTURAS && root.MONTURAS[nombre];
     if (!e) return "";
+    var brilla = SHINY && e[5], key = nombre + v + (brilla ? "s" : "");
+    if (MON_SPR[key]) return MON_SPR[key];
     var P = palDe(v), cab = CABEZA[VARIANTS[v].name], base = { F: P.F, C: P.C || P.D, W: P.W || "#fff6e6", Y: cab.Y, B: cab.B };
-    var pal = e[2].split(",").map(function (x) {
+    var pal = (brilla ? e[5] : e[2]).split(",").map(function (x) {
       if (/^[FCWYB]/.test(x)) { var c = base[x.charAt(0)]; if (c === "F") c = P.F; return brillo(c, parseFloat(x.slice(1))); }
       return "#" + x;
     });
@@ -413,13 +421,86 @@
       }).join("");
     } }, geometria);
   }
+  var CHASIS_HISTORIA, CONDUCTORES_HISTORIA = {};
+  function autoHistoria(v) {
+    if (!CHASIS_HISTORIA) {
+      var g = lienzo(116, 68), laton = "#d6a85c", cuero = "#59343a", nogal = "#47323a", metal = "#2c303a";
+      g.pob([4, 41, 17, 38, 22, 30, 52, 33, 65, 40, 70, 28, 95, 28, 103, 24, 109, 30, 111, 49, 102, 56, 19, 55, 4, 48], nogal, INK);
+      g.pob([9, 22, 20, 22, 28, 33, 24, 40, 12, 38], cuero, INK);
+      g.pob([39, 27, 51, 28, 56, 40, 44, 42, 39, 37], cuero, INK);
+      g.po([10, 24, 19, 24, 23, 28, 11, 27], "#87545b");
+      g.po([40, 29, 50, 30, 53, 34, 41, 33], "#87545b");
+      g.pob([68, 42, 70, 29, 94, 29, 103, 26, 106, 32, 105, 42, 85, 44], metal, INK);
+      g.re(73, 30, 23, 2, "#696168");
+      g.re(102, 30, 5, 16, "#74543a");
+      for (var a = 74; a < 98; a += 3) g.re(a, 34, 1, 2, laton);
+      g.pob([10, 44, 26, 41, 43, 45, 85, 45, 94, 42, 110, 42, 112, 47, 98, 49, 83, 55, 28, 55, 18, 51, 8, 50], metal, INK);
+      g.ln(34, 48, 79, 48, laton);
+      g.ln(39, 52, 77, 52, "#685655");
+      g.elb(109, 38, 4, 5, "#f2d58a", "#59413e");
+      g.re(108, 34, 2, 7, "#fff2bc");
+      g.elb(4, 43, 2, 3, "#c8785d", INK);
+      CHASIS_HISTORIA = svgDe(terminar(g));
+    }
+    var p = palDe(v), cab = CABEZA[VARIANTS[v].name];
+    if (!CONDUCTORES_HISTORIA[v]) {
+      var d = lienzo(116, 68), pelo = p.F, claro = p.W || "#fff6e6";
+      d.pob([47, 13, 44, 4, 48, 4, 56, 12, 60, 11, 62, 5, 65, 5, 67, 15, 70, 18, 69, 22, 75, 24,
+        73, 29, 64, 32, 63, 36, 67, 40, 65, 44, 59, 43, 54, 40, 51, 34, 47, 30, 48, 25, 44, 21], pelo, INK);
+      d.po([46, 6, 48, 6, 54, 13, 51, 16], "#d28f83");
+      d.po([57, 23, 61, 19, 65, 23, 74, 24, 71, 28, 64, 30, 56, 27], claro);
+      d.po([53, 31, 59, 33, 63, 38, 62, 42, 59, 41], claro);
+      d.po([47, 24, 54, 28, 64, 29, 62, 33, 51, 32, 43, 27, 35, 28, 38, 24, 33, 21, 43, 22], "#b94f36");
+      d.re(62, 18, 3, 3, INK); d.re(62, 18, 1, 1, "#fffaef"); d.re(71, 24, 4, 2, INK);
+      if (cab.Y !== "F") {
+        d.pob([46, 13, 51, 9, 62, 9, 67, 13, 66, 16, 46, 16], cab.Y, INK);
+        d.re(62, 15, 7, 2, cab.B);
+      }
+      d.ln(66, 33, 75, 46, "#936447");
+      d.elb(66, 33, 5, 2, "#756259", INK);
+      d.re(62, 32, 4, 3, claro);
+      CONDUCTORES_HISTORIA[v] = svgDe(terminar(d));
+    }
+    return CHASIS_HISTORIA + CONDUCTORES_HISTORIA[v] + ruedaHistoria(21) + ruedaHistoria(92);
+  }
+  function ruedaHistoria(x) {
+    var cx = x + 0.5, cy = 54;
+    return '<g transform="translate(' + cx + ' ' + cy + ')"><circle r="13" fill="#242633"/>' +
+      '<circle r="10.5" fill="#252330" stroke="#e7d7ae" stroke-width="2.5"/>' +
+      '<g class="rueda-historia" stroke="#beac87" stroke-width="1.6">' +
+      '<path d="M-9 0H9 M0 -9V9 M-6 -6L6 6 M-6 6L6 -6"/><circle r="2" fill="#e6d4aa"/></g></g>';
+  }
   var VIAJEROS = root.ArteViajeros ? {
     avion: viajeroDeLamina("avion"),
     corre: viajeroDeLamina("corre"),
     auto: viajeroDeLamina("auto", { faro: [118, 41], cola: [6, 39] })
   } : {};
+  VIAJEROS.veterano = { w: 116, h: 68, draw: autoHistoria };
   // Pokémon: una entrada por montura, con el tamaño de su dibujo
   MONTURAS.forEach(function (n) { var t = tamMontura(n); VIAJEROS[n] = { w: t.w, h: t.h, clase: "vj-ave", draw: function (v) { return montura(v, n); } }; });
+  // Monturas para elegir en cada categoría (data/monturas_viaje.js: aviones, autos y corredores de la lámina del dueño).
+  // Se dibujan del mismo ancho que el viajero de siempre de su categoría, para que el viaje no cambie de medidas.
+  var MONTURAS_CAT = { pokemon: MONTURAS.slice() }, NOMBRES_MON = {};
+  // (los corredores van a su tamaño de la lámina, que ya se parece al de siempre)
+  var BASE_CAT = { geografia: ["avion", 128], cine: ["auto", 128], deportes: ["corre", 0] };
+  Object.keys(BASE_CAT).forEach(function (cat) {
+    var lista = root.MonturasViaje && root.MonturasViaje[cat];
+    if (!lista || !lista.length) return;
+    var base = BASE_CAT[cat][0];
+    MONTURAS_CAT[cat] = lista.map(function (d, i) {
+      var W = BASE_CAT[cat][1] || d.w, id = base + "-" + i, H = Math.round(W * d.h / d.w);
+      VIAJEROS[id] = { w: W, h: H, clase: "vj-" + base, draw: function (v) {
+        var k = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+        return (d.frames[k] || d.frames[0]).map(function (src, f) {
+          return '<image class="' + (f ? "fb" : "fa") + '" width="' + W + '" height="' + H + '" href="' + src + '" preserveAspectRatio="none" style="image-rendering:pixelated"/>';
+        }).join("");
+      } };
+      if (base === "auto") { VIAJEROS[id].faro = [W - 3, Math.round(H * 0.56)]; VIAJEROS[id].cola = [3, Math.round(H * 0.56)]; }
+      NOMBRES_MON[id] = [d.n, d.en];
+      return id;
+    });
+  });
+  ["Pidgeot", "Charizard", "Gyarados"].forEach(function (n, i) { NOMBRES_MON[MONTURAS[i]] = [n, n]; });
   function viajero(v, tipo, ancho) {
     var o = VIAJEROS[tipo];
     return '<svg class="viajero-svg vj-' + tipo + (o.clase ? " " + o.clase : "") + '" width="' + ancho + '" height="' + Math.round(ancho * o.h / o.w) + '" viewBox="0 0 ' + o.w + " " + o.h +
@@ -427,5 +508,6 @@
   }
 
   root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla, globo: globo,
-    viajero: viajero, viajeros: VIAJEROS, monturas: MONTURAS, pixel: { lienzo: lienzo, terminar: terminar } };
+    viajero: viajero, viajeros: VIAJEROS, monturas: MONTURAS, monturasCat: MONTURAS_CAT, nombresMontura: NOMBRES_MON, setShiny: setShiny,
+    pixel: { lienzo: lienzo, terminar: terminar } };
 })(typeof window !== "undefined" ? window : globalThis);
