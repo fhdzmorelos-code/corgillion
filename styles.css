@@ -110,10 +110,10 @@ svg.corgi, svg.item, canvas { image-rendering: pixelated; display: block; }
 .flyer-svg.happy { animation: hop .6s var(--ease) infinite alternate; }
 .flyer-svg.sadloop { filter: grayscale(.6); }
 .picks-t { font-family: var(--head); font-weight: 400; font-size: 11px; text-transform: uppercase; margin: 16px 0 8px; }
-.picks.vehs { grid-template-columns: repeat(4, 1fr); }
-.pick.veh svg { margin: 2px 0; }
-.picks.mons { grid-template-columns: repeat(3, 1fr); }
-.pick.mon svg { margin: 2px 0; height: 46px; width: auto; }
+.pick.veh svg { margin: auto 0; }
+.pick.mon svg { margin: auto 0; height: 46px; width: auto; }
+/* con solo 2 monturas los botones son anchos: el dibujo va más grande */
+.pick.mon:first-child:nth-last-child(2) svg, .pick.mon:first-child:nth-last-child(2) ~ .pick.mon svg { height: 62px; }
 
 /* ---------- inicio ---------- */
 .logo { text-align: center; height: 150px; display: flex; flex-direction: column; justify-content: center; }
@@ -128,7 +128,8 @@ svg.corgi, svg.item, canvas { image-rendering: pixelated; display: block; }
 .col { display: grid; gap: 24px; }
 .kennel { text-align: center; }
 .vdesc { margin: 12px 0; }
-.picks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+/* los botones que haya (2 a 5) se reparten todo el ancho, sin huecos al final */
+.picks { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .pick {
   font-family: var(--body); font-size: 18px; color: var(--ink);
   background: var(--paper2); border: var(--px) solid var(--ink);
