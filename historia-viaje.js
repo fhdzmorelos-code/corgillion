@@ -246,11 +246,12 @@ function paisajeHistoria(h) {
       if (!cuadros) return;
       var ida = (o.t * 2.2) % 56, derecha = ida < 28, dx = derecha ? ida - 14 : 42 - ida;
       var s = cuadros[Math.floor(o.t * 4) % cuadros.length];
-      h.pegar(k, s, Math.round((x + dx) * h.Z - s.w / 2), Math.round(b * h.Z - s.h + 2), !derecha, o);
+      var centro = x + dx;
+      sombra(centro, b, s.w / h.Z * 0.82, 3, 0.38);
+      h.pegar(k, s, Math.round(centro * h.Z - s.w / 2), Math.round(b * h.Z - s.h + 2), !derecha, o);
     }
     function paleolitico(x, b) {
       sombra(x - 26, b, 88, 7, 0.36);
-      sombra(x + 52, b, 34, 5, 0.35);
       roca(x, b, [-74, 0, -60, -17, -51, -22, -45, -33, -22, -43, -7, -40, 1, -31, 17, -23, 27, 0], "#83969b");
       roca(x, b, [-62, 0, -51, -11, -43, -29, -28, -31, -14, -37, -2, -28, 12, -25, 22, 0], "#667e88");
       roca(x, b, [-49, 0, -41, -14, -29, -24, -17, -23, -8, -15, -2, 0], "#4d6470");
@@ -267,12 +268,12 @@ function paisajeHistoria(h) {
       linea(x - 31, b - 8, x - 24, b - 10, "#ca9b6e");
       linea(x - 25, b - 10, x - 20, b - 8, "#c5956d");
       linea(x - 25, b - 10, x - 24, b - 6, "#bb916c");
+      mamut(x - 62, b + 5);
       pico(x + 25, b + 2, 25, 20, "#b69b81", "#7d6457");
       pico(x + 25, b + 2, 9, 11, "#564b4c");
       linea(x + 20, b - 16, x + 27, b - 21, "#89735c");
       linea(x + 23, b - 17, x + 17, b + 1, "#d2b291");
       linea(x + 28, b - 14, x + 34, b + 0.5, "#aa886d");
-      mamut(x + 56, b);
       for (var piedra = -2; piedra <= 2; piedra++) bola(x + 8 + piedra * 1.7, b + 6, 0.75, "#98928b");
       pico(x + 8, b + 6, 6, 5 + Math.sin(o.t * 8), "#ffab59");
       pico(x + 8, b + 5, 3, 3.8 + Math.cos(o.t * 11), "#ffe08c");
