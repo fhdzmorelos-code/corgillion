@@ -782,3 +782,12 @@ button, .btn, input { touch-action: manipulation; }
   .zona { right: auto; left: 8px; margin-top: -26px; font-size: 7px; padding: 4px 6px; }
   .relic svg { width: 22px; height: auto; }
 }
+
+/* "Tu vuelo" en celular: la consigna ocupa todo el ancho y abajo van tu respuesta, el premio y los puntos */
+@media (max-width: 600px) {
+  .rt, .rt tbody { display: block; }
+  .rt tr:first-child { display: none; }
+  .rt tr { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 10px; align-items: center; padding: 10px 0; border-bottom: 3px dashed rgba(27, 31, 59, .25); }
+  .rt td { display: block; padding: 0; border: 0; }
+  .rt td:first-child { grid-column: 1 / -1; max-width: none; font-size: 18px; }
+}
