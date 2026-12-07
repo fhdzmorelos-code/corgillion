@@ -38,6 +38,7 @@
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* sin guardado */ }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* sin guardado */ } }
   if (!(save.vehiculo >= 0 && save.vehiculo < Corgi.vehiculos.length)) save.vehiculo = 0;   // el paraguas ya no existe
+  if (!(save.montura >= 0 && save.montura < Corgi.monturas.length)) save.montura = 0;
   SFX.setOn(save.sound !== false);
 
   // ---------- idioma (Ajustes) ----------
@@ -230,6 +231,12 @@
       return '<button class="pick veh' + (i === (save.vehiculo || 0) ? " on" : "") + '" data-veh="' + i + '">' +
         Corgi.flyer(save.corgi, i, 36) + "<span>" + esc(L(x.name, x.en)) + "</span></button>";
     }).join("");
+    // montura de la categoría Pokémon
+    var NOM_MON = ["Pidgeot", "Charizard", "Gyarados"];
+    var mons = Corgi.monturas.map(function (x, i) {
+      return '<button class="pick mon' + (i === save.montura ? " on" : "") + '" data-mon="' + i + '">' +
+        Corgi.viajero(save.corgi, x, 52) + "<span>" + NOM_MON[i] + "</span></button>";
+    }).join("");
     var cats = menuGlobos();
 
     show(
@@ -240,7 +247,8 @@
       '<div class="bubble">' + L("¡Guau! Soy ", "Woof! I'm ") + esc(v.name) + L(". ¿Volamos?", ". Shall we fly?") + "</div>" +
       '<div class="stage">' + Corgi.flyer(save.corgi, save.vehiculo, 132, "idle") + "</div>" +
       '<p class="vdesc">' + esc(vd(save.corgi)) + '</p><div class="picks">' + picks + "</div>" +
-      '<h3 class="picks-t">' + L("Vuela en", "Ride") + '</h3><div class="picks vehs">' + vehs + "</div></section>" + whoPanel() +
+      '<h3 class="picks-t">' + L("Vuela en", "Ride") + '</h3><div class="picks vehs">' + vehs + "</div>" +
+      '<h3 class="picks-t">' + L("Montura en Pokémon", "Pokémon mount") + '</h3><div class="picks mons">' + mons + "</div></section>" + whoPanel() +
       '</div><div class="col">' + cats + '<div class="info-fila">' + comoSeJuega() + recordsPanel() + "</div></div></main>"
     );
     stickSide();
@@ -1024,8 +1032,9 @@
     VJ.S = VJ.S0 = sueloViaje(); VJ.dy = 0;
     VJ.vx = Math.round(window.innerWidth * (chico() ? 0.28 : 0.3) / PX);
     // el vehículo: centrado en la columna vx, con la parte de abajo a "alto" px del suelo
-    var dib = Corgi.viajeros[T.veh], esc = T.escala[chico() ? 1 : 0], w = dib.w * esc, h = Math.round(w * dib.h / dib.w);
-    fl.firstChild.innerHTML = Corgi.viajero(save.corgi, T.veh, w);
+    var tipo = T.veh === "ave" ? Corgi.monturas[save.montura || 0] : T.veh;
+    var dib = Corgi.viajeros[tipo], esc = T.escala[chico() ? 1 : 0], w = dib.w * esc, h = Math.round(w * dib.h / dib.w);
+    fl.firstChild.innerHTML = Corgi.viajero(save.corgi, tipo, w);
     VJ.arriba = Math.max(VJ.hud + 40, VJ.S * PX - T.alto[chico() ? 1 : 0] - h);
     fl.style.width = w + "px"; fl.style.left = Math.round(VJ.vx * PX - w / 2) + "px"; fl.style.top = VJ.arriba + "px";
     // dónde quedó el vehículo, en puntos del lienzo (para su sombra y sus faros)
@@ -1846,6 +1855,7 @@
     SFX.click();
     if (el.dataset.corgi) { save.corgi = +el.dataset.corgi; persist(); return home(); }
     if (el.dataset.veh) { save.vehiculo = +el.dataset.veh; persist(); return home(); }
+    if (el.dataset.mon) { save.montura = +el.dataset.mon; persist(); return home(); }
     if (el.dataset.bcat) { boardView.cat = el.dataset.bcat; return board(); }
     if (el.dataset.bmode) { boardView.modo = el.dataset.bmode; return board(); }
     if (el.dataset.giro) return girar(+el.dataset.giro);

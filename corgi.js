@@ -585,57 +585,44 @@
     if (hasta) s = { w: s.w, h: hasta, d: s.d.subarray(0, s.w * hasta), pal: s.pal };
     return svgDe(s, dx, dy);
   }
-  // Pokémon: el corgi va montado en un Pidgeot (140 x 84): cresta larga roja y amarilla, antifaz negro,
-  // pecho crema, cola en abanico roja y amarilla y garras rosas. Las alas suben (fa) y bajan (fb).
-  // La paleta se puede cambiar (para otras monturas o la versión shiny).
-  var AVE = { c: "#c98d55", d: "#8f5a30", l: "#ddb07a", v: "#f6e4bc", r: "#e8503a", a: "#f8d24a", k: "#e8b494", kd: "#c08868", g: "#f0a8a0" };
-  var AVE_SPR = {};
-  function aveMontura(v, P) {
-    P = P || AVE;
-    function capa(alas) {
-      var g = lienzo(140, 96), C = P.c, D = P.d, L = P.l, q;
-      // ala: plumas primarias que salen de la muñeca (abanico) y cobertoras redondas junto al cuerpo
-      function ala(col, abajo, dx) {
-        var M = function (y) { return abajo ? 96 - y : y; }, cl = mezcla(col, "#ffffff", 0.14), wx = 54 + dx, wy = 12;
-        // plumas primarias en abanico desde la muñeca, con la punta clara
-        [[16, 0], [13, 10], [16, 20], [24, 28], [34, 34]].forEach(function (t, j) {
-          var tx = t[0] + dx, ty = t[1], ang = Math.atan2(ty - wy, tx - wx), nx = Math.sin(ang) * 3.4, ny = -Math.cos(ang) * 3.4;
-          g.pob([wx + nx, M(wy + ny), tx + nx, M(ty + ny), tx - Math.cos(ang) * 2, M(ty - Math.sin(ang) * 2), tx - nx, M(ty - ny), wx - nx, M(wy - ny)], j % 2 ? col : cl);
-          g.ln(tx + Math.cos(ang) * 1, M(ty + Math.sin(ang) * 1), tx + Math.cos(ang) * 5, M(ty + Math.sin(ang) * 5), mezcla(col, P.v, 0.55));
-        });
-        // brazo del ala (cobertoras) y plumas secundarias
-        g.pob([78 + dx * 0.4, M(44), 66 + dx, M(8), 56 + dx, M(4), 46 + dx, M(10), 44 + dx, M(26), 56 + dx, M(38)], col);
-        for (var j = 0; j < 4; j++) g.ln(50 + dx + j * 6, M(16 + j * 3), 54 + dx + j * 6, M(34 + j * 2), mezcla(col, INK, 0.25));
-        g.el(62 + dx, M(16), 5, 4, cl);
-      }
-      // ala de atrás
-      ala(D, alas === 1, 12);
-      // cola en abanico: plumas anchas rojas y amarillas
-      [[3, 30, P.r], [1, 40, P.a], [2, 50, P.r], [6, 60, P.a], [14, 69, P.r]].forEach(function (t) {
-        var bx = 46, by = 51, ang = Math.atan2(t[1] - by, t[0] - bx), nx = Math.sin(ang) * 4.5, ny = -Math.cos(ang) * 4.5;
-        g.pob([bx + nx * 0.6, by + ny * 0.6, t[0] + nx, t[1] + ny, t[0] - 2, t[1], t[0] - nx, t[1] - ny, bx - nx * 0.6, by - ny * 0.6], t[2]);
-      });
-      // cuerpo, panza y pecho
-      g.el(62, 49, 30, 14, C); g.el(76, 56, 18, 7, P.v); g.el(98, 47, 9, 11, P.v);
-      for (q = 0; q < 6; q++) { g.px(72 + q * 4, 55 + (q % 2), mezcla(P.v, D, 0.3)); g.px(96 + (q % 3) * 3, 42 + q * 2, mezcla(P.v, D, 0.3)); }
-      // cuello y cabeza
-      g.el(103, 40, 10, 10, C); g.el(115, 32, 11, 10, C); g.el(118, 37, 7, 4.5, P.v);
-      // cresta larga que sale de la frente, sube y cae hacia atrás: roja arriba y amarilla abajo
-      g.pob([120, 26, 114, 12, 104, 4, 92, 2, 80, 5, 71, 12, 67, 21, 74, 15, 82, 11, 92, 10, 102, 13, 110, 20, 114, 28], P.r);
-      g.pob([118, 27, 111, 17, 102, 11, 92, 9, 82, 11, 74, 16, 70, 24, 78, 18, 86, 15, 96, 15, 104, 19, 110, 25, 113, 30], P.a);
-      // pico
-      g.po([124, 30, 139, 35, 124, 38], P.k); g.po([124, 37, 136, 36, 125, 40], P.kd); g.px(127, 32, "#ffffff");
-      // antifaz negro y ojo fiero
-      g.po([110, 29, 122, 27, 123, 31, 112, 33], INK); g.re(118, 28, 3, 2, "#ffffff"); g.px(119, 28, INK); g.px(119, 29, INK);
-      // garras rosas
-      g.el(74, 65, 4.5, 2.6, P.g); g.el(86, 65, 4.5, 2.6, P.g); for (q = 0; q < 3; q++) { g.px(71 + q * 3, 67, INK); g.px(83 + q * 3, 67, INK); }
-      // ala de enfrente
-      ala(L, alas === 1, 0);
-      return terminar(g, { plano: { "#ffffff": 1 } });
-    }
-    var key = JSON.stringify(P), A = AVE_SPR[key] || (AVE_SPR[key] = [capa(0), capa(1)]);
-    return '<g class="fa">' + svgDe(A[0]) + "</g>" + '<g class="fb">' + svgDe(A[1]) + "</g>" + corgiSvg(v, "sube", 0, 30, 7, 31);
+  // Pokémon: el corgi va montado en Pidgeot, Charizard o Gyarados (sacados de la imagen de referencia del dueño,
+  // en data/monturas.js). Cada montura trae 2 cuadros (aletea o se ondula); el corgi que la monta se pinta con los
+  // colores del corgi elegido: en la paleta, "F1.05" = pelo con 1.05 de brillo (C puntas, W blanco, Y casco, B visera).
+  var MONTURAS = ["pidgeot", "charizard", "gyarados"];
+  var MON_ALF = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&*+-/:;<=>?@^_~", MON_SPR = {};
+  // lo que lleva en la cabeza cada corgi: Y = cúpula del casco, B = visera ("F" = su propio pelo, sin casco)
+  var CABEZA = { Donna: { Y: "F", B: "F" }, Jaquavius: { Y: "#f6c12d", B: "#e0a820" }, Brady: { Y: "#c4cbd2", B: "#8f979f" },
+    Niebla: { Y: "F", B: "#3a2a20" }, Nube: { Y: "F", B: "#f6c12d" } };
+  function brillo(c, k) {
+    var n = parseInt(c.slice(1), 16), t = [n >> 16, (n >> 8) & 255, n & 255].map(function (x) { return Math.min(255, Math.round(x * k)); });
+    return "#" + ((1 << 24) | (t[0] << 16) | (t[1] << 8) | t[2]).toString(16).slice(1);
   }
+  function montura(v, nombre) {
+    v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var key = nombre + v;
+    if (MON_SPR[key]) return MON_SPR[key];
+    var e = root.MONTURAS && root.MONTURAS[nombre];
+    if (!e) return "";
+    var P = palDe(v), cab = CABEZA[VARIANTS[v].name], base = { F: P.F, C: P.C || P.D, W: P.W || "#fff6e6", Y: cab.Y, B: cab.B };
+    var pal = e[2].split(",").map(function (x) {
+      if (/^[FCWYB]/.test(x)) { var c = base[x.charAt(0)]; if (c === "F") c = P.F; return brillo(c, parseFloat(x.slice(1))); }
+      return "#" + x;
+    });
+    var w = e[0], h = e[1], out = "";
+    [e[3], e[4]].forEach(function (t, f) {
+      var d = new Int16Array(w * h), i = 0, n = 0;
+      for (var j = 0; j < t.length; j++) {
+        var c = t.charCodeAt(j);
+        if (c >= 48 && c <= 57) { n = n * 10 + c - 48; continue; }
+        var val = c === 46 ? -1 : MON_ALF.indexOf(t.charAt(j)), r = n || 1;
+        while (r-- > 0 && i < d.length) d[i++] = val;
+        n = 0;
+      }
+      out += '<g class="' + (f ? "fb" : "fa") + '">' + svgDe({ w: w, h: h, d: d, pal: pal }) + "</g>";
+    });
+    return (MON_SPR[key] = out);
+  }
+  function tamMontura(nombre) { var e = root.MONTURAS && root.MONTURAS[nombre]; return e ? { w: e[0], h: e[1] } : { w: 90, h: 84 }; }
   var VIAJEROS = {
     // Geografía: avioneta con el corgi en la cabina y su bufanda al viento (cuadrícula de 128 x 68)
     avion: { w: 128, h: 68, draw: function (v) { return avioneta(v); } },
@@ -645,15 +632,15 @@
     } },
     // Cine y series: convertible rojo de los años 50 (cuadrícula de 128 x 64)
     auto: { w: 128, h: 64, faro: [124, 39.5], cola: [4.5, 30], draw: function (v) { return convertible(v); } },
-    // Pokémon: el corgi montado en un ave grande que aletea (cuadrícula de 120 x 76)
-    ave: { w: 140, h: 96, draw: function (v) { return aveMontura(v); } }
   };
+  // Pokémon: una entrada por montura, con el tamaño de su dibujo
+  MONTURAS.forEach(function (n) { var t = tamMontura(n); VIAJEROS[n] = { w: t.w, h: t.h, clase: "vj-ave", draw: function (v) { return montura(v, n); } }; });
   function viajero(v, tipo, ancho) {
     var o = VIAJEROS[tipo];
-    return '<svg class="viajero-svg vj-' + tipo + '" width="' + ancho + '" height="' + Math.round(ancho * o.h / o.w) + '" viewBox="0 0 ' + o.w + " " + o.h +
+    return '<svg class="viajero-svg vj-' + tipo + (o.clase ? " " + o.clase : "") + '" width="' + ancho + '" height="' + Math.round(ancho * o.h / o.w) + '" viewBox="0 0 ' + o.w + " " + o.h +
       '" shape-rendering="crispEdges" role="img" aria-label="Corgi">' + o.draw(v) + "</svg>";
   }
 
   root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla, globo: globo,
-    viajero: viajero, viajeros: VIAJEROS, pixel: { lienzo: lienzo, terminar: terminar } };
+    viajero: viajero, viajeros: VIAJEROS, monturas: MONTURAS, pixel: { lienzo: lienzo, terminar: terminar } };
 })(typeof window !== "undefined" ? window : globalThis);
