@@ -1807,7 +1807,7 @@
       curva: function (W, dx) { var R = Math.max(W * 2.4, 520); return Math.abs(dx) >= R ? R : R - Math.sqrt(R * R - dx * dx); } },
     deportes: { veh: "corre", sombra: true, escala: [2, 1.5], alto: [-36, -28], zonas: depZonas, dibujar: depDibujar },
     cine: { veh: "auto", escala: [2, 1], alto: [-44, -30], zonas: cineZonas, dibujar: cineDibujar },
-    pokemon: { veh: "ave", vuela: true, escala: [3, 2], alto: [56, 40], zonas: pokeZonas, dibujar: pokeDibujar }
+    pokemon: { veh: "ave", vuela: true, escala: [2, 1.5], alto: [56, 40], zonas: pokeZonas, dibujar: pokeDibujar }
   };
   function dibujar(cat, cv, o) {
     var T = TEMAS[cat];
