@@ -360,10 +360,11 @@
   // maravillas: x = centro, b = suelo
   var MARAVILLA = [
     function chichen(k, x, b) {
-      var piedra = "#c9b38a", sombra = "#a8916a", oscuro = "#7d6a4c";
-      for (var s = 0; s < 6; s++) { var w = 40 - s * 6; r(k, x - w / 2, b - 4 - s * 4, w, 4, piedra); r(k, x + w / 4, b - 4 - s * 4, w / 4, 4, sombra); r(k, x - w / 2, b - 4 - s * 4, w, 1, "#ddc9a0"); }
-      r(k, x - 3, b - 24, 6, 24, "#b39c74"); for (var e = 0; e < 24; e += 2) r(k, x - 3, b - 24 + e, 6, 1, oscuro);
-      r(k, x - 6, b - 31, 12, 7, piedra); r(k, x - 7, b - 32, 14, 1, oscuro); r(k, x - 2, b - 29, 4, 5, "#3a2a20"); r(k, x + 3, b - 31, 3, 7, sombra);
+      var piedra = "#b9b4a6", sombra = "#8e897c", claro = "#dcd7ca", oscuro = "#6a655a";
+      for (var s = 0; s < 6; s++) { var w = 40 - s * 6; r(k, x - w / 2, b - 4 - s * 4, w, 4, piedra); r(k, x + w / 4, b - 4 - s * 4, w / 4, 4, sombra); r(k, x - w / 2, b - 4 - s * 4, w, 1, claro); r(k, x - w / 2, b - 1 - s * 4, w, 0.5, sombra); }
+      r(k, x - 3, b - 24, 6, 24, "#7d786c"); for (var e = 0; e < 24; e += 2) { r(k, x - 3, b - 24 + e, 6, 1, oscuro); r(k, x - 3, b - 24 + e, 6, 0.5, "#9a9588"); }
+      r(k, x - 4, b - 24, 1, 24, oscuro); r(k, x + 3, b - 24, 1, 24, oscuro);
+      r(k, x - 6, b - 31, 12, 7, piedra); r(k, x - 6, b - 31, 12, 1, claro); r(k, x - 7, b - 32, 14, 1, oscuro); r(k, x - 2, b - 29, 4, 5, "#3a3530"); r(k, x + 3, b - 31, 3, 7, sombra);
     },
     function libertad(k, x, b, o) {
       r(k, x - 7, b - 10, 14, 10, "#b8b1a2"); r(k, x - 5, b - 16, 10, 6, "#c9c3b5"); r(k, x + 2, b - 16, 3, 16, "#9f998b");
@@ -383,8 +384,8 @@
       r(k, bal, b - 1, 10, 2, "#3a5a80"); p(k, bal + 10, b - 2, "#3a5a80"); p(k, bal + 11, b - 3, "#3a5a80");
       if (sp > 0.3) for (var s = 0; s < 4; s++) pa(k, bal + 2 + (s % 2) * 2 - 1, b - 3 - s, "#e8fbff", 0.8);
     },
-    function eiffel(k, x, b) {
-      var c = "#7a5c3e", cl = "#9c7a52";
+    function eiffel(k, x, b, o) {
+      var lit = o && o.noche, c = lit ? "#e0a030" : "#7a5c3e", cl = lit ? "#ffd870" : "#9c7a52";
       for (var j = 0; j < 52; j++) {
         var w = j < 10 ? 12 - j * 0.4 : j < 26 ? 8 - (j - 10) * 0.22 : Math.max(1, 4.5 - (j - 26) * 0.14);
         w = Math.round(w);
@@ -393,6 +394,7 @@
       }
       for (var a = -6; a <= 6; a++) p(k, x + a, b - 7 + Math.round(a * a / 9), c);
       r(k, x - 9, b - 11, 18, 2, c); r(k, x - 5, b - 26, 10, 2, c); r(k, x - 2, b - 44, 4, 1, c); r(k, x, b - 56, 1, 4, c);
+      if (lit) { luz(k, x, b - 8, 16, "#ffcf5a", 0.4); luz(k, x, b - 28, 12, "#ffcf5a", 0.35); luz(k, x, b - 50, 8, "#fff3b0", 0.4); if (Math.sin(o.t * 1.2) > 0) for (var f = 0; f < 30; f++) ra(k, x + 1 + f, b - 56 - f * 0.25, 1, 1, "#fff6c2", 0.4 - f / 80); }
     },
     function coliseo(k, x, b) {
       var c = "#d9c09a", s = "#b39b74", h = "#6b5a40";
@@ -420,7 +422,7 @@
     function taj(k, x, b, o) {
       var bl = "#f4f1ea", sh = "#d9d3c4";
       r(k, x - 26, b - 3, 52, 3, sh); r(k, x - 14, b - 18, 28, 15, bl); r(k, x + 6, b - 18, 8, 15, sh);
-      r(k, x - 4, b - 15, 8, 12, "#c9c0ae"); r(k, x - 3, b - 14, 6, 11, o.noche ? "#ffe9a8" : "#8f8778");
+      r(k, x - 4, b - 15, 8, 12, "#c9c0ae"); r(k, x - 3, b - 14, 6, 11, "#8f8778");
       circ(k, x, b - 25, 9, bl); r(k, x + 3, b - 32, 5, 12, sh); r(k, x - 9, b - 20, 18, 2, bl); r(k, x, b - 38, 1, 4, "#d9a514");
       [-22, 22].forEach(function (d) { r(k, x + d - 1, b - 30, 3, 27, bl); r(k, x + d - 2, b - 31, 5, 2, sh); r(k, x + d, b - 33, 1, 2, "#d9a514"); });
       circ(k, x - 11, b - 20, 3, bl); circ(k, x + 11, b - 20, 3, bl);
@@ -484,6 +486,42 @@
       r(k, x - 1, b - 46, 3, 16, "#f4f1ea"); r(k, x - 10, b - 42, 21, 2, "#f4f1ea"); circ(k, x, b - 48, 2, "#f4f1ea"); r(k, x + 1, b - 46, 1, 16, "#d6d0c2");
     }
   ];
+  // Cada maravilla se pinta una vez en un sprite con contorno un tono más oscuro que su color (no negro);
+  // así también se tiñe con la luz de la hora como todo lo demás. El mar (2, 10) y la Torre Eiffel de noche se pintan directo.
+  var MONU = {}, MONU_VIVO = { 2: 1, 10: 1 };
+  function monumento(i) {
+    if (MONU[i]) return MONU[i];
+    var W = 160, H = 72, FW = W * Z, FH = H * Z, d = new Uint32Array(FW * FH);
+    var t = { W: W, H: H, FW: FW, FH: FH, d: d, luces: [], memo: {}, filas: new Uint32Array(FH), clip: 0 };
+    MARAVILLA[i](t, 80, 68, { t: 0, noche: false, tarde: false, tono: function (c) { return c; } });
+    var pal = [], ix = {}, x0 = FW, x1 = 0, y0 = FH, y1 = 0, x, y, q;
+    function hex(v) { var s = "#", c = [v & 255, (v >>> 8) & 255, (v >>> 16) & 255]; for (var j = 0; j < 3; j++) s += (c[j] < 16 ? "0" : "") + c[j].toString(16); return s; }
+    function idx(h) { if (ix[h] === undefined) { ix[h] = pal.length; pal.push(h); } return ix[h]; }
+    var out = new Int16Array(FW * FH);
+    for (q = 0; q < d.length; q++) out[q] = d[q] ? idx(hex(d[q])) : -1;
+    for (y = 1; y < FH - 1; y++) for (x = 1; x < FW - 1; x++) {
+      q = y * FW + x;
+      if (!d[q]) { var v = d[q + FW] || d[q - 1] || d[q + 1]; if (v) out[q] = idx(mezcla(hex(v), INK, 0.45)); }
+      if (out[q] >= 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    var w = x1 - x0 + 1, h = y1 - y0 + 1, dd = new Int16Array(w * h);
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) dd[y * w + x] = out[(y + y0) * FW + x + x0];
+    return (MONU[i] = { w: w, h: h, d: dd, pal: pal, ox: x0 - 80 * Z, oy: y0 - 68 * Z });
+  }
+  function maravilla(k, gi, x, b, o) {
+    if (MONU_VIVO[gi] || (gi === 3 && o.noche)) { MARAVILLA[gi](k, x, b, o); return; }
+    var s = monumento(gi);
+    pegar(k, s, x * Z + s.ox, b * Z + s.oy, false, o);
+    if (gi === 7) {
+      // Taj Mahal: puerta encendida de noche y el estanque largo con su reflejo
+      r(k, x - 3, b - 14, 6, 11, o.noche ? "#ffe9a8" : o.tono("#8f8778"));
+      if (o.noche) luz(k, x, b - 9, 8, "#ffe9a8", 0.4);
+      r(k, x - 21, b, 42, 5, o.tono("#c9c0ae")); r(k, x - 20, b + 0.5, 40, 4, o.tono(o.noche ? "#24346a" : "#5fa8d8"));
+      for (var j = 0; j < 7; j++) { var al = 0.45 - j * 0.05; ra(k, x - 8 + j * 0.5, b + 1 + j * 0.5, 16 - j, 0.5, o.tono("#f4f1ea"), al); }
+      ra(k, x - 22.5, b + 1, 2, 3, o.tono("#f4f1ea"), 0.35); ra(k, x + 20.5, b + 1, 2, 3, o.tono("#f4f1ea"), 0.35);
+      if (Math.sin(o.t * 2) > 0.3) d1(k, x + 6 + Math.sin(o.t) * 4, b + 2, "#ffffff");
+    }
+  }
   function geoDibujar(k, o) {
     var W = k.W, H = k.H, S = o.S, R = Math.max(W * 2.4, 520), cx = o.vx, cy = S + R, th = o.m;
     cielo(k, o, S + 20);
@@ -492,7 +530,7 @@
     // globos aerostáticos y un dirigible a lo lejos
     for (var gl = 0; gl < 3; gl++) {
       var gan = W + 60, gx = (((hash(gl + 520) * gan - o.cam * 0.05 + o.t * (1 + gl * 0.4)) % gan) + gan) % gan - 30, gy = 14 + hash(gl + 521) * Math.max(10, S - 70) + Math.sin(o.t * 0.6 + gl) * 2;
-      if (gl < 2) { var gc = ["#e8423f", "#ffd43b"][gl]; circ(k, gx, gy, 2.6, gc); r(k, gx - 0.5, gy - 2.6, 1, 5.2, mezcla(gc, "#ffffff", 0.4)); circa(k, gx - 1, gy - 1, 1, "#ffffff", 0.5); hilo(k, gx - 1.5, gy + 2, gx - 0.5, gy + 4, "#5a4636"); hilo(k, gx + 1.5, gy + 2, gx + 0.5, gy + 4, "#5a4636"); r(k, gx - 0.75, gy + 4, 1.5, 1, "#a86b33"); if (noche) luz(k, gx, gy + 3, 3, "#ffb03a", 0.5); }
+      if (gl < 2) { var gc = ["#e8423f", "#ffd43b"][gl]; circ(k, gx, gy, 2.6, gc); r(k, gx - 0.5, gy - 2.6, 1, 5.2, mezcla(gc, "#ffffff", 0.4)); circa(k, gx - 1, gy - 1, 1, "#ffffff", 0.5); hilo(k, gx - 1.5, gy + 2, gx - 0.5, gy + 4, "#5a4636"); hilo(k, gx + 1.5, gy + 2, gx + 0.5, gy + 4, "#5a4636"); r(k, gx - 0.75, gy + 4, 1.5, 1, "#a86b33"); if (o.noche) luz(k, gx, gy + 3, 3, "#ffb03a", 0.5); }
       else { r(k, gx - 7, gy - 1.5, 14, 3, "#c9d1d8"); r(k, gx - 6, gy - 2, 12, 4, "#c9d1d8"); r(k, gx - 6, gy - 2, 12, 0.5, "#eef2f7"); tri(k, gx - 7.5, gy + 1.5, 3, 3, "#8f99a8"); r(k, gx - 1.5, gy + 2, 3, 1, "#5d6577"); d1(k, gx - 1, gy + 2.5, "#ffe14f"); }
     }
     // halo de la atmósfera sobre la curva del planeta
@@ -551,7 +589,7 @@
       if (Math.abs(ang) > 1.2) continue;
       var lx = Math.round(cx + Math.sin(ang) * R), lb = Math.round(cy - Math.sqrt(R * R - Math.pow(lx - cx, 2))) + 1;
       if (lx < -80 || lx > W + 80) continue;
-      MARAVILLA[((i % GEO.length) + GEO.length) % GEO.length](k, lx, lb, o);
+      maravilla(k, ((i % GEO.length) + GEO.length) % GEO.length, lx, lb, o);
     }
   }
   function geoZonas(maxM) {
@@ -578,31 +616,58 @@
     { n: "Rugby", en: "Rugby", piso: ["#4fae4a", "#45a043"], linea: "#ffffff", gradas: "#c92a2a" },
     { n: "Esquí", en: "Skiing", piso: ["#f4f8ff", "#e4ecf8"], linea: null, gradas: null }
   ];
+  // Gradas en dos pisos (como en las referencias): abajo las filas claras al sol, arriba las oscuras bajo el techo;
+  // pantalla gigante en medio, torres de luz con focos y, de noche, el público con lucecitas de colores.
   function gradas(k, o, x0, x1, S, colr, i) {
-    var top = S - 34;
-    r(k, x0, top - 4, x1 - x0, 3, o.tono(mezcla(colr, INK, 0.4)));
+    var top = S - 34, noche = o.noche, mid = col(o, i * CAMPO + CAMPO / 2);
     for (var f = 0; f < 8; f++) {
-      var y = top + f * 4;
-      r(k, x0, y, x1 - x0, 4, o.tono(f % 2 ? mezcla(colr, INK, 0.15) : colr));
+      var y = top + f * 4, arriba = f < 4;
+      r(k, x0, y, x1 - x0, 4, o.tono(arriba ? mezcla(colr, INK, 0.32 + (f % 2) * 0.08) : f % 2 ? mezcla(colr, INK, 0.1) : mezcla(colr, "#ffffff", 0.08)));
+      r(k, x0, y + 3.5, x1 - x0, 0.5, o.tono(mezcla(colr, INK, arriba ? 0.55 : 0.3)));
       for (var x = x0; x < x1; x += 2) {
         if (x < 0 || x >= k.W) continue;
         var wx = Math.floor((x - o.vx) / CPM / 2.5 + o.m / 2.5), h = h2(wx * 2 + f, i * 31 + 7);
         if (h < 0.15) continue;
         var ola = Math.sin(wx * 0.15 - o.t * 4) > 0.85 ? 1 : 0, sube = (h * 10 | 0) % 7 === 0 && Math.sin(o.t * 6 + wx) > 0.5 ? 1 : 0;
         var gente = ["#ffd8a8", "#e0a370", "#a0663c", "#6b4425"][(h * 40 | 0) % 4], ropa = ["#ffffff", "#ffd43b", "#e8423f", "#4dabf7", colr][(h * 97 | 0) % 5];
-        p(k, x, y - ola - sube, gente); p(k, x, y + 1 - ola - sube, ropa);
+        if (arriba) { gente = mezcla(gente, INK, 0.3); ropa = mezcla(ropa, INK, 0.3); }
+        p(k, x, y - ola - sube, o.tono(gente)); p(k, x, y + 1 - ola - sube, o.tono(ropa));
+        // de noche: celulares y pulseras de luz de colores
+        if (noche && h > 0.88 && Math.sin(o.t * 2 + wx * 1.3 + f) > -0.2) { var lc = ["#ffe066", "#7fd8ff", "#ff8ad8", "#ffffff", "#8affb0"][(h * 977 | 0) % 5]; d1(k, x + 0.5, y - 0.5 - ola - sube, lc); if (h > 0.97) luz(k, x + 0.5, y - ola, 2, lc, 0.5); }
       }
     }
+    // sombra del techo sobre las filas de arriba y el pasillo entre los dos pisos (con anuncios)
+    ra(k, x0, top, x1 - x0, 5, INK, 0.28);
+    r(k, x0, top + 15.5, x1 - x0, 1.5, o.tono("#3a3f5c"));
+    for (var x3 = x0 + 4; x3 < x1; x3 += 26) r(k, x3, top + 15.75, 14, 1, ["#ffd43b", "#ffffff", "#69db7c", "#ff922b"][((x3 - x0) / 26 | 0) % 4]);
+    // techo con borde claro y vigas
+    r(k, x0, top - 5, x1 - x0, 3, o.tono("#c9d1d8")); r(k, x0, top - 5, x1 - x0, 0.5, o.tono("#f4f6fa")); r(k, x0, top - 2, x1 - x0, 1, o.tono("#5d6577"));
+    for (var vg = x0 + 6; vg < x1; vg += 12) r(k, vg, top - 4.5, 1, 2.5, o.tono("#9aa3b2"));
     r(k, x0, S - 2, x1 - x0, 2, o.tono("#3a3f5c"));
     // banderas que ondean arriba y flashes de cámaras entre el público
-    for (var bf = x0 + 8; bf < x1 - 8; bf += 22) { hilo(k, bf, top - 4, bf, top - 11, "#c9d1d8"); for (var bj = 0; bj < 4; bj += 0.5) { var ond = Math.sin(o.t * 6 - bj * 1.4 + bf) * 0.6; r(k, bf + 0.5 + bj, top - 11 + ond, 0.5, 2.5, bj < 2 ? colr : "#ffffff"); } }
+    for (var bf = x0 + 8; bf < x1 - 8; bf += 22) { hilo(k, bf, top - 5, bf, top - 12, "#c9d1d8"); for (var bj = 0; bj < 4; bj += 0.5) { var ond = Math.sin(o.t * 6 - bj * 1.4 + bf) * 0.6; r(k, bf + 0.5 + bj, top - 12 + ond, 0.5, 2.5, bj < 2 ? colr : "#ffffff"); } }
     for (var fl = 0; fl < 3; fl++) { var fh = hash(Math.floor(o.t * 5) * 7 + fl + i * 13); if (fh < 0.5) { var fx = x0 + fh * 2 * (x1 - x0), fy = top + hash(Math.floor(o.t * 5) + fl * 3) * 28; d1(k, fx, fy, "#ffffff"); luz(k, fx, fy, 3, "#ffffff", 0.7); } }
-    // anuncios que corren
+    // anuncios que corren abajo
     for (var x2 = x0; x2 < x1; x2 += 18) r(k, x2, S - 2, 12, 1, ["#ffd43b", "#ffffff", "#69db7c", "#ff922b"][((x2 - x0) / 18 | 0) % 4]);
-    // torres de luz
+    // pantalla gigante sobre el techo
+    if (mid > x0 + 16 && mid < x1 - 16) {
+      r(k, mid - 9, top - 9, 1, 5, o.tono("#5d6577")); r(k, mid + 8, top - 9, 1, 5, o.tono("#5d6577"));
+      r(k, mid - 15.5, top - 22.5, 31, 14, o.tono("#2a2f48")); r(k, mid - 15, top - 22, 30, 13, o.tono("#3a3f5c"));
+      r(k, mid - 14, top - 21, 28, 11, noche ? "#14204a" : "#1c2a58");
+      var fase = Math.floor(o.t / 3 + i) % 3;
+      if (fase === 0) { r(k, mid - 12, top - 19, 9, 7, colr); r(k, mid + 3, top - 19, 9, 7, "#e9eef5"); r(k, mid - 1, top - 17, 2, 1, "#ffffff"); r(k, mid - 1, top - 15, 2, 1, "#ffffff"); }
+      else if (fase === 1) { for (var cb = 0; cb < 7; cb++) r(k, mid - 13 + cb * 4, top - 20 + (Math.sin(o.t * 6 + cb) > 0 ? 0 : 1), 3, 8, ["#ffd43b", "#ff922b", "#e8423f", "#cc5de8", "#4dabf7", "#69db7c", "#ffffff"][cb]); }
+      else { r(k, mid - 12, top - 20, 24, 9, mezcla(colr, "#ffffff", 0.25)); for (var gx = 0; gx < 5; gx++) r(k, mid - 10 + gx * 4.5, top - 17 + Math.abs(Math.sin(o.t * 5 + gx)) * -1, 3, 4, "#ffffff"); }
+      d1(k, mid - 14, top - 21, "#ffffff", 0.6);
+      if (noche || o.tarde) luz(k, mid, top - 16, 16, mezcla(colr, "#ffffff", 0.5), 0.35);
+    }
+    // torres de luz: poste de celosía y un panel de focos
     [x0 + 20, x1 - 24].forEach(function (lx) {
-      r(k, lx, top - 26, 1, 22, "#5d6577"); r(k, lx - 4, top - 30, 9, 4, "#c9d1d8"); r(k, lx - 3, top - 29, 7, 2, o.noche ? "#fffbe0" : "#e9eef5");
-      if (o.noche) for (var c = 0; c < 26; c++) ra(k, lx - c * 0.6, top - 26 + c * 1.6, c * 1.2 + 2, 2, "#fffbe0", 0.06);
+      hilo(k, lx - 1, top - 2, lx, top - 26, o.tono("#5d6577")); hilo(k, lx + 2, top - 2, lx + 1, top - 26, o.tono("#3e4558"));
+      for (var tb = top - 4; tb > top - 26; tb -= 3) hilo(k, lx - 1, tb, lx + 2, tb - 2, o.tono("#5d6577"));
+      r(k, lx - 4.5, top - 31.5, 10, 6, o.tono("#3e4558")); r(k, lx - 4, top - 31, 9, 5, o.tono("#c9d1d8"));
+      for (var fy2 = 0; fy2 < 2; fy2++) for (var fx2 = 0; fx2 < 4; fx2++) r(k, lx - 3.5 + fx2 * 2, top - 30.5 + fy2 * 2.5, 1.5, 1.5, noche || o.tarde ? "#fffbe0" : o.tono("#e9eef5"));
+      if (noche) { luz(k, lx + 0.5, top - 28.5, 10, "#fffbe0", 0.6); for (var c = 0; c < 26; c++) ra(k, lx - c * 0.6, top - 26 + c * 1.6, c * 1.2 + 2, 2, "#fffbe0", 0.06); }
     });
   }
   // jugadores chiquitos que corren de un lado a otro
@@ -638,7 +703,10 @@
         for (a = x0 + 8; a < x1; a += 14) pino(k, a, S, o.tono("#2f6a2e"), o.tono("#245524"), 16);
       }
       // la cancha: una franja vista un poco desde arriba
-      for (var f = 0; f < 18; f++) r(k, cx0, S + f, cx1 - cx0, 1, o.tono(d.piso[(f >> 2) % 2]));
+      if (d.n === "Fútbol" || d.n === "Fútbol americano" || d.n === "Rugby") {
+        r(k, cx0, S, cx1 - cx0, 18, o.tono(d.piso[0]));
+        for (var sx = x0; sx < x1; sx += 24) { var s0 = Math.max(cx0, sx + 12), s1 = Math.min(cx1, sx + 24); if (s1 > s0) r(k, s0, S, s1 - s0, 18, o.tono(d.piso[1])); }
+      } else for (var f = 0; f < 18; f++) r(k, cx0, S + f, cx1 - cx0, 1, o.tono(d.piso[(f >> 2) % 2]));
       if (d.n === "Natación") {
         for (x = cx0; x < cx1; x++) if (Math.sin(x * 0.5 + o.t * 3) > 0.8) p(k, x, S + 3 + (x % 12), "#bfe8ff");
         for (var cu = 0; cu < 4; cu++) for (x = cx0; x < cx1; x += 2) p(k, x, S + 4 + cu * 4, (x >> 1) % 4 < 2 ? "#e8423f" : "#ffffff");
