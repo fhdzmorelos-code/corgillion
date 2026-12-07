@@ -1917,6 +1917,7 @@
       opcion("sound", "1", L("Sí", "On"), save.sound !== false) + opcion("sound", "0", L("No", "Off"), save.sound === false) + "</div></div>" +
       (LANG === "en" ? '<p class="aj-nota">The answer bank is in Spanish. Common words and most names also work in English, ' +
         "and answers show in English when the game knows the translation.</p>" : "") +
+      '<p class="aj-nota"><a href="arte/viaje-pokemon/creditos.html" target="_blank" rel="noopener">' + L("Créditos del viaje Pokémon", "Pokémon journey credits") + "</a></p>" +
       '<div class="acts"><button class="btn" type="button" data-aj="cerrar">' + L("Listo", "Done") + "</button></div></section>";
     document.body.appendChild(capa);
     var on = capa.querySelector(".tab.on");

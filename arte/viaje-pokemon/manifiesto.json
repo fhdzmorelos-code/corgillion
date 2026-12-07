@@ -1,0 +1,119 @@
+{
+  "hojas": {
+    "arcanine": [
+      "907950168.png",
+      21
+    ],
+    "farigiraf": [
+      "932242166.png",
+      25
+    ],
+    "houndstone": [
+      "946184517.png",
+      21
+    ],
+    "ironHands": [
+      "939013021.png",
+      24
+    ],
+    "lechonk": [
+      "918071978.png",
+      13
+    ],
+    "naclstack": [
+      "945671202.png",
+      18
+    ],
+    "palafin": [
+      "948868428.png",
+      15
+    ],
+    "palkia": [
+      "905287730.png",
+      28
+    ],
+    "pawmot": [
+      "944795243.png",
+      16
+    ],
+    "quaquaval": [
+      "940187863.png",
+      22
+    ],
+    "quaxwell": [
+      "938046201.png",
+      18
+    ],
+    "rabsca": [
+      "952221963.png",
+      15
+    ],
+    "shroodle": [
+      "945170471.png",
+      11
+    ],
+    "terapagos": [
+      "1027138610.png",
+      25
+    ],
+    "walkingWake": [
+      "951918172.png",
+      23
+    ],
+    "woChien": [
+      "947270785.png",
+      23
+    ],
+    "hex": [
+      "931275001.png",
+      21
+    ],
+    "iono": [
+      "933216976.png",
+      22
+    ],
+    "bianca": [
+      "912451706.jpg",
+      21,
+      8,
+      4,
+      4
+    ]
+  },
+  "alternas": {
+    "994163750.gif": {
+      "columnas": 2,
+      "filas": 2,
+      "nombres": [
+        "ogerponPlanta",
+        "ogerponAgua",
+        "ogerponFuego",
+        "ogerponRoca"
+      ],
+      "alto": 18
+    },
+    "907678429.gif": {
+      "columnas": 4,
+      "filas": 1,
+      "nombres": [
+        null,
+        null,
+        null,
+        "enamorus"
+      ],
+      "alto": 22
+    },
+    "906929426.gif": {
+      "columnas": 5,
+      "filas": 1,
+      "nombres": [
+        "viajero0",
+        "viajero1",
+        "viajero2",
+        "viajero3",
+        "viajero4"
+      ],
+      "alto": 21
+    }
+  }
+}

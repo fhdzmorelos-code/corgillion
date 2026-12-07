@@ -1921,6 +1921,7 @@
     { id: 6, ropa: "#ff7ab0", pelo: "#2a2030", piel: "#a0663c", pant: "#f4f4f4", moch: "#3fb8b0", falda: true, largo: true },
     { id: 7, ropa: "#26304f", gorra: "#d8343a", pelo: "#e8e0d0", piel: "#ffd8a8", pant: "#26304f", moch: "#d8343a" }
   ];
+  var ENTRENADOR_PALDEA = { id: 8, ropa: "#6454a4", gorra: "#4b3979", pelo: "#29243c", piel: "#e2ac80", pant: "#343451", moch: "#b67849" };
   // paso: 0 o 1 (camina); pose: 0 normal, 1 brazo arriba (lanza), 2 señala al frente
   function spGente(t, paso, pose) {
     return spr("g" + t.id + paso + pose, function () {
@@ -2003,6 +2004,58 @@
       var top = s ? P - s.h / Z : P - 12;
       for (var z = 0; z < 3; z++) { var zt = ((o.t * 0.5 + z / 3) % 1), zx = x + 22 + zt * 6, zy = top - 1 - zt * 9; r(k, zx, zy, 2, 0.5, "#ffffff"); d1(k, zx + 1, zy + 0.5, "#ffffff"); d1(k, zx + 0.5, zy + 1, "#ffffff"); r(k, zx, zy + 1.5, 2, 0.5, "#ffffff"); }
       pokemon(k, elige(R.pk.s, i + 2), x + 36, P, o, -1, 0.5);
+    }
+  }
+  // Lechonk cruza el sendero, se esconde entre las matas y vuelve a asomarse.
+  function escenaLechonk(k, x, S, o, R) {
+    var t = o.t % 8, gx = x + 27, frente = S + 15;
+    var seAcerca = t < 2.4, escondido = t >= 3.1 && t < 4.6;
+    var avance = Math.min(t / 2.4, 1), vuelta = Math.max(0, Math.min((t - 5.2) / 2.8, 1));
+    var px = gx - 21 + avance * 21 - vuelta * 21;
+    var piso = S + 9 + avance * 6 - vuelta * 6;
+    var mira = t >= 0.9 && t < 6.5;
+    var tx = x - 8 + Math.min(t, 0.9, (8 - t) * 0.75) * 4;
+    sombraSuelo(k, tx, S + 10, 6, 0.25);
+    gente(k, tx, S + 11, o, ENTRENADOR_PALDEA, mira ? 1 : -1,
+      t >= 2.5 && t < 4.6 ? 2 : 0, mira ? 0 : Math.floor(t * 7) % 2);
+    hierbaAlta(k, gx - 6, frente - 1, 4, o, R);
+    if (!escondido) {
+      var entreMatas = px > gx - 6;
+      var hocico = t >= 4.6 && t < 5.2;
+      var salto = (seAcerca || vuelta > 0) ? Math.max(0, Math.sin(t * 14)) : 0;
+      if (entreMatas) k.clip = frente - 1;
+      pokemon(k, 915, px, piso + (hocico ? 3 : 0), o, t < 5.2 ? 1 : -1, 0.3, salto, entreMatas);
+      k.clip = 0;
+    }
+    var roce = t >= 2.1 && t < 3.3;
+    hierbaAlta(k, gx - 12 + (roce ? Math.sin(t * 22) : 0), frente + 2, 5, o, R);
+    if (roce) {
+      var hoja = o.tono("#c4d66b"), vuelo = (t - 2.1) / 1.2;
+      d1(k, gx - 4 - vuelo * 4, frente - 8 - Math.sin(vuelo * Math.PI) * 4, hoja);
+      d1(k, gx + 2 + vuelo * 4, frente - 7 - Math.sin(vuelo * Math.PI) * 3, hoja);
+    }
+  }
+  // Quaxly salta al estanque y deja ondas que se abren a partir del chapuzón.
+  function escenaQuaxly(k, x, S, o) {
+    var t = o.t % 6, agua = S + 7, salto = Math.min(t / 1.25, 1);
+    var vuelve = Math.max(0, Math.min((t - 3.8) / 2.2, 1));
+    var px = x - 20 + salto * 23 - vuelve * 23;
+    charco(k, x, agua, 15, 4, o);
+    if (t < 1.25 || t >= 4.8) {
+      pokemon(k, 912, px, agua + 3, o, t < 1.25 ? 1 : -1, 0.5,
+        t < 1.25 ? Math.sin(salto * Math.PI) * 9 : Math.max(0, Math.sin(t * 13)));
+    } else {
+      k.clip = agua + 1.5;
+      pokemon(k, 912, px, agua + 5 + Math.sin(t * 5) * 0.5, o, t < 3.8 ? 1 : -1, 0.5, 0, true);
+      k.clip = 0;
+    }
+    var onda = t - 1.25;
+    if (onda >= 0 && onda < 1.25) {
+      var bordeAgua = o.tono("#b9ecff"), ancho = 2 + onda * 8;
+      ra(k, x + 3 - ancho, agua + 2, ancho * 2, 0.5, bordeAgua, 1 - onda / 1.25);
+      if (onda < 0.5) for (var d = -1; d <= 1; d++) {
+        d1(k, x + 3 + d * (2 + onda * 9), agua - Math.sin(onda * Math.PI * 2) * (5 - Math.abs(d)), bordeAgua);
+      }
     }
   }
   // hierba alta: n matas seguidas (cada una mide 9 puntos)
@@ -2125,9 +2178,15 @@
       for (var fl = 0; fl < 15; fl++) { var fm = m0 + 30 + fl * 87, fxx = col(o, fm); if (fxx > -4 && fxx < W + 4) pon(k, spFlor(["#ff6b9a", "#ffffff", "#ffd43b", "#e8423f"][fl % 4], Math.floor(o.t * 1.5 + fl) % 2), fxx, S + 17, 1, o); }
       // escenas de la ruta: una captura, una batalla y Pokémon jugando o dormidos
       var e1 = col(o, m0 + ESCENAS[0][0] + 10), e2 = col(o, m0 + ESCENAS[1][0] + 10), e3 = col(o, m0 + ESCENAS[2][0] + 10);
-      if (e1 > -40 && e1 < W + 10) escenaCaptura(k, e1, S, o, ii, R);
+      if (e1 > -60 && e1 < W + 20) {
+        if (R.n === "Paldea") escenaLechonk(k, e1, S, o, R);
+        else if (e1 > -40 && e1 < W + 10) escenaCaptura(k, e1, S, o, ii, R);
+      }
       if (e2 > -70 && e2 < W + 10) escenaBatalla(k, e2, S, o, ii, R);
-      if (e3 > -70 && e3 < W + 10) escenaJuego(k, e3, S, o, ii, R);
+      if (e3 > -70 && e3 < W + 25) {
+        if (R.n === "Paldea") escenaQuaxly(k, e3, S, o);
+        else if (e3 < W + 10) escenaJuego(k, e3, S, o, ii, R);
+      }
       // de noche, bichos de luz sobre la hierba
       if (o.noche) for (var lc = 0; lc < 6; lc++) { var lx2 = a + hash(lc + ii * 9) * (b - a) + Math.sin(o.t * 0.7 + lc) * 4, ly2 = S - 4 - hash(lc + 40) * 14 + Math.cos(o.t * 0.9 + lc) * 2, br = Math.max(0, Math.sin(o.t * 2 + lc * 1.7)); if (br > 0.1) { d1(k, lx2, ly2, "#e6ff7a", br); luz(k, lx2, ly2, 3, "#c8ff5a", br * 0.5); } }
     }
