@@ -163,3 +163,14 @@ CC.regla("pokemon", { since: "2026-12-07" }, [
   ["Nombra un Pokémon de tipo Tierra que mida dos metros o más", {"tipo": ["Tierra"], "alt_min": 2}],
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra O", {"empieza": "o"}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-08" }, [
+  ["Nombra un Pokémon de tipo Veneno que pese 50 kilos o más", {"tipo": ["Veneno"], "peso_min": 50}],
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra X", {"termina": "x"}],
+  ["Nombra un Pokémon de tipo Psíquico que también tenga otro tipo", {"tipo": ["Psíquico"], "num_tipos": 2}],
+  ["Nombra un Pokémon de la octava generación con dos tipos", {"gen": 8, "num_tipos": 2}],
+  ["Nombra un Pokémon de tipo Lucha con 90 o más de velocidad base", {"tipo": ["Lucha"], "velocidad_min": 90}],
+  ["Nombra un Pokémon de tipo Agua que sea la última etapa de una línea evolutiva de tres etapas", {"tipo": ["Agua"], "evo": "final3"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Intimidación", {"habilidad": "Intimidación"}],
+  ["Nombra un Pokémon de la sexta generación de un solo tipo", {"gen": 6, "num_tipos": 1}]
+]);

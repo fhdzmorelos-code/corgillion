@@ -52,6 +52,9 @@
    ]},
   {"since": "2026-12-06", "filas": [
     ["Nombra un videojuego de Activision", {"empresa": "Q200491"}]
+  ]},
+  {"since": "2026-12-08", "filas": [
+    ["Nombra un videojuego que se pueda jugar en Wii U", {"plataforma": "Q56942"}]
   ]}
 ],
  "completar": [

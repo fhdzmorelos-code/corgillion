@@ -125,6 +125,14 @@
     ["Nombra un país que tenga frontera terrestre con Hungría, Afganistán o Camerún", {"tipo": "pais", "frontera_con": ["HUN", "AFG", "CMR"]}],
     ["Nombra un país de Asia con menos de 8 millones de habitantes", {"tipo": "pais", "continente": "Asia", "pob_max": 8000000}],
     ["Nombra un país que tenga frontera terrestre con exactamente tres países", {"tipo": "pais", "fronteras_min": 3, "fronteras_max": 3}]
+  ]},
+  {"since": "2026-12-08", "filas": [
+    ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra A o con la letra B", {"tipo": "ciudad", "pais": "USA", "empieza": ["a", "b"]}],
+    ["Nombra una capital nacional cuyo nombre en español empiece con la letra K, con la R o con la V", {"tipo": "capital", "empieza": ["k", "r", "v"]}],
+    ["Nombra un país que tenga frontera terrestre con Brasil, Tailandia o Etiopía", {"tipo": "pais", "frontera_con": ["BRA", "THA", "ETH"]}],
+    ["Nombra un río que pase por la India", {"tipo": "rio", "pais": "IND", "fama_min": 30}],
+    ["Nombra un país de África con más de 600,000 kilómetros cuadrados de superficie", {"tipo": "pais", "continente": "África", "sup_min": 600000}],
+    ["Nombra un país cuyo nombre en español termine en la letra E o en la letra I", {"tipo": "pais", "termina": ["e", "i"]}]
   ]}
  ],
  "completar": [

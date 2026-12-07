@@ -2619,6 +2619,18 @@
      }
     ]
    ]
+  },
+  {
+   "since": "2026-12-08",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Danny DeVito",
+     {
+      "tipo": "pelicula",
+      "reparto": "Q26806"
+     }
+    ]
+   ]
   }
  ],
  "completar": [
