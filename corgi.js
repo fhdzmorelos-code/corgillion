@@ -515,7 +515,12 @@
       }).join("");
     } });
   }
-  MONTURAS.forEach(function (n) { if (ANIM[n]) conAnimacion(n, ANIM[n].w, { clase: "vj-ave" }); });
+  // Conserva la altura en juego aunque las hojas nuevas tengan una proporción distinta.
+  var ALTURA_MON = [82, 78, 80];
+  MONTURAS.forEach(function (n, i) {
+    var d = ANIM[n];
+    if (d) conAnimacion(n, Math.round(ALTURA_MON[i] * d.w / d.h), { clase: "vj-ave" });
+  });
   if (ANIM["veterano-0"]) {
     MONTURAS_CAT.historia = ["veterano-0", "veterano-1", "veterano-2"].filter(function (id) { return ANIM[id]; });
     [["Chofer", "Chauffeur"], ["Caballero", "Gentleman"], ["General", "General"]].forEach(function (nom, i) {
