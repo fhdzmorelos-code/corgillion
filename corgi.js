@@ -502,7 +502,7 @@
   });
   ["Pidgeot", "Charizard", "Gyarados"].forEach(function (n, i) { NOMBRES_MON[MONTURAS[i]] = [n, n]; });
   // Animaciones de las hojas del dueño (data/animaciones.js): 2 a 4 cuadros que se turnan con CSS (.fr, ver styles.css).
-  // Reemplazan a las monturas de Pokémon, al biplano y la avioneta azul, y dan los tres autos de Historia.
+  // Reemplazan a las monturas de Pokémon y dan los tres autos de Historia.
   var ANIM = root.Animaciones || {};
   function conAnimacion(id, W, extra) {
     var d = ANIM[id];
@@ -516,7 +516,6 @@
     } });
   }
   MONTURAS.forEach(function (n) { if (ANIM[n]) conAnimacion(n, ANIM[n].w, { clase: "vj-ave" }); });
-  ["avion-2", "avion-3"].forEach(function (id) { if (VIAJEROS[id]) conAnimacion(id, 128); });
   if (ANIM["veterano-0"]) {
     MONTURAS_CAT.historia = ["veterano-0", "veterano-1", "veterano-2"].filter(function (id) { return ANIM[id]; });
     [["Chofer", "Chauffeur"], ["Caballero", "Gentleman"], ["General", "General"]].forEach(function (nom, i) {
