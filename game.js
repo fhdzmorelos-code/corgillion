@@ -2167,9 +2167,9 @@
     if (!c) return;
     if (c === "shiny") {
       save.shiny = !save.shiny; persist(); Corgi.setShiny(save.shiny);
-      if (msg) msg.textContent = save.shiny ? L("¡Monturas shiny activadas! ✨", "Shiny mounts on! ✨") : L("Monturas normales otra vez.", "Mounts back to normal.");
+      if (msg) msg.textContent = "";
       // el inicio se vuelve a pintar para que se vean las monturas nuevas
-      if (!G && vista) { var aviso = msg ? msg.textContent : ""; vista(); ajustes(true); msg = $("ajCodigoMsg"); if (msg) msg.textContent = aviso; }
+      if (!G && vista) { vista(); ajustes(true); }
     } else if (msg) msg.textContent = L("Ese código no hace nada.", "That code does nothing.");
     var t = $("ajCodigoTxt");
     if (t) { t.value = ""; t.focus(); }
