@@ -282,36 +282,6 @@
       rects(it.rows.map(function (r) { return r.split(""); }), it.pal) + "</svg>";
   }
 
-  // ---------- El corgi de perfil (mira a la derecha) para los viajes de Geografía, Deportes, Cine y Pokémon ----------
-  // 26 x 17; las patas tienen dos cuadros (fa y fb) que se alternan con CSS.
-  var LADO = [
-    "...............O...O......",
-    "..............OPO.OFO.....",
-    "..............OPFOOFFO....",
-    ".............OFFFFFFFFO...",
-    ".............OFFFFFEHFFO..",
-    ".............OFFFFFFFFWWOO",
-    ".OO.........OFFFFFFFWWWWWN",
-    "OFFO........OFFFFFFWWWWWOO",
-    ".OFFOOOOOOOOFFFFFFWWWOO...",
-    "..OFFFFFFFFFFFFFFWWWO.....",
-    "..OFFFFFFFFFFFFFWWWWO.....",
-    "..OLFFFFFFFFFFFWWWWWO.....",
-    "..ODDFFFFFFFFFFWWWWO......",
-    "...OWWWWWWWWWWWWWWO......."
-  ];
-  var PATAS = [
-    ["...OFFO.......OFFO........", "...OWWO.......OWWO........", "...OOOO.......OOOO........"],
-    ["..OFFO.........OFFO.......", ".OWWO...........OWWO......", ".OOO.............OOO......"]
-  ];
-  // accesorio de cada corgi visto de lado: [fila, columna, píxeles]
-  var ACC_LADO = [
-    [[8, 17, "aaaa"], [9, 17, "aba"], [10, 18, "a"]],
-    [[0, 14, ".yyyyyy."], [1, 13, "yyyllyyyy"], [2, 13, "dddddddddd"], [6, 16, "CC"]],
-    [[0, 14, "xhhhhhhx"], [1, 13, "xhnrhhhhhx"], [2, 13, "xddddddddddx"], [5, 24, "m"], [6, 24, "m"], [7, 23, "mm"]],
-    [[4, 14, "ggggggcEg"], [5, 18, "ggg"]],
-    [[0, 15, "o.o.o"], [1, 15, "ooroo"], [2, 15, "ozooo"]]
-  ];
   function pxa(x, y, col, w, h, op) {
     return '<rect x="' + x + '" y="' + y + '" width="' + (w || 1) + '" height="' + (h || 1) + '" fill="' + col + '" fill-opacity="' + op + '"/>';
   }
@@ -342,7 +312,7 @@
     // asiento trasero, volante y el corgi (al doble), que quedan detrás de la puerta
     out += px(27, 22, INK, 10, 1) + px(26, 23, INK, 1, 12) + px(27, 23, "#f4e6cc", 9, 12) + px(36, 23, INK, 1, 12);
     for (var tz = 0; tz < 3; tz++) out += px(29 + tz * 3, 25, "#d9c6a4", 1, 9);
-    out += ladoHD(v, LADO, 34, 8, 0, 14);
+    out += corgiSvg(v, "sube", 0, 30, 9, 26);
     out += px(84, 25, INK, 2, 1) + px(83, 26, INK, 1, 6) + px(86, 26, INK, 1, 3) + px(84, 31, "#3a3f5c", 3, 4);
     // parabrisas con marco cromado y reflejo
     for (var y = 19; y <= 35; y++) {
@@ -389,53 +359,6 @@
     out += ruedaBlanca(30, 52, 11) + ruedaBlanca(100, 52, 11);
     return out;
   }
-  // ---------- El corgi de perfil en alta resolución ----------
-  // Se agranda al doble con EPX (las esquinas quedan redondeadas), se adelgaza el contorno por fuera
-  // y se sombrea el pelaje: luz arriba, sombra abajo, brillo en el ojo y en la nariz.
-  function epx(g) {
-    var h = g.length, w = g[0].length, out = [];
-    function at(x, y) { return y < 0 || y >= h || x < 0 || x >= w ? "." : g[y][x]; }
-    for (var y = 0; y < h; y++) {
-      var r1 = [], r2 = [];
-      for (var x = 0; x < w; x++) {
-        var P = g[y][x], A = at(x, y - 1), B = at(x + 1, y), C = at(x - 1, y), D = at(x, y + 1), p1 = P, p2 = P, p3 = P, p4 = P;
-        if (C === A && C !== D && A !== B) p1 = A;
-        if (A === B && A !== C && B !== D) p2 = B;
-        if (D === C && D !== B && C !== A) p3 = C;
-        if (B === D && B !== A && D !== C) p4 = D;
-        r1.push(p1, p2); r2.push(p3, p4);
-      }
-      out.push(r1, r2);
-    }
-    return out;
-  }
-  function ladoHD(v, filas, dx, dy, desde, hasta) {
-    v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var g = filas.map(function (r) { return r.split(""); }), pal = Object.assign({}, COMMON, VARIANTS[v].pal, { O: INK, E: INK, N: INK });
-    ACC_LADO[v].forEach(function (a) {
-      if (!g[a[0]]) return;
-      for (var i = 0; i < a[2].length; i++) if (a[2][i] !== "." && a[1] + i < g[a[0]].length) g[a[0]][a[1] + i] = a[2][i];
-    });
-    if (desde != null) g = g.slice(desde, hasta);
-    var e = epx(g), h = e.length, w = e[0].length, o = e.map(function (r) { return r.slice(); });
-    function at(x, y) { return y < 0 || y >= h || x < 0 || x >= w ? "." : e[y][x]; }
-    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
-      var c = e[y][x], up = at(x, y - 1), dn = at(x, y + 1);
-      if (c === "O") {
-        // contorno de un solo punto por fuera
-        if ((at(x - 1, y) === "." && at(x + 1, y) === "O") || (at(x + 1, y) === "." && at(x - 1, y) === "O") || (up === "." && dn === "O") || (dn === "." && up === "O")) o[y][x] = ".";
-      } else if (c === "F") {
-        if (up === "O" || up === ".") o[y][x] = "1";
-        else if (dn === "O" || at(x, y + 2) === "O") o[y][x] = "D";
-        else if ((x * 7 + y * 13) % 17 === 0) o[y][x] = "2";
-      } else if (c === "W") { if (dn === "O") o[y][x] = "S"; else if (up === "O" && (x + y) % 3 === 0) o[y][x] = "3"; }
-      else if (c === "E") { if (at(x - 1, y) !== "E" && up !== "E") o[y][x] = "4"; }
-      else if (c === "N") { if (at(x - 1, y) !== "N" && up !== "N") o[y][x] = "5"; }
-    }
-    pal["1"] = mezcla(pal.F, "#ffffff", 0.28); pal["2"] = mezcla(pal.F, pal.D || INK, 0.55); pal["3"] = "#ffffff"; pal["4"] = "#ffffff"; pal["5"] = "#7a80a0";
-    if (!pal.S) pal.S = "#e9dcc4";
-    return '<g transform="translate(' + dx + " " + (dy + (desde || 0) * 2) + ')">' + rects(o, pal) + "</g>";
-  }
   // tubo grueso (cuadro de la bici, patas, puntales)
   function tubo(x0, y0, x1, y1, c, w) {
     var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), out = "", h = (w - 1) / 2;
@@ -471,9 +394,9 @@
     // estabilizador
     out += px(1, 36, INK, 26, 1) + px(1, 37, Cr, 26, 2) + px(1, 39, Crd, 26, 1) + px(1, 40, INK, 26, 1) + px(0, 37, INK, 1, 3);
     // el corgi (detrás del borde de la cabina) y su bufanda
-    out += ladoHD(v, LADO, 38, 4, 0, 13);
-    out += px(64, 19, "#d8343a", 10, 3) + px(66, 19, "#ff6a5a", 6, 1);
-    out += '<g class="bufanda">' + px(54, 16, "#d8343a", 11, 3) + px(44, 13, "#c82e36", 11, 3) + px(36, 11, "#b82838", 9, 3) + px(30, 10, "#9c1f2b", 7, 2) + px(38, 12, "#ffd43b", 2, 1) + px(50, 15, "#ffd43b", 2, 1) + "</g>";
+    out += corgiSvg(v, "sube", 0, 26, 8, 21);
+    out += px(58, 23, INK, 11, 5) + px(59, 24, "#d8343a", 9, 3) + px(60, 24, "#ff6a5a", 6, 1);
+    out += '<g class="bufanda">' + px(48, 22, "#d8343a", 11, 3) + px(38, 20, "#c82e36", 11, 3) + px(30, 18, "#b82838", 9, 3) + px(24, 17, "#9c1f2b", 7, 2) + px(32, 19, "#ffd43b", 2, 1) + px(44, 21, "#ffd43b", 2, 1) + "</g>";
     // fuselaje, fila por fila
     function medio(x) { return x < 10 ? -1 : x < 40 ? 3 + (x - 10) / 30 * 6 : x < 100 ? 9 : x <= 114 ? 9 * Math.sqrt(Math.max(0, 1 - Math.pow((x - 100) / 15, 2))) : -1; }
     for (y = 28; y <= 48; y++) {
@@ -597,58 +520,133 @@
     }
     return out;
   }
-  // Pokémon: el corgi va montado en un ave grande (diseño propio, 120 x 76). Las alas suben (fa) y bajan (fb).
-  // La paleta se puede cambiar (para otras monturas o versiones de otro color).
-  var AVE = { c: "#b97c40", l: "#d79a58", d: "#7f4f2c", v: "#f4e2b6", p: "#2fb3a6", k: "#f4b43a", kd: "#c9851c", g: "#f09a3a", s: "#d8343a" };
+  // ---------- El corgi de perfil (mira a la derecha), pintado con figuras: 54 x 38 ----------
+  // Orejas grandes, franja blanca en la cara, hocico y pecho blancos, patas cortas y colita esponjosa.
+  // modo: "sube" (va en un vehículo: sin patas) o "corre" (patas en dos cuadros, f = 0 o 1).
+  var LADO_SPR = {};
+  function corgiLado(v, modo, f) {
+    v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var key = v + modo + (f || 0);
+    if (LADO_SPR[key]) return LADO_SPR[key];
+    var P = palDe(v), n = VARIANTS[v].name, F = P.F, D = P.D, W = P.W || "#fff6e6", Cc = P.C || D, g = lienzo(56, 40), i;
+    var casco = n === "Brady";
+    // patas de atrás y de adelante (solo cuando corre)
+    if (modo === "corre") {
+      var pa = f ? [[9, 31, 1], [15, 30, -1], [33, 30, 1], [39, 31, -1]] : [[11, 30, -1], [14, 31, 1], [35, 31, -1], [38, 30, 1]];
+      pa.forEach(function (q, j) {
+        var c = j % 2 ? F : D, x = q[0] + q[2], y = q[1];
+        g.re(x, y - 4, 4, 5, n === "Jaquavius" ? Cc : c); g.re(x, y, 4, 3, W); g.px(x + 3, y + 2, mezcla(W, INK, 0.25));
+      });
+    }
+    // colita y cola esponjosa
+    g.el(4, 17, 3.4, 3.2, F); g.el(3, 16, 1.6, 1.4, mezcla(F, "#ffffff", 0.25));
+    g.el(10, 22, 6.5, 7, F); g.el(9, 27, 4.5, 3.5, W);
+    // cuerpo, panza y pecho
+    g.el(23, 22, 15, 8.4, F); g.el(23, 28.5, 11, 3, W); g.el(36, 23, 7, 8.5, W);
+    // pelitos del lomo
+    for (i = 0; i < 6; i++) { g.px(14 + i * 4, 16 + (i % 2), mezcla(F, D, 0.6)); g.px(15 + i * 4, 17 + (i % 2), mezcla(F, D, 0.6)); }
+    // manchas de merle o de tricolor
+    if (n === "Niebla") [[16, 19, 3, 2], [26, 18, 2.5, 2], [21, 24, 2, 1.6], [8, 20, 2, 2]].forEach(function (m) { g.el(m[0], m[1], m[2], m[3], P.C); });
+    if (n === "Jaquavius") { g.el(37, 16, 4, 3, Cc); g.el(9, 27, 4.5, 3.5, Cc); g.el(9, 28, 3, 2, W); }
+    // cuello y cabeza
+    g.el(37, 16.5, 6, 6, F); g.el(42, 12, 8.6, 8, F);
+    // orejas (la de atrás más oscura)
+    if (!casco) {
+      g.po([33, 10, 33.5, 0, 39.5, 5.5], D);
+      g.po([37.5, 7, 41.5, 0, 46, 6.5], F); g.po([39.5, 6.5, 41.5, 2.5, 44, 6.5], P.P);
+    }
+    // franja blanca, mejilla y hocico
+    g.po([42.5, 4, 45, 4, 47.5, 12, 41.5, 13], W);
+    g.el(46, 16, 4.5, 3.2, W); g.el(49, 14.5, 4.6, 3, W); g.po([45, 11, 52, 12.5, 46, 13.5], F);
+    if (n === "Jaquavius") { g.re(44, 7, 3, 1.5, Cc); g.el(45, 17.5, 3, 1.6, Cc); }
+    // nariz, boca y lengua
+    g.re(51, 11.5, 3, 2.5, INK); g.px(51, 11.5, "#7a80a0");
+    g.ln(47, 18, 50, 17, INK); g.px(46, 17, INK); g.el(48.5, 19, 1.4, 1.2, P.T);
+    // ojo con brillo y chapita
+    g.re(43, 8.5, 3, 3, INK); g.px(43, 8.5, "#ffffff"); g.px(46, 13, P.B);
+    // accesorio de cada corgi
+    if (n === "Donna") { g.po([34, 17, 43, 19, 41, 21, 35, 20], P.a); g.po([36, 19, 41, 20, 37, 25], P.a); g.px(37, 21, P.b); g.px(39, 22, P.b); g.px(38, 19, P.b); }
+    else if (n === "Jaquavius") { g.el(41, 4.5, 8, 4.4, P.y); g.re(32, 6.5, 19, 2, P.d); g.el(46, 3.5, 2, 2, P.l); g.px(39, 2, P.l); }
+    else if (casco) {
+      g.el(40.5, 9, 10, 8.6, P.h); g.re(30.5, 12, 4, 6, P.h); g.re(39, 0.4, 3, 9, P.n); g.re(40, 0.4, 1, 9, P.w);
+      g.el(42, 12, 2.6, 2.4, P.n); g.el(42, 12, 1.4, 1.2, P.r);
+      g.re(44, 10, 4, 3, F); g.re(44.5, 9.5, 3, 3, INK); g.px(44.5, 9.5, "#ffffff");
+      g.ln(48, 9, 48, 19, P.m); g.ln(48, 13, 54, 13, P.m); g.ln(48, 17, 53, 17, P.m);
+    }
+    else if (n === "Niebla") { g.re(33, 8, 17, 2, P.g); g.el(45, 9.5, 3, 3, P.g); g.el(45, 9.5, 1.8, 1.8, P.c); g.px(44, 8.5, "#ffffff"); }
+    else if (n === "Nube") { g.po([37, 3, 37, 0, 39, 1.5, 41, -1, 43, 1.5, 45, 0, 45, 3], P.o); g.re(37, 3, 8, 2, P.o); g.px(39, 3, P.r); g.px(42, 3, P.z); }
+    var s = terminar(g, { plano: { "#ffffff": 1, "#7a80a0": 1 } });
+    LADO_SPR[key] = s;
+    return s;
+  }
+  // el corgi de perfil como SVG; hasta: fila donde se corta (lo de abajo lo tapa el vehículo)
+  function corgiSvg(v, modo, f, dx, dy, hasta) {
+    var s = corgiLado(v, modo, f);
+    if (hasta) s = { w: s.w, h: hasta, d: s.d.subarray(0, s.w * hasta), pal: s.pal };
+    return svgDe(s, dx, dy);
+  }
+  // Pokémon: el corgi va montado en un Pidgeot (140 x 84): cresta larga roja y amarilla, antifaz negro,
+  // pecho crema, cola en abanico roja y amarilla y garras rosas. Las alas suben (fa) y bajan (fb).
+  // La paleta se puede cambiar (para otras monturas o la versión shiny).
+  var AVE = { c: "#c98d55", d: "#8f5a30", l: "#ddb07a", v: "#f6e4bc", r: "#e8503a", a: "#f8d24a", k: "#e8b494", kd: "#c08868", g: "#f0a8a0" };
   var AVE_SPR = {};
   function aveMontura(v, P) {
     P = P || AVE;
     function capa(alas) {
-      var g = lienzo(120, 76), C = P.c, D = P.d, L = P.l;
-      // ala de atrás
-      if (alas === 0) g.pob([50, 38, 40, 4, 50, 5, 58, 11, 66, 36], D);
-      else g.pob([50, 44, 36, 72, 48, 70, 58, 62, 68, 46], D);
-      // cola en abanico con puntas de color
-      g.pob([36, 42, 6, 31, 9, 39, 34, 48], C); g.pob([34, 46, 3, 46, 6, 53, 34, 51], D); g.pob([36, 50, 9, 61, 15, 63, 38, 54], C);
-      g.po([6, 31, 14, 34, 15, 38, 9, 39], P.p); g.po([3, 46, 11, 46, 11, 52, 6, 53], P.p); g.po([9, 61, 13, 57, 18, 59, 15, 63], P.p);
-      // cuerpo, panza y plumas del pecho
-      g.el(56, 46, 25, 12, C); g.el(64, 52, 16, 6, P.v);
-      for (var q = 0; q < 5; q++) { g.px(56 + q * 5, 50, mezcla(P.v, D, 0.35)); g.px(57 + q * 5, 51, mezcla(P.v, D, 0.35)); }
-      // cuello y cabeza
-      g.el(86, 40, 9, 9, C); g.el(96, 32, 10, 9, C); g.el(100, 35, 6, 5, P.v);
-      // cresta de plumas que se van hacia atrás
-      g.pob([91, 26, 79, 14, 89, 19, 83, 7, 95, 18, 95, 9, 103, 23], P.p);
-      // pico y ojo con ceja
-      g.po([103, 29, 118, 34, 104, 36], P.k); g.po([104, 36, 115, 35, 104, 39], P.kd); g.px(106, 31, "#fff6c8");
-      g.re(97, 28, 3, 4, INK); g.px(97, 28, "#ffffff"); g.ln(94, 26, 101, 27, INK);
-      // silla roja con borde dorado donde va sentado el corgi
-      g.po([36, 33, 74, 33, 72, 41, 39, 41], P.s); g.re(37, 33, 37, 1, "#ffd43b"); g.re(39, 40, 33, 1, "#ffd43b"); g.re(54, 41, 2, 6, P.s); g.re(54, 46, 2, 1, "#ffd43b");
-      // garras
-      g.el(62, 60, 4, 2.5, P.g); g.el(72, 60, 4, 2.5, P.g); g.px(65, 62, INK); g.px(75, 62, INK); g.px(63, 62, INK); g.px(73, 62, INK);
-      // ala de enfrente, con plumas largas
-      if (alas === 0) {
-        g.pob([52, 40, 24, 2, 32, 3, 38, 8, 44, 6, 50, 12, 58, 12, 72, 38], L);
-        g.ln(34, 6, 50, 34, D); g.ln(44, 9, 56, 34, D); g.ln(53, 14, 62, 34, D);
-      } else {
-        g.pob([50, 44, 22, 70, 30, 74, 38, 70, 44, 72, 52, 64, 60, 66, 74, 48], L);
-        g.ln(32, 70, 52, 48, D); g.ln(42, 70, 58, 50, D); g.ln(52, 64, 64, 50, D);
+      var g = lienzo(140, 96), C = P.c, D = P.d, L = P.l, q;
+      // ala: plumas primarias que salen de la muñeca (abanico) y cobertoras redondas junto al cuerpo
+      function ala(col, abajo, dx) {
+        var M = function (y) { return abajo ? 96 - y : y; }, cl = mezcla(col, "#ffffff", 0.14), wx = 54 + dx, wy = 12;
+        // plumas primarias en abanico desde la muñeca, con la punta clara
+        [[16, 0], [13, 10], [16, 20], [24, 28], [34, 34]].forEach(function (t, j) {
+          var tx = t[0] + dx, ty = t[1], ang = Math.atan2(ty - wy, tx - wx), nx = Math.sin(ang) * 3.4, ny = -Math.cos(ang) * 3.4;
+          g.pob([wx + nx, M(wy + ny), tx + nx, M(ty + ny), tx - Math.cos(ang) * 2, M(ty - Math.sin(ang) * 2), tx - nx, M(ty - ny), wx - nx, M(wy - ny)], j % 2 ? col : cl);
+          g.ln(tx + Math.cos(ang) * 1, M(ty + Math.sin(ang) * 1), tx + Math.cos(ang) * 5, M(ty + Math.sin(ang) * 5), mezcla(col, P.v, 0.55));
+        });
+        // brazo del ala (cobertoras) y plumas secundarias
+        g.pob([78 + dx * 0.4, M(44), 66 + dx, M(8), 56 + dx, M(4), 46 + dx, M(10), 44 + dx, M(26), 56 + dx, M(38)], col);
+        for (var j = 0; j < 4; j++) g.ln(50 + dx + j * 6, M(16 + j * 3), 54 + dx + j * 6, M(34 + j * 2), mezcla(col, INK, 0.25));
+        g.el(62 + dx, M(16), 5, 4, cl);
       }
-      return terminar(g, { plano: { "#ffffff": 1, "#ffd43b": 1, "#fff6c8": 1 } });
+      // ala de atrás
+      ala(D, alas === 1, 12);
+      // cola en abanico: plumas anchas rojas y amarillas
+      [[3, 30, P.r], [1, 40, P.a], [2, 50, P.r], [6, 60, P.a], [14, 69, P.r]].forEach(function (t) {
+        var bx = 46, by = 51, ang = Math.atan2(t[1] - by, t[0] - bx), nx = Math.sin(ang) * 4.5, ny = -Math.cos(ang) * 4.5;
+        g.pob([bx + nx * 0.6, by + ny * 0.6, t[0] + nx, t[1] + ny, t[0] - 2, t[1], t[0] - nx, t[1] - ny, bx - nx * 0.6, by - ny * 0.6], t[2]);
+      });
+      // cuerpo, panza y pecho
+      g.el(62, 49, 30, 14, C); g.el(76, 56, 18, 7, P.v); g.el(98, 47, 9, 11, P.v);
+      for (q = 0; q < 6; q++) { g.px(72 + q * 4, 55 + (q % 2), mezcla(P.v, D, 0.3)); g.px(96 + (q % 3) * 3, 42 + q * 2, mezcla(P.v, D, 0.3)); }
+      // cuello y cabeza
+      g.el(103, 40, 10, 10, C); g.el(115, 32, 11, 10, C); g.el(118, 37, 7, 4.5, P.v);
+      // cresta larga que sale de la frente, sube y cae hacia atrás: roja arriba y amarilla abajo
+      g.pob([120, 26, 114, 12, 104, 4, 92, 2, 80, 5, 71, 12, 67, 21, 74, 15, 82, 11, 92, 10, 102, 13, 110, 20, 114, 28], P.r);
+      g.pob([118, 27, 111, 17, 102, 11, 92, 9, 82, 11, 74, 16, 70, 24, 78, 18, 86, 15, 96, 15, 104, 19, 110, 25, 113, 30], P.a);
+      // pico
+      g.po([124, 30, 139, 35, 124, 38], P.k); g.po([124, 37, 136, 36, 125, 40], P.kd); g.px(127, 32, "#ffffff");
+      // antifaz negro y ojo fiero
+      g.po([110, 29, 122, 27, 123, 31, 112, 33], INK); g.re(118, 28, 3, 2, "#ffffff"); g.px(119, 28, INK); g.px(119, 29, INK);
+      // garras rosas
+      g.el(74, 65, 4.5, 2.6, P.g); g.el(86, 65, 4.5, 2.6, P.g); for (q = 0; q < 3; q++) { g.px(71 + q * 3, 67, INK); g.px(83 + q * 3, 67, INK); }
+      // ala de enfrente
+      ala(L, alas === 1, 0);
+      return terminar(g, { plano: { "#ffffff": 1 } });
     }
     var key = JSON.stringify(P), A = AVE_SPR[key] || (AVE_SPR[key] = [capa(0), capa(1)]);
-    return '<g class="fa">' + svgDe(A[0]) + "</g>" + '<g class="fb">' + svgDe(A[1]) + "</g>" + ladoHD(v, LADO, 26, 6, 0, 14);
+    return '<g class="fa">' + svgDe(A[0]) + "</g>" + '<g class="fb">' + svgDe(A[1]) + "</g>" + corgiSvg(v, "sube", 0, 30, 7, 31);
   }
   var VIAJEROS = {
     // Geografía: avioneta con el corgi en la cabina y su bufanda al viento (cuadrícula de 128 x 68)
     avion: { w: 128, h: 68, draw: function (v) { return avioneta(v); } },
     // Deportes: el corgi en alta resolución corre con las patas que se alternan
-    corre: { w: 52, h: 34, draw: function (v) {
-      return '<g class="fa">' + ladoHD(v, LADO.concat(PATAS[0]), 0, 0) + "</g>" + '<g class="fb">' + ladoHD(v, LADO.concat(PATAS[1]), 0, 0) + "</g>";
+    corre: { w: 56, h: 40, draw: function (v) {
+      return '<g class="fa">' + corgiSvg(v, "corre", 0, 0, 0) + "</g>" + '<g class="fb">' + corgiSvg(v, "corre", 1, 0, 0) + "</g>";
     } },
     // Cine y series: convertible rojo de los años 50 (cuadrícula de 128 x 64)
     auto: { w: 128, h: 64, faro: [124, 39.5], cola: [4.5, 30], draw: function (v) { return convertible(v); } },
     // Pokémon: el corgi montado en un ave grande que aletea (cuadrícula de 120 x 76)
-    ave: { w: 120, h: 76, draw: function (v) { return aveMontura(v); } }
+    ave: { w: 140, h: 96, draw: function (v) { return aveMontura(v); } }
   };
   function viajero(v, tipo, ancho) {
     var o = VIAJEROS[tipo];
