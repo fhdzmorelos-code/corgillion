@@ -519,7 +519,7 @@
   var ALTURA_MON = [82, 78, 80];
   MONTURAS.forEach(function (n, i) {
     var d = ANIM[n];
-    if (d) conAnimacion(n, Math.round(ALTURA_MON[i] * d.w / d.h), { clase: "vj-ave" });
+    if (d) conAnimacion(n, Math.round(ALTURA_MON[i] * d.w / (d.altoMontura || d.h)), { clase: "vj-ave" });
   });
   if (ANIM["veterano-0"]) {
     MONTURAS_CAT.historia = ["veterano-0", "veterano-1", "veterano-2"].filter(function (id) { return ANIM[id]; });

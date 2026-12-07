@@ -39,8 +39,8 @@
     });
   }
 
-  // anime por género, demografía, estudio, número de episodios o de antes del 2000: muy difíciles para Clásica y el diario, van solo en Cine y series
-  var ANIME_ESPECIFICO = /^Nombra un anime (shonen|seinen|shojo|isekai|psicol|sobrenatural|con |del estudio|estrenado antes del año 2000|de (?!los años))/;
+  // anime por género, demografía, estudio, número de episodios o años: muy difíciles para Clásica y el diario, van solo en Cine y series
+  var ANIME_ESPECIFICO = /^Nombra un anime (shonen|seinen|shojo|isekai|psicol|sobrenatural|con |del estudio|estrenado |de )/;
   ["CC_CINE", "CC_JUEGOS", "CC_ANIME"].forEach(function (nombre) {
     var N = root[nombre], R = root[nombre + "_REGLAS"];
     if (!N || !R) { return; }
