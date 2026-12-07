@@ -1194,7 +1194,7 @@
   function pegar(k, s, fx, fy, voltear, o) {
     var key = o && o.tono ? o.tono("#808080") : "";
     if (s.ck !== key) { s.P = s.pal.map(function (c) { return pack(o && o.tono ? o.tono(c) : c); }); s.ck = key; }
-    var P = s.P, w = s.w, h = s.h, d = s.d, D = k.d, FW = k.FW, FH = k.FH;
+    var P = s.P, w = s.w, h = s.h, d = s.d, D = k.d, FW = k.FW, FH = k.clip ? Math.min(k.FH, Math.round(k.clip * Z)) : k.FH;
     fx = Math.round(fx); fy = Math.round(fy);
     if (fx >= FW || fy >= FH || fx + w <= 0 || fy + h <= 0) return;
     for (var y = 0; y < h; y++) {
@@ -1392,16 +1392,16 @@
       }
     } },
     { n: "Hoenn", en: "Hoenn", agua: true, suelo: "#f0d58c", pasto: "#5fc85a", fondo: function (k, o, S, a, b) {
-      r(k, a, S - 12, b - a, 12, o.tono("#2f8fd0"));
-      for (var x = a; x < b; x++) if (Math.sin(x * 0.4 + o.t * 2) > 0.9) p(k, x, S - 11 + (x % 9), "#e8fbff");
+      r(k, a, S - 24, b - a, 24, o.tono("#2f8fd0"));
+      for (var x = a; x < b; x++) if (Math.sin(x * 0.4 + o.t * 2) > 0.9) p(k, x, S - 23 + (x % 21), "#e8fbff");
       for (var i = -1; i <= 1; i++) {
         var vx = col(o, (Math.floor(o.m * 0.3 / 600) + i) * 600 + 300, 0.3);
         if (vx > a - 50 && vx < b + 50) {
-          for (var j = 0; j < 44; j++) { var ww = 4 + j * 1.3, yy = S - 12 - 44 + j; for (var c = -ww; c < ww; c++) if (vx + c >= a && vx + c < b) p(k, vx + c, yy, o.tono(j < 4 ? "#c2352f" : "#7a5a4a")); }
-          humo(k, vx, S - 58, o, 0.2);
+          for (var j = 0; j < 44; j++) { var ww = 4 + j * 1.3, yy = S - 24 - 44 + j; for (var c = -ww; c < ww; c++) if (vx + c >= a && vx + c < b) p(k, vx + c, yy, o.tono(j < 4 ? "#c2352f" : "#7a5a4a")); }
+          humo(k, vx, S - 70, o, 0.2);
         }
         var bx = col(o, (Math.floor(o.m * 0.3 / 600) + i) * 600 + 80, 0.3) + Math.round(Math.sin(o.t * 0.3) * 6);
-        if (bx > a && bx < b) { r(k, bx - 5, S - 13, 10, 2, "#fff3df"); linea(k, bx, S - 14, bx, S - 24, "#5a3a1c"); tri(k, bx + 3, S - 14, 8, 10, "#ffffff"); }
+        if (bx > a && bx < b) { r(k, bx - 5, S - 25, 10, 2, "#fff3df"); linea(k, bx, S - 26, bx, S - 36, "#5a3a1c"); tri(k, bx + 3, S - 26, 8, 10, "#ffffff"); }
       }
     } },
     { n: "Sinnoh", en: "Sinnoh", suelo: "#dfe8f4", pasto: "#7fb07a", fondo: function (k, o, S, a, b) {
@@ -1452,12 +1452,12 @@
       for (var x = a; x < b; x++) { var fl = h2(x + Math.floor(o.m * CPM * 0.6), 11); if (fl < 0.4) p(k, x, S - 2 - (fl * 10 | 0) % 3, ["#ff6b9a", "#ffd43b", "#cc5de8", "#ffffff"][(fl * 100 | 0) % 4]); }
     } },
     { n: "Alola", en: "Alola", agua: true, suelo: "#f4e0a0", pasto: "#4fc85a", fondo: function (k, o, S, a, b) {
-      r(k, a, S - 14, b - a, 14, o.tono("#1fa8d8"));
-      for (var x = a; x < b; x++) if (Math.sin(x * 0.35 + o.t * 2.4) > 0.88) p(k, x, S - 13 + (x % 11), "#e8fbff");
+      r(k, a, S - 24, b - a, 24, o.tono("#1fa8d8"));
+      for (var x = a; x < b; x++) if (Math.sin(x * 0.35 + o.t * 2.4) > 0.88) p(k, x, S - 23 + (x % 21), "#e8fbff");
       for (var i = -1; i <= 1; i++) {
         var ix = col(o, (Math.floor(o.m * 0.3 / 500) + i) * 500 + 250, 0.3);
-        for (var c = -30; c <= 30; c++) { if (ix + c < a || ix + c >= b) continue; var hh = Math.round(16 * Math.cos(c / 30 * 1.5)); r(k, ix + c, S - 14 - hh, 1, hh, o.tono("#3f9a4a")); if (Math.abs(c) < 6) r(k, ix + c, S - 14 - hh - (6 - Math.abs(c)), 1, 6 - Math.abs(c), o.tono("#7a5a4a")); }
-        if (ix > a && ix < b) palmera(k, ix + 14, S - 14 - 10, o.t, ix);
+        for (var c = -30; c <= 30; c++) { if (ix + c < a || ix + c >= b) continue; var hh = Math.round(16 * Math.cos(c / 30 * 1.5)); r(k, ix + c, S - 24 - hh, 1, hh, o.tono("#3f9a4a")); if (Math.abs(c) < 6) r(k, ix + c, S - 24 - hh - (6 - Math.abs(c)), 1, 6 - Math.abs(c), o.tono("#7a5a4a")); }
+        if (ix > a && ix < b) palmera(k, ix + 14, S - 24 - 10, o.t, ix);
       }
     } },
     { n: "Galar", en: "Galar", suelo: "#cfc4a8", pasto: "#5fae4d", fondo: function (k, o, S, a, b) {
@@ -1495,80 +1495,68 @@
   ];
   REG.forEach(function (R) { R.arbol = arbolDe(R.n); R.techos = TECHOS[R.n] || TECHOS.Kanto; });
 
-  // ---------- criaturas (diseños propios) ----------
-  var BICHOS = {
-    fuego: { c: "#f08a3a", d: "#c8642a", l: "#ffe0b0" }, hoja: { c: "#6cc85a", d: "#3f9a3c", l: "#d8f5a8" }, agua: { c: "#5aa8f0", d: "#3a78c8", l: "#d0ecff" },
-    roca: { c: "#a89a88", d: "#7a6c5c", l: "#d8ccb8" }, chispa: { c: "#f4d84a", d: "#c8a82a", l: "#fff8c8" }, rosa: { c: "#ffa8c8", d: "#e07aa0", l: "#fff0f6" },
-    sombra: { c: "#8a6ac8", d: "#5a3a98", l: "#d8c8ff" }, nieve: { c: "#eef6ff", d: "#a8c0e0", l: "#ffffff" }
+  // ---------- Pokémon reales (sprites animados de PokeAPI en data/sprites_pokemon.js) ----------
+  // Por región: s = en el suelo, a = volando, n = de noche, d = dormido; m = en el mar (salta, chico, sube, nada, flota)
+  var POKE = {
+    Kanto: { s: [25, 1, 4, 7, 19, 133, 39, 52], a: [16, 12], n: [92, 35], d: 143 },
+    Johto: { s: [152, 155, 158, 161, 179, 175, 183], a: [165, 187], n: [163], d: 216 },
+    Hoenn: { s: [252, 255, 258, 263, 280, 300, 311, 312], a: [276, 333], n: [355], d: 287, m: { salta: 320, chico: 129, sube: 130, flota: 72 } },
+    Sinnoh: { s: [387, 390, 393, 403, 399, 427, 417, 459], a: [396], n: [425], d: 446 },
+    Teselia: { s: [495, 498, 501, 506, 504, 572, 585, 540], a: [519, 587], n: [607], d: 531 },
+    Kalos: { s: [650, 653, 656, 659, 669, 702, 700, 674], a: [661], n: [708], d: 143 },
+    Alola: { s: [722, 725, 728, 744, 778, 734, 742], a: [731, 741], n: [778], d: 775, m: { salta: 226, chico: 746, nada: 131, flota: 222 } },
+    Galar: { s: [810, 813, 816, 831, 835, 827, 819], a: [821], n: [854], d: 831 },
+    Paldea: { s: [906, 909, 912, 915, 921, 926, 928, 924], a: [940], n: [971], d: 915 }
   };
-  var TIPOS = ["fuego", "hoja", "agua", "roca", "chispa", "rosa", "sombra", "nieve"];
-  // mira a la derecha; f = cuadro (0 o 1) para patas y cola
-  function spBicho(tipo, f) {
-    return spr("b" + tipo + f, function () {
-      var P = BICHOS[tipo], g = PIX.lienzo(24, 22), C = P.c, D = P.d, L = P.l, flota = tipo === "sombra" || tipo === "rosa";
-      // cola o adorno de atrás
-      if (tipo === "fuego") { g.ln(6, 15, 3, 10, C, 2); g.el(3, 6 + f, 2.6, 3.4, "#ff6a2a"); g.el(3, 7 + f, 1.4, 2, "#ffd040"); }
-      else if (tipo === "hoja") { g.pob([9, 11, 1, 3, 12, 8], "#3f9a3c"); g.ln(9, 10, 4, 5, "#2f7a2c"); }
-      else if (tipo === "agua") { g.pob([5, 15, 0, 10 + f, 1, 19 - f], D); }
-      else if (tipo === "chispa") { g.pob([6, 15, 2, 12, 5, 10, 1, 5, 6, 7, 4, 2 + f, 10, 9, 8, 12], C); g.re(4, 3 + f, 2, 2, D); }
-      else if (tipo === "nieve") { g.el(4, 15, 2.6, 2.4, L); }
-      else if (tipo === "roca") { g.el(5, 12, 3, 2.5, D); }
-      // patas
-      if (!flota) { g.re(6 + f, 18, 3, 3, D); g.re(11 - f, 18, 3, 3, D); }
-      // cuerpo
-      if (tipo === "roca") { g.el(11, 14, 7, 6, C); g.el(7, 10, 3, 2.5, D); g.el(12, 9, 3, 2.2, D); g.re(17, 13, 3, 4, D); }
-      else if (tipo === "sombra") { g.el(12, 11, 7, 7, C); g.po([5, 12, 19, 12, 19, 18, 17, 16 + f, 14, 19, 11, 16, 8, 19 - f, 5, 17], C); }
-      else if (tipo === "rosa") { g.el(12, 12, 7, 6.5, C); g.el(5, 10 - f, 2.5, 3.5, "#ffffff"); g.el(12, 14, 4, 3, L); }
-      else { g.el(10, 15, 5.5, 4.2, C); g.el(11, 16.4, 3.4, 2.4, L); }
-      // cabeza
-      var hx = tipo === "sombra" || tipo === "rosa" ? 13 : tipo === "roca" ? 15 : 16, hy = tipo === "sombra" || tipo === "rosa" ? 10 : 10;
-      if (tipo !== "sombra" && tipo !== "rosa" && tipo !== "roca") g.el(hx, hy, 5, 4.6, C);
-      if (tipo === "roca") g.el(hx, hy, 4.5, 4, C);
-      // orejas, cresta o antenas
-      if (tipo === "fuego") { g.pob([12, 7, 12, 1, 16, 5], C); g.pob([16, 5, 19, 0, 20, 6], C); g.px(18, 3, D); }
-      else if (tipo === "chispa") { g.pob([12, 7, 11, 0, 15, 5], C); g.pob([16, 5, 18, 0, 20, 6], C); g.re(11, 0, 2, 2, "#3a6ad8"); g.re(18, 0, 2, 2, "#3a6ad8"); g.re(4, 3 + f, 2, 2, "#3a6ad8"); g.re(5, 13, 6, 1, D); }
-      else if (tipo === "hoja") { g.ln(16, 6, 15, 2, "#2f7a2c"); g.pob([15, 2, 21, 0, 19, 4], "#8fdc6a"); }
-      else if (tipo === "agua") { g.el(14, 5.5, 2.2, 2, L); g.el(18, 6, 1.6, 1.6, L); }
-      else if (tipo === "nieve") { g.el(13, 3.5, 1.7, 4.5, C); g.el(17, 3, 1.7, 4.8, C); g.re(12, 0, 2, 2, "#8fd0ff"); g.re(16, 0, 2, 2, "#8fd0ff"); }
-      else if (tipo === "rosa") { g.el(9, 5, 2, 2, C); g.el(16, 5, 2, 2, C); g.el(12, 4, 2.4, 2, "#ff7ab0"); }
-      // hocico, ojo y mejillas
-      if (tipo === "fuego" || tipo === "hoja" || tipo === "nieve") g.el(hx + 3.5, hy + 1.5, 2, 1.6, L);
-      if (tipo === "sombra") { g.re(13, 8, 2, 3, "#ffe14f"); g.re(17, 8, 2, 3, "#ffe14f"); g.re(14, 13, 4, 1, "#3a1a50"); }
-      else {
-        var ex = tipo === "rosa" ? 14 : hx + 1, ey = hy - 2;
-        g.re(ex, ey, 2, 3, INK); g.px(ex, ey, "#ffffff");
-        if (tipo === "rosa") { g.re(ex - 5, ey, 2, 3, INK); g.px(ex - 5, ey, "#ffffff"); }
-        if (tipo === "rosa" || tipo === "fuego") g.re(ex + (tipo === "rosa" ? 1 : 0), ey + 4, 2, 1, "#ff6a8a");
-        g.px(hx + 5, hy + 1, INK);
+  var ALF = {}, CICLO = [0, 1, 2, 1];
+  "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function (c, i) { ALF[c] = i; });
+  // sprite de un Pokémon (cuadro f): las letras son colores de la paleta, "." es transparente y un número repite
+  function spPk(id, f) {
+    return spr("pk" + id + "_" + f, function () {
+      var e = root.POKE_SPR && root.POKE_SPR[id];
+      if (!e) return null;
+      var w = e[0], h = e[1], s = e[3 + f] || e[3], d = new Int16Array(w * h), i = 0, n = 0;
+      for (var j = 0; j < s.length; j++) {
+        var c = s.charCodeAt(j);
+        if (c >= 48 && c <= 57) { n = n * 10 + c - 48; continue; }
+        var v = c === 46 ? -1 : ALF[s.charAt(j)], r2 = n || 1;
+        while (r2-- > 0 && i < d.length) d[i++] = v;
+        n = 0;
       }
-      return PIX.terminar(g, { plano: { "#ffffff": 1, "#ffe14f": 1, "#ff6a8a": 1 } });
+      return { w: w, h: h, d: d, pal: e[2].split(",").map(function (x) { return "#" + x; }) };
     });
   }
-  function bicho(k, x, piso, tipo, o, dir, ph, salto) {
-    var f = Math.floor(o.t * 6 + (ph || 0) * 10) % 2, fl = tipo === "sombra" || tipo === "rosa" ? Math.sin(o.t * 2.4 + (ph || 0) * 5) * 1.2 - 1.5 : 0;
-    pon(k, spBicho(tipo, f), x, piso - (salto || 0) + fl, dir || 1, o);
-    if (tipo === "fuego" && (o.noche || o.tarde)) luz(k, x - (dir || 1) * 4.5, piso - 7, 5, "#ff7a2a", 0.4);
-    if (tipo === "sombra" && o.noche) luz(k, x, piso - 6, 8, "#a87aff", 0.3);
-  }
-  // criatura grande dormida (como un oso panzón) y aves pequeñas que vuelan en parvada
-  function spDormilon(c) {
-    return spr("dorm" + c, function () {
-      var g = PIX.lienzo(46, 34), L = "#f4e6cc", D = mezcla(c, INK, 0.3);
-      g.el(23, 21, 19, 12, c); g.el(24, 24, 13, 8, L); g.el(10, 9, 3.5, 3.5, c); g.el(30, 9, 3.5, 3.5, c); g.el(20, 14, 11, 9, c);
-      g.el(20, 17, 6, 4, L); g.re(14, 13, 4, 1, INK); g.re(22, 13, 4, 1, INK); g.re(18, 18, 4, 1, D);
-      g.el(8, 30, 4, 2.6, D); g.el(38, 30, 4, 2.6, D); g.re(5, 30, 1, 2, INK); g.re(35, 30, 1, 2, INK);
-      return fin(g);
+  // a la mitad (para los que se ven lejos: en el cielo o en el mar); cada 2 x 2 toma el color que más se repite
+  function spPkLejos(id, f) {
+    return spr("pkl" + id + "_" + f, function () {
+      var s = spPk(id, f);
+      if (!s) return null;
+      var w = Math.ceil(s.w / 2), h = Math.ceil(s.h / 2), d = new Int16Array(w * h);
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+        var cu = {}, mejor = -1, max = 0, op = 0;
+        for (var q = 0; q < 4; q++) {
+          var xx = x * 2 + (q & 1), yy = y * 2 + (q >> 1);
+          if (xx >= s.w || yy >= s.h) continue;
+          var v = s.d[yy * s.w + xx];
+          if (v < 0) continue;
+          op++; cu[v] = (cu[v] || 0) + 1;
+          if (cu[v] > max) { max = cu[v]; mejor = v; }
+        }
+        d[y * w + x] = op >= 2 ? mejor : -1;
+      }
+      return { w: w, h: h, d: d, pal: s.pal };
     });
   }
-  function spAve(c, f) {
-    return spr("ave" + c + f, function () {
-      var g = PIX.lienzo(16, 12);
-      if (f) g.pob([4, 6, 1, 1, 7, 2, 9, 6], mezcla(c, INK, 0.2)); else g.pob([4, 6, 1, 11, 7, 10, 9, 6], mezcla(c, INK, 0.2));
-      g.el(8, 6.5, 4.2, 3, c); g.el(12, 5, 2.6, 2.4, c); g.el(9, 7.5, 2.4, 1.4, "#ffffff"); g.po([14, 4, 16, 5.5, 14, 6.5], "#ffb03a"); g.px(12, 4, INK);
-      return fin(g);
-    });
+  // dibuja un Pokémon de pie: x = centro, piso = donde pisa; dir 1 mira a la derecha (los sprites miran a la izquierda)
+  function pokemon(k, id, x, piso, o, dir, ph, salto, lejos) {
+    var f = CICLO[Math.floor(o.t * 5 + (ph || 0) * 7) % 4], s = lejos ? spPkLejos(id, f) : spPk(id, f);
+    if (!s) return null;
+    pegar(k, s, x * Z - s.w / 2, (piso - (salto || 0)) * Z - s.h, (dir || 1) > 0, o);
+    return s;
   }
-  function spPez(c) { return spr("pez" + c, function () { var g = PIX.lienzo(16, 12); g.pob([3, 6, 0, 2, 0, 10], mezcla(c, INK, 0.2)); g.el(8, 6, 5, 3.6, c); g.el(9, 7.5, 3, 1.4, "#ffe0b0"); g.re(10, 4, 2, 2, INK); g.px(10, 4, "#ffffff"); g.pob([6, 3, 9, 0, 10, 3], "#ffd0a0"); return fin(g); }); }
+  REG.forEach(function (R) { R.pk = POKE[R.n]; });
+  function elige(lista, i) { return lista[((i % lista.length) + lista.length) % lista.length]; }
+
 
   // ---------- entrenadores (al estilo de los muñequitos de los juegos portátiles: cabeza grande) ----------
   var GENTE = [
@@ -1617,46 +1605,53 @@
     var s = spr("bola", function () { var g = PIX.lienzo(10, 10); g.el(5, 5, 4.3, 4.3, "#ffffff"); for (var yy = 0; yy < 5; yy++) for (var xx = 0; xx < 10; xx++) if (g.at(xx, yy)) g.px(xx, yy, "#e8423f"); g.re(0, 5, 10, 1, INK); g.el(5, 5.5, 1.8, 1.8, INK); g.px(5, 5, "#ffffff"); g.px(3, 2, "#ffb0b0"); return PIX.terminar(g, { plano: { "#ffffff": 1, "#ffb0b0": 1 } }); });
     pegar(k, s, x * Z - 5, y * Z - 5, false);
   }
-  // escena: un entrenador intenta atrapar a una criatura de la hierba alta
+  // escena: un entrenador intenta atrapar a un Pokémon que se asoma de la hierba alta
   function escenaCaptura(k, x, S, o, i, R) {
-    var c = (o.t + i * 3.3) % 9, tipo = TIPOS[(i * 3 + 1) % TIPOS.length], gx = x + 20, ph = hash(i * 7 + 1), P = S + 12;
+    var c = (o.t + i * 3.3) % 9, id = elige(R.pk.s, i * 3 + 1), gx = x + 30, P = S + 12;
     gente(k, x, P, o, GENTE[(i * 3) % GENTE.length], 1, c > 2 && c < 3 ? 1 : 0);
-    hierbaAlta(k, gx - 8, P - 1, 4, o, R);
-    if (c < 2 || c >= 7) { var asoma = Math.max(0, Math.sin((c < 2 ? c : c - 7) * Math.PI / 2)) * 5; bicho(k, gx + 1, P + 3 - asoma, tipo, o, -1, ph); hierbaAlta(k, gx - 8, P + 1, 4, o, R); }
-    else if (c < 3) { var f = c - 2, bx = x + 3 + (gx - x - 2) * f, by = P - 16 - Math.sin(f * Math.PI) * 10 + f * 10; bola(k, bx, by); bicho(k, gx + 1, P, tipo, o, -1, ph); if (f > 0.85) luz(k, gx + 1, P - 5, 9, "#ffffff", 0.7); }
-    else if (c < 6) { var mv = Math.sin((c - 3) * 9) * (c < 5.4 ? 0.6 : 0); bola(k, gx + 1 + mv, P - 3); }
-    else { bola(k, gx + 1, P - 3); for (var e = 0; e < 3; e++) { var sx = gx - 1 + e * 2, sy = P - 6 - (c - 6) * 6 - e; d1(k, sx, sy, "#ffe14f"); d1(k, sx - 0.5, sy, "#fff6c2"); d1(k, sx + 0.5, sy, "#fff6c2"); d1(k, sx, sy - 0.5, "#fff6c2"); } }
+    hierbaAlta(k, gx - 18, P - 1, 8, o, R);
+    if (c < 3 || c >= 7) {
+      var asoma = c < 2 ? Math.min(1, c * 1.5) : c < 3 ? 1 : Math.min(1, (c - 7) * 1.5);
+      k.clip = P - 2;
+      pokemon(k, id, gx, P - 3 + (1 - asoma) * 24, o, -1, i * 0.3);
+      k.clip = 0;
+      hierbaAlta(k, gx - 18, P + 1, 8, o, R);
+      if (c >= 2 && c < 3) { var f = c - 2, bx = x + 3 + (gx - x - 3) * f, by = P - 16 - Math.sin(f * Math.PI) * 12 + f * 2; bola(k, bx, by); if (f > 0.85) luz(k, gx, P - 10, 14, "#ffffff", 0.8); }
+    } else if (c < 6) { var mv = Math.sin((c - 3) * 9) * (c < 5.4 ? 0.6 : 0); bola(k, gx + mv, P - 3); hierbaAlta(k, gx - 18, P + 1, 8, o, R); }
+    else { bola(k, gx, P - 3); hierbaAlta(k, gx - 18, P + 1, 8, o, R); for (var e = 0; e < 3; e++) { var sx = gx - 2 + e * 2, sy = P - 6 - (c - 6) * 6 - e; d1(k, sx, sy, "#ffe14f"); d1(k, sx - 0.5, sy, "#fff6c2"); d1(k, sx + 0.5, sy, "#fff6c2"); d1(k, sx, sy - 0.5, "#fff6c2"); } }
   }
   // barra de vida al estilo de los juegos
   function vida(k, x, y, v) {
-    r(k, x - 0.5, y - 0.5, 11, 2.5, INK); r(k, x, y, 10, 1.5, "#f4f4f4"); r(k, x + 0.5, y + 0.5, 9, 0.5, "#3a3f5c");
-    r(k, x + 0.5, y + 0.5, 9 * v, 0.5, v < 0.25 ? "#e8423f" : v < 0.5 ? "#ffd43b" : "#69db7c");
+    r(k, x - 0.5, y - 0.5, 13, 2.5, INK); r(k, x, y, 12, 1.5, "#f4f4f4"); r(k, x + 0.5, y + 0.5, 11, 0.5, "#3a3f5c");
+    r(k, x + 0.5, y + 0.5, 11 * v, 0.5, v < 0.25 ? "#e8423f" : v < 0.5 ? "#ffd43b" : "#69db7c");
   }
-  // escena: batalla entre dos entrenadores con sus criaturas
-  function escenaBatalla(k, x, S, o, i) {
-    var t1 = TIPOS[(i * 5 + 2) % TIPOS.length], t2 = TIPOS[(i * 5 + 4) % TIPOS.length], c = (o.t + i) % 4, P = S + 12;
+  // escena: batalla entre dos entrenadores con sus Pokémon
+  function escenaBatalla(k, x, S, o, i, R) {
+    var c = (o.t + i) % 4, P = S + 12, a1 = elige(R.pk.s, i * 5 + 2), a2 = elige(R.pk.s, i * 5 + 5);
+    if (a2 === a1) a2 = elige(R.pk.s, i * 5 + 6);
     gente(k, x, P, o, GENTE[(i * 3 + 1) % GENTE.length], 1, c > 0.8 && c < 1.4 ? 2 : 0);
-    gente(k, x + 50, P, o, GENTE[(i * 3 + 2) % GENTE.length], -1, c < 0.6 ? 2 : 0);
-    var ataca = c > 1 && c < 1.6, lunge = ataca ? Math.sin((c - 1) / 0.6 * Math.PI) * 8 : 0, recibe = c > 1.3 && c < 2;
-    bicho(k, x + 15 + lunge, P + 1, t1, o, 1, 0.1, ataca ? 2 : 0);
-    bicho(k, x + 35 + (recibe ? 1.5 : 0), P + 1, t2, o, -1, 0.6, Math.abs(Math.sin(o.t * 3)) * 0.5);
-    if (recibe) { var cx = x + 32, cy = P - 5; for (var e = 0; e < 6; e++) { var an = e * 1.05 + c * 4; hilo(k, cx, cy, cx + Math.cos(an) * 3.5, cy + Math.sin(an) * 3.5, "#ffe14f"); } luz(k, cx, cy, 6, "#fff6c2", 0.6); }
-    vida(k, x + 10, P - 17, 1);
-    vida(k, x + 30, P - 17, 1 - ((o.t + i) % 12) / 14);
+    gente(k, x + 80, P, o, GENTE[(i * 3 + 2) % GENTE.length], -1, c < 0.6 ? 2 : 0);
+    var ataca = c > 1 && c < 1.6, lunge = ataca ? Math.sin((c - 1) / 0.6 * Math.PI) * 10 : 0, recibe = c > 1.3 && c < 2;
+    var s1 = pokemon(k, a1, x + 24 + lunge, P + 1, o, 1, 0.1, ataca ? 2 : 0);
+    var s2 = pokemon(k, a2, x + 57 + (recibe ? 2 : 0), P + 1, o, -1, 0.6);
+    if (recibe && !(Math.floor(o.t * 16) % 2)) { var cx = x + 55, cy = P - 10; for (var e = 0; e < 8; e++) { var an = e * 0.785 + c * 4; hilo(k, cx + Math.cos(an) * 2, cy + Math.sin(an) * 2, cx + Math.cos(an) * 6, cy + Math.sin(an) * 6, "#ffe14f"); } luz(k, cx, cy, 10, "#fff6c2", 0.7); }
+    if (s1) vida(k, x + 18, P + 1 - s1.h / Z - 4, 1);
+    if (s2) vida(k, x + 51, P + 1 - s2.h / Z - 4, 1 - ((o.t + i) % 12) / 14);
   }
-  // escena: criaturas jugando alrededor de un árbol, o una criatura grande dormida
+  // escena: Pokémon jugando alrededor de un árbol, o uno grande dormido con otro que lo acompaña
   function escenaJuego(k, x, S, o, i, R) {
     var P = S + 12;
     if (i % 2) {
-      var an = o.t * 1.4, t1 = TIPOS[(i + 5) % TIPOS.length], t2 = TIPOS[(i + 6) % TIPOS.length];
-      R.arbol(k, x + 12, S, o, 0.3);
-      bicho(k, x + 12 + Math.cos(an) * 13, P + Math.sin(an) * 1.5, t1, o, Math.sin(an) > 0 ? -1 : 1, 0.3, Math.abs(Math.sin(o.t * 6)) * 1.5);
-      bicho(k, x + 12 + Math.cos(an + 2.6) * 13, P + Math.sin(an + 2.6) * 1.5, t2, o, Math.sin(an + 2.6) > 0 ? -1 : 1, 0.8, Math.abs(Math.sin(o.t * 6 + 1)) * 1.5);
+      var an = o.t * 1.2, t1 = elige(R.pk.s, i + 5), t2 = elige(R.pk.s, i + 6);
+      R.arbol(k, x + 24, S, o, 0.3);
+      pokemon(k, t1, x + 24 + Math.cos(an) * 22, P + Math.sin(an) * 1.5, o, Math.sin(an) > 0 ? -1 : 1, 0.3, Math.abs(Math.sin(o.t * 6)) * 2);
+      pokemon(k, t2, x + 24 + Math.cos(an + 3.1) * 22, P + Math.sin(an + 3.1) * 1.5, o, Math.sin(an + 3.1) > 0 ? -1 : 1, 0.8, Math.abs(Math.sin(o.t * 6 + 1)) * 2);
     } else {
-      var X = x + 12;
-      pon(k, spDormilon(["#8a6a4a", "#6a5a9a", "#a8604a"][i % 3]), X, P, 1, o);
-      for (var z = 0; z < 3; z++) { var zt = ((o.t * 0.5 + z / 3) % 1), zx = X + 8 + zt * 6, zy = P - 18 - zt * 10; r(k, zx, zy, 2, 0.5, "#ffffff"); d1(k, zx + 1, zy + 0.5, "#ffffff"); d1(k, zx + 0.5, zy + 1, "#ffffff"); r(k, zx, zy + 1.5, 2, 0.5, "#ffffff"); }
-      bicho(k, X + 16, P, TIPOS[(i + 2) % TIPOS.length], o, -1, 0.5, 0);
+      var s = spPk(R.pk.d, 0);
+      if (s) pegar(k, s, (x + 22) * Z - s.w / 2, P * Z - s.h, false, o);
+      var top = s ? P - s.h / Z : P - 20;
+      for (var z = 0; z < 3; z++) { var zt = ((o.t * 0.5 + z / 3) % 1), zx = x + 30 + zt * 8, zy = top - 2 - zt * 12; r(k, zx, zy, 3, 0.5, "#ffffff"); d1(k, zx + 2, zy + 0.5, "#ffffff"); d1(k, zx + 1.5, zy + 1, "#ffffff"); d1(k, zx + 1, zy + 1.5, "#ffffff"); r(k, zx, zy + 2, 3, 0.5, "#ffffff"); }
+      pokemon(k, elige(R.pk.s, i + 2), x + 52, P, o, -1, 0.5);
     }
   }
   // hierba alta: n matas seguidas (cada una mide 9 puntos)
@@ -1682,22 +1677,45 @@
   }
   // pueblo: [metros desde el inicio de la región, qué es]
   var PUEBLO = [[12, "letrero"], [30, "casa0"], [104, "buzon"], [118, "centro"], [244, "farol"], [256, "tienda"], [362, "casa1"], [462, "farol"]];
-  var ESCENAS = [[505, 600], [625, 770], [800, 885]];
+  var ESCENAS = [[500, 615], [640, 860], [880, 995]];
+  // Pokémon del mar (Hoenn y Alola), lejos y a la mitad del tamaño; el agua tapa lo que está abajo de la línea
+  function mar(k, o, R, m0, S, a, b) {
+    var M = R.pk.m, L = S - 24, x, u, P = 600, base = Math.floor(o.m * 0.3 / P);
+    function dentro(x, m) { return x > a + m && x < b - m; }
+    function salpica(x, y) { for (var q = 0; q < 6; q++) d1(k, x - 3 + q * 1.2, y - (q % 2) - Math.abs(q - 2.5) * 0.4, "#e8fbff"); }
+    k.clip = L + 2;
+    for (var j = -1; j <= 2; j++) {
+      var m = (base + j) * P, ph = hash(base + j + 300) * 3;
+      // uno grande que salta en arco
+      if (M.salta) { u = (o.t * 0.22 + ph) % 1.6; x = col(o, m + 40, 0.3); if (u < 1 && dentro(x, 6)) { pokemon(k, M.salta, x + u * 26, L + 8 - Math.sin(u * Math.PI) * 15, o, 1, 0, 0, true); if (u < 0.12 || u > 0.88) salpica(x + u * 26, L + 1); } }
+      // dos chiquitos que brincan seguido
+      if (M.chico) for (var c = 0; c < 2; c++) { u = (o.t * 0.5 + c * 0.6 + ph) % 1.3; x = col(o, m + 170 + c * 45, 0.3); if (u < 1 && dentro(x, 4)) { pokemon(k, M.chico, x + u * 10, L + 5 - Math.sin(u * Math.PI) * 9, o, -1, c, 0, true); if (u < 0.15 || u > 0.85) salpica(x + u * 10, L + 1); } }
+      // uno que sale del agua, se queda un rato y se vuelve a meter
+      if (M.sube) { u = (o.t / 11 + ph) % 1; x = col(o, m + 330, 0.3); var hh = u < 0.2 ? u / 0.2 : u < 0.65 ? 1 : u < 0.85 ? 1 - (u - 0.65) / 0.2 : 0; if (hh > 0 && dentro(x, 14)) { pokemon(k, M.sube, x, L + 3 + (1 - hh) * 30, o, -1, 0.2, Math.sin(o.t * 2) * 0.6, true); if (hh > 0.2) salpica(x, L + 1); } }
+      // uno que nada de un lado a otro
+      if (M.nada) { x = col(o, m + 430 + Math.sin(o.t * 0.15 + ph) * 60, 0.3); if (dentro(x, 12)) { pokemon(k, M.nada, x, L + 8 + Math.sin(o.t * 1.4) * 0.5, o, Math.cos(o.t * 0.15 + ph) > 0 ? 1 : -1, 0.4, 0, true); hilo(k, x - 10, L + 2, x + 10, L + 2, "#e8fbff"); } }
+      // uno que flota en las olas
+      if (M.flota) { x = col(o, m + 540, 0.3); if (dentro(x, 8)) { pokemon(k, M.flota, x, L + 7 + Math.sin(o.t * 1.8 + ph) * 0.6, o, 1, 0.7, 0, true); hilo(k, x - 6, L + 2, x + 6, L + 2, "#e8fbff"); } }
+    }
+    k.clip = 0;
+  }
   function pokeDibujar(k, o) {
     var W = k.W, H = k.H, S = o.S, rg = rango(o), i, x;
     cielo(k, o, S - 6);
     nubes(k, o, 4, Math.max(8, S - 80), Math.ceil(W / 50));
-    // parvadas de aves de día; de noche, fantasmitas
-    for (var av = 0; av < 3; av++) {
-      var anch = W + 120, axx = (((hash(av + 600) * anch + o.t * (7 + av * 2)) % anch) + anch) % anch - 60, ayy = 14 + hash(av + 601) * Math.max(10, S - 90) + Math.sin(o.t * 0.8 + av) * 3;
-      if (o.noche) bicho(k, W - axx, ayy + 10, "sombra", o, -1, av);
-      else for (var a2 = 0; a2 < 3 + av; a2++) pon(k, spAve(["#5a8ad8", "#d87a3a", "#8a6ac8"][av], Math.floor(o.t * 5 + a2 * 0.7 + av) % 2), axx - a2 * 7 - (a2 % 2) * 2, ayy + (a2 % 2) * 3 + Math.abs(a2 - 1), 1, o);
+    // Pokémon que vuelan lejos (de día) o fantasmas que flotan (de noche), de la región que se ve
+    var Rv = REG[((Math.floor(Math.max(0, o.m) / REGION) % REG.length) + REG.length) % REG.length];
+    for (var av = 0; av < 2; av++) {
+      var anch = W + 160, axx = (((hash(av + 600) * anch + o.t * (9 + av * 4)) % anch) + anch) % anch - 80, ayy = 22 + hash(av + 601) * Math.max(10, S - 110) + Math.sin(o.t * 0.9 + av) * 3;
+      if (o.noche) pokemon(k, elige(Rv.pk.n, av), W - axx, ayy + Math.sin(o.t * 1.6 + av) * 2, o, -1, av, 0, true);
+      else pokemon(k, elige(Rv.pk.a, av), axx, ayy, o, 1, av * 0.4, 0, true);
     }
     for (i = Math.floor(rg[0] / REGION); i <= Math.floor(rg[1] / REGION); i++) {
       var ii = ((i % 360) + 360) % 360, R = REG[ii % REG.length], x0 = col(o, i * REGION), x1 = col(o, (i + 1) * REGION), m0 = i * REGION;
       var a = Math.max(0, x0), b = Math.min(W, x1);
       if (b <= a) continue;
       R.fondo(k, o, S, a, b);
+      if (R.pk.m) mar(k, o, R, m0, S, a, b);
       suelo(k, o, R, a, b, S, H);
       // pueblo al empezar la región
       PUEBLO.forEach(function (p) {
@@ -1712,37 +1730,32 @@
         });
         if (p[1] === "farol" && (o.noche || o.tarde)) luz(k, px0 + 2.5, S - 16, 9, "#fff3b0", o.noche ? 0.6 : 0.3);
       });
-      // gente del pueblo: alguien pasea con su criatura
-      var ida = (o.t * 0.08 + i * 0.37) % 2, pos = ida < 1 ? ida : 2 - ida, gx = col(o, m0 + 60 + pos * 360), dirp = ida < 1 ? 1 : -1;
-      if (gx > -20 && gx < W + 20) { gente(k, gx, S + 11, o, GENTE[(ii + 3) % GENTE.length], dirp, 0, Math.floor(o.t * 4) % 2); bicho(k, gx - dirp * 10, S + 12, TIPOS[(ii + 4) % TIPOS.length], o, dirp, 0.4, Math.abs(Math.sin(o.t * 8)) * 1); }
+      // gente del pueblo: alguien pasea con su Pokémon
+      var ida = (o.t * 0.06 + ii * 0.37) % 2, pos = ida < 1 ? ida : 2 - ida, gx = col(o, m0 + 60 + pos * 360), dirp = ida < 1 ? 1 : -1;
+      if (gx > -40 && gx < W + 40) { gente(k, gx, S + 11, o, GENTE[(ii + 3) % GENTE.length], dirp, 0, Math.floor(o.t * 4) % 2); pokemon(k, elige(R.pk.s, ii + 4), gx - dirp * 16, S + 12, o, dirp, 0.4, Math.abs(Math.sin(o.t * 7)) * 1.2); }
       var qx = col(o, m0 + 180);
       if (qx > -20 && qx < W + 20) gente(k, qx, S + 11, o, GENTE[5], 1, 0);
-      // ruta: árboles, hierba alta, matas y alguna pokébola tirada
+      // ruta: árboles, hierba alta, matas, Pokémon salvajes y alguna pokébola tirada
       for (var mm = m0 + 476; mm < m0 + REGION - 6; mm += 22) {
-        var tx = col(o, mm), q = h2(mm, i), dm = mm - m0;
-        if (tx < -30 || tx > W + 30) continue;
-        if (ESCENAS.some(function (e) { return dm > e[0] - 14 && dm < e[1]; })) continue;
-        if (q < 0.5) R.arbol(k, tx, S, o, h2(mm, 3));
-        else if (q < 0.72) hierbaAlta(k, tx - 6, S + 3, 3, o, R);
+        var tx = col(o, mm), q = h2(mm, ii), dm = mm - m0;
+        if (tx < -40 || tx > W + 40) continue;
+        if (ESCENAS.some(function (e) { return dm > e[0] - 20 && dm < e[1]; })) continue;
+        if (q < 0.42) R.arbol(k, tx, S, o, h2(mm, 3));
+        else if (q < 0.6) hierbaAlta(k, tx - 6, S + 3, 3, o, R);
+        else if (q < 0.72) pokemon(k, elige(R.pk.s, Math.floor(q * 97) + ii), tx, S + 4, o, q < 0.66 ? 1 : -1, q * 9, (q * 100 | 0) % 3 ? 0 : Math.max(0, Math.sin(o.t * 5 + q * 20)) * 2);
         else if (q < 0.76) bola(k, tx, S + 14);
         else if (q < 0.9) pon(k, spMata(R.n === "Sinnoh" ? "#4f8a6a" : "#3f9a44"), tx, S + 3, 1, o);
         else { pon(k, spCerca(), tx, S + 3, 1, o); pon(k, spCerca(), tx + 9, S + 3, 1, o); }
       }
       // flores que se mecen en el pasto de adelante
-      for (var fl = 0; fl < 10; fl++) { var fm = m0 + 30 + fl * 87, fxx = col(o, fm); if (fxx > -4 && fxx < W + 4) pon(k, spFlor(["#ff6b9a", "#ffffff", "#ffd43b", "#e8423f"][fl % 4], Math.floor(o.t * 1.5 + fl) % 2), fxx, S + 17, 1, o); }
-      // agua con criaturas que saltan y una serpiente de mar
-      if (R.agua) for (var pz = 0; pz < 3; pz++) {
-        var cz = ((o.t * 0.45 + pz * 0.37) % 1.6), zx = col(o, m0 + 150 + pz * 260, 0.3);
-        if (cz < 1 && zx > a && zx < b) { var zy = S - 8 - Math.sin(cz * Math.PI) * 10; pon(k, spPez(pz === 1 ? "#ffb03a" : "#f06a5a"), zx + cz * 10, zy, 1, o); if (cz < 0.15 || cz > 0.85) for (var sp2 = 0; sp2 < 4; sp2++) d1(k, zx + cz * 10 - 1.5 + sp2, S - 12 - (sp2 % 2), "#e8fbff"); }
-      }
-      if (R.agua) { var sx2 = col(o, m0 + 700, 0.3), ss = (o.t * 0.3) % 2; if (ss < 1 && sx2 > a && sx2 < b) for (var sg = 8; sg >= 0; sg--) { var u = ss * 1.4 - sg * 0.09; if (u < 0 || u > 1) continue; var sy = S - 11 - Math.sin(u * Math.PI) * 14; circ(k, sx2 + u * 30, sy, 2.4 - sg * 0.12, sg % 2 ? "#3a6ad8" : "#4a86e8", "#1c3478"); if (!sg) { d1(k, sx2 + u * 30 + 1, sy - 1.5, "#ffe14f"); tri(k, sx2 + u * 30, sy - 2, 2, 2.5, "#e8fbff"); } } }
-      // escenas de la ruta: una captura, una batalla y criaturas jugando o dormidas
+      for (var fl = 0; fl < 11; fl++) { var fm = m0 + 30 + fl * 87, fxx = col(o, fm); if (fxx > -4 && fxx < W + 4) pon(k, spFlor(["#ff6b9a", "#ffffff", "#ffd43b", "#e8423f"][fl % 4], Math.floor(o.t * 1.5 + fl) % 2), fxx, S + 17, 1, o); }
+      // escenas de la ruta: una captura, una batalla y Pokémon jugando o dormidos
       var e1 = col(o, m0 + ESCENAS[0][0] + 10), e2 = col(o, m0 + ESCENAS[1][0] + 10), e3 = col(o, m0 + ESCENAS[2][0] + 10);
-      if (e1 > -50 && e1 < W + 10) escenaCaptura(k, e1, S, o, ii, R);
-      if (e2 > -70 && e2 < W + 10) escenaBatalla(k, e2, S, o, ii);
-      if (e3 > -40 && e3 < W + 10) escenaJuego(k, e3, S, o, ii, R);
+      if (e1 > -60 && e1 < W + 10) escenaCaptura(k, e1, S, o, ii, R);
+      if (e2 > -100 && e2 < W + 10) escenaBatalla(k, e2, S, o, ii, R);
+      if (e3 > -70 && e3 < W + 10) escenaJuego(k, e3, S, o, ii, R);
       // de noche, bichos de luz sobre la hierba
-      if (o.noche) for (var lc = 0; lc < 6; lc++) { var lx2 = a + hash(lc + i * 9) * (b - a) + Math.sin(o.t * 0.7 + lc) * 4, ly2 = S - 4 - hash(lc + 40) * 14 + Math.cos(o.t * 0.9 + lc) * 2, br = Math.max(0, Math.sin(o.t * 2 + lc * 1.7)); if (br > 0.1) { d1(k, lx2, ly2, "#e6ff7a", br); luz(k, lx2, ly2, 3, "#c8ff5a", br * 0.5); } }
+      if (o.noche) for (var lc = 0; lc < 6; lc++) { var lx2 = a + hash(lc + ii * 9) * (b - a) + Math.sin(o.t * 0.7 + lc) * 4, ly2 = S - 4 - hash(lc + 40) * 14 + Math.cos(o.t * 0.9 + lc) * 2, br = Math.max(0, Math.sin(o.t * 2 + lc * 1.7)); if (br > 0.1) { d1(k, lx2, ly2, "#e6ff7a", br); luz(k, lx2, ly2, 3, "#c8ff5a", br * 0.5); } }
     }
   }
   function pokeZonas(maxM) {
