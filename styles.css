@@ -296,6 +296,19 @@ body.jugando #fondoCat { display: none; }
 .vj-avion .fa, .vj-avion .fb { animation-duration: .1s; }
 @keyframes cuadroA { 0% { visibility: visible; } 50% { visibility: hidden; } }
 @keyframes cuadroB { 0% { visibility: hidden; } 50% { visibility: visible; } }
+/* animaciones de 2 a 4 cuadros (data/animaciones.js): quieto se ve el primero; cada cuadro sale en su turno (--k) */
+.viajero-svg .fr:not(:first-child) { visibility: hidden; }
+.viajero-svg { --paso: .14s; }
+.vj-avion { --paso: .07s; }
+.vj-ave { --paso: .17s; }
+.kennel .fr, .viaje .flyer.up .fr, .vj-avion .fr, .vj-ave .fr {
+  animation: fr4 calc(var(--n) * var(--paso)) steps(1) infinite; animation-delay: calc(var(--k) * var(--paso));
+}
+.n2 .fr { animation-name: fr2 !important; }
+.n3 .fr { animation-name: fr3 !important; }
+@keyframes fr2 { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
+@keyframes fr3 { 0% { visibility: visible; } 33.4%, 100% { visibility: hidden; } }
+@keyframes fr4 { 0% { visibility: visible; } 25%, 100% { visibility: hidden; } }
 .vj-ave { animation: flota 1.6s ease-in-out infinite; }
 .vj-ave .fa { animation: cuadroA .5s steps(1) infinite; }
 .vj-ave .fb { animation: cuadroB .5s steps(1) infinite; }

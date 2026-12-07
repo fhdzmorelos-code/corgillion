@@ -37,6 +37,25 @@ function paisajeHistoria(h) {
   function camino(m) { return Math.round(Math.sin(m / 120) * 2 + Math.sin(m / 287) * 2); }
   function col(o, m) { return Math.round((m - o.m) * h.CPM + o.vx); }
 
+  // cuadros del mamut como sprites de paleta para h.pegar (se arman una sola vez)
+  var MAMUT = null, ALF = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&*+-/:;<=>?@^_~";
+  function spritesMamut() {
+    if (MAMUT !== null) return MAMUT;
+    var d = typeof window !== "undefined" && window.Animaciones && window.Animaciones.mamut;
+    if (!d || !h.pegar) return (MAMUT = false);
+    MAMUT = d.frames.map(function (t) {
+      var px = new Int16Array(d.w * d.h), i = 0, n = 0;
+      for (var j = 0; j < t.length; j++) {
+        var c = t.charCodeAt(j);
+        if (c >= 48 && c <= 57) { n = n * 10 + c - 48; continue; }
+        var val = c === 46 ? -1 : ALF.indexOf(t.charAt(j)), rep = n || 1;
+        while (rep-- > 0 && i < px.length) px[i++] = val;
+        n = 0;
+      }
+      return { w: d.w, h: d.h, d: px, pal: d.pal.slice() };
+    });
+    return MAMUT;
+  }
   function pintar(k, o) {
     function caja(x, y, w, alto, c) { h.r(k, x, y, w, alto, o.tono(c)); }
     function linea(x, y, xx, yy, c) { h.linea(k, x, y, xx, yy, o.tono(c)); }
@@ -221,6 +240,14 @@ function paisajeHistoria(h) {
       detalleAgua(x - w, y + 2, w + 5);
     }
 
+    // El mamut de la hoja del dueño (data/animaciones.js): camina despacio de ida y vuelta junto a la cueva.
+    function mamut(x, b) {
+      var cuadros = spritesMamut();
+      if (!cuadros) return;
+      var ida = (o.t * 2.2) % 56, derecha = ida < 28, dx = derecha ? ida - 14 : 42 - ida;
+      var s = cuadros[Math.floor(o.t * 4) % cuadros.length];
+      h.pegar(k, s, Math.round((x + dx) * h.Z - s.w / 2), Math.round(b * h.Z - s.h + 2), !derecha, o);
+    }
     function paleolitico(x, b) {
       sombra(x - 26, b, 88, 7, 0.36);
       sombra(x + 52, b, 34, 5, 0.35);
@@ -245,14 +272,7 @@ function paisajeHistoria(h) {
       linea(x + 20, b - 16, x + 27, b - 21, "#89735c");
       linea(x + 23, b - 17, x + 17, b + 1, "#d2b291");
       linea(x + 28, b - 14, x + 34, b + 0.5, "#aa886d");
-      bola(x + 50, b - 11, 8.5, "#745c54");
-      bola(x + 61, b - 10, 5.8, "#8a6857");
-      bola(x + 48, b - 13, 5, "#977c69");
-      bola(x + 56, b - 10, 3, "#71554e");
-      caja(x + 45, b - 8, 4, 10, "#5f4e4d"); caja(x + 55, b - 8, 4, 10, "#5f4e4d");
-      linea(x + 64, b - 8, x + 65, b - 1, "#8a6857");
-      linea(x + 63, b - 7, x + 70, b - 8, "#e8dbc1");
-      caja(x + 64, b - 12, 1, 1, "#272937");
+      mamut(x + 56, b);
       for (var piedra = -2; piedra <= 2; piedra++) bola(x + 8 + piedra * 1.7, b + 6, 0.75, "#98928b");
       pico(x + 8, b + 6, 6, 5 + Math.sin(o.t * 8), "#ffab59");
       pico(x + 8, b + 5, 3, 3.8 + Math.cos(o.t * 11), "#ffe08c");

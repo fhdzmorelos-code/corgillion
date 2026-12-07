@@ -2556,7 +2556,7 @@
   if (typeof paisajeHistoria === "function") {
     var historia = paisajeHistoria({
       CPM: CPM, mezcla: mezcla, r: r, ra: ra, circ: circ, circa: circa, linea: linea, tri: tri,
-      luz: luz, hash: hash, cielo: cielo, nubes: nubes
+      luz: luz, hash: hash, cielo: cielo, nubes: nubes, pegar: pegar, Z: Z
     });
     TEMAS.historia = { veh: "veterano", sombra: true, escala: [1.72, 1.05], alto: [-20, -17],
       dibujar: historia.dibujar, rotulos: historia.rotulos };

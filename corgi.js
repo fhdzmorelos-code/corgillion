@@ -501,9 +501,34 @@
     });
   });
   ["Pidgeot", "Charizard", "Gyarados"].forEach(function (n, i) { NOMBRES_MON[MONTURAS[i]] = [n, n]; });
+  // Animaciones de las hojas del dueño (data/animaciones.js): 2 a 4 cuadros que se turnan con CSS (.fr, ver styles.css).
+  // Reemplazan a las monturas de Pokémon, al biplano y la avioneta azul, y dan los tres autos de Historia.
+  var ANIM = root.Animaciones || {};
+  function conAnimacion(id, W, extra) {
+    var d = ANIM[id];
+    if (!d) return;
+    var H = Math.round(W * d.h / d.w), n = d.frames[0].length, o = VIAJEROS[id] || {};
+    VIAJEROS[id] = Object.assign(o, extra || {}, { w: W, h: H, n: n, draw: function (v) {
+      var k = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length, lista = SHINY && d.shiny ? d.shiny : d.frames;
+      return (lista[k] || lista[0]).map(function (src, f) {
+        return '<image class="fr" style="--k:' + f + ';image-rendering:pixelated" width="' + W + '" height="' + H + '" href="' + src + '" preserveAspectRatio="none"/>';
+      }).join("");
+    } });
+  }
+  MONTURAS.forEach(function (n) { if (ANIM[n]) conAnimacion(n, ANIM[n].w, { clase: "vj-ave" }); });
+  ["avion-2", "avion-3"].forEach(function (id) { if (VIAJEROS[id]) conAnimacion(id, 128); });
+  if (ANIM["veterano-0"]) {
+    MONTURAS_CAT.historia = ["veterano-0", "veterano-1", "veterano-2"].filter(function (id) { return ANIM[id]; });
+    [["Chofer", "Chauffeur"], ["Caballero", "Gentleman"], ["General", "General"]].forEach(function (nom, i) {
+      var id = "veterano-" + i;
+      if (!ANIM[id]) return;
+      conAnimacion(id, ANIM[id].w, { clase: "vj-veterano" });
+      NOMBRES_MON[id] = nom;
+    });
+  }
   function viajero(v, tipo, ancho) {
     var o = VIAJEROS[tipo];
-    return '<svg class="viajero-svg vj-' + tipo + (o.clase ? " " + o.clase : "") + '" width="' + ancho + '" height="' + Math.round(ancho * o.h / o.w) + '" viewBox="0 0 ' + o.w + " " + o.h +
+    return '<svg class="viajero-svg vj-' + tipo + (o.clase ? " " + o.clase : "") + (o.n ? " n" + o.n + '" style="--n:' + o.n : "") + '" width="' + ancho + '" height="' + Math.round(ancho * o.h / o.w) + '" viewBox="0 0 ' + o.w + " " + o.h +
       '" shape-rendering="crispEdges" role="img" aria-label="Corgi">' + o.draw(v) + "</svg>";
   }
 
