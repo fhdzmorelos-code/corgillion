@@ -1516,11 +1516,11 @@
   var TEMAS = {
     // veh: vehículo; escala: px por píxel del dibujo (pantalla grande, celular); alto: px entre el suelo y la parte de abajo del vehículo;
     // subir: cuánto más arriba de la caja de la consigna queda el suelo
-    geografia: { veh: "avion", escala: [3, 2], alto: [130, 90], subir: [120, 70], zonas: geoZonas, dibujar: geoDibujar, centro: true,
+    geografia: { veh: "avion", escala: [2, 1], alto: [130, 90], subir: [120, 70], zonas: geoZonas, dibujar: geoDibujar, centro: true,
       curva: function (W, dx) { var R = Math.max(W * 2.4, 520); return Math.abs(dx) >= R ? R : R - Math.sqrt(R * R - dx * dx); } },
-    deportes: { veh: "corre", escala: [4, 3], alto: [-36, -28], zonas: depZonas, dibujar: depDibujar },
+    deportes: { veh: "corre", sombra: true, escala: [2, 1.5], alto: [-36, -28], zonas: depZonas, dibujar: depDibujar },
     cine: { veh: "auto", escala: [2, 1], alto: [-44, -30], zonas: cineZonas, dibujar: cineDibujar },
-    pokemon: { veh: "bici", escala: [3, 2], alto: [-36, -26], zonas: pokeZonas, dibujar: pokeDibujar }
+    pokemon: { veh: "bici", sombra: true, escala: [2, 1], alto: [-36, -26], zonas: pokeZonas, dibujar: pokeDibujar }
   };
   function dibujar(cat, cv, o) {
     var T = TEMAS[cat];
@@ -1529,6 +1529,9 @@
     o.cam = o.m * CPM;
     k.luces = [];
     T.dibujar(k, o);
+    // sombra del corredor o de la bici en el suelo
+    var v = o.veh;
+    if (v && T.sombra) sombraSuelo(k, v.x + v.w * v.u * 0.5, v.y + v.h * v.u - 0.5, v.w * v.u * 0.85, 0.3);
     brillos(k);
     k.c.putImageData(k.img, 0, 0);
   }

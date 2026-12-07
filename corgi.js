@@ -312,38 +312,6 @@
     [[4, 14, "ggggggcEg"], [5, 18, "ggg"]],
     [[0, 15, "o.o.o"], [1, 15, "ooroo"], [2, 15, "ozooo"]]
   ];
-  function ladoRects(v, filas, dx, dy, desde, hasta) {
-    v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var g = filas.map(function (r) { return r.split(""); }), pal = Object.assign({}, COMMON, VARIANTS[v].pal, { O: INK, E: INK, N: INK });
-    ACC_LADO[v].forEach(function (a) {
-      if (!g[a[0]]) return;
-      for (var i = 0; i < a[2].length; i++) if (a[2][i] !== "." && a[1] + i < g[a[0]].length) g[a[0]][a[1] + i] = a[2][i];
-    });
-    if (desde != null) g = g.slice(desde, hasta);
-    return '<g transform="translate(' + dx + " " + (dy + (desde || 0)) + ')">' + rects(g, pal) + "</g>";
-  }
-  function ladoCompleto(v, dx, dy) {
-    return ladoRects(v, LADO, dx, dy) +
-      '<g class="fa">' + ladoRects(v, LADO.concat(PATAS[0]), dx, dy, 14, 17) + "</g>" +
-      '<g class="fb">' + ladoRects(v, LADO.concat(PATAS[1]), dx, dy, 14, 17) + "</g>";
-  }
-  function rueda(cx, cy, r, aro, rayo) {
-    var out = "";
-    for (var y = -r; y <= r; y++) for (var x = -r; x <= r; x++) {
-      var d = Math.sqrt(x * x + y * y);
-      if (d > r + 0.4) continue;
-      out += px(cx + x, cy + y, d > r - 1.2 ? INK : d > r - 2.2 ? aro : d < 1.2 ? "#c9d1d8" : rayo ? "rgba(0,0,0,0)" : "#3a3f5c");
-    }
-    if (rayo) {
-      out += '<g class="fa">' + px(cx, cy - r + 2, "#8f99a8", 1, 2 * r - 3) + px(cx - r + 2, cy, "#8f99a8", 2 * r - 3, 1) + "</g>";
-      out += '<g class="fb">';
-      for (var i = -r + 3; i <= r - 3; i++) out += px(cx + i, cy + i, "#8f99a8") + px(cx + i, cy - i, "#8f99a8");
-      out += "</g>";
-    } else {
-      out += '<g class="fa">' + px(cx - 1, cy - r + 2, "#c9d1d8", 2, 2) + "</g>" + '<g class="fb">' + px(cx - 1, cy + r - 3, "#c9d1d8", 2, 2) + "</g>";
-    }
-    return out;
-  }
   function pxa(x, y, col, w, h, op) {
     return '<rect x="' + x + '" y="' + y + '" width="' + (w || 1) + '" height="' + (h || 1) + '" fill="' + col + '" fill-opacity="' + op + '"/>';
   }
@@ -374,7 +342,7 @@
     // asiento trasero, volante y el corgi (al doble), que quedan detrás de la puerta
     out += px(27, 22, INK, 10, 1) + px(26, 23, INK, 1, 12) + px(27, 23, "#f4e6cc", 9, 12) + px(36, 23, INK, 1, 12);
     for (var tz = 0; tz < 3; tz++) out += px(29 + tz * 3, 25, "#d9c6a4", 1, 9);
-    out += '<g transform="translate(34 8) scale(2)">' + ladoRects(v, LADO, 0, 0, 0, 14) + "</g>";
+    out += ladoHD(v, LADO, 34, 8, 0, 14);
     out += px(84, 25, INK, 2, 1) + px(83, 26, INK, 1, 6) + px(86, 26, INK, 1, 3) + px(84, 31, "#3a3f5c", 3, 4);
     // parabrisas con marco cromado y reflejo
     for (var y = 19; y <= 35; y++) {
@@ -421,41 +389,186 @@
     out += ruedaBlanca(30, 52, 11) + ruedaBlanca(100, 52, 11);
     return out;
   }
+  // ---------- El corgi de perfil en alta resolución ----------
+  // Se agranda al doble con EPX (las esquinas quedan redondeadas), se adelgaza el contorno por fuera
+  // y se sombrea el pelaje: luz arriba, sombra abajo, brillo en el ojo y en la nariz.
+  function epx(g) {
+    var h = g.length, w = g[0].length, out = [];
+    function at(x, y) { return y < 0 || y >= h || x < 0 || x >= w ? "." : g[y][x]; }
+    for (var y = 0; y < h; y++) {
+      var r1 = [], r2 = [];
+      for (var x = 0; x < w; x++) {
+        var P = g[y][x], A = at(x, y - 1), B = at(x + 1, y), C = at(x - 1, y), D = at(x, y + 1), p1 = P, p2 = P, p3 = P, p4 = P;
+        if (C === A && C !== D && A !== B) p1 = A;
+        if (A === B && A !== C && B !== D) p2 = B;
+        if (D === C && D !== B && C !== A) p3 = C;
+        if (B === D && B !== A && D !== C) p4 = D;
+        r1.push(p1, p2); r2.push(p3, p4);
+      }
+      out.push(r1, r2);
+    }
+    return out;
+  }
+  function ladoHD(v, filas, dx, dy, desde, hasta) {
+    v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var g = filas.map(function (r) { return r.split(""); }), pal = Object.assign({}, COMMON, VARIANTS[v].pal, { O: INK, E: INK, N: INK });
+    ACC_LADO[v].forEach(function (a) {
+      if (!g[a[0]]) return;
+      for (var i = 0; i < a[2].length; i++) if (a[2][i] !== "." && a[1] + i < g[a[0]].length) g[a[0]][a[1] + i] = a[2][i];
+    });
+    if (desde != null) g = g.slice(desde, hasta);
+    var e = epx(g), h = e.length, w = e[0].length, o = e.map(function (r) { return r.slice(); });
+    function at(x, y) { return y < 0 || y >= h || x < 0 || x >= w ? "." : e[y][x]; }
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      var c = e[y][x], up = at(x, y - 1), dn = at(x, y + 1);
+      if (c === "O") {
+        // contorno de un solo punto por fuera
+        if ((at(x - 1, y) === "." && at(x + 1, y) === "O") || (at(x + 1, y) === "." && at(x - 1, y) === "O") || (up === "." && dn === "O") || (dn === "." && up === "O")) o[y][x] = ".";
+      } else if (c === "F") {
+        if (up === "O" || up === ".") o[y][x] = "1";
+        else if (dn === "O" || at(x, y + 2) === "O") o[y][x] = "D";
+        else if ((x * 7 + y * 13) % 17 === 0) o[y][x] = "2";
+      } else if (c === "W") { if (dn === "O") o[y][x] = "S"; else if (up === "O" && (x + y) % 3 === 0) o[y][x] = "3"; }
+      else if (c === "E") { if (at(x - 1, y) !== "E" && up !== "E") o[y][x] = "4"; }
+      else if (c === "N") { if (at(x - 1, y) !== "N" && up !== "N") o[y][x] = "5"; }
+    }
+    pal["1"] = mezcla(pal.F, "#ffffff", 0.28); pal["2"] = mezcla(pal.F, pal.D || INK, 0.55); pal["3"] = "#ffffff"; pal["4"] = "#ffffff"; pal["5"] = "#7a80a0";
+    if (!pal.S) pal.S = "#e9dcc4";
+    return '<g transform="translate(' + dx + " " + (dy + (desde || 0) * 2) + ')">' + rects(o, pal) + "</g>";
+  }
+  // tubo grueso (cuadro de la bici, patas, puntales)
+  function tubo(x0, y0, x1, y1, c, w) {
+    var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), out = "", h = (w - 1) / 2;
+    for (var i = 0; i <= n; i++) out += px(Math.round(x0 + (x1 - x0) * i / n - h), Math.round(y0 + (y1 - y0) * i / n - h), c, w, w);
+    return out;
+  }
+  function circulo(cx, cy, R, colorDe) {
+    var out = "";
+    for (var y = -R; y <= R; y++) {
+      var run = null;
+      for (var x = -R; x <= R + 1; x++) {
+        var d = Math.sqrt(x * x + y * y), c = x <= R && d <= R + 0.4 ? colorDe(d, x, y) : null;
+        if (run && run.c === c) { run.w++; continue; }
+        if (run && run.c) out += px(cx + run.x, cy + y, run.c, run.w, 1);
+        run = { x: x, c: c, w: 1 };
+      }
+    }
+    return out;
+  }
+  // rueda de bici: llanta con dibujo, rin plateado y rayos que giran
+  function ruedaBici(cx, cy, R) {
+    var out = circulo(cx, cy, R, function (d, x, y) {
+      if (d > R - 1.1) return INK;
+      if (d > R - 3) return (Math.round(Math.atan2(y, x) * 6) % 2) ? "#2b2c3a" : "#3e4052";
+      if (d > R - 4.4) return y < 0 && x < 0 ? "#eef2f7" : "#b9c1cc";
+      if (d > R - 5.2) return "#8f99a8";
+      return null;
+    });
+    var a = R - 5, rayos = function (fase) {
+      var s = "";
+      for (var k = 0; k < 8; k++) { var an = k * Math.PI / 4 + fase; for (var t = 2; t < a; t++) s += px(Math.round(cx + Math.cos(an) * t), Math.round(cy + Math.sin(an) * t), "#a9b3c2"); }
+      return s;
+    };
+    out += '<g class="fa">' + rayos(0) + "</g>" + '<g class="fb">' + rayos(Math.PI / 8) + "</g>";
+    return out + circulo(cx, cy, 2, function (d) { return d > 1.5 ? INK : "#d5dbe3"; });
+  }
+  function ruedaChica(cx, cy, R) {
+    return circulo(cx, cy, R, function (d, x, y) { return d > R - 1.1 ? INK : d > R - 2.4 ? "#2b2c3a" : d > 1.6 ? (x < 0 && y < 0 ? "#eef2f7" : "#b9c1cc") : "#5d6577"; });
+  }
+  // Geografía: avioneta roja con franja crema, el corgi en la cabina con gafas y bufanda al viento
+  function avioneta(v) {
+    var R0 = "#e8423f", Rl = "#ff8f82", Rd = "#9e2420", Cr = "#fff3df", Crd = "#d9c7a4", Me = "#5d6577", Mel = "#a9b3c2", out = "", x, y;
+    // timón de cola con escarapela
+    for (y = 12; y <= 35; y++) {
+      var a0 = Math.round(7 + (35 - y) * 0.12), a1 = Math.round(25 - (35 - y) * 0.4);
+      out += px(a0, y, INK, 1, 1) + px(a1, y, INK, 1, 1) + px(a0 + 1, y, y === 12 ? INK : y < 16 ? Rl : R0, a1 - a0 - 1, 1) + px(a1 - 4, y, Rd, 1, 1);
+    }
+    out += circulo(15, 24, 3, function (d) { return d > 2.4 ? "#2d58c4" : d > 1.2 ? "#ffffff" : R0; });
+    // estabilizador
+    out += px(1, 36, INK, 26, 1) + px(1, 37, Cr, 26, 2) + px(1, 39, Crd, 26, 1) + px(1, 40, INK, 26, 1) + px(0, 37, INK, 1, 3);
+    // el corgi (detrás del borde de la cabina) y su bufanda
+    out += ladoHD(v, LADO, 38, 4, 0, 13);
+    out += px(64, 19, "#d8343a", 10, 3) + px(66, 19, "#ff6a5a", 6, 1);
+    out += '<g class="bufanda">' + px(54, 16, "#d8343a", 11, 3) + px(44, 13, "#c82e36", 11, 3) + px(36, 11, "#b82838", 9, 3) + px(30, 10, "#9c1f2b", 7, 2) + px(38, 12, "#ffd43b", 2, 1) + px(50, 15, "#ffd43b", 2, 1) + "</g>";
+    // fuselaje, fila por fila
+    function medio(x) { return x < 10 ? -1 : x < 40 ? 3 + (x - 10) / 30 * 6 : x < 100 ? 9 : x <= 114 ? 9 * Math.sqrt(Math.max(0, 1 - Math.pow((x - 100) / 15, 2))) : -1; }
+    for (y = 28; y <= 48; y++) {
+      var run = null;
+      for (x = 0; x <= 128; x++) {
+        var hm = medio(x), c = null;
+        if (hm > 0 && Math.abs(y - 38) <= hm) {
+          var top = Math.round(38 - hm), bot = Math.round(38 + hm);
+          if (y <= top || y >= bot || x === 10) c = INK;
+          else if (x >= 99) c = x === 99 ? INK : y <= top + 2 ? Mel : y >= bot - 2 ? "#3a3f5c" : Me;
+          else if (y <= top + 2) c = Rl;
+          else if ((y === 37 || y === 38) && x > 14) c = Cr;
+          else if (y === 39 && x > 14) c = Crd;
+          else if (y >= bot - 2) c = Rd;
+          else c = R0;
+        }
+        if (run && run.c === c) { run.w++; continue; }
+        if (run && run.c) out += px(run.x, y, run.c, run.w, 1);
+        run = { x: x, c: c, w: 1 };
+      }
+    }
+    for (x = 20; x < 96; x += 6) out += px(x, 33, "#ffb8a8", 1, 1) + px(x, 43, "#c84a40", 1, 1);
+    // borde de cuero de la cabina, parabrisas y tubos de escape
+    out += px(40, 28, INK, 34, 1) + px(40, 29, "#7a4a28", 34, 2) + px(41, 29, "#a86b3a", 32, 1);
+    for (y = 18; y <= 28; y++) { var wx = Math.round(78 - (28 - y) * 0.3); out += px(wx, y, Mel, 1, 1) + pxa(wx + 1, y, "#bfe8ff", 4, 1, 0.6) + px(wx + 5, y, Me, 1, 1); }
+    out += px(76, 17, Mel, 7, 1) + pxa(80, 21, "#ffffff", 1, 4, 0.8);
+    out += px(101, 44, INK, 6, 3) + px(102, 45, "#3a3f5c", 4, 1);
+    out += '<g class="fa">' + pxa(94, 45, "#c9d1d8", 3, 3, 0.6) + "</g>" + '<g class="fb">' + pxa(90, 43, "#c9d1d8", 4, 4, 0.4) + "</g>";
+    // ala
+    out += px(40, 46, INK, 60, 1) + px(40, 47, "#ffffff", 60, 1) + px(40, 48, Cr, 60, 2) + px(40, 50, Crd, 60, 1) + px(40, 51, INK, 60, 1) + px(39, 47, INK, 1, 4) + px(100, 47, INK, 1, 4);
+    out += px(90, 47, R0, 10, 4) + px(90, 47, Rl, 10, 1) + px(84, 47, Crd, 1, 4);
+    // tren de aterrizaje
+    out += tubo(57, 52, 52, 61, Me, 2) + tubo(71, 52, 76, 61, Me, 2) + ruedaChica(52, 62, 5) + ruedaChica(76, 62, 5);
+    // hélice: cono y aspas (o el disco borroso cuando gira rápido)
+    for (y = 32; y <= 44; y++) { var hw = Math.round(6 * (1 - Math.abs(y - 38) / 7)); if (hw > 0) out += px(114, y, y < 37 ? Mel : Me, hw, 1); }
+    out += px(114, 31, INK, 1, 15);
+    out += '<g class="fa">' + px(119, 12, "#6b4425", 3, 24) + px(119, 42, "#6b4425", 3, 24) + px(119, 12, "#ffd43b", 3, 3) + px(119, 63, "#ffd43b", 3, 3) + "</g>";
+    out += '<g class="fb">' + pxa(119, 14, "#c9d1d8", 3, 50, 0.35) + pxa(120, 20, "#ffffff", 1, 38, 0.3) + "</g>";
+    return out;
+  }
+  // Pokémon: bici azul con canasta (y una pokébola adentro); el corgi pedalea
+  function bicicleta(v) {
+    var B = "#3b6fd8", Bl = "#8fb4ff", Me = "#8f99a8", P = palDe(v), out = "";
+    out += ruedaBici(18, 56, 15) + ruedaBici(78, 56, 15);
+    // salpicaderas
+    for (var k = 0; k < 14; k++) { var an = Math.PI * (1.05 + k * 0.06); out += px(Math.round(78 + Math.cos(an) * 17), Math.round(56 + Math.sin(an) * 17), B, 2, 2); }
+    // cuadro, cadena y plato
+    out += tubo(18, 56, 44, 56, B, 3) + tubo(18, 56, 31, 33, B, 3) + tubo(44, 56, 31, 31, B, 3) + tubo(31, 32, 67, 32, B, 3) + tubo(44, 56, 67, 35, B, 3) + tubo(67, 30, 78, 56, B, 3);
+    out += tubo(33, 31, 66, 31, Bl, 1) + tubo(46, 53, 66, 35, Bl, 1);
+    out += tubo(18, 52, 44, 51, "#3a3f5c", 1) + tubo(18, 60, 44, 61, "#3a3f5c", 1);
+    out += circulo(44, 56, 5, function (d, x, y) { return d > 4.2 ? ((Math.round(Math.atan2(y, x) * 4) % 2) ? INK : "#5d6577") : d > 1.5 ? "#a9b3c2" : INK; });
+    // asiento y manubrio
+    out += tubo(31, 31, 29, 27, Me, 2) + px(21, 25, INK, 15, 1) + px(20, 26, INK, 1, 3) + px(21, 26, "#3a2a2a", 14, 3) + px(22, 26, "#5a4040", 8, 1) + px(21, 29, INK, 15, 1);
+    out += tubo(67, 30, 65, 19, Me, 2) + tubo(65, 19, 73, 17, Me, 2) + px(72, 15, INK, 5, 4) + px(73, 16, "#e8423f", 3, 2);
+    // canasta con pokébola
+    out += px(74, 22, INK, 16, 1) + px(74, 34, INK, 16, 1) + px(73, 23, INK, 1, 11) + px(90, 23, INK, 1, 11);
+    for (var cy = 23; cy < 34; cy++) for (var cx = 74; cx < 90; cx += 2) out += px(cx + (cy % 2), cy, (cx + cy) % 4 ? "#c98b4c" : "#a86b33", 1, 1);
+    out += circulo(82, 19, 4, function (d, x, y) { return d > 3.4 ? INK : y < 0 ? (x < -1 && y < -1 ? "#ff9a9a" : "#e8423f") : y === 0 ? INK : "#ffffff"; }) + px(81, 18, INK, 3, 3) + px(82, 19, "#ffffff", 1, 1);
+    // el corgi
+    out += ladoHD(v, LADO, 4, -1, 0, 14);
+    // pata delantera al manubrio
+    out += tubo(46, 21, 70, 18, INK, 5) + tubo(46, 21, 70, 18, P.F, 3) + px(68, 16, INK, 5, 5) + px(69, 17, P.W || "#fff6e6", 3, 3);
+    // pata trasera y pedal (dos cuadros)
+    function pierna(kx, ky, pxx, pyy) { return tubo(22, 24, kx, ky, INK, 6) + tubo(kx, ky, pxx, pyy - 2, INK, 5) + tubo(22, 24, kx, ky, P.F, 4) + tubo(kx, ky, pxx, pyy - 2, P.F, 3) + px(pxx - 3, pyy - 3, INK, 6, 4) + px(pxx - 2, pyy - 2, P.W || "#fff6e6", 4, 2); }
+    out += '<g class="fa">' + tubo(44, 56, 51, 62, "#5d6577", 2) + px(48, 62, INK, 7, 2) + pierna(38, 42, 51, 62) + "</g>";
+    out += '<g class="fb">' + tubo(44, 56, 37, 50, "#5d6577", 2) + px(34, 50, INK, 7, 2) + pierna(30, 38, 37, 50) + "</g>";
+    return out;
+  }
   var VIAJEROS = {
-    // Geografía: biplano con el corgi en la cabina y su bufanda al viento
-    avion: { w: 64, h: 34, draw: function (v) {
-      var R = "#e8423f", Rd = "#b02e2b", Cr = "#fff3df", Y = "#ffd43b", Yd = "#d9a514", out = "";
-      out += ladoRects(v, LADO, 20, 5, 0, 10);
-      out += '<g class="bufanda">' + px(24, 12, "#d8343a", 9, 2) + px(18, 11, "#d8343a", 6, 2) + px(14, 10, "#9c1f2b", 4, 2) + "</g>";
-      out += px(46, 10, INK, 1, 5) + px(47, 11, "#bfe8ff", 2, 4);
-      out += px(4, 5, INK, 1, 11) + px(5, 4, INK, 5, 1) + px(5, 5, R, 5, 10) + px(10, 7, INK, 1, 8) + px(6, 6, Cr, 2, 8);
-      out += px(6, 15, INK, 50, 1) + px(6, 16, R, 50, 7) + px(6, 23, INK, 50, 1) + px(5, 16, INK, 1, 7) + px(8, 18, Cr, 46, 2) + px(6, 21, Rd, 50, 2);
-      out += px(56, 16, INK, 1, 7) + px(57, 17, "#c9d1d8", 2, 5) + px(59, 18, INK, 1, 3);
-      out += '<g class="fa">' + px(58, 9, "#5d6577", 2, 8) + px(58, 21, "#5d6577", 2, 8) + "</g>" + '<g class="fb">' + px(58, 15, "#5d6577", 2, 5) + "</g>";
-      out += px(20, 22, INK, 26, 1) + px(20, 23, Y, 26, 2) + px(20, 25, Yd, 26, 1) + px(20, 26, INK, 26, 1);
-      out += px(30, 27, INK, 1, 3) + px(36, 27, INK, 1, 3) + rueda(30, 30, 3, "#3a3f5c") + rueda(36, 30, 3, "#3a3f5c");
-      out += px(1, 17, INK, 4, 1) + px(1, 18, R, 4, 3) + px(1, 21, INK, 4, 1);
-      return out;
+    // Geografía: avioneta con el corgi en la cabina y su bufanda al viento (cuadrícula de 128 x 68)
+    avion: { w: 128, h: 68, draw: function (v) { return avioneta(v); } },
+    // Deportes: el corgi en alta resolución corre con las patas que se alternan
+    corre: { w: 52, h: 34, draw: function (v) {
+      return '<g class="fa">' + ladoHD(v, LADO.concat(PATAS[0]), 0, 0) + "</g>" + '<g class="fb">' + ladoHD(v, LADO.concat(PATAS[1]), 0, 0) + "</g>";
     } },
-    // Deportes: el corgi corre con las patas que se alternan
-    corre: { w: 26, h: 17, draw: function (v) { return ladoCompleto(v, 0, 0); } },
-    // Cine y series: convertible rojo de los años 50 (cuadrícula de 128 x 64: el corgi va al doble de tamaño)
+    // Cine y series: convertible rojo de los años 50 (cuadrícula de 128 x 64)
     auto: { w: 128, h: 64, faro: [124, 39.5], cola: [4.5, 30], draw: function (v) { return convertible(v); } },
-    // Pokémon: bicicleta; las patas pedalean
-    bici: { w: 48, h: 36, draw: function (v) {
-      var B = "#3b6fd8", out = "";
-      out += rueda(9, 28, 7, "#3a3f5c", true) + rueda(39, 28, 7, "#3a3f5c", true);
-      [[9, 28, 22, 28], [22, 28, 16, 16], [16, 16, 34, 16], [34, 16, 39, 28], [22, 28, 34, 16], [9, 28, 16, 16], [34, 16, 33, 11]].forEach(function (l) {
-        var n = Math.max(Math.abs(l[2] - l[0]), Math.abs(l[3] - l[1]));
-        for (var i = 0; i <= n; i++) out += px(Math.round(l[0] + (l[2] - l[0]) * i / n), Math.round(l[1] + (l[3] - l[1]) * i / n), B, 1, 1);
-      });
-      out += px(31, 10, INK, 5, 2) + px(13, 14, INK, 6, 2);
-      out += ladoRects(v, LADO, 2, 0, 0, 14);
-      out += '<g class="fa">' + px(17, 14, INK, 2, 8) + px(17, 21, INK, 6, 2) + px(22, 26, "#8f99a8", 1, 5) + "</g>";
-      out += '<g class="fb">' + px(17, 14, INK, 2, 12) + px(17, 25, INK, 5, 2) + px(20, 28, "#8f99a8", 5, 1) + "</g>";
-      out += px(21, 27, "#5d6577", 3, 3);
-      return out;
-    } }
+    // Pokémon: bici con canasta (cuadrícula de 96 x 72); las patas pedalean
+    bici: { w: 96, h: 72, draw: function (v) { return bicicleta(v); } }
   };
   function viajero(v, tipo, ancho) {
     var o = VIAJEROS[tipo];
