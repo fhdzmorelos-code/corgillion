@@ -37,6 +37,7 @@
   var save = { corgi: 0, vehiculo: 0, best: {}, daily: {} };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* sin guardado */ }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* sin guardado */ } }
+  if (!(save.vehiculo >= 0 && save.vehiculo < Corgi.vehiculos.length)) save.vehiculo = 0;   // el paraguas ya no existe
   SFX.setOn(save.sound !== false);
 
   // ---------- idioma (Ajustes) ----------
@@ -850,6 +851,24 @@
     VIVO.fugaces = VIVO.fugaces.filter(function (f) { return fugaz(k, f, t, 0); });
     k.c.putImageData(k.img, 0, 0);
   }
+  // Fondo del menú según la categoría del carrusel: Geografía, Deportes, Cine y Pokémon muestran su mundo pasando.
+  // Al girar el carrusel, el mundo anterior se desvanece y entra el nuevo.
+  var FONDO = { cat: null, t0: 0, hasta: 0 };
+  function dibujarFondoCat(t) {
+    var cv = $("fondoCat");
+    if (!cv) return false;
+    var sel = $("carrusel") && window.Viajes ? catSel() : null, quiero = sel && Viajes.tiene(sel) ? sel : null;
+    if (quiero !== FONDO.cat) {
+      if (cv.classList.contains("on")) { cv.classList.remove("on"); FONDO.hasta = t + 0.35; }
+      if (t >= FONDO.hasta) { FONDO.cat = quiero; FONDO.t0 = t; if (quiero) cv.classList.add("on"); }
+    }
+    if (!FONDO.cat) return false;
+    var W = Math.ceil(window.innerWidth / PX), H = Math.ceil(window.innerHeight / PX);
+    var geo = FONDO.cat === "geografia", S = Math.round(H * (geo ? 0.55 : 0.62));
+    Viajes.dibujar(FONDO.cat, cv, { W: W, H: H, S: S, vx: Math.round(W * (geo ? 0.5 : 0.3)), m: (t - FONDO.t0) * 28 + (geo ? 300 : 120), t: t, hora: HORA,
+      noche: HORA === HORAS.noche, tarde: HORA === HORAS.atardecer, tono: tono, veh: null });
+    return cv.classList.contains("on") && t > FONDO.t0 + 0.4;
+  }
   function animarCielo(now) {
     requestAnimationFrame(animarCielo);
     if (document.hidden || now - VIVO.ult < 33) return;
@@ -858,7 +877,7 @@
     try {
       if (G && $("viaje")) dibujarViaje(t);
       else if (G && $("vivo")) dibujarMundoVivo(t);
-      else if (!G) dibujarInicioVivo(t);
+      else if (!G) { if (!dibujarFondoCat(t)) dibujarInicioVivo(t); }
     } catch (e) { /* si algo falla, el cielo queda quieto */ }
   }
 
@@ -988,7 +1007,7 @@
   // El lienzo #viaje se redibuja en cada cuadro desde la posición de la cámara (en metros); el vehículo se queda quieto.
   // #world solo lleva las etiquetas de las zonas y lo atrapado, y se corre de lado junto con el lienzo.
   var VJ = { m: 0, desde: 0, hasta: 0, t0: 0, ms: 0, S: 100, S0: 100, dy: 0, vx: 80, arriba: 0, hud: 80, hechas: -1, zonas: [] };
-  function vjPx(m) { return Math.round(m * Viajes.CPM) * PX; }
+  function vjPx(m) { return Math.round(m * Viajes.CPM * 2) / 2 * PX; }
   // fila del suelo: justo encima de la caja de la consigna (que cambia de alto con cada consigna y al mostrar el resultado)
   function sueloViaje() {
     var T = Viajes.tema(G.cat), ask = document.querySelector(".ask");
@@ -1009,6 +1028,8 @@
     fl.firstChild.innerHTML = Corgi.viajero(save.corgi, T.veh, w);
     VJ.arriba = Math.max(VJ.hud + 40, VJ.S * PX - T.alto[chico() ? 1 : 0] - h);
     fl.style.width = w + "px"; fl.style.left = Math.round(VJ.vx * PX - w / 2) + "px"; fl.style.top = VJ.arriba + "px";
+    // dónde quedó el vehículo, en puntos del lienzo (para su sombra y sus faros)
+    VJ.veh = { x: Math.round(VJ.vx * PX - w / 2) / PX, y0: VJ.arriba / PX, y: VJ.arriba / PX, u: esc / PX, w: dib.w, h: dib.h, faro: dib.faro, cola: dib.cola };
     // lo atrapado se vuelve a acomodar (cambia con el tamaño de la pantalla)
     $("relics").innerHTML = "";
     G.results.forEach(function (r, i) { if (r.tier >= 0) relic(r.tier, cumul(i + 1), i); });
@@ -1051,8 +1072,9 @@
     if (meta !== VJ.S) VJ.S += reduce || !t ? meta - VJ.S : (meta > VJ.S ? 1 : -1) * Math.max(1, Math.round(Math.abs(meta - VJ.S) * 0.25));
     var dy = (VJ.S - VJ.S0) * PX;
     if (dy !== VJ.dy) { VJ.dy = dy; $("flyer").style.top = (VJ.arriba + dy) + "px"; }
+    if (VJ.veh) VJ.veh.y = VJ.veh.y0 + dy / PX;
     Viajes.dibujar(G.cat, cv, { W: W, H: H, S: VJ.S, vx: VJ.vx, m: VJ.m, t: t, hora: HORA, noche: HORA === HORAS.noche,
-      tarde: HORA === HORAS.atardecer, tono: tono });
+      tarde: HORA === HORAS.atardecer, tono: tono, veh: VJ.veh });
     $("world").style.transform = "translate(" + -vjPx(VJ.m) + "px, " + dy + "px)";
     // en Geografía el planeta es redondo: los nombres bajan con la curva
     if (T.curva) {
@@ -1994,6 +2016,9 @@
     var cvi = document.createElement("canvas");
     cvi.id = "cieloVivo"; cvi.setAttribute("aria-hidden", "true");
     document.body.insertBefore(cvi, document.body.firstChild);
+    var cvf = document.createElement("canvas");
+    cvf.id = "fondoCat"; cvf.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(cvf, cvi.nextSibling);
     requestAnimationFrame(animarCielo);
   }
   window.CorgiCava = { home: home, start: start, state: function () { return G; } };

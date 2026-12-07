@@ -181,6 +181,9 @@ td { padding: 8px; border-bottom: 3px dashed rgba(27, 31, 59, .25); vertical-ali
 .world canvas.vivo { z-index: 1; pointer-events: none; }
 #cieloVivo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; image-rendering: pixelated; }
 body.jugando #cieloVivo { display: none; }
+#fondoCat { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; image-rendering: pixelated; opacity: 0; transition: opacity .35s; }
+#fondoCat.on { opacity: 1; }
+body.jugando #fondoCat { display: none; }
 .tick {
   position: absolute; left: calc(50% - 320px); width: 640px; z-index: 1;
   border-top: 3px dashed rgba(255, 255, 255, .35);

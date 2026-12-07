@@ -39,6 +39,8 @@
     });
   }
 
+  // anime por género, demografía, estudio o número de episodios: muy difíciles para Clásica y el diario, van solo en Cine y series
+  var ANIME_ESPECIFICO = /^Nombra un anime (shonen|seinen|shojo|isekai|psicol|sobrenatural|con |del estudio|de (?!los años))/;
   ["CC_CINE", "CC_JUEGOS", "CC_ANIME"].forEach(function (nombre) {
     var N = root[nombre], R = root[nombre + "_REGLAS"];
     if (!N || !R) { return; }
@@ -48,14 +50,27 @@
       cats.forEach(function (cat) {
         CC.add(cat, b.since ? { since: b.since } : null, []);
         b.filas.forEach(function (f) {
-          var pr = { id: cat + ":" + f[0], cat: cat, q: f[0], since: b.since || null };
+          var c = cat;
+          if (nombre === "CC_ANIME" && CC.cats.cine && ANIME_ESPECIFICO.test(f[0])) { c = "cine"; CC.add(c, b.since ? { since: b.since } : null, []); }
+          var pr = { id: c + ":" + f[0], cat: c, q: f[0], since: b.since || null };
           perezosa(pr, N, f, null);
-          CC.cats[cat].prompts.push(pr);
+          CC.cats[c].prompts.push(pr);
         });
       });
     });
+    // las escritas a mano del mismo tipo (por ejemplo, anime de deportes) también se van a Cine y series
+    if (nombre === "CC_ANIME" && CC.cats.cine) {
+      var yaEnCine = {};
+      CC.cats.cine.prompts.forEach(function (pr) { yaEnCine[pr.q] = 1; });
+      CC.cats[CAT].prompts = CC.cats[CAT].prompts.filter(function (pr) {
+        if (!ANIME_ESPECIFICO.test(pr.q)) { return true; }
+        if (!yaEnCine[pr.q]) { pr.cat = "cine"; pr.id = "cine:" + pr.q; CC.cats.cine.prompts.push(pr); }
+        return false;
+      });
+    }
+    var dondeCompletar = nombre === "CC_ANIME" && CC.cats.cine ? CC.cats[CAT].prompts.concat(CC.cats.cine.prompts) : CC.cats[CAT].prompts;
     (R.completar || []).forEach(function (f) {
-      CC.cats[CAT].prompts.forEach(function (pr) {
+      dondeCompletar.forEach(function (pr) {
         if (pr.q !== f[0]) { return; }
         // sin leer pr.answers aquí: si otra base ya la completó, se armaría antes de tiempo
         var d = Object.getOwnPropertyDescriptor(pr, "answers");
