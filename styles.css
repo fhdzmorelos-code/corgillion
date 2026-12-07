@@ -287,17 +287,10 @@ body.jugando #fondoCat { display: none; }
 .vj-avion .fa, .vj-avion .fb { animation-duration: .1s; }
 @keyframes cuadroA { 0% { visibility: visible; } 50% { visibility: hidden; } }
 @keyframes cuadroB { 0% { visibility: hidden; } 50% { visibility: visible; } }
-.vj-avion { animation: flota 2.3s ease-in-out infinite; }
-.vj-avion .bufanda { animation: bufanda .3s steps(2) infinite; }
-@keyframes bufanda { 50% { transform: translateY(1px); } }
-.viaje .flyer.up .vj-avion { animation: flota .7s ease-in-out infinite; }
 .vj-ave { animation: flota 1.6s ease-in-out infinite; }
 .vj-ave .fa { animation: cuadroA .5s steps(1) infinite; }
 .vj-ave .fb { animation: cuadroB .5s steps(1) infinite; }
 .viaje .flyer.up .vj-ave .fa, .viaje .flyer.up .vj-ave .fb { animation-duration: .24s; }
-.viaje .flyer.up .vj-corre, .viaje .flyer.up .vj-auto { animation: trote .36s steps(2) infinite; }
-.viaje .flyer.up .vj-corre { animation-duration: .18s; }
-@keyframes trote { 50% { transform: translateY(-3px); } }
 .viaje .linea { top: auto; left: auto; right: -300px; width: 80px; height: 3px; animation-name: lineaLado; }
 .viaje .linea.oro { height: 4px; }
 @keyframes lineaLado { 0% { opacity: .85; transform: translateX(0); } 100% { opacity: .85; transform: translateX(calc(-100vw - 400px)); } }

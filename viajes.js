@@ -857,11 +857,37 @@
     else if (q < 0.55) { hilo(k, x + w * 0.3, y, x + w * 0.3, y - 9, "#5d6577"); hilo(k, x + w * 0.3 - 1.5, y - 6, x + w * 0.3 + 1.5, y - 6, "#5d6577"); var bl = Math.sin(o.t * 2.5 + sem) > 0.2; d1(k, x + w * 0.3, y - 9.5, bl ? "#ff4a4a" : "#4a1a2a"); if (bl) luz(k, x + w * 0.3, y - 9.5, 3, "#ff3a3a", 0.5); }
     else if (q < 0.85) { var tx = ["HOTEL", "BAR", "PIZZA", "VIDEO", "DINER", "MOTEL", "CINE", "24H"][(q * 1000 | 0) % 8]; if (tx.length * 2 < w) { hilo(k, x + 2, y, x + 2, y - 2, "#3a3f5c"); hilo(k, x + w - 3, y, x + w - 3, y - 2, "#3a3f5c"); neon(k, x + (w - tx.length * 2) / 2, y - 5.5, tx, NEON[(q * 77 | 0) % NEON.length], o, sem); } }
   }
+  // Relieves y cuerpos que rompen la cuadrícula de ventanas de la ciudad.
+  function fachadaCine(k, x, y, w, h, c, estilo) {
+    var claro = mezcla(c, "#e8c4b0", 0.32), oscuro = mezcla(c, "#22182d", 0.38);
+    if (estilo === 0) {
+      r(k, x + 3, y - 4, w - 6, 5, c);
+      r(k, x + 5, y - 7, w - 10, 3, oscuro);
+      r(k, x + 6, y - 7, w - 12, 0.75, claro);
+      for (var p = 1; p < w - 2; p += 5) r(k, x + p, y + 1, 0.75, h - 2, oscuro);
+    } else if (estilo === 1) {
+      r(k, x + 1, y + 1, w - 2, 1.5, claro);
+      for (var f = 11; f < h; f += 9) {
+        r(k, x, y + f, w - 1, 1, oscuro);
+        r(k, x + 2, y + f - 0.5, w - 4, 0.5, claro);
+      }
+      r(k, x + w - 4, y + 2, 2.5, h - 2, oscuro);
+    } else {
+      r(k, x + 2, y - 1, w - 4, 1, claro);
+      for (var j = 4; j < h - 2; j += 6) {
+        r(k, x + 1, y + j, 2.5, 0.5, claro);
+        r(k, x + w - 6, y + j + 2, 3, 0.5, oscuro);
+      }
+      r(k, x + 4, y + 1, 0.5, h - 2, claro);
+    }
+  }
   // edificio del fondo medio
   function edificioMedio(k, x, b, o, sem) {
     var w = 14 + Math.floor(hash(sem) * 12), h = 18 + Math.floor(hash(sem + 1) * 30), c = tonoCine(["#5a4a7a", "#4a5a80", "#6a4a6a", "#5a5a70", "#4a4a6a"][sem % 5]);
+    if (x > k.W + 12 || x + w < -12) return w;
     caja(k, x, b - h, w, h, c);
     ventanas(k, x, b - h, w - 2, h - 2, o, sem, 0.62);
+    fachadaCine(k, x, b - h, w, h, c, sem % 3);
     // cornisa y escalera de incendios
     r(k, x - 0.5, b - h - 1, w + 1, 1, mezcla(c, "#ffffff", 0.15));
     if (hash(sem + 5) < 0.4) for (var e = b - h + 8; e < b - 4; e += 6) { hilo(k, x + 1, e, x + 5, e, "#2a2238"); hilo(k, x + 1, e, x + 5, e - 6, "#2a2238"); }
@@ -869,20 +895,75 @@
     if (hash(sem + 9) < 0.3) neon(k, x + w - 3, b - h + 6, ["CINE", "BAR", "HOTEL"][sem % 3], NEON[sem % NEON.length], o, sem + 1, true);
     return w;
   }
-  // el simio gigante (mx, my = donde agarra la aguja)
-  function simioBestia(k, mx, my, o) {
-    var golpe = Math.sin(o.t * 1.6), pecho = Math.sin(o.t * 0.5) > 0.85;
-    var P = "#2e1e1a", Pd = "#1a100e", Pl = "#5a4030", Cara = "#8a6a50";
-    circ(k, mx - 6, my + 12, 7, P); r(k, mx - 12, my + 12, 12, 12, P); circa(k, mx - 8, my + 9, 4, Pl, 0.55);
-    for (var f = 0; f < 14; f++) d1(k, mx - 12 + hash(f + 300) * 11, my + 8 + hash(f + 301) * 15, f % 2 ? Pl : Pd);
-    r(k, mx - 11, my + 23, 4, 8, P); r(k, mx - 4, my + 23, 4, 6, Pd); r(k, mx - 12, my + 30.5, 5, 1, Pd);
-    circ(k, mx - 2, my + 2, 4.5, P); r(k, mx - 4, my + 0.5, 6, 4.5, Cara); r(k, mx - 4.5, my - 0.5, 7, 1, Pd);
-    d1(k, mx - 3, my + 1.5, "#ffffff"); d1(k, mx, my + 1.5, "#ffffff"); d1(k, mx - 2.5, my + 1.5, INK); d1(k, mx + 0.5, my + 1.5, INK);
-    d1(k, mx - 2, my + 2.5, Pd); d1(k, mx - 1, my + 2.5, Pd); r(k, mx - 3, my + 3.5, 4, 0.5, Pd);
-    if (golpe > 0.6) { r(k, mx - 3, my + 3.5, 4, 1, "#5a1a1a"); d1(k, mx - 2.5, my + 3.5, "#ffffff"); d1(k, mx, my + 3.5, "#ffffff"); }
-    r(k, mx + 1, my + 6, 5, 2.5, P); r(k, mx + 2.5, my + 3, 1.5, 4, P);   // brazo en la aguja
-    if (pecho) { r(k, mx - 12, my + 10, 4, 3, Pl); r(k, mx - 6, my + 10, 4, 3, Pl); }
-    else { var bx = mx - 14 - (golpe > 0 ? 6 : 0), by = my + 8 - (golpe > 0 ? 6 : 0); linea(k, mx - 10, my + 10, bx, by, P); circ(k, bx, by, 1.5, P); }
+  function simioBestia(alza) {
+    return spr("cineSimio" + Number(alza), function () {
+      var g = PIX.lienzo(98, 98), pelo = "#4b3940", sombra = "#302634", luz = "#76594e", piel = "#a47f66", pielD = "#755950";
+      g.pob([47, 57, 58, 65, 61, 80, 79, 88, 82, 94, 47, 95, 44, 87, 48, 80, 33, 69], sombra);
+      // El brazo derecho rodea la aguja. Los dedos se dibujan por delante de la torre.
+      g.pob([51, 31, 65, 30, 73, 35, 78, 24, 78, 14, 91, 13, 94, 26, 90, 41, 80, 51, 65, 49], pelo);
+      g.elb(85, 16, 9, 9, pielD, sombra);
+      for (var d = 0; d < 3; d++) g.re(83, 10 + d * 4, 7, 2, piel);
+      g.pob([22, 47, 43, 38, 63, 47, 60, 68, 48, 82, 23, 76, 16, 62], pelo);
+      g.pob([27, 52, 37, 43, 55, 45, 52, 66, 41, 73, 29, 67], pielD, sombra);
+      g.po([29, 51, 41, 44, 53, 49, 45, 50, 41, 57, 31, 59], luz);
+      // Una pierna está enganchada en la cornisa.
+      g.pob([21, 62, 38, 64, 34, 78, 23, 85, 35, 90, 35, 96, 19, 96, 11, 90, 12, 78], pelo);
+      g.re(23, 92, 9, 2, pielD);
+      var mano = alza ? [10, 27] : [18, 62], codo = alza ? [12, 45] : [9, 56];
+      g.ln(27, 43, codo[0], codo[1], sombra, 15);
+      g.ln(codo[0], codo[1], mano[0], mano[1], pelo, 12);
+      g.ln(codo[0] - 3, codo[1] - 2, mano[0] - 3, mano[1], luz, 4);
+      g.elb(mano[0], mano[1], 8.5, 7, pielD, sombra);
+      g.re(mano[0] - 4, mano[1] - 4, 8, 2, piel);
+      // Cejas bajas, nariz ancha y mandíbula clara.
+      g.pob([24, 32, 26, 20, 34, 12, 47, 10, 57, 15, 63, 26, 62, 40, 55, 49, 38, 49, 29, 43], pelo);
+      g.elb(28, 30, 4, 5, pielD, sombra); g.elb(58, 30, 4, 5, pielD, sombra);
+      g.po([31, 25, 37, 21, 44, 24, 53, 21, 58, 26, 55, 35, 58, 42, 50, 47, 39, 46, 33, 42, 34, 35], piel);
+      g.ln(33, 26, 42, 28, sombra, 3); g.ln(46, 28, 56, 25, sombra, 3);
+      g.re(37, 28, 5, 2, "#f4d39c"); g.re(47, 28, 5, 2, "#f4d39c");
+      g.re(40, 28, 2, 2, sombra); g.re(47, 28, 2, 2, sombra);
+      g.el(44, 34, 6, 3, pielD); g.re(40, 34, 3, 2, sombra); g.re(46, 34, 3, 2, sombra);
+      g.po([37, 39, 43, 37, 53, 38, 55, 41, 51, alza ? 45 : 42, 40, 42], "#352333");
+      if (alza) g.re(41, 39, 10, 2, "#e8c5a1");
+      for (var i = 0; i < 6; i++) g.ln(26 + i * 5, 72 - (i % 3) * 2, 24 + i * 5, 76, luz, 1);
+      return PIX.terminar(g, { plano: { "#f4d39c": 1 } });
+    });
+  }
+
+  function kaijuBestia(fase) {
+    return spr("cineKaiju" + fase, function () {
+      var g = PIX.lienzo(159, 185), piel = "#3c5259", oscuro = "#26343f", brillo = "#607f83", vientre = "#66807b";
+      var placa = ["#537887", "#6ca7c0", "#96e5ef"][fase], filo = ["#7295a0", "#a0d5e5", "#cefcf9"][fase];
+      g.pob([76, 133, 67, 166, 42, 177, 17, 179, 3, 171, 2, 165, 16, 168, 37, 162, 54, 149, 59, 124], oscuro);
+      g.po([10, 169, 29, 170, 48, 162, 64, 149, 67, 155, 55, 169, 36, 175, 17, 175], brillo);
+      for (var i = 0; i < 9; i++) {
+        var x = 60 - i * 3.8 + (i > 5 ? (i - 5) * 3 : 0), y = 33 + i * 14, p = 11 + Math.sin(i * 0.43) * 10;
+        g.pob([x + 9, y + 3, x - p, y - 10, x - p + 3, y + 1, x - p - 2, y + 3, x - p + 4, y + 9, x + 8, y + 12], placa, oscuro);
+        g.ln(x - p + 1, y - 6, x - 3, y + 2, filo, 2);
+      }
+      g.pob([76, 110, 105, 119, 109, 149, 106, 172, 117, 178, 113, 183, 88, 183, 81, 176, 80, 148], oscuro);
+      g.pob([55, 55, 71, 35, 88, 33, 110, 46, 116, 68, 109, 94, 115, 111, 106, 137, 84, 153, 64, 145, 54, 119, 48, 92], piel);
+      g.po([94, 49, 110, 52, 114, 67, 105, 90, 110, 113, 102, 130, 89, 139, 83, 123, 86, 99, 86, 78], vientre);
+      for (i = 0; i < 6; i++) g.ln(87 + i % 2 * 3, 70 + i * 8, 105 - i % 3 * 2, 66 + i * 8, "#4b6767", 2);
+      g.pob([66, 104, 87, 105, 94, 121, 85, 145, 81, 165, 97, 177, 94, 183, 66, 183, 58, 176, 61, 159, 60, 138, 54, 125], piel, oscuro);
+      g.po([62, 125, 74, 111, 85, 112, 77, 127, 69, 137, 64, 151, 61, 143], brillo);
+      for (i = 0; i < 4; i++) g.po([72 + i * 5, 177, 76 + i * 5, 178, 77 + i * 5, 182, 72 + i * 5, 181], vientre);
+      g.pob([88, 64, 97, 66, 105, 76, 121, 70, 130, 73, 125, 82, 108, 88, 102, 87, 88, 78], piel, oscuro);
+      for (i = 0; i < 3; i++) g.ln(123, 76 + i * 2, 129 + i, 72 + i * 3, "#9db5a5", 1.5);
+      // Cráneo inclinado, mandíbula partida y brillo en la boca durante el aliento.
+      g.pob([62, 48, 64, 20, 73, 11, 90, 9, 105, 15, 111, 26, 127, 28, 133, 33, 129, 41, 113, 43, 109, 54, 93, 62, 71, 57], piel, oscuro);
+      g.po([67, 25, 74, 14, 89, 12, 99, 17, 90, 20, 83, 20, 76, 28], brillo);
+      g.pob([101, 39, 125, 43, 129, fase === 2 ? 53 : 45, 110, fase === 2 ? 57 : 49, 98, 48], vientre, oscuro);
+      g.po([99, 38, 114, 38, 131, 38, 128, fase === 2 ? 49 : 41, 117, fase === 2 ? 48 : 42, 104, 43], fase === 2 ? "#86d6f4" : "#221e31");
+      for (i = 0; i < 4; i++) g.po([107 + i * 5, 39, 110 + i * 5, 39, 108 + i * 5, 42 + i % 2], "#f3deb5");
+      g.re(102, 24, 6, 3, "#f1c78b"); g.re(107, 24, 2, 3, oscuro);
+      g.ln(98, 23, 109, 22, oscuro, 3); g.re(122, 31, 4, 2, oscuro);
+      for (i = 0; i < 24; i++) {
+        var sx = 56 + Math.floor(hash(i + 23) * 29), sy = 56 + Math.floor(hash(i + 24) * 55);
+        if (g.at(sx, sy) === piel) g.ln(sx, sy, sx + 3, sy + 1, i % 2 ? oscuro : brillo, 1.5);
+      }
+      return PIX.terminar(g, { plano: { "#f1c78b": 1, "#f3deb5": 1, "#86d6f4": 1, "#cefcf9": 1 } });
+    });
   }
   // piezas grandes del fondo medio (se mueven más lento que la calle)
   var CINE_MEDIO = [
@@ -899,50 +980,64 @@
       reflector(k, x - 44, b - 8, o, 0.5, 90); reflector(k, x + 46, b - 8, o, 2.6, 90);
     },
     function simio(k, x, b, o) {   // rascacielos art déco con un simio gigante y avionetas alrededor
-      var gris = tonoCine("#8a8aa8");
-      caja(k, x - 12, b - 56, 24, 56, gris); ventanas(k, x - 12, b - 56, 22, 54, o, 77, 0.7);
-      caja(k, x - 8, b - 82, 16, 26, gris); ventanas(k, x - 8, b - 82, 14, 24, o, 78, 0.7);
-      caja(k, x - 5, b - 96, 10, 14, mezcla(gris, "#ffffff", 0.1)); caja(k, x - 3, b - 104, 6, 8, mezcla(gris, "#ffffff", 0.2));
-      for (var rr = 0; rr < 5; rr++) hilo(k, x - 5 + rr * 2.5, b - 96, x - 5 + rr * 2.5, b - 82, "#5a5a78");
-      r(k, x - 0.5, b - 120, 1, 16, "#d9dde8"); d1(k, x - 0.5, b - 120.5, "#ff4a4a"); luz(k, x, b - 120, 4, "#ff4a4a", 0.6);
+      var gris = tonoCine("#9c8995"), piedra = tonoCine("#c4a49a");
+      caja(k, x - 12, b - 46, 24, 46, gris); ventanas(k, x - 12, b - 46, 22, 44, o, 77, 0.7);
+      caja(k, x - 8, b - 65, 16, 19, gris); ventanas(k, x - 8, b - 65, 14, 17, o, 78, 0.7);
+      caja(k, x - 5, b - 78, 10, 13, mezcla(gris, "#ffffff", 0.1)); caja(k, x - 3, b - 86, 6, 8, mezcla(gris, "#ffffff", 0.2));
+      for (var rr = 0; rr < 5; rr++) hilo(k, x - 5 + rr * 2.5, b - 78, x - 5 + rr * 2.5, b - 65, "#5a5a78");
+      for (rr = 0; rr < 5; rr++) r(k, x - 10 + rr * 4, b - 42, 0.75, 42, mezcla(piedra, gris, 0.55));
+      [46, 65, 78].forEach(function (z, i) { var w = [26, 18, 12][i]; r(k, x - w / 2, b - z, w, 1, piedra); });
+      r(k, x - 0.5, b - 109, 1, 23, "#d9dde8"); d1(k, x - 0.5, b - 109.5, "#ff4a4a"); luz(k, x, b - 109, 4, "#ff4a4a", 0.6);
       // la punta iluminada desde abajo
-      luz(k, x, b - 96, 16, "#c8a8ff", 0.25); luz(k, x, b - 82, 22, "#ffd8a0", 0.18);
-      // el simio, agarrado de la aguja (al doble)
-      escalado(1.9, function () { simioBestia(k, (x - 3) / 1.9, (b - 112) / 1.9 + 3, o); });
+      luz(k, x, b - 78, 16, "#c8a8ff", 0.25); luz(k, x, b - 65, 22, "#ffd8a0", 0.18);
+      ponIzq(k, simioBestia(Math.sin(o.t * 1.7) > 0.55), x - 42, b - 62);
       // avionetas
       for (var a = 0; a < 3; a++) {
-        var an = o.t * 0.7 + a * 2.1, ax = x + Math.cos(an) * 40, ay = b - 108 + Math.sin(an) * 12, dir = Math.sin(an) > 0 ? -1 : 1;
+        var an = o.t * 0.7 + a * 2.1, ax = x + Math.cos(an) * 40, ay = b - 94 + Math.sin(an) * 10, dir = Math.sin(an) > 0 ? -1 : 1;
         r(k, ax - 3, ay, 6, 1.5, "#4a4a5a"); r(k, ax - 0.5, ay - 1.5, 1, 4.5, "#5d6577"); r(k, ax - 2.5, ay - 1.5, 5, 0.5, "#6d7587"); r(k, ax - 2.5, ay + 2, 5, 0.5, "#6d7587");
         d1(k, ax + dir * 3.5, ay + 0.5, Math.floor(o.t * 20) % 2 ? "#c9d1d8" : "#4a4a5a"); d1(k, ax - dir * 3, ay - 0.5, "#ff4a4a");
       }
     },
     function kaiju(k, x, b, o) {   // monstruo gigante con placas que brillan y su aliento azul
-      var dx = Math.sin(o.t * 0.2) * 6, y = b - 76 + Math.abs(Math.sin(o.t * 0.6)) * 1.5, carga = (o.t % 7) / 7, sopla = carga > 0.72;
-      var c = "#4a6e60", cl = "#6e9a88", cd = "#2e4a40", X = x + dx;
-      // cola
-      for (var tl = 0; tl < 30; tl++) circ(k, X - 10 - tl, b - 6 - Math.sin(tl * 0.18 + o.t) * 2 - tl * 0.1, Math.max(1, 5 - tl * 0.15), c);
-      // cuerpo, piernas, brazos
-      caja(k, X - 10, y + 14, 22, 44, c, true); circa(k, X - 4, y + 30, 6, cl, 0.5);
-      r(k, X - 9, y + 56, 8, 18, cd); r(k, X + 3, y + 56, 8, 18, c); r(k, X - 10, b - 2, 10, 2, cd); r(k, X + 2, b - 2, 11, 2, cd);
-      r(k, X + 10, y + 22, 9, 3, c); r(k, X + 17, y + 24, 2, 3, cl);
-      // cabeza
-      r(k, X - 4, y + 2, 15, 13, c); r(k, X + 8, y + 7, 9, 6, c); r(k, X + 8, y + 12, 8, 1, cd);
-      d1(k, X + 9, y + 5, "#ffe066"); d1(k, X + 9.5, y + 5, "#ffe066"); luz(k, X + 9, y + 5, 2, "#ffe066", 0.5);
-      if (sopla) { r(k, X + 9, y + 12, 7, 2, "#1a0a10"); }
-      // placas de la espalda: se encienden cuando va a soplar
-      var brillo = carga > 0.55 ? 0.4 + (carga - 0.55) * 3 : 0.15 + Math.sin(o.t * 2) * 0.05;
-      for (var s = 0; s < 8; s++) {
-        var py = y + 4 + s * 6.5, pw = 6 - Math.abs(s - 3) * 0.6;
-        tri(k, X - 11, py + 5, pw, 5, mezcla(cl, "#7fe8ff", Math.min(1, brillo)), cd);
-        if (brillo > 0.3) luz(k, X - 11, py + 2, 5, "#5fd8ff", brillo * 0.4);
+      var X = x + Math.sin(o.t * 0.45) * 2, piso = b + Math.sin(o.t * 1.15) * 0.5;
+      var carga = (o.t % 7) / 7, fase = carga > 0.72 && carga < 0.97 ? 2 : carga > 0.51 ? 1 : 0;
+      var bocaX = X + 17, bocaY = piso - 70, impactoX = x + 42, impactoY = b - 59;
+      ponIzq(k, kaijuBestia(fase), X - 47, piso);
+      if (fase) for (var s = 0; s < 3; s++) luz(k, X - 23 - s * 4, b - 67 + s * 15, 9, "#5fd8ff", fase === 2 ? 0.29 : 0.13);
+
+      // Fachadas al frente del monstruo. La azotea cede durante el impacto.
+      edificioMedio(k, x - 26, b, o, 309);
+      edificioMedio(k, x + 12, b, o, 310);
+      var daño = carga > 0.82, alto = daño ? 55 : 62;
+      var ladrillo = tonoCine("#a37b72"), techo = tonoCine("#ceb39c");
+      caja(k, x + 34, b - alto, 16, alto, ladrillo, true);
+      ventanas(k, x + 34, b - alto, 14, alto - 2, o, 324, 0.68);
+      for (var f = 10; f < alto; f += 8) r(k, x + 34, b - f, 15, 0.5, mezcla(ladrillo, techo, 0.5));
+      if (daño) {
+        r(k, x + 42, b - alto - 3, 8, 3, ladrillo); r(k, x + 46, b - alto - 6, 4, 3, ladrillo);
+        hilo(k, x + 46, b - alto + 1, x + 41, b - alto + 10, "#37283d");
+      } else r(k, x + 33, b - alto - 1, 18, 1.5, techo);
+
+      if (fase === 2) {
+        var largo = Math.min(1, (carga - 0.72) * 15), alcance = (impactoX - bocaX) * largo;
+        for (var j = 0; j < alcance; j += 0.5) {
+          var y = bocaY + (impactoY - bocaY) * j / (impactoX - bocaX), ancho = 2 + j * 0.17;
+          ra(k, bocaX + j, y - ancho / 2, 0.5, ancho, "#429ce2", 0.77);
+          r(k, bocaX + j, y - 0.5 + Math.sin(j + o.t * 25) * 0.5, 0.5, 1.5, "#bdf9ff");
+        }
+        luz(k, bocaX, bocaY, 6, "#71e7ff", 0.5);
       }
-      if (sopla) {
-        var lar = Math.min(1, (carga - 0.72) * 8) * 60;
-        for (var j = 0; j < lar; j += 0.5) { var w = 1 + j * 0.05; ra(k, X + 17 + j, y + 12 - w / 2 + Math.sin(j * 0.6 + o.t * 30) * 0.3, 0.5, w, "#bff6ff", 0.85 - j / 90); }
-        for (var g = 0; g < lar; g += 8) luz(k, X + 17 + g, y + 12, 7, "#3fd0ff", 0.4);
+      if (daño) {
+        var golpe = (carga - 0.82) * 5.5;
+        for (var e = 0; e < 8; e++) {
+          var ex = impactoX + (hash(e + 16) - 0.3) * golpe * 30;
+          var ey = impactoY - (7 + hash(e + 22) * 19) * golpe + golpe * golpe * 33;
+          r(k, ex, ey, e % 2 ? 1.5 : 1, 1, e % 3 ? techo : "#a8f4ff");
+        }
+        humo(k, impactoX, impactoY + 2, o, 0.25);
+        if (fase === 2) luz(k, impactoX, impactoY, 12, "#69daff", 0.55);
       }
-      // edificios a sus pies y un helicóptero con reflector
-      [-26, 18, 30].forEach(function (d2, i) { var hh = 26 + i * 8; caja(k, x + d2, b - hh, 11, hh, tonoCine("#4a4a70")); ventanas(k, x + d2, b - hh, 10, hh, o, 300 + i, 0.6); });
+      // Helicóptero con reflector sobre los edificios.
       var hx = x + 40 + Math.sin(o.t * 0.5) * 16, hy = b - 92 + Math.sin(o.t * 0.9) * 4;
       r(k, hx - 2.5, hy, 5, 2.5, "#3a3f5c"); r(k, hx + 2.5, hy + 0.5, 5, 1, "#3a3f5c"); hilo(k, hx - 5 + Math.sin(o.t * 40) * 2, hy - 0.5, hx + 5 - Math.sin(o.t * 40) * 2, hy - 0.5, "#8f99a8");
       d1(k, hx - 2, hy + 1, "#9fe8ff"); d1(k, hx + 6, hy + 0.5, Math.sin(o.t * 6) > 0 ? "#ff4a4a" : "#4a1a2a");
@@ -1045,12 +1140,18 @@
     }
   ];
   function mixHex(a, b2, t) { return mezcla(a, b2, t); }
-  var ESCALA_MEDIO = { kaiju: 1.45, robot: 1.3, castillo: 1.3, nave: 1.2, torre: 1.15, letrero: 1.25, hotel: 1.2, barco: 1.25, autocine: 1.2, codigo: 1.1 };
+  var ESCALA_MEDIO = { robot: 1.3, castillo: 1.3, nave: 1.2, torre: 1.15, letrero: 1.25, hotel: 1.2, barco: 1.25, autocine: 1.2, codigo: 1.1 };
   // piezas de la calle (se mueven con el auto)
   var CINE_CALLE = [
     function cine(k, x, S, o) {   // cine de estreno: marquesina de focos, alfombra roja y flashes
       caja(k, x, S - 46, 50, 46, "#7a2238"); r(k, x - 1, S - 48, 52, 2, "#4a1222");
-      for (var cl = 0; cl < 5; cl++) r(k, x + 4 + cl * 10, S - 44, 1, 12, "#9a3a50");
+      r(k, x + 6, S - 51, 38, 3, "#572139"); r(k, x + 11, S - 53, 28, 2, "#ae6659");
+      r(k, x + 1, S - 47, 48, 0.75, "#d29478");
+      for (var cl = 0; cl < 5; cl++) {
+        r(k, x + 4 + cl * 10, S - 45, 2, 13, "#9a3a50");
+        r(k, x + 4.5 + cl * 10, S - 44, 0.75, 12, "#d1866f");
+        if (cl < 4) { r(k, x + 8 + cl * 10, S - 42, 4, 7, "#441f3b"); r(k, x + 9 + cl * 10, S - 41, 2, 5, "#9c6670"); }
+      }
       neon(k, x + 15, S - 56, "CINE", "#ffe14f", o, 11);
       r(k, x + 2, S - 30, 46, 9, "#fff3df"); r(k, x + 2, S - 30, 46, 1, "#e8d8b8");
       for (var f = 0; f < 23; f++) { var on = (Math.floor(o.t * 8) + f) % 3; d1(k, x + 2.5 + f * 2, S - 31, on ? "#ffe066" : "#ff922b"); d1(k, x + 2.5 + f * 2, S - 20.5, on ? "#ff922b" : "#ffe066"); }
@@ -1059,6 +1160,7 @@
       // carteles a los lados de la puerta
       [x + 4, x + 38].forEach(function (cx, i) { r(k, cx, S - 17, 8, 12, "#d9a514"); r(k, cx + 1, S - 16, 6, 10, ["#3a1a50", "#1a3a50"][i]); circ(k, cx + 4, S - 12, 1.5, ["#ff4fa3", "#3fe0ff"][i]); luz(k, cx + 4, S - 11, 6, "#ffd88a", 0.25); });
       r(k, x + 17, S - 17, 16, 17, "#2a0a14"); r(k, x + 18, S - 16, 6.5, 15, "#ffcf7a"); r(k, x + 25.5, S - 16, 6.5, 15, "#ffcf7a"); luz(k, x + 25, S - 8, 10, "#ffcf7a", 0.3);
+      r(k, x + 18, S - 15, 14, 0.75, "#fff0bd"); r(k, x + 22, S - 9, 2, 0.75, "#9a6648"); r(k, x + 26, S - 9, 2, 0.75, "#9a6648");
       r(k, x + 15, S - 1, 20, 1, "#c8202a"); r(k, x + 13, S, 24, 1.5, "#a8182a");
       [x + 13, x + 37].forEach(function (cx) { r(k, cx, S - 5, 1, 5, "#d9a514"); }); hilo(k, x + 13.5, S - 4, x + 37, S - 4, "#c8202a");
       if (hash(Math.floor(o.t * 3) + x | 0) < 0.25) { var fx2 = x + 4 + hash(Math.floor(o.t * 3)) * 42; luz(k, fx2, S - 4, 9, "#ffffff", 0.8); }
@@ -1143,12 +1245,15 @@
     var w = 18 + Math.floor(hash(sem) * 18), h = 16 + Math.floor(hash(sem + 1) * 24), c = tonoCine(["#b5838d", "#6d6875", "#8d99ae", "#a5a58d", "#b08968", "#7f5539"][sem % 6]);
     caja(k, x, S - h, w, h, c);
     ventanas(k, x, S - h, w - 3, h - 9, o, sem);
+    fachadaCine(k, x, S - h, w, h - 8, c, sem % 3);
     // tienda de planta baja
     r(k, x + 2, S - 7, w - 4, 7, "#2a1a20"); r(k, x + 3, S - 6, w - 10, 5, "#ffd89a"); r(k, x + w - 6, S - 6, 3, 6, "#3a2228");
     for (var s = 0; s < w - 10; s += 3) r(k, x + 3 + s, S - 6, 0.5, 5, "#c8a070");
     luz(k, x + w / 2 - 2, S - 4, 9, "#ffc870", 0.35);
     var tc = NEON[sem % NEON.length];
     for (var t2 = 0; t2 < w - 2; t2 += 2) r(k, x + 1 + t2, S - 9, 2, 2, t2 % 4 ? "#f4f1ea" : mezcla(tc, "#3a2a40", 0.3));
+    r(k, x, S - 9.5, w, 0.75, mezcla(c, "#e8c4b0", 0.38));
+    r(k, x + w - 6, S - 2, 4, 1, "#8d6570"); r(k, x + 2, S - 0.5, w - 4, 0.5, "#b18682");
     if (hash(sem + 2) < 0.5) neon(k, x + 2, S - h + 3, ["PIZZA", "BAR", "VIDEO", "DINER", "24H"][sem % 5], tc, o, sem);
     if (hash(sem + 4) < 0.35) humo(k, x + w / 2, S - h, o, hash(sem + 3));
     return w;
@@ -1190,6 +1295,8 @@
       grad(k, x, top, w, h + 6, "#2a1c4a", "#1a1232");
       if (q > 0.62) { r(k, x + w / 2 - 1.5, top - 3, 3, 3, "#241842"); hilo(k, x + w / 2, top - 3, x + w / 2, top - 10, "#3a2a5a"); var bl = Math.sin(o.t * 3 + id) > 0; d1(k, x + w / 2, top - 10.5, bl ? "#ff4a4a" : "#5a1a2a"); if (bl) luz(k, x + w / 2, top - 10.5, 3, "#ff3a3a", 0.5); }
       else if (q < 0.18) tri(k, x + w / 2, top, w, 7, "#241842");
+      else if (q < 0.44) { r(k, x + 2, top - 4, w - 4, 4, "#30204c"); r(k, x + 3, top - 5, w - 6, 1, "#433055"); }
+      r(k, x + w - 2, top + 1, 1, h + 5, "#1c1432");
       for (var vy = top + 1.5; vy < S - 6; vy += 1.5) for (var vx2 = x + 1; vx2 < x + w - 1; vx2 += 1.5) { var qq = h2(id * 37 + Math.round((vx2 - x) * 2), Math.round((vy - top) * 2)); if (qq < 0.32) d1(k, vx2, vy, qq < 0.05 ? "#9fe8ff" : qq < 0.08 ? "#ffb0d8" : "#ffcf6a", 0.45 + qq); }
     }
     for (j = 0; j < 14; j++) ra(k, 0, S - 22 + j, W, 1, "#3a1a50", 0.03 * j);
@@ -1201,6 +1308,7 @@
       edificioMedio(k, col(o, m, f2), S - 4, o, ((Math.floor(m / 46) % 997) + 997) % 997);
     }
     for (i = Math.floor(g2[0] / PASO) - 1; i <= Math.floor(g2[1] / PASO) + 1; i++) (function (pz, px0) {
+      if (px0 < -200 || px0 > W + 200) return;
       var esc = ESCALA_MEDIO[pz.name] || 1;
       luz(k, px0, S - 40, 46, "#ff5a8a", 0.12);   // la ciudad ilumina a la pieza desde atrás
       escalado(esc, function () { pz(k, px0 / esc, (S - 4) / esc, o); });

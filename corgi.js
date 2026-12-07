@@ -282,161 +282,6 @@
       rects(it.rows.map(function (r) { return r.split(""); }), it.pal) + "</svg>";
   }
 
-  function pxa(x, y, col, w, h, op) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + (w || 1) + '" height="' + (h || 1) + '" fill="' + col + '" fill-opacity="' + op + '"/>';
-  }
-  // llanta de cara blanca con tapón cromado; los rayos se alternan (fa / fb) para que gire
-  function ruedaBlanca(cx, cy, R) {
-    var out = "";
-    for (var y = -R; y <= R; y++) {
-      var run = null;
-      for (var x = -R; x <= R + 1; x++) {
-        var d = Math.sqrt(x * x + y * y), c = null;
-        if (x <= R && d <= R + 0.4) c = d > R - 1.1 ? INK : d > R - 3 ? "#2b2c3a" : d > R - 5.2 ? (y < -2 && x < 0 ? "#ffffff" : "#ece6d8") : d > R - 6.3 ? "#2b2c3a" : d > 2.2 ? (x - y < -2 ? "#eef2f7" : "#b9c1cc") : "#8f99a8";
-        if (run && run.c === c) { run.w++; continue; }
-        if (run && run.c) out += px(cx + run.x, cy + y, run.c, run.w, 1);
-        run = { x: x, c: c, w: 1 };
-      }
-    }
-    var a = R - 6.5;
-    out += '<g class="fa">' + px(cx, cy - a, "#6d7587", 1, 2 * a + 1) + px(cx - a, cy, "#6d7587", 2 * a + 1, 1) + "</g>";
-    out += '<g class="fb">';
-    for (var i = -a + 1; i <= a - 1; i++) out += px(cx + i, cy + i, "#6d7587") + px(cx + i, cy - i, "#6d7587");
-    return out + "</g>" + px(cx - 1, cy - 1, "#eef2f7", 2, 2);
-  }
-  function convertible(v) {
-    var out = "", R0 = "#e8423f", Rl = "#ff8f82", Rm = "#d2352f", Rd = "#9e2420", Cr = "#d5dbe3", Cw = "#ffffff", Cs = "#8f99a8";
-    var ruedas = [[30, 52], [100, 52]];
-    function arriba(x) { return x < 4 ? 99 : x < 18 ? Math.round(27 + (x - 4) * 6 / 14) : x < 34 ? 33 : x < 92 ? 35 : x < 120 ? Math.round(34 + (x - 92) * 3 / 28) : x <= 125 ? Math.round(37 + (x - 120) * 0.9) : 99; }
-    function abajo(x) { return x < 6 ? 49 : x > 122 ? 50 : 52; }
-    // asiento trasero, volante y el corgi (al doble), que quedan detrás de la puerta
-    out += px(27, 22, INK, 10, 1) + px(26, 23, INK, 1, 12) + px(27, 23, "#f4e6cc", 9, 12) + px(36, 23, INK, 1, 12);
-    for (var tz = 0; tz < 3; tz++) out += px(29 + tz * 3, 25, "#d9c6a4", 1, 9);
-    out += corgiSvg(v, "sube", 0, 30, 9, 26);
-    out += px(84, 25, INK, 2, 1) + px(83, 26, INK, 1, 6) + px(86, 26, INK, 1, 3) + px(84, 31, "#3a3f5c", 3, 4);
-    // parabrisas con marco cromado y reflejo
-    for (var y = 19; y <= 35; y++) {
-      var x0 = Math.round(86 + (y - 19) * 6 / 16), x1 = Math.round(91 + (y - 19) * 6 / 16);
-      out += px(x0, y, Cr, 1, 1) + pxa(x0 + 1, y, "#bfe8ff", x1 - x0 - 1, 1, 0.55) + px(x1, y, Cs, 1, 1);
-      if (y > 22 && y < 30 && (y % 3 === 0)) out += pxa(x0 + 2, y, Cw, 1, 1, 0.8);
-    }
-    out += px(86, 18, Cr, 6, 1);
-    // carrocería, fila por fila
-    for (y = 26; y <= 52; y++) {
-      var run = null;
-      for (var x = 0; x <= 128; x++) {
-        var c = null, t = arriba(x);
-        if (x < 128 && y >= t && y <= abajo(x)) {
-          var enArco = false, borde = false;
-          ruedas.forEach(function (w) { var d = Math.sqrt((x - w[0]) * (x - w[0]) + (y - w[1]) * (y - w[1])); if (d < 13) enArco = true; else if (d < 14.2) borde = true; });
-          if (!enArco) {
-            if (y === t || borde || y === abajo(x) || x === 4 || x === 125) c = INK;
-            else if (y <= t + 2) c = Rl;
-            else if (y <= 41) c = R0;
-            else if (y === 42 && x > 14 && x < 116) c = Cw;
-            else if (y === 43 && x > 14 && x < 116) c = Cs;
-            else if (y <= 47) c = Rm;
-            else if (y <= 49) c = Rd;
-            else c = Cr;
-          }
-        }
-        if (run && run.c === c) { run.w++; continue; }
-        if (run && run.c) out += px(run.x, y, run.c, run.w, 1);
-        run = { x: x, c: c, w: 1 };
-      }
-    }
-    // línea de la puerta, manija y espejo
-    out += px(60, 37, Rd, 1, 13) + px(62, 39, Cr, 4, 1) + px(62, 40, Cs, 4, 1) + px(92, 31, INK, 1, 4) + px(91, 30, Cr, 3, 2);
-    // calavera trasera y defensa
-    out += px(4, 28, INK, 3, 1) + px(4, 29, "#ff3a3a", 3, 6) + px(5, 29, "#ffb0a0", 1, 2) + px(0, 44, INK, 7, 1) + px(0, 45, Cr, 6, 4) + px(0, 45, Cw, 6, 1) + px(0, 49, INK, 7, 1);
-    // faro, parrilla, defensa delantera y adorno del cofre
-    out += px(119, 36, INK, 5, 1) + px(118, 37, INK, 1, 5) + px(119, 37, Cr, 5, 5) + px(120, 38, "#fff6c8", 3, 3) + px(120, 38, Cw, 1, 1);
-    for (var g = 0; g < 4; g++) out += px(119, 43 + g, g % 2 ? Cs : Cr, 7, 1);
-    out += px(116, 47, INK, 12, 1) + px(116, 48, Cr, 12, 3) + px(116, 48, Cw, 12, 1) + px(116, 51, INK, 12, 1);
-    out += px(111, 32, Cr, 3, 1) + px(112, 31, Cw, 2, 1);
-    // escape con humito
-    out += px(2, 51, Cs, 4, 2) + '<g class="fa">' + pxa(-2, 50, "#c9d1d8", 2, 2, 0.6) + "</g>" + '<g class="fb">' + pxa(-4, 48, "#c9d1d8", 3, 3, 0.4) + "</g>";
-    out += ruedaBlanca(30, 52, 11) + ruedaBlanca(100, 52, 11);
-    return out;
-  }
-  // tubo grueso (cuadro de la bici, patas, puntales)
-  function tubo(x0, y0, x1, y1, c, w) {
-    var n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1), out = "", h = (w - 1) / 2;
-    for (var i = 0; i <= n; i++) out += px(Math.round(x0 + (x1 - x0) * i / n - h), Math.round(y0 + (y1 - y0) * i / n - h), c, w, w);
-    return out;
-  }
-  function circulo(cx, cy, R, colorDe) {
-    var out = "";
-    for (var y = -R; y <= R; y++) {
-      var run = null;
-      for (var x = -R; x <= R + 1; x++) {
-        var d = Math.sqrt(x * x + y * y), c = x <= R && d <= R + 0.4 ? colorDe(d, x, y) : null;
-        if (run && run.c === c) { run.w++; continue; }
-        if (run && run.c) out += px(cx + run.x, cy + y, run.c, run.w, 1);
-        run = { x: x, c: c, w: 1 };
-      }
-    }
-    return out;
-  }
-
-  function ruedaChica(cx, cy, R) {
-    return circulo(cx, cy, R, function (d, x, y) { return d > R - 1.1 ? INK : d > R - 2.4 ? "#2b2c3a" : d > 1.6 ? (x < 0 && y < 0 ? "#eef2f7" : "#b9c1cc") : "#5d6577"; });
-  }
-  // Geografía: avioneta roja con franja crema, el corgi en la cabina con gafas y bufanda al viento
-  function avioneta(v) {
-    var R0 = "#e8423f", Rl = "#ff8f82", Rd = "#9e2420", Cr = "#fff3df", Crd = "#d9c7a4", Me = "#5d6577", Mel = "#a9b3c2", out = "", x, y;
-    // timón de cola con escarapela
-    for (y = 12; y <= 35; y++) {
-      var a0 = Math.round(7 + (35 - y) * 0.12), a1 = Math.round(25 - (35 - y) * 0.4);
-      out += px(a0, y, INK, 1, 1) + px(a1, y, INK, 1, 1) + px(a0 + 1, y, y === 12 ? INK : y < 16 ? Rl : R0, a1 - a0 - 1, 1) + px(a1 - 4, y, Rd, 1, 1);
-    }
-    out += circulo(15, 24, 3, function (d) { return d > 2.4 ? "#2d58c4" : d > 1.2 ? "#ffffff" : R0; });
-    // estabilizador
-    out += px(1, 36, INK, 26, 1) + px(1, 37, Cr, 26, 2) + px(1, 39, Crd, 26, 1) + px(1, 40, INK, 26, 1) + px(0, 37, INK, 1, 3);
-    // el corgi (detrás del borde de la cabina) y su bufanda
-    out += corgiSvg(v, "sube", 0, 26, 8, 21);
-    out += px(58, 23, INK, 11, 5) + px(59, 24, "#d8343a", 9, 3) + px(60, 24, "#ff6a5a", 6, 1);
-    out += '<g class="bufanda">' + px(48, 22, "#d8343a", 11, 3) + px(38, 20, "#c82e36", 11, 3) + px(30, 18, "#b82838", 9, 3) + px(24, 17, "#9c1f2b", 7, 2) + px(32, 19, "#ffd43b", 2, 1) + px(44, 21, "#ffd43b", 2, 1) + "</g>";
-    // fuselaje, fila por fila
-    function medio(x) { return x < 10 ? -1 : x < 40 ? 3 + (x - 10) / 30 * 6 : x < 100 ? 9 : x <= 114 ? 9 * Math.sqrt(Math.max(0, 1 - Math.pow((x - 100) / 15, 2))) : -1; }
-    for (y = 28; y <= 48; y++) {
-      var run = null;
-      for (x = 0; x <= 128; x++) {
-        var hm = medio(x), c = null;
-        if (hm > 0 && Math.abs(y - 38) <= hm) {
-          var top = Math.round(38 - hm), bot = Math.round(38 + hm);
-          if (y <= top || y >= bot || x === 10) c = INK;
-          else if (x >= 99) c = x === 99 ? INK : y <= top + 2 ? Mel : y >= bot - 2 ? "#3a3f5c" : Me;
-          else if (y <= top + 2) c = Rl;
-          else if ((y === 37 || y === 38) && x > 14) c = Cr;
-          else if (y === 39 && x > 14) c = Crd;
-          else if (y >= bot - 2) c = Rd;
-          else c = R0;
-        }
-        if (run && run.c === c) { run.w++; continue; }
-        if (run && run.c) out += px(run.x, y, run.c, run.w, 1);
-        run = { x: x, c: c, w: 1 };
-      }
-    }
-    for (x = 20; x < 96; x += 6) out += px(x, 33, "#ffb8a8", 1, 1) + px(x, 43, "#c84a40", 1, 1);
-    // borde de cuero de la cabina, parabrisas y tubos de escape
-    out += px(40, 28, INK, 34, 1) + px(40, 29, "#7a4a28", 34, 2) + px(41, 29, "#a86b3a", 32, 1);
-    for (y = 18; y <= 28; y++) { var wx = Math.round(78 - (28 - y) * 0.3); out += px(wx, y, Mel, 1, 1) + pxa(wx + 1, y, "#bfe8ff", 4, 1, 0.6) + px(wx + 5, y, Me, 1, 1); }
-    out += px(76, 17, Mel, 7, 1) + pxa(80, 21, "#ffffff", 1, 4, 0.8);
-    out += px(101, 44, INK, 6, 3) + px(102, 45, "#3a3f5c", 4, 1);
-    out += '<g class="fa">' + pxa(94, 45, "#c9d1d8", 3, 3, 0.6) + "</g>" + '<g class="fb">' + pxa(90, 43, "#c9d1d8", 4, 4, 0.4) + "</g>";
-    // ala
-    out += px(40, 46, INK, 60, 1) + px(40, 47, "#ffffff", 60, 1) + px(40, 48, Cr, 60, 2) + px(40, 50, Crd, 60, 1) + px(40, 51, INK, 60, 1) + px(39, 47, INK, 1, 4) + px(100, 47, INK, 1, 4);
-    out += px(90, 47, R0, 10, 4) + px(90, 47, Rl, 10, 1) + px(84, 47, Crd, 1, 4);
-    // tren de aterrizaje
-    out += tubo(57, 52, 52, 61, Me, 2) + tubo(71, 52, 76, 61, Me, 2) + ruedaChica(52, 62, 5) + ruedaChica(76, 62, 5);
-    // hélice: cono y aspas (o el disco borroso cuando gira rápido)
-    for (y = 32; y <= 44; y++) { var hw = Math.round(6 * (1 - Math.abs(y - 38) / 7)); if (hw > 0) out += px(114, y, y < 37 ? Mel : Me, hw, 1); }
-    out += px(114, 31, INK, 1, 15);
-    out += '<g class="fa">' + px(119, 12, "#6b4425", 3, 24) + px(119, 42, "#6b4425", 3, 24) + px(119, 12, "#ffd43b", 3, 3) + px(119, 63, "#ffd43b", 3, 3) + "</g>";
-    out += '<g class="fb">' + pxa(119, 14, "#c9d1d8", 3, 50, 0.35) + pxa(120, 20, "#ffffff", 1, 38, 0.3) + "</g>";
-    return out;
-  }
   // ---------- Pintar con figuras: sombra y contorno automáticos, como los sprites de los juegos portátiles ----------
   // Se pinta en una rejilla (óvalos, rectángulos, polígonos, líneas); terminar() pone luz arriba, sombra abajo
   // y un contorno oscuro del color de cada parte. Lo usan el ave de Pokémon (aquí) y los fondos de Pokémon (viajes.js).
@@ -520,71 +365,6 @@
     }
     return out;
   }
-  // ---------- El corgi de perfil (mira a la derecha), pintado con figuras: 54 x 38 ----------
-  // Orejas grandes, franja blanca en la cara, hocico y pecho blancos, patas cortas y colita esponjosa.
-  // modo: "sube" (va en un vehículo: sin patas) o "corre" (patas en dos cuadros, f = 0 o 1).
-  var LADO_SPR = {};
-  function corgiLado(v, modo, f) {
-    v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var key = v + modo + (f || 0);
-    if (LADO_SPR[key]) return LADO_SPR[key];
-    var P = palDe(v), n = VARIANTS[v].name, F = P.F, D = P.D, W = P.W || "#fff6e6", Cc = P.C || D, g = lienzo(56, 40), i;
-    var casco = n === "Brady";
-    // patas de atrás y de adelante (solo cuando corre)
-    if (modo === "corre") {
-      var pa = f ? [[9, 31, 1], [15, 30, -1], [33, 30, 1], [39, 31, -1]] : [[11, 30, -1], [14, 31, 1], [35, 31, -1], [38, 30, 1]];
-      pa.forEach(function (q, j) {
-        var c = j % 2 ? F : D, x = q[0] + q[2], y = q[1];
-        g.re(x, y - 4, 4, 5, n === "Jaquavius" ? Cc : c); g.re(x, y, 4, 3, W); g.px(x + 3, y + 2, mezcla(W, INK, 0.25));
-      });
-    }
-    // colita y cola esponjosa
-    g.el(4, 17, 3.4, 3.2, F); g.el(3, 16, 1.6, 1.4, mezcla(F, "#ffffff", 0.25));
-    g.el(10, 22, 6.5, 7, F); g.el(9, 27, 4.5, 3.5, W);
-    // cuerpo, panza y pecho
-    g.el(23, 22, 15, 8.4, F); g.el(23, 28.5, 11, 3, W); g.el(36, 23, 7, 8.5, W);
-    // pelitos del lomo
-    for (i = 0; i < 6; i++) { g.px(14 + i * 4, 16 + (i % 2), mezcla(F, D, 0.6)); g.px(15 + i * 4, 17 + (i % 2), mezcla(F, D, 0.6)); }
-    // manchas de merle o de tricolor
-    if (n === "Niebla") [[16, 19, 3, 2], [26, 18, 2.5, 2], [21, 24, 2, 1.6], [8, 20, 2, 2]].forEach(function (m) { g.el(m[0], m[1], m[2], m[3], P.C); });
-    if (n === "Jaquavius") { g.el(37, 16, 4, 3, Cc); g.el(9, 27, 4.5, 3.5, Cc); g.el(9, 28, 3, 2, W); }
-    // cuello y cabeza
-    g.el(37, 16.5, 6, 6, F); g.el(42, 12, 8.6, 8, F);
-    // orejas (la de atrás más oscura)
-    if (!casco) {
-      g.po([33, 10, 33.5, 0, 39.5, 5.5], D);
-      g.po([37.5, 7, 41.5, 0, 46, 6.5], F); g.po([39.5, 6.5, 41.5, 2.5, 44, 6.5], P.P);
-    }
-    // franja blanca, mejilla y hocico
-    g.po([42.5, 4, 45, 4, 47.5, 12, 41.5, 13], W);
-    g.el(46, 16, 4.5, 3.2, W); g.el(49, 14.5, 4.6, 3, W); g.po([45, 11, 52, 12.5, 46, 13.5], F);
-    if (n === "Jaquavius") { g.re(44, 7, 3, 1.5, Cc); g.el(45, 17.5, 3, 1.6, Cc); }
-    // nariz, boca y lengua
-    g.re(51, 11.5, 3, 2.5, INK); g.px(51, 11.5, "#7a80a0");
-    g.ln(47, 18, 50, 17, INK); g.px(46, 17, INK); g.el(48.5, 19, 1.4, 1.2, P.T);
-    // ojo con brillo y chapita
-    g.re(43, 8.5, 3, 3, INK); g.px(43, 8.5, "#ffffff"); g.px(46, 13, P.B);
-    // accesorio de cada corgi
-    if (n === "Donna") { g.po([34, 17, 43, 19, 41, 21, 35, 20], P.a); g.po([36, 19, 41, 20, 37, 25], P.a); g.px(37, 21, P.b); g.px(39, 22, P.b); g.px(38, 19, P.b); }
-    else if (n === "Jaquavius") { g.el(41, 4.5, 8, 4.4, P.y); g.re(32, 6.5, 19, 2, P.d); g.el(46, 3.5, 2, 2, P.l); g.px(39, 2, P.l); }
-    else if (casco) {
-      g.el(40.5, 9, 10, 8.6, P.h); g.re(30.5, 12, 4, 6, P.h); g.re(39, 0.4, 3, 9, P.n); g.re(40, 0.4, 1, 9, P.w);
-      g.el(42, 12, 2.6, 2.4, P.n); g.el(42, 12, 1.4, 1.2, P.r);
-      g.re(44, 10, 4, 3, F); g.re(44.5, 9.5, 3, 3, INK); g.px(44.5, 9.5, "#ffffff");
-      g.ln(48, 9, 48, 19, P.m); g.ln(48, 13, 54, 13, P.m); g.ln(48, 17, 53, 17, P.m);
-    }
-    else if (n === "Niebla") { g.re(33, 8, 17, 2, P.g); g.el(45, 9.5, 3, 3, P.g); g.el(45, 9.5, 1.8, 1.8, P.c); g.px(44, 8.5, "#ffffff"); }
-    else if (n === "Nube") { g.po([37, 3, 37, 0, 39, 1.5, 41, -1, 43, 1.5, 45, 0, 45, 3], P.o); g.re(37, 3, 8, 2, P.o); g.px(39, 3, P.r); g.px(42, 3, P.z); }
-    var s = terminar(g, { plano: { "#ffffff": 1, "#7a80a0": 1 } });
-    LADO_SPR[key] = s;
-    return s;
-  }
-  // el corgi de perfil como SVG; hasta: fila donde se corta (lo de abajo lo tapa el vehículo)
-  function corgiSvg(v, modo, f, dx, dy, hasta) {
-    var s = corgiLado(v, modo, f);
-    if (hasta) s = { w: s.w, h: hasta, d: s.d.subarray(0, s.w * hasta), pal: s.pal };
-    return svgDe(s, dx, dy);
-  }
   // Pokémon: el corgi va montado en Pidgeot, Charizard o Gyarados (sacados de la imagen de referencia del dueño,
   // en data/monturas.js). Cada montura trae 2 cuadros (aletea o se ondula); el corgi que la monta se pinta con los
   // colores del corgi elegido: en la paleta, "F1.05" = pelo con 1.05 de brillo (C puntas, W blanco, Y casco, B visera).
@@ -623,16 +403,21 @@
     return (MON_SPR[key] = out);
   }
   function tamMontura(nombre) { var e = root.MONTURAS && root.MONTURAS[nombre]; return e ? { w: e[0], h: e[1] } : { w: 90, h: 84 }; }
-  var VIAJEROS = {
-    // Geografía: avioneta con el corgi en la cabina y su bufanda al viento (cuadrícula de 128 x 68)
-    avion: { w: 128, h: 68, draw: function (v) { return avioneta(v); } },
-    // Deportes: el corgi en alta resolución corre con las patas que se alternan
-    corre: { w: 56, h: 40, draw: function (v) {
-      return '<g class="fa">' + corgiSvg(v, "corre", 0, 0, 0) + "</g>" + '<g class="fb">' + corgiSvg(v, "corre", 1, 0, 0) + "</g>";
-    } },
-    // Cine y series: convertible rojo de los años 50 (cuadrícula de 128 x 64)
-    auto: { w: 128, h: 64, faro: [124, 39.5], cola: [4.5, 30], draw: function (v) { return convertible(v); } },
-  };
+  function viajeroDeLamina(tipo, geometria) {
+    var dibujo = root.ArteViajeros[tipo];
+    return Object.assign({ w: dibujo.w, h: dibujo.h, draw: function (v) {
+      var i = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+      return (dibujo.frames[i] || dibujo.frames[0]).map(function (src, f) {
+        return '<image class="' + (f ? "fb" : "fa") + '" width="' + dibujo.w + '" height="' + dibujo.h +
+          '" href="' + src + '" style="image-rendering:pixelated"/>';
+      }).join("");
+    } }, geometria);
+  }
+  var VIAJEROS = root.ArteViajeros ? {
+    avion: viajeroDeLamina("avion"),
+    corre: viajeroDeLamina("corre"),
+    auto: viajeroDeLamina("auto", { faro: [118, 41], cola: [6, 39] })
+  } : {};
   // Pokémon: una entrada por montura, con el tamaño de su dibujo
   MONTURAS.forEach(function (n) { var t = tamMontura(n); VIAJEROS[n] = { w: t.w, h: t.h, clase: "vj-ave", draw: function (v) { return montura(v, n); } }; });
   function viajero(v, tipo, ancho) {
