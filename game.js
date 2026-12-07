@@ -1352,6 +1352,8 @@
       return;
     }
     if (!raw) return;
+    // Segundo Enter con lo mismo que ya se sugirió: se toma la primera sugerencia y se manda
+    if (G.ops && G.ops.length && G.opsIdx === G.idx && G.opsRaw === raw) return resolve({ a: G.ops[0], fixed: true }, raw);
     var m = CC.match(p, raw);
     if (!m) {
       var h = CC.ayuda(p, raw), ops = h.opciones;
@@ -1368,7 +1370,7 @@
   // El texto se queda seleccionado: se puede corregir o escribir encima.
   function pedirOtra(raw, ops, varias) {
     var fb = $("fb"), input = $("ans"), p = G.deck[G.idx];
-    G.ops = ops;
+    G.ops = ops; G.opsRaw = raw; G.opsIdx = G.idx;
     fb.className = "fb " + (ops.length ? "duda" : "bad");
     if (ops.length) {
       fb.innerHTML = "<span>" + L("¿Quisiste decir…?", "Did you mean…?") + "</span>" + ops.map(function (a, i) {
