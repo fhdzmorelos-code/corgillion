@@ -42,11 +42,6 @@
   if (!save.montCat || typeof save.montCat !== "object") save.montCat = {};   // montura elegida en Geografía, Cine y Deportes
   Corgi.setShiny(!!save.shiny);
   SFX.setOn(save.sound !== false);
-  function corgiDisponible(cat, variante) { return cat !== "pokemon" || variante.name !== "Nube"; }
-  function corgiDe(cat) {
-    var i = +save.corgi, variante = Corgi.variants[i];
-    return variante && corgiDisponible(cat, variante) ? i : 0;
-  }
   // Con qué viaja el corgi en cada categoría: su montura elegida, el vehículo propio de la categoría
   // o, en las que no tienen viaje de lado (Clásica y otras), el globo o lo que se eligió en "Vuela en".
   function monturasDe(cat) { return Corgi.monturasCat[cat] || null; }
@@ -213,8 +208,9 @@
     SFX.sube(0);
     var b = $("boletos");
     if (b) b.outerHTML = boletos(id);
-    var corgi = $("panelCorgi");
-    if (corgi) { corgi.outerHTML = panelCorgi(id); stickSide(); }
+    var mc = $("monturas"), es = $("escenario");
+    if (mc) mc.outerHTML = panelMonturas(id);
+    if (es) es.outerHTML = escenario(id);
   }
   function girar(dir) {
     var n = CC.order.length, k = CC.order.indexOf(catSel());
@@ -253,22 +249,22 @@
   }
 
   // El corgi de "Tu corgi" se ve en lo que usa para viajar en la categoría del centro del carrusel.
-  function escenario(cat, corgi) {
+  function escenario(cat) {
     var tipo = viajeroDe(cat);
-    if (!tipo) return '<div class="stage" id="escenario">' + Corgi.flyer(corgi, save.vehiculo, 132, "idle") + "</div>";
+    if (!tipo) return '<div class="stage" id="escenario">' + Corgi.flyer(save.corgi, save.vehiculo, 132, "idle") + "</div>";
     var w = Corgi.viajeros[tipo].w, ancho = w > 100 ? 210 : w > 80 ? 170 : 130;
-    return '<div class="stage stage-vj" id="escenario">' + Corgi.viajero(corgi, tipo, ancho) + "</div>";
+    return '<div class="stage stage-vj" id="escenario">' + Corgi.viajero(save.corgi, tipo, ancho) + "</div>";
   }
   // Debajo de los corgis: las monturas de esa categoría. Clásica (y las que suben en globo) eligen en qué vuelan;
   // Historia tiene un solo vehículo y no muestra nada para elegir.
-  function panelMonturas(cat, corgi) {
+  function panelMonturas(cat) {
     var l = monturasDe(cat), html;
     if (l) {
       html = '<h3 class="picks-t">' + L("Viaja en", "Ride") + " · " + esc(cn(cat)) + '</h3><div class="picks mons">' +
         l.map(function (id, i) {
           var nom = Corgi.nombresMontura[id] || [id, id];
           return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" data-mc="' + cat + '" data-mi="' + i + '">' +
-            Corgi.viajero(corgi, id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
+            Corgi.viajero(save.corgi, id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
         }).join("") + "</div>";
     } else if (Viajes.tema(cat)) {
       html = '<p class="mont-nota">' + L("En " + cn(cat) + " viajas en su vehículo propio.", "In " + cn(cat) + " you ride its own vehicle.") + "</p>";
@@ -276,35 +272,30 @@
       html = '<h3 class="picks-t">' + L("Vuela en", "Ride") + " · " + esc(cn(cat)) + '</h3><div class="picks vehs">' +
         Corgi.vehiculos.map(function (x, i) {
           return '<button class="pick veh' + (i === (save.vehiculo || 0) ? " on" : "") + '" data-veh="' + i + '">' +
-            Corgi.flyer(corgi, i, 36) + "<span>" + esc(L(x.name, x.en)) + "</span></button>";
+            Corgi.flyer(save.corgi, i, 36) + "<span>" + esc(L(x.name, x.en)) + "</span></button>";
         }).join("") + "</div>";
     }
     return '<div id="monturas" class="mont-cat">' + html + "</div>";
   }
 
-  function panelCorgi(cat) {
-    var corgi = corgiDe(cat), v = Corgi.variants[corgi];
-    var picks = Corgi.variants.map(function (x, i) {
-      if (!corgiDisponible(cat, x)) return "";
-      return '<button class="pick' + (i === corgi ? " on" : "") + '" data-corgi="' + i +
-        '" title="' + esc(vd(i)) + '">' + Corgi.svg(i, 48) + "<span>" + esc(x.name) + "</span></button>";
-    }).join("");
-    return '<section class="panel kennel" id="panelCorgi"><h2>' + L("Tu corgi", "Your corgi") + "</h2>" +
-      '<div class="bubble">' + L("¡Guau! Soy ", "Woof! I'm ") + esc(v.name) + L(". ¿Volamos?", ". Shall we fly?") + "</div>" +
-      escenario(cat, corgi) +
-      '<p class="vdesc">' + esc(vd(corgi)) + '</p><div class="picks">' + picks + "</div>" +
-      panelMonturas(cat, corgi) + "</section>";
-  }
-
   function home() {
     stopTimer(); G = null; vista = home;
+    var v = Corgi.variants[save.corgi];
+    var picks = Corgi.variants.map(function (x, i) {
+      return '<button class="pick' + (i === save.corgi ? " on" : "") + '" data-corgi="' + i +
+        '" title="' + esc(vd(i)) + '">' + Corgi.svg(i, 48) + "<span>" + esc(x.name) + "</span></button>";
+    }).join("");
     var cats = menuGlobos(), sel = catSel();
 
     show(
       '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + "<span>" + GAME_NAME + "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
       L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p></header>" +
       '<main class="home"><div class="col side">' +
-      panelCorgi(sel) + whoPanel() +
+      '<section class="panel kennel"><h2>' + L("Tu corgi", "Your corgi") + "</h2>" +
+      '<div class="bubble">' + L("¡Guau! Soy ", "Woof! I'm ") + esc(v.name) + L(". ¿Volamos?", ". Shall we fly?") + "</div>" +
+      escenario(sel) +
+      '<p class="vdesc">' + esc(vd(save.corgi)) + '</p><div class="picks">' + picks + "</div>" +
+      panelMonturas(sel) + "</section>" + whoPanel() +
       '</div><div class="col">' + cats + '<div class="info-fila">' + comoSeJuega() + recordsPanel() + "</div></div></main>"
     );
     stickSide();
@@ -1092,7 +1083,7 @@
     // el vehículo: centrado en la columna vx, con la parte de abajo a "alto" px del suelo
     var tipo = viajeroDe(G.cat);
     var dib = Corgi.viajeros[tipo], esc = T.escala[chico() ? 1 : 0], w = dib.w * esc, h = Math.round(w * dib.h / dib.w);
-    fl.firstChild.innerHTML = Corgi.viajero(corgiDe(G.cat), tipo, w);
+    fl.firstChild.innerHTML = Corgi.viajero(save.corgi, tipo, w);
     VJ.arriba = Math.max(VJ.hud + 40, VJ.S * PX - T.alto[chico() ? 1 : 0] - h);
     fl.style.width = w + "px"; fl.style.left = Math.round(VJ.vx * PX - w / 2) + "px"; fl.style.top = VJ.arriba + "px";
     // dónde quedó el vehículo, en puntos del lienzo (para su sombra y sus faros)
@@ -1200,7 +1191,7 @@
           (Viajes.tema(G.cat).rotulos ? '<div id="epocasHistoria" class="epocas-historia"><span hidden></span><span hidden></span></div>' : "") + "</div>"
         : '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
           '<div id="ticks"></div><div id="relics"></div>' +
-          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(corgiDe(G.cat), save.vehiculo, FLY_W) + '</div></div>' +
+          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(save.corgi, save.vehiculo, FLY_W) + '</div></div>' +
           '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>') +
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
@@ -1844,9 +1835,8 @@
     }).join("");
     var curva = campana(o);
     var tema = window.Viajes && Viajes.tema(o.cat);
-    var corgi = corgiDe(o.cat);
-    var viajero = o.cat === "historia" && tema ? Corgi.viajero(corgi, tema.veh, 150)
-      : Corgi.flyer(corgi, save.vehiculo, 120, hits ? "happy" : "sadloop");
+    var viajero = o.cat === "historia" && tema ? Corgi.viajero(save.corgi, tema.veh, 150)
+      : Corgi.flyer(save.corgi, save.vehiculo, 120, hits ? "happy" : "sadloop");
     var haul = o.results.filter(function (r) { return r.tier >= 0; }).map(function (r, i) {
       return '<span style="--i:' + i + '">' + Corgi.item(r.tier, 40) + "</span>";
     }).join("");
