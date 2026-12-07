@@ -1183,30 +1183,185 @@
   }
 
   // =====================================================================
-  // POKÉMON: en bici por regiones inspiradas en las de los juegos, en orden
+  // POKÉMON: volando en un ave por regiones inspiradas en las de los juegos, en orden.
+  // Casas, árboles, hierba, entrenadores y criaturas son sprites con contorno y sombra
+  // (diseños propios, al estilo de los juegos portátiles); se pintan una vez y luego solo se pegan.
   // =====================================================================
-  var REGION = 700;
-  function techoRojo(k, x, S, o) {   // centro de curación: techo rojo
-    caja(k, x, S - 18, 28, 18, o.tono("#fff3df")); caja(k, x - 1, S - 22, 30, 4, o.tono("#e8423f"), false); r(k, x, S - 23, 28, 1, o.tono("#c2352f"));
-    r(k, x + 10, S - 10, 8, 10, o.noche ? "#ffe066" : "#8fd3ff"); r(k, x + 13, S - 20, 2, 6, "#ffffff"); r(k, x + 11, S - 18, 6, 2, "#ffffff");
-    r(k, x + 2, S - 15, 5, 4, o.noche ? "#ffe066" : "#8fd3ff"); r(k, x + 21, S - 15, 5, 4, o.noche ? "#ffe066" : "#8fd3ff");
-  }
-  function techoAzul(k, x, S, o) {   // tienda: techo azul
-    caja(k, x, S - 14, 22, 14, o.tono("#fff3df")); caja(k, x - 1, S - 17, 24, 3, o.tono("#3b6fd8"), false); r(k, x + 8, S - 8, 6, 8, o.noche ? "#ffe066" : "#8fd3ff");
-    for (var s = 0; s < 6; s++) r(k, x + s * 4, S - 14, 2, 2, o.tono("#3b6fd8"));
-  }
-  function hierba(k, x, S, w, o) {   // hierba alta que se mece
-    for (var i = 0; i < w; i += 2) {
-      var mv = Math.round(Math.sin(o.t * 2 + (x + i) * 0.3) * 0.8);
-      r(k, x + i, S + 2, 2, 5, o.tono("#2f8f3a")); p(k, x + i + mv, S + 1, o.tono("#3fa84a")); p(k, x + i + 1 + mv, S, o.tono("#5fc85a"));
+  var REGION = 900;
+  var PIX = root.Corgi && root.Corgi.pixel, SPR = {};
+  function spr(id, fn) { return SPR[id] || (SPR[id] = fn()); }
+  // pega un sprite en puntos finos, con el tono del momento del día
+  function pegar(k, s, fx, fy, voltear, o) {
+    var key = o && o.tono ? o.tono("#808080") : "";
+    if (s.ck !== key) { s.P = s.pal.map(function (c) { return pack(o && o.tono ? o.tono(c) : c); }); s.ck = key; }
+    var P = s.P, w = s.w, h = s.h, d = s.d, D = k.d, FW = k.FW, FH = k.FH;
+    fx = Math.round(fx); fy = Math.round(fy);
+    if (fx >= FW || fy >= FH || fx + w <= 0 || fy + h <= 0) return;
+    for (var y = 0; y < h; y++) {
+      var yy = fy + y;
+      if (yy < 0 || yy >= FH) continue;
+      var fila = yy * FW, base = y * w;
+      for (var x = 0; x < w; x++) {
+        var xx = fx + x;
+        if (xx < 0 || xx >= FW) continue;
+        var v = d[base + (voltear ? w - 1 - x : x)];
+        if (v >= 0) D[fila + xx] = P[v];
+      }
     }
   }
-  function pokebola(k, x, y) { r(k, x, y, 4, 2, "#e8423f"); r(k, x, y + 2, 4, 2, "#ffffff"); r(k, x, y + 2, 4, 1, INK); p(k, x + 1, y + 2, "#ffffff"); }
-  function montes(k, o, S, ini, fin, f, alto, colr, sem, nieve) {
+  // de pie: x = centro (en puntos), piso = donde pisa; dir -1 lo voltea
+  function pon(k, s, x, piso, dir, o) { pegar(k, s, x * Z - s.w / 2, piso * Z - s.h, dir < 0, o); }
+  // de un lado: x = orilla izquierda (en puntos)
+  function ponIzq(k, s, x, piso, o) { pegar(k, s, x * Z, piso * Z - s.h, false, o); }
+  var PLANO = { "#ffffff": 1, "#ffd43b": 1, "#bfe6ff": 1, "#5aa0e0": 1, "#7fc8f0": 1 };
+  function fin(g) { return PIX.terminar(g, { plano: PLANO }); }
+
+  // ---------- pueblo: casas, centro de curación y tienda ----------
+  // ventana con marco blanco, vidrio con brillo y macetero con flores
+  function ventana(g, x, y, w, h, flores) {
+    g.re(x, y, w, h, "#ffffff"); g.re(x + 1, y + 1, w - 2, h - 2, "#5aa0e0"); g.re(x + 1, y + 1, 3, 2, "#bfe6ff");
+    g.re(x + (w >> 1), y + 1, 1, h - 2, "#ffffff"); g.re(x + 1, y + (h >> 1), w - 2, 1, "#ffffff");
+    if (flores) { g.re(x - 1, y + h, w + 2, 3, "#8a5a33"); for (var i = 0; i < w; i += 2) g.px(x + i, y + h - 1, ["#ff6b9a", "#ffd43b", "#ffffff", "#e8423f"][(i >> 1) % 4]); }
+  }
+  // casa de dos aguas vista de frente (W = ancho en puntos finos)
+  function spCasa(T, P, W, nieve) {
+    return spr("casa" + T + P + W + (nieve ? "n" : ""), function () {
+      var g = PIX.lienzo(W + 4, 62), Td = mezcla(T, INK, 0.34), x0 = 2, x1 = W + 2, i, y, vent = [];
+      // chimenea
+      g.re(x1 - 16, 3, 7, 14, "#b8a48e"); g.re(x1 - 17, 1, 9, 3, "#8a7866");
+      // techo: hileras de tejas, más ancho abajo
+      for (y = 8; y < 30; y++) {
+        var f = (y - 8) / 22, a = Math.round(x0 + 7 - f * 7), b = Math.round(x1 - 7 + f * 7), u = (y - 8) % 4;
+        g.re(a, y, b - a, 1, u === 3 ? Td : T);
+        if (u !== 3) for (i = a + 3 + ((y - 8) >> 2) % 2 * 4; i < b - 1; i += 8) g.px(i, y, mezcla(T, INK, 0.18));
+      }
+      g.re(x0 - 1, 29, W + 2, 3, Td);
+      if (nieve) { g.re(x0 + 6, 6, W - 12, 3, "#f4f8ff"); g.re(x0 - 1, 28, W + 2, 2, "#f4f8ff"); for (i = x0 + 2; i < x1; i += 5) g.re(i, 30, 1, 2 + (i % 3), "#dfeaf8"); }
+      // pared con sombra bajo el alero
+      g.re(x0 + 2, 32, W - 4, 24, P); g.re(x0 + 2, 32, W - 4, 2, mezcla(P, INK, 0.2));
+      // puerta con escalón
+      var pu = x0 + 7;
+      g.re(pu, 39, 12, 17, "#6b4425"); g.re(pu + 1, 40, 10, 16, "#a8703c"); g.re(pu + 1, 47, 10, 1, "#7a4a28"); g.re(pu + 9, 47, 1, 2, "#ffd43b");
+      g.re(pu - 1, 56, 14, 2, "#b0b0c0");
+      // ventanas con macetas
+      for (var vx = pu + 18; vx + 14 <= x1 - 5; vx += 21) { ventana(g, vx, 38, 14, 10, true); vent.push([vx + 1, 39, 12, 8]); }
+      // cimiento de piedra
+      g.re(x0 + 1, 56, W - 2, 4, "#a4a4b6"); for (i = x0 + 3; i < x1 - 2; i += 6) g.px(i, 57, "#868698");
+      var s = fin(g); s.vent = vent; return s;
+    });
+  }
+  // centro de curación: techo rojo con franja blanca, letrero con cruz y puertas de vidrio
+  function spCentro() {
+    return spr("centro", function () {
+      var W = 92, g = PIX.lienzo(W + 4, 66), T = "#e8423f", Td = "#a8282a", x0 = 2, x1 = W + 2, y, vent = [];
+      for (y = 14; y < 31; y++) { var f = (y - 14) / 17, a = Math.round(x0 + 5 - f * 5), b = Math.round(x1 - 5 + f * 5); g.re(a, y, b - a, 1, y >= 22 && y < 25 ? "#ffffff" : T); }
+      g.re(x0 - 1, 30, W + 2, 3, Td);
+      // letrero redondo
+      g.elb(48, 11, 10, 9, "#ffffff", "#8a8a9c"); g.re(46, 5, 4, 12, T); g.re(42, 9, 12, 4, T);
+      // pared
+      g.re(x0 + 2, 33, W - 4, 25, "#fff3e6"); g.re(x0 + 2, 33, W - 4, 2, "#e0cdb8"); g.re(x0 + 2, 51, W - 4, 2, T);
+      // puertas automáticas
+      g.re(36, 37, 24, 21, "#8a8a9c"); g.re(37, 38, 22, 20, "#7fc8f0"); g.re(48, 38, 1, 20, "#8a8a9c"); g.re(38, 39, 3, 6, "#bfe6ff"); g.re(50, 39, 3, 6, "#bfe6ff");
+      // ventanales
+      ventana(g, 8, 39, 22, 10, false); ventana(g, 66, 39, 22, 10, false); vent.push([9, 40, 20, 8], [67, 40, 20, 8], [37, 38, 22, 13]);
+      g.re(x0 + 1, 58, W - 2, 4, "#a4a4b6"); g.re(34, 58, 28, 2, "#c8c8d6");
+      var s = fin(g); s.vent = vent; return s;
+    });
+  }
+  // tienda: techo azul a rayas, letrero con una bolsa y aparador con productos
+  function spTienda() {
+    return spr("tienda", function () {
+      var W = 70, g = PIX.lienzo(W + 4, 62), T = "#3b6fd8", x0 = 2, x1 = W + 2, y, i, vent = [];
+      for (y = 12; y < 28; y++) { var f = (y - 12) / 16, a = Math.round(x0 + 5 - f * 5), b = Math.round(x1 - 5 + f * 5); g.re(a, y, b - a, 1, (y >> 1) % 2 ? T : "#5a8ae8"); }
+      g.re(x0 - 1, 27, W + 2, 3, "#24489a");
+      g.re(x0 + 2, 30, W - 4, 26, "#f4ead8"); g.re(x0 + 2, 30, W - 4, 2, "#d8c8b0");
+      // letrero
+      g.re(24, 32, 26, 8, "#ffffff"); g.re(25, 33, 24, 6, T); g.re(34, 34, 6, 4, "#ffffff"); g.re(35, 33, 4, 1, "#ffffff");
+      // puerta de vidrio y aparador
+      g.re(8, 41, 16, 15, "#8a8a9c"); g.re(9, 42, 14, 14, "#7fc8f0"); g.re(16, 42, 1, 14, "#8a8a9c"); g.re(10, 43, 2, 5, "#bfe6ff");
+      g.re(30, 42, 34, 12, "#ffffff"); g.re(31, 43, 32, 10, "#7fc8f0");
+      for (i = 0; i < 8; i++) { g.re(32 + i * 4, 46, 3, 3, ["#e8423f", "#ffd43b", "#69db7c", "#cc5de8"][i % 4]); g.re(32 + i * 4, 50, 3, 2, ["#4dabf7", "#ff8a3d", "#ffffff", "#e8423f"][i % 4]); }
+      g.re(31, 49, 32, 1, "#8a8a9c");
+      vent.push([9, 42, 14, 14], [31, 43, 32, 10]);
+      g.re(x0 + 1, 56, W - 2, 4, "#a4a4b6");
+      var s = fin(g); s.vent = vent; return s;
+    });
+  }
+  // farol, buzón, cerca y letrero de ruta
+  function spFarol() { return spr("farol", function () { var g = PIX.lienzo(10, 40); g.re(4, 8, 2, 30, "#4a5068"); g.re(2, 36, 6, 3, "#4a5068"); g.re(1, 2, 8, 7, "#3a3f5c"); g.re(2, 3, 6, 5, "#fff3b0"); g.re(3, 0, 4, 2, "#3a3f5c"); return fin(g); }); }
+  function spBuzon(c) { return spr("buzon" + c, function () { var g = PIX.lienzo(10, 16); g.re(4, 7, 2, 8, "#6b4425"); g.el(5, 5, 4, 3.4, c); g.re(1, 5, 8, 4, c); g.re(8, 1, 1, 5, "#e8423f"); g.re(8, 1, 2, 2, "#e8423f"); return fin(g); }); }
+  function spCerca() { return spr("cerca", function () { var g = PIX.lienzo(18, 12); for (var i = 0; i < 3; i++) { g.re(1 + i * 6, 1, 3, 10, "#f4ead8"); g.px(2 + i * 6, 0, "#f4ead8"); } g.re(0, 3, 18, 2, "#f4ead8"); g.re(0, 7, 18, 2, "#f4ead8"); return fin(g); }); }
+  function spLetrero() { return spr("letrero", function () { var g = PIX.lienzo(22, 22); g.re(9, 10, 4, 11, "#6b4425"); g.re(1, 1, 20, 11, "#8a5a33"); g.re(2, 2, 18, 9, "#c98b4c"); for (var i = 0; i < 3; i++) g.re(4, 4 + i * 2, 10 + (i % 2) * 4, 1, "#7a4a28"); return fin(g); }); }
+
+  // ---------- vegetación ----------
+  function spArbol(c, tr, flor) {
+    return spr("arbol" + c + (flor || ""), function () {
+      var g = PIX.lienzo(38, 48), cd = mezcla(c, INK, 0.28), cl = mezcla(c, "#ffffff", 0.22), i;
+      g.re(16, 31, 7, 14, tr); g.re(14, 43, 11, 3, tr); g.re(18, 34, 1, 8, mezcla(tr, INK, 0.3)); g.re(21, 37, 1, 5, mezcla(tr, INK, 0.3));
+      g.el(19, 15, 13, 11, c); g.el(10, 22, 8.5, 7.5, c); g.el(28, 22, 8.5, 7.5, c); g.el(19, 26, 12.5, 7, c);
+      g.el(19, 30, 10, 3.5, cd); g.el(9, 26, 5, 3, cd); g.el(29, 26, 5, 3, cd);
+      g.el(14, 9, 5.5, 3.6, cl); g.el(24, 11, 4.5, 3, cl); g.el(7, 19, 3.6, 3, cl); g.el(29, 17, 3.6, 3, cl); g.el(18, 19, 4, 3, cl);
+      for (i = 0; i < 26; i++) { var x = 6 + Math.floor(hash(i * 3 + 7) * 27), y = 6 + Math.floor(hash(i * 5 + 2) * 24); if (g.at(x, y) && g.at(x, y + 1)) { g.px(x, y, cd); g.px(x + 1, y + 1, cd); } }
+      if (flor) for (i = 0; i < 12; i++) { var fx = 6 + Math.floor(hash(i * 7 + 40) * 27), fy = 6 + Math.floor(hash(i * 11 + 41) * 22); if (g.at(fx, fy)) { g.px(fx, fy, flor); g.px(fx + 1, fy, flor); g.px(fx, fy + 1, "#ffffff"); } }
+      return fin(g);
+    });
+  }
+  function spPino(c, nieve) {
+    return spr("pino" + c + (nieve ? "n" : ""), function () {
+      var g = PIX.lienzo(30, 52), cd = mezcla(c, INK, 0.3), i;
+      g.re(13, 40, 5, 10, "#6b4425");
+      for (i = 0; i < 4; i++) {
+        var y0 = 2 + i * 9, an = 6 + i * 3.5;
+        g.po([15, y0, 15 + an, y0 + 14, 15 - an, y0 + 14], c);
+        g.re(Math.round(15 - an + 2), y0 + 13, Math.round(an * 2 - 4), 2, cd);
+        if (nieve) g.po([15, y0, 15 + an * 0.5, y0 + 6, 15 + an * 0.15, y0 + 5, 15 - an * 0.2, y0 + 7, 15 - an * 0.55, y0 + 6], "#f4f8ff");
+      }
+      return fin(g);
+    });
+  }
+  function spPalmera(coco) {
+    return spr("palmera" + (coco ? 1 : 0), function () {
+      var g = PIX.lienzo(40, 50), i;
+      for (i = 0; i < 9; i++) { var x = 17 + Math.round(Math.sin(i / 9 * 1.4) * 5), y = 46 - i * 4; g.re(x, y, 5, 4, i % 2 ? "#a8703c" : "#c98b4c"); g.re(x, y + 3, 5, 1, "#7a4a28"); }
+      var cx = 23, cy = 12, H = "#3fa84a";
+      g.pob([cx, cy, 2, 16, 6, 21, cx, cy + 3], H); g.pob([cx, cy, 38, 17, 34, 22, cx, cy + 3], H);
+      g.pob([cx, cy, 8, 3, 4, 9, cx - 2, cy + 3], H); g.pob([cx, cy, 34, 2, 38, 8, cx + 2, cy + 3], H); g.pob([cx - 2, cy, 20, 0, 27, 1, cx + 2, cy], "#5fc85a");
+      if (coco) { g.el(20, 16, 2.2, 2.2, "#7a4a28"); g.el(25, 16, 2.2, 2.2, "#6b4425"); }
+      return fin(g);
+    });
+  }
+  // hierba alta: matas de hojas con punta; dos cuadros para que se meza
+  function spHierba(c, f) {
+    return spr("hierba" + c + f, function () {
+      var g = PIX.lienzo(18, 16), cl = mezcla(c, "#ffffff", 0.3);
+      for (var i = 0; i < 4; i++) { var b = 1 + i * 4, tip = b + 2 + (f ? (i % 2 ? 1 : -1) : 0), top = 2 + (i % 2) * 3; g.po([b, 15, tip, top, b + 4.5, 15], c); g.ln(tip, top + 3, b + 2, 13, cl); }
+      return fin(g);
+    });
+  }
+  function spMata(c) { return spr("mata" + c, function () { var g = PIX.lienzo(22, 14); g.el(7, 8, 6, 5, c); g.el(14, 7, 7, 6, c); g.el(11, 10, 9, 3.5, mezcla(c, INK, 0.2)); g.el(12, 4.5, 3, 2, mezcla(c, "#ffffff", 0.25)); return fin(g); }); }
+  function spFlor(c, f) { return spr("flor" + c + f, function () { var g = PIX.lienzo(8, 9), x = f ? 4 : 3; g.re(x, 4, 1, 5, "#3f8f3f"); g.px(x + 1, 6, "#3f8f3f"); g.re(x - 1, 1, 3, 3, c); g.px(x, 2, "#ffd43b"); return PIX.terminar(g, { plano: PLANO, sombra: false }); }); }
+  function arbolDe(n) {
+    var A = {
+      Kanto: function (q) { return spArbol("#3f9a44", "#8a5a33"); },
+      Johto: function (q) { return spArbol(["#e8742a", "#d9452f", "#f0a32a"][Math.floor(q * 3)], "#7a4a28"); },
+      Hoenn: function (q) { return spPalmera(q < 0.5); },
+      Sinnoh: function (q) { return spPino("#2f6a4e", true); },
+      Teselia: function (q) { return spArbol("#4f9a5a", "#6b5a4a"); },
+      Kalos: function (q) { return spArbol("#f0a0c8", "#7a5a4a", "#ffffff"); },
+      Alola: function (q) { return spPalmera(true); },
+      Galar: function (q) { return spArbol("#2f7a3f", "#6b4425"); },
+      Paldea: function (q) { return spArbol("#8a9a4a", "#8a6a4a", "#ffd43b"); }
+    };
+    var fn = A[n] || A.Kanto;
+    return function (k, x, S, o, q) { pon(k, fn(q || 0), x, S + 1, 1, o); };
+  }
+  var TECHOS = { Kanto: ["#e0553a", "#3f8fd8"], Johto: ["#a8603a", "#7a5a9a"], Hoenn: ["#f08c3a", "#2fa8a0"], Sinnoh: ["#4a78c8", "#5a9a6a"],
+    Teselia: ["#6a7a9a", "#c84a5a"], Kalos: ["#5a6e9a", "#9a5ab0"], Alola: ["#d8a860", "#e86a5a"], Galar: ["#a8483a", "#5a6a7a"], Paldea: ["#e07a3a", "#c89a3a"] };
+  function montes(k, o, S, ini, fin2, f, alto, colr, sem, nieve) {
     var g = rango(o, f);
     for (var x = 0; x < k.W; x++) {
       var mn = o.m * f + (x - o.vx) / CPM;
-      if (x < ini || x >= fin) continue;
+      if (x < ini || x >= fin2) continue;
       var hh = Math.round(alto * (0.55 + 0.45 * Math.sin(mn * 0.004 + sem) * Math.sin(mn * 0.0017 + sem * 2)));
       grad(k, x, S - hh, 1, hh, mezcla(colr, INK, 0.08), mezcla(colr, "#ffffff", 0.3));
       if (nieve && hh > alto * 0.7) r(k, x, S - hh, 1, Math.round((hh - alto * 0.7) * 0.8) + 1, "#f4f8ff");
@@ -1223,7 +1378,7 @@
           var lx = tx + 40; if (lx > a && lx < b) { r(k, lx, S - 44, 8, 44, o.tono("#8a5fb0")); tri(k, lx + 4, S - 44, 12, 8, o.tono("#5f3f8a")); for (var w = 0; w < 5; w++) r(k, lx + 3, S - 40 + w * 8, 2, 3, o.noche ? "#ffe066" : "#3a2a50"); }
         }
       }
-    }, arbol: function (k, x, S, o) { arbolRedondo(k, x, S, o.tono("#3f8f3f"), o.tono("#5fae4d"), 11); } },
+    } },
     { n: "Johto", en: "Johto", suelo: "#d9b47a", pasto: "#7fb84a", fondo: function (k, o, S, a, b) {
       montes(k, o, S, a, b, 0.2, 34, o.tono("#9a9ac0"), 2);
       for (var i = -1; i <= 1; i++) {
@@ -1235,7 +1390,7 @@
         });
         var fx = tx + 130; if (fx > a && fx < b) { r(k, fx, S - 40, 6, 40, "#f4f1ea"); r(k, fx, S - 30, 6, 4, "#e8423f"); r(k, fx - 1, S - 46, 8, 6, "#5d6577"); if (Math.sin(o.t * 2) > 0) for (var c = 0; c < 20; c++) ra(k, fx + 7 + c, S - 44 - c * 0.2, 2, 2, "#fff6c2", 0.4 - c / 50); }
       }
-    }, arbol: function (k, x, S, o) { arbolRedondo(k, x, S, o.tono(["#e8742a", "#d9452f", "#f0a32a"][Math.floor(Math.abs(x)) % 3]), o.tono("#f6c05a"), 11); } },
+    } },
     { n: "Hoenn", en: "Hoenn", agua: true, suelo: "#f0d58c", pasto: "#5fc85a", fondo: function (k, o, S, a, b) {
       r(k, a, S - 12, b - a, 12, o.tono("#2f8fd0"));
       for (var x = a; x < b; x++) if (Math.sin(x * 0.4 + o.t * 2) > 0.9) p(k, x, S - 11 + (x % 9), "#e8fbff");
@@ -1248,7 +1403,7 @@
         var bx = col(o, (Math.floor(o.m * 0.3 / 600) + i) * 600 + 80, 0.3) + Math.round(Math.sin(o.t * 0.3) * 6);
         if (bx > a && bx < b) { r(k, bx - 5, S - 13, 10, 2, "#fff3df"); linea(k, bx, S - 14, bx, S - 24, "#5a3a1c"); tri(k, bx + 3, S - 14, 8, 10, "#ffffff"); }
       }
-    }, arbol: function (k, x, S, o) { palmera(k, x, S, o.t, x); } },
+    } },
     { n: "Sinnoh", en: "Sinnoh", suelo: "#dfe8f4", pasto: "#7fb07a", fondo: function (k, o, S, a, b) {
       montes(k, o, S, a, b, 0.15, 70, o.tono("#7a86a8"), 3, true);
       for (var i = -1; i <= 1; i++) {
@@ -1263,7 +1418,7 @@
         }
       }
       for (var s = 0; s < 40; s++) { var sx = (((hash(s + 3000) * (b - a) + o.t * 4 + Math.sin(o.t + s) * 6) % (b - a)) + (b - a)) % (b - a) + a, sy = (hash(s + 3100) * S + o.t * 10) % S; p(k, sx, sy, "#ffffff"); }
-    }, arbol: function (k, x, S, o) { pino(k, x, S, o.tono("#2f6a4e"), o.tono("#f4f8ff"), 16); } },
+    } },
     { n: "Teselia", en: "Unova", suelo: "#b9b9c9", pasto: "#6cb85a", fondo: function (k, o, S, a, b) {
       var g = rango(o, 0.25);
       for (var m = Math.floor(g[0] / 26) * 26; m < g[1] + 26; m += 26) {
@@ -1283,7 +1438,7 @@
           for (var cab2 = 0; cab2 < 8; cab2++) { var an = o.t * 0.3 + cab2 * 0.785; linea(k, fw, S - 26, fw + Math.cos(an) * 18, S - 26 + Math.sin(an) * 18, "#c9d1d8"); r(k, fw + Math.cos(an) * 18 - 1, S - 25 + Math.sin(an) * 18, 3, 3, ["#e8423f", "#ffd43b", "#4dabf7", "#69db7c"][cab2 % 4]); }
           r(k, fw - 1, S - 26, 2, 26, "#5d6577"); }
       }
-    }, arbol: function (k, x, S, o) { r(k, x, S - 16, 1, 16, "#3a3f5c"); r(k, x - 2, S - 17, 5, 2, "#3a3f5c"); p(k, x, S - 15, o.noche ? "#fff3b0" : "#c9d1d8"); } },
+    } },
     { n: "Kalos", en: "Kalos", suelo: "#e8d6b0", pasto: "#7fc860", fondo: function (k, o, S, a, b) {
       montes(k, o, S, a, b, 0.2, 24, o.tono("#a7b8d8"), 6);
       for (var i = -1; i <= 1; i++) {
@@ -1295,7 +1450,7 @@
         var cx = tx - 120; if (cx > a && cx < b - 40) { r(k, cx, S - 22, 40, 22, o.tono("#f4f1ea")); for (var tt = 0; tt < 5; tt++) tri(k, cx + 4 + tt * 8, S - 22, 7, 7, o.tono("#5a6e9a")); for (var v = 0; v < 6; v++) r(k, cx + 3 + v * 6, S - 16, 3, 5, o.noche ? "#ffe066" : "#8fb0d8"); }
       }
       for (var x = a; x < b; x++) { var fl = h2(x + Math.floor(o.m * CPM * 0.6), 11); if (fl < 0.4) p(k, x, S - 2 - (fl * 10 | 0) % 3, ["#ff6b9a", "#ffd43b", "#cc5de8", "#ffffff"][(fl * 100 | 0) % 4]); }
-    }, arbol: function (k, x, S, o) { r(k, x - 3, S - 6, 8, 6, o.tono("#3f8f3f")); for (var f = 0; f < 4; f++) p(k, x - 2 + f * 2, S - 5 + (f % 2), "#ff6b9a"); } },
+    } },
     { n: "Alola", en: "Alola", agua: true, suelo: "#f4e0a0", pasto: "#4fc85a", fondo: function (k, o, S, a, b) {
       r(k, a, S - 14, b - a, 14, o.tono("#1fa8d8"));
       for (var x = a; x < b; x++) if (Math.sin(x * 0.35 + o.t * 2.4) > 0.88) p(k, x, S - 13 + (x % 11), "#e8fbff");
@@ -1304,7 +1459,7 @@
         for (var c = -30; c <= 30; c++) { if (ix + c < a || ix + c >= b) continue; var hh = Math.round(16 * Math.cos(c / 30 * 1.5)); r(k, ix + c, S - 14 - hh, 1, hh, o.tono("#3f9a4a")); if (Math.abs(c) < 6) r(k, ix + c, S - 14 - hh - (6 - Math.abs(c)), 1, 6 - Math.abs(c), o.tono("#7a5a4a")); }
         if (ix > a && ix < b) palmera(k, ix + 14, S - 14 - 10, o.t, ix);
       }
-    }, arbol: function (k, x, S, o) { palmera(k, x, S, o.t, x); if (Math.abs(x) % 3 === 0) { r(k, x + 6, S - 3, 3, 3, "#e8423f"); p(k, x + 7, S - 4, "#ffd43b"); } } },
+    } },
     { n: "Galar", en: "Galar", suelo: "#cfc4a8", pasto: "#5fae4d", fondo: function (k, o, S, a, b) {
       montes(k, o, S, a, b, 0.2, 26, o.tono("#7fae6a"), 8);
       for (var i = -1; i <= 1; i++) {
@@ -1315,7 +1470,7 @@
         if (ct > a && ct < b - 10) { r(k, ct, S - 56, 8, 56, o.tono("#b8a888")); tri(k, ct + 4, S - 56, 10, 10, o.tono("#5a6e5a")); circ(k, ct + 4, S - 46, 3, "#f4f1ea"); p(k, ct + 4, S - 48, INK); p(k, ct + 5, S - 46, INK); r(k, ct - 20, S - 30, 20, 30, o.tono("#a89878")); for (var al = 0; al < 5; al++) r(k, ct - 20 + al * 4, S - 32, 2, 2, o.tono("#a89878")); }
       }
       for (var x = a; x < b; x++) { var mn = Math.floor(o.m * CPM * 0.6) + x; if (h2(Math.floor(mn / 4), 21) < 0.08) { r(k, x, S - 4, 4, 3, "#f4f1ea"); p(k, x + 4, S - 4, "#3a3f5c"); } }
-    }, arbol: function (k, x, S, o) { r(k, x - 6, S - 4, 14, 4, o.tono("#9a9080")); for (var s = 0; s < 14; s += 3) r(k, x - 6 + s, S - 4, 1, 4, o.tono("#7a7060")); } },
+    } },
     { n: "Paldea", en: "Paldea", suelo: "#e6c48a", pasto: "#a8b84a", fondo: function (k, o, S, a, b) {
       montes(k, o, S, a, b, 0.15, 30, o.tono("#c9a87a"), 9);
       for (var i = -1; i <= 1; i++) {
@@ -1336,175 +1491,259 @@
         var mo = ac + 150;
         if (mo > a + 8 && mo < b - 8) { r(k, mo - 2, S - 26, 5, 26, o.tono("#f4ead8")); var an = o.t * 1.2; for (var as = 0; as < 4; as++) linea(k, mo, S - 26, mo + Math.cos(an + as * 1.57) * 12, S - 26 + Math.sin(an + as * 1.57) * 12, "#8a5a33"); }
       }
-    }, arbol: function (k, x, S, o) { r(k, x, S - 5, 2, 5, "#7a5a3a"); circ(k, x + 1, S - 8, 4, o.tono("#8a9a4a")); } }
+    } },
   ];
-  // ---------- criaturas y entrenadores (diseños propios, al estilo de la saga) ----------
-  // bicho(k, x, piso, tipo, o, dir, fase): x = centro, piso = donde pisa; dir 1 mira a la derecha
+  REG.forEach(function (R) { R.arbol = arbolDe(R.n); R.techos = TECHOS[R.n] || TECHOS.Kanto; });
+
+  // ---------- criaturas (diseños propios) ----------
   var BICHOS = {
     fuego: { c: "#f08a3a", d: "#c8642a", l: "#ffe0b0" }, hoja: { c: "#6cc85a", d: "#3f9a3c", l: "#d8f5a8" }, agua: { c: "#5aa8f0", d: "#3a78c8", l: "#d0ecff" },
     roca: { c: "#a89a88", d: "#7a6c5c", l: "#d8ccb8" }, chispa: { c: "#f4d84a", d: "#c8a82a", l: "#fff8c8" }, rosa: { c: "#ffa8c8", d: "#e07aa0", l: "#fff0f6" },
-    sombra: { c: "#8a6ac8", d: "#5a3a98", l: "#d8c8ff" }, nieve: { c: "#e8f4ff", d: "#a8c0e0", l: "#ffffff" }
+    sombra: { c: "#8a6ac8", d: "#5a3a98", l: "#d8c8ff" }, nieve: { c: "#eef6ff", d: "#a8c0e0", l: "#ffffff" }
   };
   var TIPOS = ["fuego", "hoja", "agua", "roca", "chispa", "rosa", "sombra", "nieve"];
-  function ojo(k, x, y, cerrado) {
-    if (cerrado) { d1(k, x - 0.5, y, INK); d1(k, x, y, INK); return; }
-    d1(k, x, y, INK); d1(k, x, y + 0.5, INK); d1(k, x - 0.5, y, "#ffffff");
+  // mira a la derecha; f = cuadro (0 o 1) para patas y cola
+  function spBicho(tipo, f) {
+    return spr("b" + tipo + f, function () {
+      var P = BICHOS[tipo], g = PIX.lienzo(24, 22), C = P.c, D = P.d, L = P.l, flota = tipo === "sombra" || tipo === "rosa";
+      // cola o adorno de atrás
+      if (tipo === "fuego") { g.ln(6, 15, 3, 10, C, 2); g.el(3, 6 + f, 2.6, 3.4, "#ff6a2a"); g.el(3, 7 + f, 1.4, 2, "#ffd040"); }
+      else if (tipo === "hoja") { g.pob([9, 11, 1, 3, 12, 8], "#3f9a3c"); g.ln(9, 10, 4, 5, "#2f7a2c"); }
+      else if (tipo === "agua") { g.pob([5, 15, 0, 10 + f, 1, 19 - f], D); }
+      else if (tipo === "chispa") { g.pob([6, 15, 2, 12, 5, 10, 1, 5, 6, 7, 4, 2 + f, 10, 9, 8, 12], C); g.re(4, 3 + f, 2, 2, D); }
+      else if (tipo === "nieve") { g.el(4, 15, 2.6, 2.4, L); }
+      else if (tipo === "roca") { g.el(5, 12, 3, 2.5, D); }
+      // patas
+      if (!flota) { g.re(6 + f, 18, 3, 3, D); g.re(11 - f, 18, 3, 3, D); }
+      // cuerpo
+      if (tipo === "roca") { g.el(11, 14, 7, 6, C); g.el(7, 10, 3, 2.5, D); g.el(12, 9, 3, 2.2, D); g.re(17, 13, 3, 4, D); }
+      else if (tipo === "sombra") { g.el(12, 11, 7, 7, C); g.po([5, 12, 19, 12, 19, 18, 17, 16 + f, 14, 19, 11, 16, 8, 19 - f, 5, 17], C); }
+      else if (tipo === "rosa") { g.el(12, 12, 7, 6.5, C); g.el(5, 10 - f, 2.5, 3.5, "#ffffff"); g.el(12, 14, 4, 3, L); }
+      else { g.el(10, 15, 5.5, 4.2, C); g.el(11, 16.4, 3.4, 2.4, L); }
+      // cabeza
+      var hx = tipo === "sombra" || tipo === "rosa" ? 13 : tipo === "roca" ? 15 : 16, hy = tipo === "sombra" || tipo === "rosa" ? 10 : 10;
+      if (tipo !== "sombra" && tipo !== "rosa" && tipo !== "roca") g.el(hx, hy, 5, 4.6, C);
+      if (tipo === "roca") g.el(hx, hy, 4.5, 4, C);
+      // orejas, cresta o antenas
+      if (tipo === "fuego") { g.pob([12, 7, 12, 1, 16, 5], C); g.pob([16, 5, 19, 0, 20, 6], C); g.px(18, 3, D); }
+      else if (tipo === "chispa") { g.pob([12, 7, 11, 0, 15, 5], C); g.pob([16, 5, 18, 0, 20, 6], C); g.re(11, 0, 2, 2, "#3a6ad8"); g.re(18, 0, 2, 2, "#3a6ad8"); g.re(4, 3 + f, 2, 2, "#3a6ad8"); g.re(5, 13, 6, 1, D); }
+      else if (tipo === "hoja") { g.ln(16, 6, 15, 2, "#2f7a2c"); g.pob([15, 2, 21, 0, 19, 4], "#8fdc6a"); }
+      else if (tipo === "agua") { g.el(14, 5.5, 2.2, 2, L); g.el(18, 6, 1.6, 1.6, L); }
+      else if (tipo === "nieve") { g.el(13, 3.5, 1.7, 4.5, C); g.el(17, 3, 1.7, 4.8, C); g.re(12, 0, 2, 2, "#8fd0ff"); g.re(16, 0, 2, 2, "#8fd0ff"); }
+      else if (tipo === "rosa") { g.el(9, 5, 2, 2, C); g.el(16, 5, 2, 2, C); g.el(12, 4, 2.4, 2, "#ff7ab0"); }
+      // hocico, ojo y mejillas
+      if (tipo === "fuego" || tipo === "hoja" || tipo === "nieve") g.el(hx + 3.5, hy + 1.5, 2, 1.6, L);
+      if (tipo === "sombra") { g.re(13, 8, 2, 3, "#ffe14f"); g.re(17, 8, 2, 3, "#ffe14f"); g.re(14, 13, 4, 1, "#3a1a50"); }
+      else {
+        var ex = tipo === "rosa" ? 14 : hx + 1, ey = hy - 2;
+        g.re(ex, ey, 2, 3, INK); g.px(ex, ey, "#ffffff");
+        if (tipo === "rosa") { g.re(ex - 5, ey, 2, 3, INK); g.px(ex - 5, ey, "#ffffff"); }
+        if (tipo === "rosa" || tipo === "fuego") g.re(ex + (tipo === "rosa" ? 1 : 0), ey + 4, 2, 1, "#ff6a8a");
+        g.px(hx + 5, hy + 1, INK);
+      }
+      return PIX.terminar(g, { plano: { "#ffffff": 1, "#ffe14f": 1, "#ff6a8a": 1 } });
+    });
   }
   function bicho(k, x, piso, tipo, o, dir, ph, salto) {
-    var P = BICHOS[tipo] || BICHOS.fuego, s = dir || 1, paso = Math.floor(o.t * 8 + (ph || 0) * 10) % 2, y = piso - (salto || 0);
-    // cola según el tipo
-    if (tipo === "fuego") {
-      linea(k, x - s * 2.5, y - 2.5, x - s * 4, y - 4.5, P.c);
-      var fl = Math.sin(o.t * 12 + (ph || 0) * 7) * 0.5;
-      circ(k, x - s * 4.5, y - 6 + fl, 1.2, "#ff6a2a"); d1(k, x - s * 4.5, y - 7.5 + fl, "#ffd040"); d1(k, x - s * 4.5, y - 6 + fl, "#fff3b0");
-      if (o.noche || o.cine) luz(k, x - s * 4.5, y - 6, 5, "#ff7a2a", 0.4);
-    } else if (tipo === "hoja") { tri(k, x - s * 3.5, y - 1.5, 3, 4, P.d); }
-    else if (tipo === "agua") { circ(k, x - s * 3, y - 1.5, 1, P.d); }
-    else if (tipo === "chispa") { linea(k, x - s * 2.5, y - 2, x - s * 3.5, y - 4, P.d); linea(k, x - s * 3.5, y - 4, x - s * 2.5, y - 5, P.d); linea(k, x - s * 2.5, y - 5, x - s * 4, y - 7, P.c); }
-    else if (tipo === "rosa") { circ(k, x - s * 3, y - 2.5, 1.2, P.l); }
-    // patas
-    if (tipo !== "sombra") {
-      r(k, x - 2 + (paso ? 0.5 : 0), y - 1, 1, 1, P.d); r(k, x + 1 - (paso ? 0.5 : 0), y - 1, 1, 1, P.d);
-    }
-    // cuerpo y cabeza
-    if (tipo === "sombra") {
-      var fl2 = Math.sin(o.t * 2 + (ph || 0) * 5);
-      circa(k, x, y - 4 + fl2, 3, P.c, 0.85);
-      for (var w = 0; w < 4; w++) circa(k, x - 2.25 + w * 1.5, y - 1.5 + fl2 + Math.sin(o.t * 5 + w) * 0.4, 0.8, P.c, 0.6);
-      d1(k, x + s * 0.5, y - 5 + fl2, "#ffe14f"); d1(k, x + s * 1.5, y - 5 + fl2, "#ffe14f"); r(k, x - 0.5 + s * 0.5, y - 3.5 + fl2, 1.5, 0.5, "#3a1a50");
-      if (o.noche || o.cine) luz(k, x, y - 4, 7, "#a87aff", 0.3);
-      return;
-    }
-    circ(k, x, y - 3, 2.6, P.c); circa(k, x + s * 0.3, y - 2, 1.6, P.l, 0.9);
-    var hx = x + s * 2.2, hy = y - 5.5;
-    circ(k, hx, hy, 2.2, P.c);
-    // orejas o adornos de la cabeza
-    if (tipo === "fuego" || tipo === "chispa") { tri(k, hx - s * 1, hy - 1.5, 1.6, 2.4, P.c); tri(k, hx + s * 0.8, hy - 1.5, 1.6, 2.4, P.c); d1(k, hx - s * 1, hy - 2.5, tipo === "chispa" ? INK : P.d); }
-    else if (tipo === "hoja") { hilo(k, hx, hy - 2, hx - s * 0.5, hy - 3.5, P.d); tri(k, hx - s * 1.2, hy - 3, 2.5, 2, P.c, P.d); }
-    else if (tipo === "agua") { circ(k, hx + s * 0.6, hy - 1.8, 0.9, P.l); }
-    else if (tipo === "roca") { d1(k, x - 1, y - 4.5, P.d); d1(k, x + 0.5, y - 2, P.d); d1(k, hx, hy - 1.5, P.d); r(k, x - s * 2.5, y - 3, 1, 1.5, P.d); }
-    else if (tipo === "rosa") { circa(k, hx - 0.5, hy - 2, 1, P.l, 1); }
-    else if (tipo === "nieve") { d1(k, hx - 1, hy - 2.5, "#bfe8ff"); d1(k, hx, hy - 3, "#bfe8ff"); d1(k, hx + 1, hy - 2.5, "#bfe8ff"); }
-    circa(k, hx - s * 0.6, hy - 0.8, 0.8, "#ffffff", 0.35);
-    ojo(k, hx + s * 0.9, hy - 0.2, false);
-    if (tipo === "chispa" || tipo === "rosa") { d1(k, hx + s * 0.5, hy + 1, "#ff6a6a", 0.8); }
-    d1(k, hx + s * 2, hy + 0.5, INK);
+    var f = Math.floor(o.t * 6 + (ph || 0) * 10) % 2, fl = tipo === "sombra" || tipo === "rosa" ? Math.sin(o.t * 2.4 + (ph || 0) * 5) * 1.2 - 1.5 : 0;
+    pon(k, spBicho(tipo, f), x, piso - (salto || 0) + fl, dir || 1, o);
+    if (tipo === "fuego" && (o.noche || o.tarde)) luz(k, x - (dir || 1) * 4.5, piso - 7, 5, "#ff7a2a", 0.4);
+    if (tipo === "sombra" && o.noche) luz(k, x, piso - 6, 8, "#a87aff", 0.3);
   }
-  // pájaro criatura que vuela
-  function ave(k, x, y, o, ph, color) {
-    var a = Math.sin(o.t * 10 + ph);
-    circ(k, x, y, 1.2, color || "#5a8ad8"); d1(k, x + 1.5, y - 0.5, "#ffb03a"); d1(k, x + 1, y - 0.5, INK); circa(k, x - 0.3, y + 0.4, 0.7, "#ffffff", 0.8);
-    var ay = a > 0 ? -2 : 0.5;
-    hilo(k, x - 0.5, y - 0.5, x - 2.5, y + ay, color || "#5a8ad8"); hilo(k, x, y - 0.5, x - 2, y + ay - 0.5, color || "#5a8ad8");
-    d1(k, x - 2, y + 0.5, color || "#5a8ad8");
+  // criatura grande dormida (como un oso panzón) y aves pequeñas que vuelan en parvada
+  function spDormilon(c) {
+    return spr("dorm" + c, function () {
+      var g = PIX.lienzo(46, 34), L = "#f4e6cc", D = mezcla(c, INK, 0.3);
+      g.el(23, 21, 19, 12, c); g.el(24, 24, 13, 8, L); g.el(10, 9, 3.5, 3.5, c); g.el(30, 9, 3.5, 3.5, c); g.el(20, 14, 11, 9, c);
+      g.el(20, 17, 6, 4, L); g.re(14, 13, 4, 1, INK); g.re(22, 13, 4, 1, INK); g.re(18, 18, 4, 1, D);
+      g.el(8, 30, 4, 2.6, D); g.el(38, 30, 4, 2.6, D); g.re(5, 30, 1, 2, INK); g.re(35, 30, 1, 2, INK);
+      return fin(g);
+    });
   }
-  // entrenador: gorra, chamarra, mochila; pose 1 = brazo arriba (lanza)
-  var PIELES = ["#ffd8a8", "#e0a370", "#a0663c", "#f0c090"];
-  function entrenador(k, x, piso, o, ropa, gorra, dir, pose, ph) {
-    var s = dir || 1, piel = PIELES[Math.floor((ph || 0) * 4) % 4], paso = 0;
-    r(k, x - 1.5, piso - 4, 1.2, 4, "#2a3a6a"); r(k, x + 0.3, piso - 4, 1.2, 4, "#2a3a6a"); r(k, x - 1.8, piso - 0.5, 1.6, 0.5, INK); r(k, x + 0.2, piso - 0.5, 1.6, 0.5, INK);
-    caja(k, x - 2, piso - 8.5, 4, 4.5, ropa, false); r(k, x - 2, piso - 5, 4, 0.5, mezcla(ropa, INK, 0.4));
-    r(k, x - s * 3, piso - 8, 1.5, 3.5, "#c8a040");   // mochila
-    if (pose === 1) { r(k, x + s * 1.5, piso - 12, 1, 4, ropa); d1(k, x + s * 1.75, piso - 12.5, piel); }
-    else r(k, x + s * 1.5 - (s < 0 ? 0.5 : 0), piso - 8, 1, 3.5, ropa);
-    circ(k, x, piso - 10.5, 1.8, piel);
-    r(k, x - 2, piso - 12.5, 4, 1.4, gorra); r(k, x + s * 1, piso - 11.5, s > 0 ? 2.5 : -2.5, 0.6, gorra); if (s < 0) r(k, x - 3.5, piso - 11.5, 2.5, 0.6, gorra);
-    d1(k, x - 0.25, piso - 12.5, "#ffffff");
-    d1(k, x + s * 0.8, piso - 10.5, INK);
+  function spAve(c, f) {
+    return spr("ave" + c + f, function () {
+      var g = PIX.lienzo(16, 12);
+      if (f) g.pob([4, 6, 1, 1, 7, 2, 9, 6], mezcla(c, INK, 0.2)); else g.pob([4, 6, 1, 11, 7, 10, 9, 6], mezcla(c, INK, 0.2));
+      g.el(8, 6.5, 4.2, 3, c); g.el(12, 5, 2.6, 2.4, c); g.el(9, 7.5, 2.4, 1.4, "#ffffff"); g.po([14, 4, 16, 5.5, 14, 6.5], "#ffb03a"); g.px(12, 4, INK);
+      return fin(g);
+    });
   }
-  function bola(k, x, y, giro) {
-    circ(k, x, y, 1.3, "#e8423f"); r(k, x - 1.6, y + 0.25, 3.5, 1.5, "#ffffff"); hilo(k, x - 1.5, y + 0.25, x + 1.8, y + 0.25, INK);
-    d1(k, x + 0.25, y + 0.25, "#ffffff"); d1(k, x - 0.5, y - 0.75, "#ff9a9a");
+  function spPez(c) { return spr("pez" + c, function () { var g = PIX.lienzo(16, 12); g.pob([3, 6, 0, 2, 0, 10], mezcla(c, INK, 0.2)); g.el(8, 6, 5, 3.6, c); g.el(9, 7.5, 3, 1.4, "#ffe0b0"); g.re(10, 4, 2, 2, INK); g.px(10, 4, "#ffffff"); g.pob([6, 3, 9, 0, 10, 3], "#ffd0a0"); return fin(g); }); }
+
+  // ---------- entrenadores (al estilo de los muñequitos de los juegos portátiles: cabeza grande) ----------
+  var GENTE = [
+    { id: 0, ropa: "#e8423f", gorra: "#e8423f", pelo: "#3a2a20", piel: "#ffd8a8", pant: "#3b5bb0", moch: "#ffd43b" },
+    { id: 1, ropa: "#3b9bd8", pelo: "#a8542a", piel: "#f0c090", pant: "#e8423f", moch: "#f4ead8", falda: true, largo: true },
+    { id: 2, ropa: "#2b8a3e", gorra: "#26304f", pelo: "#1b1f3b", piel: "#a0663c", pant: "#3a3a4a", moch: "#c8a040" },
+    { id: 3, ropa: "#7048e8", pelo: "#e8c860", piel: "#ffd8a8", pant: "#2a2a3a", moch: "#e8423f", largo: true },
+    { id: 4, ropa: "#f08c00", gorra: "#f4f4f4", pelo: "#5a3a2a", piel: "#e0a370", pant: "#4a6a3a", moch: "#3b6fd8" },
+    { id: 5, ropa: "#f4f4f4", pelo: "#9aa0aa", piel: "#f0c090", pant: "#6a5a4a", moch: "#8a5a33" },
+    { id: 6, ropa: "#ff7ab0", pelo: "#2a2030", piel: "#a0663c", pant: "#f4f4f4", moch: "#3fb8b0", falda: true, largo: true },
+    { id: 7, ropa: "#26304f", gorra: "#d8343a", pelo: "#e8e0d0", piel: "#ffd8a8", pant: "#26304f", moch: "#d8343a" }
+  ];
+  // paso: 0 o 1 (camina); pose: 0 normal, 1 brazo arriba (lanza), 2 señala al frente
+  function spGente(t, paso, pose) {
+    return spr("g" + t.id + paso + pose, function () {
+      var g = PIX.lienzo(22, 31), R = t.ropa, Rd = mezcla(R, INK, 0.28), sk = t.piel, a = paso ? 6 : 8, b = paso ? 12 : 10;
+      // piernas y zapatos
+      if (t.falda) { g.re(a + 1, 22, 2, 5, sk); g.re(b, 22, 2, 5, sk); }
+      else { g.re(a, 21, 3, 6, t.pant); g.re(b, 21, 3, 6, mezcla(t.pant, INK, 0.2)); }
+      g.re(a - 1, 26, 5, 3, "#3a3448"); g.re(b, 26, 5, 3, "#3a3448"); g.re(a, 28, 4, 1, "#f4f4f4"); g.re(b + 1, 28, 4, 1, "#f4f4f4");
+      // mochila
+      g.elb(5, 17, 3, 4, t.moch);
+      // torso, falda y cierre de la chamarra
+      g.el(11, 18, 4.6, 4.8, R);
+      if (t.falda) g.po([6, 20, 16, 20, 17.5, 24, 4.5, 24], t.pant);
+      g.re(13, 15, 1, 6, Rd);
+      // brazo
+      if (pose === 1) { g.ln(11, 15, 15, 8, Rd, 2); g.el(15.5, 7, 1.6, 1.6, sk); }
+      else if (pose === 2) { g.ln(11, 15, 17, 16, Rd, 2); g.el(18, 16, 1.6, 1.6, sk); }
+      else { g.re(10, 15, 2, 6, Rd); g.re(10, 21, 2, 2, sk); }
+      // cabeza grande, nuca con pelo y cara
+      g.el(11.5, 9.5, 5.8, 5.4, sk);
+      g.el(8.8, 8, 4.8, 4.8, t.pelo);
+      if (t.largo) g.po([4, 8, 9, 8, 8.5, 18, 4, 16], t.pelo);
+      g.el(13.5, 10.5, 3.4, 3.8, sk);
+      if (t.gorra) { g.el(11, 6, 5.8, 3.4, t.gorra); g.re(5.5, 6, 11, 2, t.gorra); g.re(13, 7, 7, 1.6, mezcla(t.gorra, INK, 0.3)); g.re(9, 3.5, 3, 2, t.gorra === "#f4f4f4" ? "#e8423f" : "#ffffff"); }
+      else { g.el(11.5, 5.8, 5.8, 3.2, t.pelo); g.po([11, 5, 18, 6, 16, 9, 14, 7], t.pelo); }
+      // ojo y mejilla
+      g.re(15, 9, 2, 3, INK); g.px(15, 9, "#ffffff"); g.re(16, 13, 1, 1, mezcla(sk, "#ff5a5a", 0.4));
+      return PIX.terminar(g, { plano: { "#ffffff": 1 } });
+    });
+  }
+  function gente(k, x, piso, o, t, dir, pose, paso) { pon(k, spGente(t, paso || 0, pose || 0), x, piso, dir, o); }
+  // pokébola: roja arriba, blanca abajo, con botón
+  function bola(k, x, y) {
+    var s = spr("bola", function () { var g = PIX.lienzo(10, 10); g.el(5, 5, 4.3, 4.3, "#ffffff"); for (var yy = 0; yy < 5; yy++) for (var xx = 0; xx < 10; xx++) if (g.at(xx, yy)) g.px(xx, yy, "#e8423f"); g.re(0, 5, 10, 1, INK); g.el(5, 5.5, 1.8, 1.8, INK); g.px(5, 5, "#ffffff"); g.px(3, 2, "#ffb0b0"); return PIX.terminar(g, { plano: { "#ffffff": 1, "#ffb0b0": 1 } }); });
+    pegar(k, s, x * Z - 5, y * Z - 5, false);
   }
   // escena: un entrenador intenta atrapar a una criatura de la hierba alta
   function escenaCaptura(k, x, S, o, i, R) {
-    var c = (o.t + i * 3.3) % 9, tipo = TIPOS[(i * 3 + 1) % TIPOS.length], gx = x + 22, ph = hash(i * 7 + 1);
-    entrenador(k, x, S + 9, o, ["#e8423f", "#3b6fd8", "#2b8a3e", "#f08c00"][i % 4], ["#c8202a", "#ffffff", "#1b1f3b", "#e8423f"][i % 4], 1, c > 2 && c < 3 ? 1 : 0, ph);
-    hierba(k, gx - 6, S + 10, 18, o);
-    if (c < 2 || c >= 7) { var asoma = Math.max(0, Math.sin((c < 2 ? c : c - 7) * Math.PI / 2)) * 4; bicho(k, gx + 3, S + 10 - asoma + 3, tipo, o, -1, ph); hierba(k, gx - 6, S + 12, 18, o); }
-    else if (c < 3) { var f = c - 2, bx = x + 1.5 + (gx + 3 - x - 1.5) * f, by = S - 3 - Math.sin(f * Math.PI) * 10 + f * 9; bola(k, bx, by); bicho(k, gx + 3, S + 9.5, tipo, o, -1, ph); if (f > 0.85) luz(k, gx + 3, S + 6, 8, "#ffffff", 0.7); }
-    else if (c < 6) { var mv = Math.sin((c - 3) * 9) * (c < 5.4 ? 0.6 : 0); bola(k, gx + 3 + mv, S + 7.5); }
-    else { bola(k, gx + 3, S + 7.5); for (var e = 0; e < 3; e++) { var sx = gx + 1 + e * 2, sy = S + 4 - (c - 6) * 6 - e; d1(k, sx, sy, "#ffe14f"); d1(k, sx - 0.5, sy, "#fff6c2"); d1(k, sx + 0.5, sy, "#fff6c2"); d1(k, sx, sy - 0.5, "#fff6c2"); } }
+    var c = (o.t + i * 3.3) % 9, tipo = TIPOS[(i * 3 + 1) % TIPOS.length], gx = x + 20, ph = hash(i * 7 + 1), P = S + 12;
+    gente(k, x, P, o, GENTE[(i * 3) % GENTE.length], 1, c > 2 && c < 3 ? 1 : 0);
+    hierbaAlta(k, gx - 8, P - 1, 4, o, R);
+    if (c < 2 || c >= 7) { var asoma = Math.max(0, Math.sin((c < 2 ? c : c - 7) * Math.PI / 2)) * 5; bicho(k, gx + 1, P + 3 - asoma, tipo, o, -1, ph); hierbaAlta(k, gx - 8, P + 1, 4, o, R); }
+    else if (c < 3) { var f = c - 2, bx = x + 3 + (gx - x - 2) * f, by = P - 16 - Math.sin(f * Math.PI) * 10 + f * 10; bola(k, bx, by); bicho(k, gx + 1, P, tipo, o, -1, ph); if (f > 0.85) luz(k, gx + 1, P - 5, 9, "#ffffff", 0.7); }
+    else if (c < 6) { var mv = Math.sin((c - 3) * 9) * (c < 5.4 ? 0.6 : 0); bola(k, gx + 1 + mv, P - 3); }
+    else { bola(k, gx + 1, P - 3); for (var e = 0; e < 3; e++) { var sx = gx - 1 + e * 2, sy = P - 6 - (c - 6) * 6 - e; d1(k, sx, sy, "#ffe14f"); d1(k, sx - 0.5, sy, "#fff6c2"); d1(k, sx + 0.5, sy, "#fff6c2"); d1(k, sx, sy - 0.5, "#fff6c2"); } }
+  }
+  // barra de vida al estilo de los juegos
+  function vida(k, x, y, v) {
+    r(k, x - 0.5, y - 0.5, 11, 2.5, INK); r(k, x, y, 10, 1.5, "#f4f4f4"); r(k, x + 0.5, y + 0.5, 9, 0.5, "#3a3f5c");
+    r(k, x + 0.5, y + 0.5, 9 * v, 0.5, v < 0.25 ? "#e8423f" : v < 0.5 ? "#ffd43b" : "#69db7c");
   }
   // escena: batalla entre dos entrenadores con sus criaturas
   function escenaBatalla(k, x, S, o, i) {
-    var t1 = TIPOS[(i * 5 + 2) % TIPOS.length], t2 = TIPOS[(i * 5 + 4) % TIPOS.length], c = (o.t + i) % 4;
-    entrenador(k, x, S + 9, o, "#3b6fd8", "#e8423f", 1, 0, hash(i + 3));
-    entrenador(k, x + 46, S + 9, o, "#7048e8", "#1b1f3b", -1, c < 1 ? 1 : 0, hash(i + 4));
+    var t1 = TIPOS[(i * 5 + 2) % TIPOS.length], t2 = TIPOS[(i * 5 + 4) % TIPOS.length], c = (o.t + i) % 4, P = S + 12;
+    gente(k, x, P, o, GENTE[(i * 3 + 1) % GENTE.length], 1, c > 0.8 && c < 1.4 ? 2 : 0);
+    gente(k, x + 50, P, o, GENTE[(i * 3 + 2) % GENTE.length], -1, c < 0.6 ? 2 : 0);
     var ataca = c > 1 && c < 1.6, lunge = ataca ? Math.sin((c - 1) / 0.6 * Math.PI) * 8 : 0, recibe = c > 1.3 && c < 2;
-    bicho(k, x + 14 + lunge, S + 10, t1, o, 1, 0.1, ataca ? 2 : 0);
-    bicho(k, x + 32 + (recibe ? 1.5 : 0), S + 10, t2, o, -1, 0.6, Math.abs(Math.sin(o.t * 3)) * 0.5);
-    if (recibe) { var cx = x + 29, cy = S + 5; for (var e = 0; e < 6; e++) { var an = e * 1.05 + c * 4; hilo(k, cx, cy, cx + Math.cos(an) * 3, cy + Math.sin(an) * 3, "#ffe14f"); } luz(k, cx, cy, 6, "#fff6c2", 0.6); }
-    // barras de vida
-    r(k, x + 10, S - 2, 8, 1, INK); r(k, x + 10.5, S - 1.75, 7, 0.5, "#69db7c");
-    var vida = 7 * (1 - ((o.t + i) % 12) / 16); r(k, x + 28, S - 2, 8, 1, INK); r(k, x + 28.5, S - 1.75, vida, 0.5, vida < 2.5 ? "#e8423f" : vida < 4 ? "#ffd43b" : "#69db7c");
+    bicho(k, x + 15 + lunge, P + 1, t1, o, 1, 0.1, ataca ? 2 : 0);
+    bicho(k, x + 35 + (recibe ? 1.5 : 0), P + 1, t2, o, -1, 0.6, Math.abs(Math.sin(o.t * 3)) * 0.5);
+    if (recibe) { var cx = x + 32, cy = P - 5; for (var e = 0; e < 6; e++) { var an = e * 1.05 + c * 4; hilo(k, cx, cy, cx + Math.cos(an) * 3.5, cy + Math.sin(an) * 3.5, "#ffe14f"); } luz(k, cx, cy, 6, "#fff6c2", 0.6); }
+    vida(k, x + 10, P - 17, 1);
+    vida(k, x + 30, P - 17, 1 - ((o.t + i) % 12) / 14);
   }
   // escena: criaturas jugando alrededor de un árbol, o una criatura grande dormida
   function escenaJuego(k, x, S, o, i, R) {
+    var P = S + 12;
     if (i % 2) {
       var an = o.t * 1.4, t1 = TIPOS[(i + 5) % TIPOS.length], t2 = TIPOS[(i + 6) % TIPOS.length];
-      R.arbol(k, x + 10, S + 2, o);
-      bicho(k, x + 10 + Math.cos(an) * 12, S + 10 + Math.sin(an) * 1.5, t1, o, Math.sin(an) > 0 ? -1 : 1, 0.3, Math.abs(Math.sin(o.t * 6)) * 1.5);
-      bicho(k, x + 10 + Math.cos(an + 2.6) * 12, S + 10 + Math.sin(an + 2.6) * 1.5, t2, o, Math.sin(an + 2.6) > 0 ? -1 : 1, 0.8, Math.abs(Math.sin(o.t * 6 + 1)) * 1.5);
+      R.arbol(k, x + 12, S, o, 0.3);
+      bicho(k, x + 12 + Math.cos(an) * 13, P + Math.sin(an) * 1.5, t1, o, Math.sin(an) > 0 ? -1 : 1, 0.3, Math.abs(Math.sin(o.t * 6)) * 1.5);
+      bicho(k, x + 12 + Math.cos(an + 2.6) * 13, P + Math.sin(an + 2.6) * 1.5, t2, o, Math.sin(an + 2.6) > 0 ? -1 : 1, 0.8, Math.abs(Math.sin(o.t * 6 + 1)) * 1.5);
     } else {
-      var X = x + 10, Y = S + 10, resp = Math.sin(o.t * 1.2) * 0.6, cc = ["#3a7a8a", "#6a5a9a", "#8a6a4a"][i % 3];
-      circ(k, X, Y - 6, 7 + resp, cc); circa(k, X + 1, Y - 4, 5 + resp, "#f4e6cc", 1); circ(k, X - 4, Y - 12, 2, cc); circ(k, X + 4, Y - 12, 2, cc);
-      r(k, X - 2.5, Y - 8, 2, 0.5, INK); r(k, X + 1, Y - 8, 2, 0.5, INK); r(k, X - 1, Y - 6, 2, 0.5, mezcla(cc, INK, 0.4));
-      r(k, X - 7, Y - 1, 3, 1, mezcla(cc, INK, 0.3)); r(k, X + 4, Y - 1, 3, 1, mezcla(cc, INK, 0.3));
-      for (var z = 0; z < 3; z++) { var zt = ((o.t * 0.5 + z / 3) % 1), zx = X + 6 + zt * 6, zy = Y - 14 - zt * 10; d1(k, zx, zy, "#ffffff", 1 - zt); d1(k, zx + 0.5, zy, "#ffffff", 1 - zt); d1(k, zx, zy + 1, "#ffffff", 1 - zt); d1(k, zx + 0.5, zy + 1, "#ffffff", 1 - zt); d1(k, zx + 0.25, zy + 0.5, "#ffffff", 1 - zt); }
-      bicho(k, X + 13, Y, TIPOS[(i + 2) % TIPOS.length], o, -1, 0.5, 0);
+      var X = x + 12;
+      pon(k, spDormilon(["#8a6a4a", "#6a5a9a", "#a8604a"][i % 3]), X, P, 1, o);
+      for (var z = 0; z < 3; z++) { var zt = ((o.t * 0.5 + z / 3) % 1), zx = X + 8 + zt * 6, zy = P - 18 - zt * 10; r(k, zx, zy, 2, 0.5, "#ffffff"); d1(k, zx + 1, zy + 0.5, "#ffffff"); d1(k, zx + 0.5, zy + 1, "#ffffff"); r(k, zx, zy + 1.5, 2, 0.5, "#ffffff"); }
+      bicho(k, X + 16, P, TIPOS[(i + 2) % TIPOS.length], o, -1, 0.5, 0);
     }
   }
+  // hierba alta: n matas seguidas (cada una mide 9 puntos)
+  function hierbaAlta(k, x, piso, n, o, R) {
+    var c = R.n === "Sinnoh" ? "#4f9a6a" : R.n === "Paldea" ? "#8aa84a" : "#3faa48";
+    for (var j = 0; j < n; j++) { var f = Math.floor(o.t * 1.5 + (x + j * 9) * 0.07) % 2; ponIzq(k, spHierba(c, f), x + j * 4.5, piso, o); }
+  }
+  // suelo: pasto con matitas, camino de tierra con piedritas y un borde de escalón
+  function suelo(k, o, R, a, b, S, H) {
+    var G = o.tono(R.pasto), Gd = o.tono(mezcla(R.pasto, INK, 0.2)), Gl = o.tono(mezcla(R.pasto, "#ffffff", 0.25)), U = o.tono(R.suelo), Ud = o.tono(mezcla(R.suelo, INK, 0.16)), Ul = o.tono(mezcla(R.suelo, "#ffffff", 0.3));
+    r(k, a, S, b - a, 4, G); r(k, a, S + 4, b - a, 9, U); r(k, a, S + 4, b - a, 0.5, Ud); r(k, a, S + 12.5, b - a, 0.5, Ud);
+    r(k, a, S + 13, b - a, 4, G); r(k, a, S + 17, b - a, 1, Gd); r(k, a, S + 17, b - a, 0.5, Gl); r(k, a, S + 18, b - a, H - S - 18, o.tono(mezcla(R.pasto, INK, 0.38)));
+    var off = Math.round((o.m * CPM - o.vx) * Z), fa = Math.max(0, Math.round(a * Z)), fb = Math.min(k.FW, Math.round(b * Z)), fy0 = Math.round(S * Z);
+    for (var fx = fa; fx < fb; fx++) {
+      var wx = fx + off, t = wx >> 3, q = h2(t, 77), u = wx & 7;
+      // matitas en el pasto de atrás y de adelante
+      if (q < 0.5 && u < 3) { var yy = fy0 + (q < 0.25 ? 3 : 29); k.d[(yy) * k.FW + fx] = pack(u === 1 ? Gd : Gd); if (u !== 1) k.d[(yy - 1) * k.FW + fx] = pack(Gd); if (u === 1) k.d[(yy + 1) * k.FW + fx] = pack(Gd); }
+      if (q > 0.85 && u < 2) { var yl = fy0 + (q > 0.93 ? 5 : 31); k.d[yl * k.FW + fx] = pack(Gl); }
+      // piedritas en el camino
+      var q2 = h2(wx >> 2, 91);
+      if (q2 < 0.06 && (wx & 3) < 2) { var py = fy0 + 10 + Math.floor(h2(wx >> 2, 92) * 12); k.d[py * k.FW + fx] = pack(Ud); k.d[(py - 1) * k.FW + fx] = pack(Ul); }
+    }
+  }
+  // pueblo: [metros desde el inicio de la región, qué es]
+  var PUEBLO = [[12, "letrero"], [30, "casa0"], [104, "buzon"], [118, "centro"], [244, "farol"], [256, "tienda"], [362, "casa1"], [462, "farol"]];
+  var ESCENAS = [[505, 600], [625, 770], [800, 885]];
   function pokeDibujar(k, o) {
     var W = k.W, H = k.H, S = o.S, rg = rango(o), i, x;
     cielo(k, o, S - 6);
     nubes(k, o, 4, Math.max(8, S - 80), Math.ceil(W / 50));
-    // bandadas de criaturas voladoras de día; de noche, fantasmitas y bichos de luz
+    // parvadas de aves de día; de noche, fantasmitas
     for (var av = 0; av < 3; av++) {
-      var anch = W + 120, axx = (((hash(av + 600) * anch + o.t * (7 + av * 2)) % anch) + anch) % anch - 60, ayy = 12 + hash(av + 601) * Math.max(10, S - 90) + Math.sin(o.t * 0.8 + av) * 3;
+      var anch = W + 120, axx = (((hash(av + 600) * anch + o.t * (7 + av * 2)) % anch) + anch) % anch - 60, ayy = 14 + hash(av + 601) * Math.max(10, S - 90) + Math.sin(o.t * 0.8 + av) * 3;
       if (o.noche) bicho(k, W - axx, ayy + 10, "sombra", o, -1, av);
-      else for (var a2 = 0; a2 < 3 + av; a2++) ave(k, axx - a2 * 5 - (a2 % 2) * 2, ayy + (a2 % 2) * 2.5 + Math.abs(a2 - 1) * 0.5, o, av * 3 + a2, ["#5a8ad8", "#d87a3a", "#8a6ac8"][av]);
+      else for (var a2 = 0; a2 < 3 + av; a2++) pon(k, spAve(["#5a8ad8", "#d87a3a", "#8a6ac8"][av], Math.floor(o.t * 5 + a2 * 0.7 + av) % 2), axx - a2 * 7 - (a2 % 2) * 2, ayy + (a2 % 2) * 3 + Math.abs(a2 - 1), 1, o);
     }
     for (i = Math.floor(rg[0] / REGION); i <= Math.floor(rg[1] / REGION); i++) {
-      var R = REG[((i % REG.length) + REG.length) % REG.length], x0 = col(o, i * REGION), x1 = col(o, (i + 1) * REGION);
+      var ii = ((i % 360) + 360) % 360, R = REG[ii % REG.length], x0 = col(o, i * REGION), x1 = col(o, (i + 1) * REGION), m0 = i * REGION;
       var a = Math.max(0, x0), b = Math.min(W, x1);
       if (b <= a) continue;
       R.fondo(k, o, S, a, b);
-      // terreno: pasto y camino
-      r(k, a, S, b - a, 16, o.tono(R.pasto)); r(k, a, S + 4, b - a, 8, o.tono(R.suelo));
-      r(k, a, S + 4, b - a, 1, o.tono(mezcla(R.suelo, INK, 0.15))); r(k, a, S + 16, b - a, H - S - 16, o.tono(mezcla(R.pasto, INK, 0.35)));
-      for (x = a; x < b; x += 2) { var wx = x + Math.floor(o.m * CPM); if (h2(wx, 5) < 0.12) p(k, x, S + 5 + (wx % 6), o.tono(mezcla(R.suelo, INK, 0.12))); }
-      // pueblo al empezar la región: centro de curación y tienda
-      techoRojo(k, x0 + 16, S, o); techoAzul(k, x0 + 50, S, o);
-      // árboles, hierba alta y alguna pokébola tirada
-      for (var mm = i * REGION + 110; mm < (i + 1) * REGION - 30; mm += 26) {
-        var tx = col(o, mm), q = h2(mm, i), dm = mm - i * REGION;
+      suelo(k, o, R, a, b, S, H);
+      // pueblo al empezar la región
+      PUEBLO.forEach(function (p) {
+        var px0 = col(o, m0 + p[0]);
+        if (px0 < -60 || px0 > W + 4) return;
+        var s = p[1] === "casa0" ? spCasa(R.techos[0], "#fff3df", 56, R.n === "Sinnoh") : p[1] === "casa1" ? spCasa(R.techos[1], "#f4ead8", 72, R.n === "Sinnoh") :
+          p[1] === "centro" ? spCentro() : p[1] === "tienda" ? spTienda() : p[1] === "farol" ? spFarol() : p[1] === "buzon" ? spBuzon(R.techos[0]) : spLetrero();
+        ponIzq(k, s, px0, S + 1, o);
+        if (o.noche && s.vent) s.vent.forEach(function (v) {
+          var fx = Math.round(px0 * Z) + v[0], fy = Math.round((S + 1) * Z) - s.h + v[1];
+          fra(k, fx, fy, fx + v[2], fy + v[3], "#ffd86b", 0.85); luz(k, (fx + v[2] / 2) / Z, (fy + v[3] / 2) / Z, 7, "#ffcf5a", 0.35);
+        });
+        if (p[1] === "farol" && (o.noche || o.tarde)) luz(k, px0 + 2.5, S - 16, 9, "#fff3b0", o.noche ? 0.6 : 0.3);
+      });
+      // gente del pueblo: alguien pasea con su criatura
+      var ida = (o.t * 0.08 + i * 0.37) % 2, pos = ida < 1 ? ida : 2 - ida, gx = col(o, m0 + 60 + pos * 360), dirp = ida < 1 ? 1 : -1;
+      if (gx > -20 && gx < W + 20) { gente(k, gx, S + 11, o, GENTE[(ii + 3) % GENTE.length], dirp, 0, Math.floor(o.t * 4) % 2); bicho(k, gx - dirp * 10, S + 12, TIPOS[(ii + 4) % TIPOS.length], o, dirp, 0.4, Math.abs(Math.sin(o.t * 8)) * 1); }
+      var qx = col(o, m0 + 180);
+      if (qx > -20 && qx < W + 20) gente(k, qx, S + 11, o, GENTE[5], 1, 0);
+      // ruta: árboles, hierba alta, matas y alguna pokébola tirada
+      for (var mm = m0 + 476; mm < m0 + REGION - 6; mm += 22) {
+        var tx = col(o, mm), q = h2(mm, i), dm = mm - m0;
         if (tx < -30 || tx > W + 30) continue;
-        if ((dm > 205 && dm < 330) || (dm > 395 && dm < 540) || (dm > 575 && dm < 670)) continue;   // ahí van las escenas
-        if (q < 0.45) R.arbol(k, tx, S, o);
-        else if (q < 0.7) hierba(k, tx, S + 10, 16, o);
-        else if (q < 0.74) pokebola(k, tx, S + 11);
-        else { r(k, tx, S - 4, 1, 5, "#8a5a33"); r(k, tx + 4, S - 4, 1, 5, "#8a5a33"); r(k, tx, S - 3, 5, 1, "#c98b4c"); }
+        if (ESCENAS.some(function (e) { return dm > e[0] - 14 && dm < e[1]; })) continue;
+        if (q < 0.5) R.arbol(k, tx, S, o, h2(mm, 3));
+        else if (q < 0.72) hierbaAlta(k, tx - 6, S + 3, 3, o, R);
+        else if (q < 0.76) bola(k, tx, S + 14);
+        else if (q < 0.9) pon(k, spMata(R.n === "Sinnoh" ? "#4f8a6a" : "#3f9a44"), tx, S + 3, 1, o);
+        else { pon(k, spCerca(), tx, S + 3, 1, o); pon(k, spCerca(), tx + 9, S + 3, 1, o); }
       }
-      // arco de entrada a la región
-      caja(k, x0 - 1, S - 30, 3, 30, o.tono("#8a5a33")); caja(k, x0 - 4, S - 32, 9, 3, o.tono("#6b4425"), false);
-      // agua con criaturas que saltan
+      // flores que se mecen en el pasto de adelante
+      for (var fl = 0; fl < 10; fl++) { var fm = m0 + 30 + fl * 87, fxx = col(o, fm); if (fxx > -4 && fxx < W + 4) pon(k, spFlor(["#ff6b9a", "#ffffff", "#ffd43b", "#e8423f"][fl % 4], Math.floor(o.t * 1.5 + fl) % 2), fxx, S + 17, 1, o); }
+      // agua con criaturas que saltan y una serpiente de mar
       if (R.agua) for (var pz = 0; pz < 3; pz++) {
-        var cz = ((o.t * 0.45 + pz * 0.37) % 1.6), zx = col(o, i * REGION + 150 + pz * 190, 0.3);
-        if (cz < 1 && zx > a && zx < b) { var zy = S - 10 - Math.sin(cz * Math.PI) * 9; circ(k, zx + cz * 10, zy, 1.4, pz === 1 ? "#ffb03a" : "#f06a5a"); tri(k, zx + cz * 10 - 2, zy + 1, 2, 2, "#ffd0a0"); d1(k, zx + cz * 10 + 0.8, zy - 0.5, INK); if (cz < 0.15 || cz > 0.85) for (var sp2 = 0; sp2 < 4; sp2++) d1(k, zx + cz * 10 - 1.5 + sp2, S - 12 - (sp2 % 2), "#e8fbff"); }
+        var cz = ((o.t * 0.45 + pz * 0.37) % 1.6), zx = col(o, m0 + 150 + pz * 260, 0.3);
+        if (cz < 1 && zx > a && zx < b) { var zy = S - 8 - Math.sin(cz * Math.PI) * 10; pon(k, spPez(pz === 1 ? "#ffb03a" : "#f06a5a"), zx + cz * 10, zy, 1, o); if (cz < 0.15 || cz > 0.85) for (var sp2 = 0; sp2 < 4; sp2++) d1(k, zx + cz * 10 - 1.5 + sp2, S - 12 - (sp2 % 2), "#e8fbff"); }
       }
-      if (R.agua) { var sx2 = col(o, i * REGION + 520, 0.3), ss = (o.t * 0.3) % 2; if (ss < 1 && sx2 > a && sx2 < b) for (var sg = 0; sg < 9; sg++) { var u = ss * 1.4 - sg * 0.09; if (u < 0 || u > 1) continue; circ(k, sx2 + u * 30, S - 11 - Math.sin(u * Math.PI) * 14, 2.4 - sg * 0.12, sg ? "#3a6ad8" : "#2a4ab8"); if (!sg) { d1(k, sx2 + u * 30 + 1, S - 12.5 - Math.sin(u * Math.PI) * 14, "#ffe14f"); tri(k, sx2 + u * 30, S - 13 - Math.sin(u * Math.PI) * 14, 2, 2.5, "#e8fbff"); } } }
-      // escenas de la región: una captura, una batalla y criaturas jugando o dormidas
-      var e1 = col(o, i * REGION + 230), e2 = col(o, i * REGION + 420), e3 = col(o, i * REGION + 600);
-      if (e1 > -50 && e1 < W + 10) escenaCaptura(k, e1, S, o, i, R);
-      if (e2 > -60 && e2 < W + 10) escenaBatalla(k, e2, S, o, i);
-      if (e3 > -40 && e3 < W + 10) escenaJuego(k, e3, S, o, i, R);
+      if (R.agua) { var sx2 = col(o, m0 + 700, 0.3), ss = (o.t * 0.3) % 2; if (ss < 1 && sx2 > a && sx2 < b) for (var sg = 8; sg >= 0; sg--) { var u = ss * 1.4 - sg * 0.09; if (u < 0 || u > 1) continue; var sy = S - 11 - Math.sin(u * Math.PI) * 14; circ(k, sx2 + u * 30, sy, 2.4 - sg * 0.12, sg % 2 ? "#3a6ad8" : "#4a86e8", "#1c3478"); if (!sg) { d1(k, sx2 + u * 30 + 1, sy - 1.5, "#ffe14f"); tri(k, sx2 + u * 30, sy - 2, 2, 2.5, "#e8fbff"); } } }
+      // escenas de la ruta: una captura, una batalla y criaturas jugando o dormidas
+      var e1 = col(o, m0 + ESCENAS[0][0] + 10), e2 = col(o, m0 + ESCENAS[1][0] + 10), e3 = col(o, m0 + ESCENAS[2][0] + 10);
+      if (e1 > -50 && e1 < W + 10) escenaCaptura(k, e1, S, o, ii, R);
+      if (e2 > -70 && e2 < W + 10) escenaBatalla(k, e2, S, o, ii);
+      if (e3 > -40 && e3 < W + 10) escenaJuego(k, e3, S, o, ii, R);
       // de noche, bichos de luz sobre la hierba
       if (o.noche) for (var lc = 0; lc < 6; lc++) { var lx2 = a + hash(lc + i * 9) * (b - a) + Math.sin(o.t * 0.7 + lc) * 4, ly2 = S - 4 - hash(lc + 40) * 14 + Math.cos(o.t * 0.9 + lc) * 2, br = Math.max(0, Math.sin(o.t * 2 + lc * 1.7)); if (br > 0.1) { d1(k, lx2, ly2, "#e6ff7a", br); luz(k, lx2, ly2, 3, "#c8ff5a", br * 0.5); } }
     }
-    // una criatura acompaña a la bici, corriendo detrás
-    var vh = o.veh;
-    bicho(k, vh ? vh.x - 4 : o.vx - 23, vh ? vh.y + vh.h * vh.u - 0.5 : S + 11, "fuego", o, 1, 0.2, Math.abs(Math.sin(o.t * 9)) * 1.2);
   }
   function pokeZonas(maxM) {
     var z = [];
@@ -1520,7 +1759,7 @@
       curva: function (W, dx) { var R = Math.max(W * 2.4, 520); return Math.abs(dx) >= R ? R : R - Math.sqrt(R * R - dx * dx); } },
     deportes: { veh: "corre", sombra: true, escala: [2, 1.5], alto: [-36, -28], zonas: depZonas, dibujar: depDibujar },
     cine: { veh: "auto", escala: [2, 1], alto: [-44, -30], zonas: cineZonas, dibujar: cineDibujar },
-    pokemon: { veh: "bici", sombra: true, escala: [2, 1], alto: [-36, -26], zonas: pokeZonas, dibujar: pokeDibujar }
+    pokemon: { veh: "ave", vuela: true, escala: [2, 1], alto: [56, 40], zonas: pokeZonas, dibujar: pokeDibujar }
   };
   function dibujar(cat, cv, o) {
     var T = TEMAS[cat];
@@ -1532,6 +1771,7 @@
     // sombra del corredor o de la bici en el suelo
     var v = o.veh;
     if (v && T.sombra) sombraSuelo(k, v.x + v.w * v.u * 0.5, v.y + v.h * v.u - 0.5, v.w * v.u * 0.85, 0.3);
+    if (v && T.vuela) sombraSuelo(k, v.x + v.w * v.u * 0.55, o.S + 8, v.w * v.u * 0.55, 0.22);
     brillos(k);
     k.c.putImageData(k.img, 0, 0);
   }
