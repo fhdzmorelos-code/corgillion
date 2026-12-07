@@ -133,7 +133,8 @@
   // Mazo del diario de la fecha t: primero las consignas que se estrenan ese día, luego las anteriores.
   // Con una fecha sin estrenos el resultado es el mismo mazo de siempre, así que el avance guardado no se rompe.
   function dailyDeck(catId, t) {
-    var all = CC.cats[catId].prompts, rnd = seeded(t + "|" + catId);
+    var all = CC.cats[catId].prompts.filter(function (p) { return !p.diarioDesde || p.diarioDesde <= t; });
+    var rnd = seeded(t + "|" + catId);
     var fresh = all.filter(function (p) { return p.since === t; });
     var older = all.filter(function (p) { return !p.since || p.since < t; });
     var deck = shuffle(fresh, rnd).slice(0, RUN);

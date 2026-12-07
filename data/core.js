@@ -73,6 +73,7 @@
     var prompts = rows.map(function (row) {
       // since: fecha (AAAA-MM-DD) desde la que la consigna existe en el juego; sin fecha, siempre
       var p = { id: id + ":" + row[0], cat: id, q: row[0], answers: anios ? [] : build(row), since: (meta && meta.since) || null };
+      if (meta && meta.diarioDesde) p.diarioDesde = meta.diarioDesde;
       if (anios) {
         p.anio = Number(row[1]);
         QEN[p.q] = row[2];
