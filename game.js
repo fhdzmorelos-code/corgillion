@@ -1651,8 +1651,11 @@
 
   // ---------- Curva de campana del resultado ----------
   // Todavía no hay puntajes de otros jugadores: la curva se estima con lo que suele sacar una persona en cada consigna.
-  var TIPICO = [0.18, 0.34, 0.2, 0.13, 0.08, 0.04, 0.03];   // nada, Nubecita, Pluma, Hueso, Estrella, Cometa, Hueso de Oro
-  function repartoTipico(n) {
+  var TIPICO_BASE = [0.18, 0.34, 0.2, 0.13, 0.08, 0.04, 0.03];   // nada, Nubecita, Pluma, Hueso, Estrella, Cometa, Hueso de Oro
+  // En Historia casi siempre se gana algo: el premio depende de qué tan cerca quedó el año.
+  var TIPICO_ANIO = [0.06, 0.12, 0.12, 0.22, 0.24, 0.18, 0.06];
+  function repartoTipico(n, cat) {
+    var TIPICO = cat === "historia" ? TIPICO_ANIO : TIPICO_BASE;
     var d = [1];
     for (var k = 0; k < n; k++) {
       var nd = [];
@@ -1669,7 +1672,7 @@
   function campana(o) {
     var n = o.results.length;
     if (!n) return { html: "" };
-    var d = repartoTipico(n), media = 0, v = 0, i;
+    var d = repartoTipico(n, o.cat), media = 0, v = 0, i;
     for (i = 0; i < d.length; i++) media += d[i] * i * 5;
     for (i = 0; i < d.length; i++) v += d[i] * Math.pow(i * 5 - media, 2);
     var sd = Math.sqrt(v), max = Math.max(media + 3.2 * sd, o.score * 1.08, 60);
@@ -1731,6 +1734,84 @@
     };
   }
 
+  // ---------- Diario: todas las respuestas de una consigna, con buscador ----------
+  function cerrarRespuestas() { var c = $("respCapa"); if (c) c.remove(); }
+  function respuestas(cat, r) {
+    cerrarRespuestas();
+    var p = null, lista = CC.cats[cat] ? CC.cats[cat].prompts : [];
+    for (var i = 0; i < lista.length; i++) if (lista[i].q === r.q) { p = lista[i]; break; }
+    if (!p) return;
+    var anio = !!p.anio, todas = [];
+    if (!anio) {
+      // el nombre normalizado se calcula una vez: hay consignas con miles de respuestas
+      todas = p.answers.map(function (a) { return { a: a, n: CC.norm(a.name) }; })
+        .sort(function (x, y) { return y.a.tier - x.a.tier || (x.n < y.n ? -1 : x.n > y.n ? 1 : 0); });
+    }
+    var capa = document.createElement("div");
+    capa.id = "respCapa"; capa.className = "capa";
+    capa.innerHTML = '<section class="panel resp" role="dialog" aria-modal="true" aria-labelledby="respTit">' +
+      '<h2 id="respTit">' + esc(qt(p.q)) + "</h2>" +
+      '<p class="resp-tuya">' + L("Tu respuesta: ", "Your answer: ") + "<b>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + "</b> " + chip(r.tier) +
+      (r.tier >= 0 ? " +" + r.pts : "") + "</p>" +
+      '<input id="respBusca" class="resp-busca" type="search" autocomplete="off" spellcheck="false" ' + (anio ? 'inputmode="numeric" ' : "") +
+      'placeholder="' + (anio ? L("Prueba un año", "Try a year") : L("Busca una respuesta", "Search an answer")) + '">' +
+      '<div class="resp-lista" id="respLista" aria-live="polite"></div>' +
+      '<div class="acts"><button class="btn" type="button" data-resp-cerrar="1">' + L("Cerrar", "Close") + "</button></div></section>";
+    document.body.appendChild(capa);
+    var caja = $("respBusca"), out = $("respLista"), tuya = r.ans ? CC.norm(r.ans) : "";
+    function fila(nombre, t, extra) {
+      return '<li class="' + (extra || "") + '"><span>' + nombre + "</span>" + chip(t) + "<b>+" + (t >= 0 ? TIERS[t].p : 0) + "</b></li>";
+    }
+    function pintarAnio(q) {
+      var lim = Historia.rango(p.anio), html = "", m = q ? Historia.evaluar(q, p.anio) : null;
+      if (q && !m) html += '<p class="resp-nada">' + L("Escribe un año entre ", "Type a year between ") + lim[0] + L(" y ", " and ") + lim[1] + ".</p>";
+      if (m) html += '<ul class="resp-ul">' + fila(esc(q) + " · " + diferenciaAnio({ diferencia: m.diferencia }), m.a.tier, "tuya") + "</ul>";
+      // la escala: qué tan lejos podía quedar el año para cada premio
+      var margen = Historia.margenes, filas = "";
+      for (var t = 5; t >= 0; t--) {
+        var txt = !margen[t] ? L("El año exacto: ", "The exact year: ") + p.anio
+          : Math.max(lim[0], p.anio - margen[t]) + "–" + Math.min(lim[1], p.anio + margen[t]) + " (±" + margen[t] + ")";
+        filas += fila(txt, t, r.tier === t ? "tuya" : "");
+      }
+      out.innerHTML = html + '<ul class="resp-ul">' + filas + "</ul>";
+    }
+    function pintar() {
+      var q = caja.value.trim();
+      if (anio) return pintarAnio(q);
+      var n = CC.norm(q), vis = n ? todas.filter(function (x) {
+        var a = x.a;
+        if (x.n.indexOf(n) >= 0) return true;
+        for (var k = 0; k < a.keys.length; k++) if (a.keys[k].indexOf(n) >= 0) return true;
+        return false;
+      }) : todas;
+      var MAX = 250, html = "", t = 99;
+      vis.slice(0, MAX).forEach(function (x) {
+        var a = x.a;
+        if (a.tier !== t) {
+          if (t !== 99) html += "</ul>";
+          t = a.tier;
+          html += '<h3 class="resp-nivel">' + chip(t) + " +" + TIERS[t].p + " pts</h3><ul class=\"resp-ul\">";
+        }
+        var es = tuya && (x.n === tuya || a.keys.indexOf(tuya) >= 0);
+        html += '<li class="' + (es ? "tuya" : "") + '"><span>' + esc(an(a.name, a.keys, p.q)) + "</span></li>";
+      });
+      if (t !== 99) html += "</ul>";
+      if (!vis.length) html = '<p class="resp-nada">' + L("Esa respuesta no estaba en la lista.", "That answer wasn't on the list.") + "</p>";
+      else if (vis.length > MAX) html += '<p class="resp-nada">' + L("…y ", "…and ") + (vis.length - MAX) + L(" más. Usa el buscador para encontrarlas.", " more. Use the search to find them.") + "</p>";
+      out.innerHTML = '<p class="resp-cuenta">' + (n ? vis.length + L(" de ", " of ") : "") + todas.length + L(" respuestas válidas", " valid answers") + "</p>" + html;
+    }
+    caja.addEventListener("input", pintar);
+    pintar();
+    caja.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-resp]");
+    if (b && shown && shown.mode === "diario") { SFX.click(); return respuestas(shown.cat, shown.results[+b.dataset.resp]); }
+    var capa = $("respCapa");
+    if (capa && (e.target === capa || e.target.closest("[data-resp-cerrar]"))) { SFX.click(); cerrarRespuestas(); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarRespuestas(); });
+
   var shown = null;
   function results(o) {
     stopTimer(); shown = o;
@@ -1747,10 +1828,12 @@
     var rows = o.results.map(function (r, i) {
       var anio = r.anio ? '<small class="rt-anio">' + L("Año correcto", "Correct year") + " " + esc(r.anio) +
         (r.ans ? " · " + diferenciaAnio(r) : "") + "</small>" : "";
-      return '<tr style="--i:' + i + '"><td>' + esc(qt(r.q)) + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + anio + "</td><td>" +
+      var cons = o.mode === "diario" ? '<button class="rt-ver" type="button" data-resp="' + i + '">' + esc(qt(r.q)) +
+        "<small>" + L("Ver todas las respuestas", "See all answers") + "</small></button>" : esc(qt(r.q));
+      return '<tr style="--i:' + i + '"><td>' + cons + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + anio + "</td><td>" +
         chip(r.tier) + "</td><td>+" + r.pts + "</td></tr>";
     }).join("");
-    var curva = o.cat === "historia" ? { html: "" } : campana(o);
+    var curva = campana(o);
     var tema = window.Viajes && Viajes.tema(o.cat);
     var viajero = o.cat === "historia" && tema ? Corgi.viajero(save.corgi, tema.veh, 150)
       : Corgi.flyer(save.corgi, save.vehiculo, 120, hits ? "happy" : "sadloop");
@@ -1772,6 +1855,8 @@
       '<button class="btn alt" data-go="share">' + L("Copiar resultado", "Copy result") + "</button></div></div></section>" +
       curva.html +
       '<section class="panel"><h2>' + L("Tu vuelo", "Your flight") + "</h2>" +
+      (o.mode === "diario" && rows ? '<p class="nota rt-nota">' + L("Toca una consigna para ver todas las respuestas que valían y cuántos puntos daba cada una.",
+        "Tap a prompt to see every accepted answer and how many points each one gave.") + "</p>" : "") +
       (rows ? '<table class="rt"><tr><th>' + L("Consigna", "Prompt") + "</th><th>" + L("Tu respuesta", "Your answer") + "</th><th>" +
         L("Hallazgo", "Find") + "</th><th>Pts</th></tr>" + rows + "</table>" : "<p>" + L("No respondiste ninguna consigna.", "You didn't answer any prompt.") + "</p>") +
       "</section></main>"

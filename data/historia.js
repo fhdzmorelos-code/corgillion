@@ -56,5 +56,5 @@ var Historia = (function () {
     return { a: { name: String(intento), tier: tier }, diferencia: diferencia };
   }
 
-  return { rango: rango, leerAnio: leerAnio, evaluar: evaluar };
+  return { rango: rango, leerAnio: leerAnio, evaluar: evaluar, margenes: MARGENES };
 })();

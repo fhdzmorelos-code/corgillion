@@ -421,6 +421,22 @@ input.shake { animation: no .4s ease-in-out; border-color: #d8343a; }
 .rt tr { animation: rise .4s var(--ease) both; animation-delay: calc(var(--i, 0) * .06s + .2s); }
 .rt td:first-child { max-width: 340px; }
 .rt-anio { display: block; margin-top: 4px; line-height: 1.1; }
+/* diario: ver todas las respuestas de una consigna */
+.rt-nota { margin: 0 0 8px; font-size: 19px; opacity: .8; }
+.rt-ver { all: unset; cursor: pointer; display: block; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.rt-ver small { display: block; margin-top: 3px; font-size: .8em; opacity: .7; text-decoration: none; }
+.rt-ver:hover, .rt-ver:focus-visible { color: var(--alt); outline: none; }
+.resp { width: min(640px, 100%); max-height: calc(100dvh - 32px); display: flex; flex-direction: column; animation: pop .25s var(--spring) both; }
+.resp h2 { margin: 0 0 6px; font-size: 14px; line-height: 1.5; }
+.resp-tuya { margin: 0 0 10px; }
+.resp-busca { font-family: var(--body); font-size: 22px; padding: 6px 10px; border: 3px solid var(--ink); background: #fff; color: var(--ink); margin-bottom: 10px; }
+.resp-lista { overflow-y: auto; flex: 1; min-height: 120px; padding-right: 4px; }
+.resp-cuenta, .resp-nada { margin: 0 0 8px; font-size: 19px; opacity: .8; }
+.resp-nivel { margin: 12px 0 6px; font-family: var(--body); font-size: 20px; font-weight: 400; display: flex; align-items: center; gap: 8px; }
+.resp-ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.resp-ul li { border: 2px solid var(--ink); padding: 2px 8px; font-size: 20px; background: var(--paper); display: flex; align-items: center; gap: 8px; }
+.resp-ul li.tuya { background: #ffcf3f; }
+.resp .acts { margin-top: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
