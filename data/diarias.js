@@ -3546,3 +3546,187 @@ CC.add("geografia", { since: "2026-12-08" }, [
     "Piedras Bola;Barra de Navidad;Mismaloya;Yelapa;Lagos de Moreno;Nevado de Colima",
     "Arcos de Mismaloya;Teatro Diana;Estadio 3 de Marzo;Puente Matute Remus"]
 ]);
+
+CC.add("clasica", { since: "2026-12-09" }, [
+  ["Nombra algo que se coma o se beba en el desayuno",
+    "Huevo/Huevos/Eggs;Cereal;Pan/Bread;Café/Coffee;Leche/Milk;Hot cakes/Hotcakes/Panqueques/Pancakes",
+    "Fruta/Fruit;Jugo de naranja/Jugo/Zumo/Orange juice;Chilaquiles;Yogur/Yogurt/Yoghurt;Avena/Oatmeal/Porridge;Pan tostado/Tostadas/Toast;Waffles/Wafles;Molletes;Tocino/Bacon",
+    "Chocolate caliente/Hot chocolate;Té/Tea;Mantequilla/Butter;Mermelada/Jam;Huevos rancheros;Croissant/Cuernito/Cruasán/Medialuna;Plátano/Banana/Banano;Granola;Pan dulce/Concha;Jamón/Ham;Salchicha/Salchichas/Sausage;Tamal/Tamales",
+    "Omelette/Omelet/Tortilla francesa;Licuado/Batido/Smoothie;Atole;Papaya;Huevos con chorizo;Muffin/Magdalena/Mantecada;Bagel;Queso/Cheese;Miel/Honey;Champurrado;Enfrijoladas",
+    "Huevos benedictinos/Eggs Benedict;Pan francés/Torrejas/French toast;Machaca/Machacado con huevo;Guajolota/Torta de tamal;Huevos divorciados;Churros;Crepas/Crepes",
+    "Arepa/Arepas;Mangú;Gallo pinto;Kéfir/Kefir;Pudín de chía/Chia pudding;Huevos motuleños;Pan con tomate"],
+
+  ["Nombra un animal cuyo nombre en español empiece con la letra L",
+    "León/Lion;Lobo/Wolf;Loro/Parrot;Leopardo/Leopard;Llama",
+    "Lagartija;Lagarto/Lizard;Liebre/Hare;Lince/Lynx;Lechuza/Barn owl;Langosta/Lobster;Libélula/Dragonfly;Lombriz/Earthworm",
+    "Lémur/Lemur;Luciérnaga/Firefly;Langostino/Prawn;Lenguado/Sole;Leopardo de las nieves/Snow leopard;León marino/Lobo marino/Sea lion",
+    "Lirón/Dormouse;Lubina/Sea bass;Lamprea/Lamprey;Loris;Lucio/Pike;Lapa/Limpet",
+    "Lemming/Leming;Lori/Lorikeet;Lagópodo/Ptarmigan;Lisa/Mullet;Licaón/African wild dog",
+    "Leopardo nublado/Clouded leopard;Lución/Slow worm;Lobo de Tasmania/Tilacino/Thylacine;Langur;Lavandera/Wagtail"],
+
+  ["Nombra algo que se pueda encontrar en un comedor",
+    "Mesa/Table;Silla/Sillas/Chair;Plato/Platos/Plate;Vaso/Vasos/Glass",
+    "Mantel/Tablecloth;Cubiertos/Cutlery;Servilleta/Servilletas/Napkin;Lámpara/Lamp;Tenedor/Fork;Cuchara/Spoon;Cuchillo/Knife",
+    "Vitrina/Trinchador/Aparador/Bufetero/Cristalero/China cabinet/Sideboard;Centro de mesa/Centerpiece;Salero/Salt shaker;Pimentero/Pepper shaker;Jarra/Pitcher;Florero/Jarrón/Vase;Candelabro/Candlestick;Copa/Copas;Taza/Tazas/Cup",
+    "Mantel individual/Manteles individuales/Individuales/Placemat;Servilletero;Frutero/Fruit bowl;Cuadro/Cuadros/Painting;Charola/Bandeja/Tray;Tortillero;Vela/Velas/Candle",
+    "Salsera;Molcajete;Reloj/Clock;Espejo/Mirror;Tapete/Alfombra/Rug;Cortina/Cortinas/Curtain;Botella/Bottle;Panera/Bread basket;Azucarera/Sugar bowl",
+    "Bajoplato/Plato base/Charger plate;Posavasos/Coaster;Aceitera;Sopera/Soup tureen;Salvamanteles/Trivet"],
+
+  ["Nombra una enfermedad que se pueda prevenir con una vacuna",
+    "Sarampión/Measles;Gripe/Influenza/Flu;COVID-19/COVID/Coronavirus;Polio/Poliomielitis",
+    "Tétanos/Tetanus;Hepatitis B;Varicela/Chickenpox;Rubéola/Rubeola/Rubella;Paperas/Parotiditis/Mumps;Tuberculosis",
+    "Tos ferina/Tosferina/Pertussis/Whooping cough;Difteria/Diphtheria;Hepatitis A;Rabia/Rabies;Viruela/Smallpox;Virus del papiloma humano/VPH/Papiloma/HPV;Fiebre amarilla/Yellow fever",
+    "Neumonía/Neumococo/Pneumonia;Meningitis;Rotavirus;Herpes zóster/Culebrilla/Zóster/Shingles;Fiebre tifoidea/Tifoidea/Typhoid;Cólera/Cholera",
+    "Dengue;Encefalitis japonesa/Japanese encephalitis;Ébola/Ebola;Viruela del mono/Viruela símica/Mpox/Monkeypox;Haemophilus influenzae tipo b/Hib;Virus sincitial respiratorio/VSR/RSV",
+    "Chikungunya;Malaria/Paludismo;Ántrax/Carbunco/Anthrax;Encefalitis transmitida por garrapatas/Tick-borne encephalitis;Hepatitis E;Fiebre Q/Q fever"],
+
+  ["Nombra una canción de Queen",
+    "Bohemian Rhapsody;We Will Rock You;We Are the Champions;Don't Stop Me Now",
+    "Another One Bites the Dust;Under Pressure;Somebody to Love;I Want to Break Free;Radio Ga Ga/Radio Gaga",
+    "Killer Queen;Crazy Little Thing Called Love;The Show Must Go On;Who Wants to Live Forever;Love of My Life;A Kind of Magic",
+    "I Want It All;Bicycle Race;Fat Bottomed Girls;You're My Best Friend;Innuendo;These Are the Days of Our Lives;Too Much Love Will Kill You",
+    "Seven Seas of Rhye;Flash/Flash's Theme;Hammer to Fall;Save Me;Play the Game;Tie Your Mother Down;Friends Will Be Friends;One Vision;Princes of the Universe;Las Palabras de Amor",
+    "Now I'm Here;Spread Your Wings;Breakthru;Headlong;Mustapha;'39;Stone Cold Crazy;Keep Yourself Alive;It's a Hard Life;Teo Torriatte;Good Old-Fashioned Lover Boy;Heaven for Everyone;Made in Heaven;Body Language"],
+
+  ["Nombra una prenda de vestir cuyo nombre en español termine en la letra A",
+    "Camisa/Shirt;Playera/Camiseta/Remera/Polera/T-shirt;Falda/Skirt;Blusa/Blouse;Chamarra/Chaqueta/Campera/Jacket",
+    "Sudadera/Sweatshirt/Hoodie;Bufanda/Scarf;Corbata/Tie;Gorra/Cap;Pijama/Piyama/Pajamas;Bata/Robe",
+    "Gabardina/Trench coat;Minifalda/Miniskirt;Bermuda/Bermudas;Boina/Beret;Capa/Cape;Guayabera;Faja/Girdle;Media/Medias/Stockings;Calceta/Calcetas;Mascada/Pañoleta",
+    "Túnica/Tunic;Toga;Sotana/Cassock;Pantaleta/Pantaletas/Braga/Bragas/Panties;Camisola;Malla/Mallas/Leggings;Americana/Blazer;Cazadora;Rebeca/Cardigan;Chompa",
+    "Chilaba/Djellaba;Torera;Mantilla;Ruana;Pollera;Enagua/Enaguas/Petticoat",
+    "Bombacha/Bombachas;Cofia;Montera;Polaina/Polainas/Gaiters;Jardinera/Jardineras;Abaya;Burka/Burqa"],
+
+  ["Nombra un oficio o profesión cuyo nombre en español termine en -ista",
+    "Dentista/Dentist;Periodista/Journalist;Artista/Artist;Taxista/Taxi driver",
+    "Electricista/Electrician;Futbolista/Footballer/Soccer player;Pianista/Pianist;Guitarrista/Guitarist;Recepcionista/Receptionist;Florista/Florist;Economista/Economist",
+    "Estilista/Stylist;Ciclista/Cyclist;Deportista/Athlete;Masajista/Massage therapist;Maquillista/Makeup artist;Guionista/Screenwriter;Novelista/Novelist;Columnista/Columnist;Telefonista/Telephone operator;Nutricionista/Nutritionist;Optometrista/Optometrist",
+    "Ebanista/Cabinetmaker;Paisajista/Landscaper;Publicista/Publicist;Analista/Analyst;Contratista/Contractor;Violinista/Violinist;Baterista/Drummer;Bajista/Bassist;Oficinista/Office worker;Malabarista/Juggler;Trapecista/Trapeze artist;Ilusionista/Illusionist;Ortodoncista/Orthodontist;Anestesista/Anesthetist",
+    "Camarista;Almacenista;Equilibrista/Tightrope walker;Retratista/Portraitist;Saxofonista/Saxophonist;Flautista/Flutist;Tecladista/Keyboardist;Psicoanalista/Psychoanalyst;Fotoperiodista/Photojournalist;Paracaidista/Paratrooper",
+    "Caricaturista/Caricaturist;Muralista/Muralist;Linotipista;Tramoyista/Stagehand;Cronista/Chronicler;Socorrista/Lifeguard;Internista/Internist"],
+
+  ["Nombra un formato o una extensión de archivo de computadora",
+    "PDF;JPG/JPEG;MP3;MP4;PNG",
+    "DOCX/DOC;GIF;TXT;ZIP;EXE;XLSX/XLS;PPTX/PPT",
+    "RAR;HTML/HTM;CSV;MOV;WAV;AVI;MKV;ISO;APK",
+    "JSON;XML;CSS;JS;PY;SVG;BMP;TIFF/TIF;WEBP;HEIC;FLAC;PSD;7Z",
+    "DMG;BAT;DLL;OGG;AAC;RTF;ODT;EPUB;TTF;SQL;TAR;GZ;WMA;WMV;M4A",
+    "FLV;MIDI/MID;ICO;ODS;BAK;INI;LOG;TMP"]
+]);
+
+CC.add("pokemon", { since: "2026-12-09" }, [
+  ["Nombra un miembro del Alto Mando de cualquier región de los juegos de Pokémon",
+    "Lance;Bruno;Agatha;Lorelei",
+    "Koga;Karen;Mento/Will;Sixto/Sidney;Fátima/Phoebe;Nívea/Glacia;Dracón/Drake",
+    "Alecrán/Aaron;Gaia/Bertha;Fausto/Flint;Delos/Lucian;Anís/Shauntal;Aza/Grimsley;Catleya/Caitlin;Lotto/Marshal",
+    "Malva;Tileo/Siebold;Karst/Wikstrom;Drácena/Drasna;Kaudan/Hala;Mayla/Olivia;Zarala/Acerola;Kahili",
+    "Molayne;Laureano/Larry;Hassel",
+    ""],
+
+  ["Nombra un movimiento que pueda hacer retroceder al objetivo",
+    "Mordisco/Bite;Golpe Cabeza/Headbutt;Sorpresa/Fake Out",
+    "Pisotón/Stomp;Cascada/Waterfall;Avalancha/Rock Slide;Tajo Aéreo/Air Slash;Colmillo Rayo/Thunder Fang;Colmillo Ígneo/Fire Fang;Colmillo Hielo/Ice Fang",
+    "Pulso Umbrío/Dark Pulse;Cabeza de Hierro/Iron Head;Cabezazo Zen/Zen Headbutt;Hipercolmillo/Hyper Fang;Paranormal/Extrasensory;Ciclón/Twister;Carga Dragón/Dragon Rush",
+    "Impresionar/Astonish;Patada Giro/Rolling Kick;Ronquido/Snore;Ataque Aéreo/Sky Attack;Hueso Palo/Bone Club;Chuzos/Icicle Crash",
+    "Rodillo de Púas/Steamroller;Brazo Pincho/Needle Arm;Ferropuño Doble/Double Iron Bash",
+    ""],
+
+  ["Nombra un Pokémon que hayan tenido Aura (May), Maya (Dawn) o Serena en el anime",
+    "Piplup;Torchic;Fennekin;Eevee",
+    "Blaziken;Combusken;Buneary;Pachirisu;Braixen;Sylveon;Glaceon;Munchlax",
+    "Skitty;Beautifly;Wurmple;Silcoon;Squirtle;Wartortle;Pancham;Ambipom;Aipom",
+    "Mamoswine;Piloswine;Swinub;Togekiss;Quilava;Cyndaquil",
+    "Bulbasaur;Venusaur",
+    ""]
+]);
+
+CC.add("deportes", { since: "2026-12-09" }, [
+  ["Nombra un delantero mexicano de fútbol (actual o histórico)",
+    "Hugo Sánchez;Javier Hernández/Chicharito;Raúl Jiménez;Cuauhtémoc Blanco",
+    "Santiago Giménez;Jared Borgetti;Luis Hernández;Carlos Vela;Henry Martín;Oribe Peralta;Hirving Lozano/Chucky Lozano",
+    "Alan Pulido;Omar Bravo;Luis Roberto Alves/Zague;Luis García;Carlos Hermosillo;Giovani dos Santos;Alexis Vega;Nery Castillo",
+    "Francisco Palencia/Paco Palencia;Enrique Borja;Aldo de Nigris;Ricardo Peláez;Matías Vuoso;Julián Quiñones;Rogelio Funes Mori;Germán Berterame",
+    "Horacio Casarín;Luis Flores;Adolfo Bautista/Bofo Bautista;Jesús Arellano;Guillermo Franco;Uriel Antuna",
+    "Salvador Reyes;Javier Fragoso/Chalo Fragoso"],
+
+  ["Nombra un futbolista que haya ganado la Champions League o la Copa de Europa (actual o histórico)",
+    "Cristiano Ronaldo/CR7;Lionel Messi/Messi;Sergio Ramos;Luka Modric/Modrić",
+    "Andrés Iniesta/Iniesta;Xavi Hernández/Xavi;Karim Benzema/Benzema;Zinedine Zidane/Zidane;Ronaldinho;Iker Casillas;Gareth Bale;Vinícius Júnior/Vinicius;Toni Kroos",
+    "Paolo Maldini;Kaká;Steven Gerrard;Raúl González/Raúl;Thierry Henry;Neymar;Luis Suárez;Robert Lewandowski;Thomas Müller;Mohamed Salah;Kevin De Bruyne;Erling Haaland;Wayne Rooney;Gerard Piqué;Carles Puyol;Jude Bellingham;Rafael Márquez",
+    "Alfredo Di Stéfano;Ferenc Puskás;Franz Beckenbauer;Johan Cruyff;Marco van Basten;Ryan Giggs;Paul Scholes;Clarence Seedorf;Andrea Pirlo;Samuel Eto'o;Didier Drogba;Frank Lampard;Arjen Robben;Franck Ribéry;Manuel Neuer",
+    "Eusébio/Eusebio;Gerd Müller;Roberto Carlos;Fernando Hierro;Xabi Alonso;Dani Alves;Sergio Busquets;Fernando Torres;Andriy Shevchenko;Javier Zanetti;Diego Milito;Rodri;Achraf Hakimi;Ousmane Dembélé",
+    "Bobby Charlton;George Best;Paco Gento/Francisco Gento;Ronald Koeman;Hristo Stoichkov;Frank Rijkaard;Ruud Gullit;Peter Schmeichel"],
+
+  ["Nombra un futbolista que haya jugado en el Inter de Milán (actual o histórico)",
+    "Ronaldo Nazário/Ronaldo/El Fenómeno;Javier Zanetti/Zanetti;Lautaro Martínez/Lautaro;Zlatan Ibrahimović/Ibrahimovic",
+    "Samuel Eto'o/Eto'o;Diego Milito/Milito;Wesley Sneijder/Sneijder;Christian Vieri/Vieri;Romelu Lukaku/Lukaku;Roberto Baggio;Luís Figo/Figo",
+    "Giuseppe Meazza;Andrea Pirlo;Clarence Seedorf;Esteban Cambiasso;Julio César;Iván Córdoba;Walter Samuel;Marco Materazzi;Lothar Matthäus;Nicolò Barella/Barella;Hakan Çalhanoğlu/Calhanoglu;Marcus Thuram;Achraf Hakimi;Adriano;Mauro Icardi;Juan Sebastián Verón",
+    "Giacinto Facchetti;Sandro Mazzola;Jürgen Klinsmann;Andreas Brehme;Karl-Heinz Rummenigge;Dennis Bergkamp;Youri Djorkaeff;Álvaro Recoba;Iván Zamorano;Roberto Carlos;Hernán Crespo;Fabio Cannavaro;Maicon;Lúcio;Edin Džeko/Dzeko;Alessandro Bastoni;Philippe Coutinho",
+    "Walter Zenga;Giuseppe Bergomi;Nicola Berti;Alessandro Altobelli;Samir Handanović;Milan Škriniar;Ivan Perišić;Mario Balotelli;Dejan Stanković;Luis Suárez Miramontes",
+    "Benjamin Pavard;Francesco Acerbi;Henrikh Mkhitaryan;Yann Sommer;Federico Dimarco;Rodrigo Palacio;Gary Medel;Diego Forlán"],
+
+  ["Nombra un jugador que haya jugado en los Lions de Detroit (actual o histórico)",
+    "Barry Sanders;Calvin Johnson/Megatron;Matthew Stafford;Jared Goff",
+    "Amon-Ra St. Brown;Aidan Hutchinson;Jahmyr Gibbs;Ndamukong Suh;David Montgomery;Sam LaPorta;Penei Sewell",
+    "Jameson Williams;Golden Tate;Reggie Bush;Herman Moore;Lem Barney;Dick Lane/Night Train Lane;Bobby Layne;Kerby Joseph;Frank Ragnow;Jason Hanson",
+    "Joe Schmidt;Doak Walker;Billy Sims;Charlie Sanders;Chris Spielman;Lomas Brown;Scott Mitchell;Joey Harrington;Kevin Jones;Jahvid Best;Brian Branch;Darius Slay;Ezekiel Ansah",
+    "Alex Karras;Yale Lary;Jack Christiansen;Dutch Clark;Kenny Golladay;Marvin Jones;T. J. Hockenson;D'Andre Swift;Eric Ebron;DeAndre Levy",
+    "Dan Campbell;Matt Prater;Brandon Pettigrew;Theo Riddick"],
+
+  ["Nombra un jugador que haya jugado en los Chargers (de San Diego o de Los Ángeles)",
+    "LaDainian Tomlinson/Tomlinson;Philip Rivers/Rivers;Justin Herbert/Herbert;Junior Seau/Seau",
+    "Antonio Gates;Drew Brees;Keenan Allen;Joey Bosa;Derwin James;Austin Ekeler;Dan Fouts;Khalil Mack",
+    "Melvin Gordon;Darren Sproles;Shawne Merriman;Eric Weddle;Vincent Jackson;Lance Alworth;Kellen Winslow;Mike Williams;Ladd McConkey;Rashawn Slater;Hunter Henry",
+    "Charlie Joiner;John Hadl;Stan Humphries;Natrone Means;Rodney Harrison;Ryan Mathews;Danny Woodhead;Quentin Johnston;Malcom Floyd;Melvin Ingram;Casey Hayward",
+    "Ron Mix;Paul Lowe;Chuck Muncie;Wes Chandler;Leslie O'Neal;Lorenzo Neal;Nate Kaeding;Michael Turner;Antonio Cromartie;Quentin Jammer",
+    "Mike Scifres;Nick Hardwick;Donnie Edwards;Kris Dielman"],
+
+  ["Nombra un jugador que haya jugado en el Thunder de Oklahoma City o en los SuperSonics de Seattle",
+    "Kevin Durant;Russell Westbrook;Shai Gilgeous-Alexander/SGA;James Harden",
+    "Gary Payton;Shawn Kemp;Ray Allen;Chet Holmgren;Paul George;Chris Paul/CP3;Carmelo Anthony",
+    "Jalen Williams;Serge Ibaka;Steven Adams;Lu Dort/Luguentz Dort;Josh Giddey;Rashard Lewis;Detlef Schrempf;Dennis Schröder;Alex Caruso;Isaiah Hartenstein",
+    "Dennis Johnson;Jack Sikma;Spencer Haywood;Lenny Wilkens;Nick Collison;Kendrick Perkins;Derek Fisher;Reggie Jackson;Andre Roberson;Enes Kanter/Enes Freedom;Victor Oladipo;Dion Waiters",
+    "Gus Williams;Fred Brown/Downtown Freddie Brown;Xavier McDaniel;Nate McMillan;Hersey Hawkins;Vin Baker;Sam Perkins;Dale Ellis;Thabo Sefolosha;Jeff Green",
+    "Tom Chambers;Danilo Gallinari;Jerami Grant;Cason Wallace;Aaron Wiggins"],
+
+  ["Nombra un pelotero que haya jugado en los Astros de Houston (actual o histórico)",
+    "José Altuve/Altuve;Carlos Correa;Alex Bregman;Justin Verlander",
+    "Jeff Bagwell;Craig Biggio;Nolan Ryan;George Springer;Yordan Álvarez;Kyle Tucker;Roger Clemens",
+    "Gerrit Cole;Lance Berkman;Andy Pettitte;Dallas Keuchel;Zack Greinke;Jeremy Peña;Framber Valdez;Yuli Gurriel/Yulieski Gurriel;Carlos Beltrán;Hunter Pence;Roy Oswalt;Martín Maldonado",
+    "Billy Wagner;José Abreu;Michael Brantley;Ryan Pressly;Josh Hader;Roberto Osuna;Miguel Tejada;Brad Lidge;Marwin González;Evan Gattis;Charlie Morton",
+    "Jimmy Wynn/Jim Wynn;J. R. Richard;José Cruz;Joe Niekro;Mike Scott;César Cedeño;Joe Morgan;Larry Dierker;Ken Caminiti;Moisés Alou",
+    "Glenn Davis;Dickie Thon;Alan Ashby;Rusty Staub"]
+]);
+
+CC.add("geografia", { since: "2026-12-09" }, [
+  ["Nombra un lugar o monumento famoso de Barcelona",
+    "Sagrada Familia/Templo Expiatorio de la Sagrada Familia;Camp Nou/Spotify Camp Nou;Las Ramblas/La Rambla/Ramblas",
+    "Park Güell/Parque Güell;Casa Batlló;La Pedrera/Casa Milà;Barrio Gótico/Barri Gòtic/Gothic Quarter;Montjuïc/Montaña de Montjuïc",
+    "Catedral de Barcelona;Tibidabo;Barceloneta/Playa de la Barceloneta;Plaza de Cataluña/Plaça de Catalunya;Arco de Triunfo de Barcelona/Arc de Triomf;Mercado de La Boquería/La Boquería;Monumento a Colón/Mirador de Colón;Fuente Mágica de Montjuïc/Font Màgica",
+    "Palau de la Música Catalana/Palacio de la Música Catalana;Torre Glòries/Torre Agbar;Museo Picasso;Paseo de Gracia/Passeig de Gràcia;Hospital de Sant Pau/Recinto Modernista de Sant Pau;Parque de la Ciudadela/Parc de la Ciutadella;Palacio Nacional de Montjuïc/MNAC/Museo Nacional de Arte de Cataluña;Estadio Olímpico Lluís Companys/Estadi Olímpic;Plaza Real/Plaça Reial;Port Vell",
+    "Santa María del Mar/Basílica de Santa María del Mar;Casa Vicens;Palau Güell/Palacio Güell;Poble Espanyol/Pueblo Español;Pabellón Alemán/Pabellón Mies van der Rohe;El Born/Barrio del Born;Castillo de Montjuïc;Maremagnum",
+    "Casa de les Punxes/Casa Terradas;Búnkers del Carmel/Turó de la Rovira;Laberinto de Horta/Parque del Laberinto de Horta;Fundación Joan Miró/Fundació Joan Miró;CosmoCaixa"],
+
+  ["Nombra un mar, un golfo, una bahía o un océano que bañe las costas de África",
+    "Océano Atlántico/Atlántico/Atlantic Ocean;Océano Índico/Índico/Indian Ocean;Mar Mediterráneo/Mediterráneo/Mediterranean Sea",
+    "Mar Rojo/Red Sea;Golfo de Guinea/Gulf of Guinea",
+    "Golfo de Adén/Gulf of Aden;Golfo de Suez/Gulf of Suez;Golfo de Áqaba/Golfo de Aqaba/Gulf of Aqaba;Golfo de Sidra/Golfo de Sirte/Gulf of Sidra;Mar de Alborán/Alboran Sea",
+    "Golfo de Gabes/Gulf of Gabès;Golfo de Túnez/Gulf of Tunis;Golfo de Hammamet;Bahía de Benín/Bight of Benin;Bahía de Biafra/Bahía de Bonny/Bight of Biafra;Bahía de la Mesa/Table Bay;Bahía Falsa/False Bay;Golfo de Tadjoura/Golfo de Tadjura/Gulf of Tadjoura",
+    "Bahía de Walvis/Walvis Bay;Bahía de Algoa/Algoa Bay;Bahía de Maputo/Bahía de Delagoa/Maputo Bay;Bahía de Saldanha/Saldanha Bay;Mar de Libia/Libyan Sea",
+    "Bahía de Santa Elena/St Helena Bay;Bahía de Mossel/Mossel Bay"],
+
+  ["Nombra un cañón o una barranca famosa del mundo",
+    "Gran Cañón/Gran Cañón del Colorado/Grand Canyon;Barranca del Cobre/Barrancas del Cobre/Copper Canyon",
+    "Cañón del Sumidero/Sumidero;Cañón del Colca/Colca;Cañón del Antílope/Antelope Canyon",
+    "Cañón del Cotahuasi/Cotahuasi;Cañón del Chicamocha/Chicamocha;Cañón Zion/Zion Canyon;Cañón del Río Blyde/Blyde River Canyon;Cañón del Fish River/Fish River Canyon;Garganta del Verdon/Gorges du Verdon",
+    "Cañón de Chelly/Canyon de Chelly;Cañón del Tara/Tara Canyon;Cañón de la Huasteca/La Huasteca;Cañón de Somoto/Somoto;Cañón de Talampaya/Talampaya;Cañón del Atuel/Atuel;Cañón del Pato;Barranca de Huentitán/Barranca de Oblatos;Cañón de Matacanes/Matacanes",
+    "Cañón del Yarlung Tsangpo/Yarlung Tsangpo;Garganta de Kali Gandaki/Kali Gandaki;Garganta del Salto del Tigre/Tiger Leaping Gorge;Cañón de Charyn/Charyn;Garganta de Samaria/Samaria;Garganta del Cares/Ruta del Cares;Cañón del Río Lobos;Cañón de Itaimbezinho/Itaimbezinho;Cañón de Waimea/Waimea Canyon;Glen Canyon/Cañón Glen;Tres Gargantas/Three Gorges",
+    "Barranca de Urique/Urique;Barranca de Sinforosa/Sinforosa;Cañón del Usumacinta;Cañón de Santa Elena;Garganta de Vikos/Vikos;Desfiladero de Despeñaperros/Despeñaperros"],
+
+  ["Nombra un lugar o monumento famoso del Reino Unido que no esté en Londres",
+    "Stonehenge;Lago Ness/Loch Ness",
+    "Castillo de Edimburgo/Edinburgh Castle;Castillo de Windsor/Windsor Castle;Calzada del Gigante/Giant's Causeway;Muralla de Adriano/Hadrian's Wall",
+    "Ben Nevis;Termas romanas de Bath/Baños romanos de Bath/Roman Baths;Catedral de Canterbury/Canterbury Cathedral;Acantilados blancos de Dover/Acantilados de Dover/White Cliffs of Dover;Old Trafford;Anfield;Universidad de Oxford/Oxford;Universidad de Cambridge/Cambridge;Isla de Skye/Skye",
+    "Royal Mile/Milla Real;Palacio de Holyrood/Holyrood;Distrito de los Lagos/Lake District;Snowdon/Yr Wyddfa;Catedral de York/York Minster;Viaducto de Glenfinnan/Glenfinnan Viaduct;Torre de Blackpool/Blackpool Tower;Ángel del Norte/Angel of the North;Stratford-upon-Avon/Casa natal de Shakespeare;Castillo de Cardiff/Cardiff Castle;Costa Jurásica/Jurassic Coast;Loch Lomond/Lago Lomond",
+    "Castillo de Warwick/Warwick Castle;Castillo de Conwy/Conwy Castle;Palacio de Blenheim/Blenheim Palace;Castillo de Alnwick/Alnwick Castle;Eden Project/Proyecto Edén;Durdle Door;Albert Dock/Royal Albert Dock;Castillo de Stirling/Stirling Castle;Glastonbury Tor;Estadio del Principado/Millennium Stadium/Principality Stadium;Avebury",
+    "Castillo de Caernarfon/Caernarfon Castle;St Michael's Mount/Monte de San Miguel;Ironbridge/Iron Bridge;Monumento a Wallace/Wallace Monument;The Kelpies/Kelpies;Castillo de Eilean Donan/Eilean Donan;Skara Brae;Catedral de Durham/Durham Cathedral;Titanic Belfast"]
+]);

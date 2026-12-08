@@ -44,6 +44,9 @@
   ]},
   {"since": "2026-12-07", "filas": [
    ["Nombra un anime de acción (Action en AniList)", {"genero": "Action"}]
+  ]},
+  {"since": "2026-12-09", "filas": [
+    ["Nombra un anime ambientado en una escuela (etiqueta School en AniList)", {"etiqueta": "School"}]
   ]}
  ],
  "completar": [

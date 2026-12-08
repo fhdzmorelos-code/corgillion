@@ -133,6 +133,14 @@
     ["Nombra un río que pase por la India", {"tipo": "rio", "pais": "IND", "fama_min": 30}],
     ["Nombra un país de África con más de 600,000 kilómetros cuadrados de superficie", {"tipo": "pais", "continente": "África", "sup_min": 600000}],
     ["Nombra un país cuyo nombre en español termine en la letra E o en la letra I", {"tipo": "pais", "termina": ["e", "i"]}]
+  ]},
+  {"since": "2026-12-09", "filas": [
+    ["Nombra una isla de África", {"tipo": "isla", "continente": "África", "excluir": ["Diego García"]}],
+    ["Nombra la capital de un país sin salida al mar", {"tipo": "capital", "sin_mar": true}],
+    ["Nombra una ciudad de la Unión Europea cuyo nombre empiece con la letra B", {"tipo": "ciudad", "pais_cond": {"ue": true}, "empieza": "b"}],
+    ["Nombra un país cuyo nombre en español tenga exactamente nueve letras", {"tipo": "pais", "letras": 9}],
+    ["Nombra un país que tenga frontera terrestre con Guatemala, Níger o Laos", {"tipo": "pais", "frontera_con": ["GTM", "NER", "LAO"]}],
+    ["Nombra un río que pase por Argentina o por Chile", {"tipo": "rio", "pais": ["ARG", "CHL"]}]
   ]}
  ],
  "completar": [

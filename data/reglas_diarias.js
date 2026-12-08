@@ -174,3 +174,13 @@ CC.regla("pokemon", { since: "2026-12-08" }, [
   ["Nombra un Pokémon que pueda tener la habilidad Intimidación", {"habilidad": "Intimidación"}],
   ["Nombra un Pokémon de la sexta generación de un solo tipo", {"gen": 6, "num_tipos": 1}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-09" }, [
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra Z", {"empieza": "z"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Levitación", {"habilidad": "Levitación"}],
+  ["Nombra un Pokémon de tipo Dragón con 100 o más de velocidad base", {"tipo": ["Dragón"], "velocidad_min": 100}],
+  ["Nombra un Pokémon de tipo Acero que también tenga otro tipo", {"tipo": ["Acero"], "num_tipos": 2}],
+  ["Nombra un Pokémon de tipo Siniestro que pese 50 kilos o más", {"tipo": ["Siniestro"], "peso_min": 50}],
+  ["Nombra un Pokémon de la primera a la cuarta generación cuyo nombre en español tenga exactamente seis letras", {"gen_max": 4, "letras": 6}],
+  ["Nombra un Pokémon de color amarillo que no sea de tipo Eléctrico", {"color": "Amarillo", "sin_tipo": ["Eléctrico"]}]
+]);

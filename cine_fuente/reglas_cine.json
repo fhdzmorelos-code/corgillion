@@ -2631,7 +2631,10 @@
      }
     ]
    ]
-  }
+  },
+  {"since": "2026-12-09", "filas": [
+    ["Nombra una película en la que actúe Emma Stone", {"tipo": "pelicula", "reparto": "Q147077"}]
+  ]}
  ],
  "completar": [
   [
