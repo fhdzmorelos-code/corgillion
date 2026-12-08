@@ -173,6 +173,7 @@
   function show(html) {
     document.body.classList.remove("jugando", "party-menu");
     app.innerHTML = html;
+    if (reduce) dibujarFondoCat(0);
     app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
     window.scrollTo(0, 0);
   }
@@ -1134,16 +1135,17 @@
     VIVO.fugaces = VIVO.fugaces.filter(function (f) { return fugaz(k, f, t, 0); });
     k.c.putImageData(k.img, 0, 0);
   }
-  // Fondo del menú según la categoría del carrusel: Geografía, Deportes, Cine y Pokémon muestran su mundo pasando.
-  // Al girar el carrusel, el mundo anterior se desvanece y entra el nuevo.
+  // Fondo de la categoría que se está viendo en el menú o en los resultados.
   var FONDO = { cat: null, t0: 0, hasta: 0 };
   function dibujarFondoCat(t) {
     var cv = $("fondoCat");
     if (!cv) return false;
-    var sel = $("carrusel") && window.Viajes ? catSel() : null, quiero = sel && Viajes.tiene(sel) ? sel : null;
+    var resultado = $("resultado");
+    var sel = resultado ? resultado.dataset.cat : (!reduce && $("carrusel") ? catSel() : null);
+    var quiero = sel && window.Viajes && Viajes.tiene(sel) ? sel : null;
     if (quiero !== FONDO.cat) {
       if (cv.classList.contains("on")) { cv.classList.remove("on"); FONDO.hasta = t + 0.35; }
-      if (t >= FONDO.hasta) { FONDO.cat = quiero; FONDO.t0 = t; if (quiero) cv.classList.add("on"); }
+      if (reduce || t >= FONDO.hasta) { FONDO.cat = quiero; FONDO.t0 = t; if (quiero) cv.classList.add("on"); }
     }
     if (!FONDO.cat) return false;
     var W = Math.ceil(window.innerWidth / PX), H = Math.ceil(window.innerHeight / PX);
@@ -2220,10 +2222,7 @@
         chip(r.tier) + "</td><td>+" + r.pts + "</td></tr>";
     }).join("");
     var curva = campana(o);
-    var tema = window.Viajes && Viajes.tema(o.cat);
-    var corgi = corgiDe(o.cat);
-    var viajero = o.cat === "historia" && tema ? Corgi.viajero(corgi, tema.veh, 150)
-      : Corgi.flyer(corgi, save.vehiculo, 120, hits ? "happy" : "sadloop");
+    var retrato = Corgi.svg(corgiDe(o.cat), 168);
     var haul = o.results.filter(function (r) { return r.tier >= 0; }).map(function (r, i) {
       return '<span style="--i:' + i + '">' + Corgi.item(r.tier, 40) + "</span>";
     }).join("");
@@ -2231,8 +2230,8 @@
       '<header class="bar"><button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button>" +
       '<h1 style="--c:' + c.color + '">' + catIcon(o.personal ? "personal" : o.cat, 22) + esc(cn(o.personal ? "personal" : o.cat)) + " · " + mn(o.mode) +
       (o.party ? " · PARTY" : "") + "</h1><span></span></header>" +
-      '<main class="results">' +
-      '<section class="panel score"><div class="stage">' + viajero +
+      '<main class="results" id="resultado" data-cat="' + esc(o.cat) + '">' +
+      '<section class="panel score"><div class="stage">' + retrato +
       '</div><div><div class="bubble">' + say + "</div>" +
       '<div class="big" id="big">0 m</div><div class="haul">' + haul + "</div>" +
       '<div class="sub">' + o.score + " pts · " + hits + L(" de ", " of ") + o.results.length + L(" consignas", " prompts") +
@@ -2652,6 +2651,7 @@
     b.backgroundAttachment = "fixed";
     b.backgroundSize = "100% 100%";
     b.backgroundColor = bands[bands.length - 1];
+    if (reduce) dibujarFondoCat(0);
   }
 
   var rz = null;
@@ -2682,13 +2682,13 @@
       if (G && $("viaje")) dibujarViaje(0);
     } catch (e) { /* se queda el cielo anterior */ }
   }, 60000);
+  var cvf = document.createElement("canvas");
+  cvf.id = "fondoCat"; cvf.setAttribute("aria-hidden", "true");
+  document.body.insertBefore(cvf, document.body.firstChild);
   if (!reduce) {
     var cvi = document.createElement("canvas");
     cvi.id = "cieloVivo"; cvi.setAttribute("aria-hidden", "true");
-    document.body.insertBefore(cvi, document.body.firstChild);
-    var cvf = document.createElement("canvas");
-    cvf.id = "fondoCat"; cvf.setAttribute("aria-hidden", "true");
-    document.body.insertBefore(cvf, cvi.nextSibling);
+    document.body.insertBefore(cvi, cvf);
     requestAnimationFrame(animarCielo);
   }
   window.CorgiCava = { home: home, start: start, state: function () { return G; } };

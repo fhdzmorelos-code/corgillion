@@ -817,7 +817,7 @@ body.party:not(.jugando) {
   background: linear-gradient(160deg, #302144, #181224 75%) fixed !important;
 }
 body.party:not(.jugando) #cieloVivo,
-body.party:not(.jugando) #fondoCat { opacity: .22; }
+body.party:not(.jugando) #fondoCat.on { opacity: .22; }
 body.party:not(.jugando) #app { position: relative; z-index: 8; }
 body.party .panel, body.party .ask, body.party .hud .depth, body.party .trailbox {
   color: var(--party-texto);
