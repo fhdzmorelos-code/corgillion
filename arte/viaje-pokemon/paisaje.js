@@ -30,6 +30,19 @@
     agua: ["chewtle", "sobble"],
     roca: ["rolycoly"]
   };
+  // Pokémon de cada región, de las hojas de overworlds del dueño (sprites/region_*.png). Las demás regiones usan los de arriba.
+  var hábitatRegión = {};
+  [
+    ["Kanto", { pradera: "pikachu eevee rattata growlithe ponyta tauros meowth nidoran doduo kangaskhan cubone arcanine", hierba: "oddish bellsprout caterpie weedle paras exeggcute tangela venonat scyther bulbasaur", agua: "psyduck poliwag slowpoke magikarp goldeen horsea seel staryu lapras vaporeon krabby tentacool squirtle", roca: "geodude onix sandshrew diglett machop rhyhorn graveler snorlax cubone", aire: "pidgeot pidgeotto butterfree fearow zapdos articuno moltres dragonite aerodactyl mew", noche: "gastly haunter gengar zubat drowzee koffing clefairy jigglypuff", "compañía": "pikachu eevee bulbasaur charmander squirtle growlithe jigglypuff clefairy meowth" }],
+    ["Johto", { pradera: "cyndaquil chikorita sentret furret mareep aipom snubbull teddiursa phanpy stantler miltank girafarig entei raikou ampharos", hierba: "hoppip sunkern spinarak ledyba pineco bellossom heracross natu dunsparce", agua: "totodile marill azumarill wooper quagsire politoed chinchou qwilfish corsola remoraid suicune", roca: "sudowoodo larvitar tyranitar donphan shuckle slugma gligar swinub ursaring typhlosion", aire: "noctowl togetic skarmory crobat jumpluff ledian xatu yanma mantine", noche: "hoothoot umbreon murkrow misdreavus houndour sneasel spinarak gligar", "compañía": "cyndaquil chikorita totodile togepi marill pichu teddiursa espeon umbreon phanpy" }],
+    ["Hoenn", { pradera: "torchic treecko poochyena zigzagoon linoone skitty electrike manectric plusle minun spinda zangoose numel absol slakoth ralts", hierba: "wurmple seedot shroomish breloom roselia cacnea kecleon seviper nincada volbeat", agua: "mudkip marshtomp lotad lombre ludicolo surskit azurill wailmer barboach corphish feebas milotic spheal luvdisc carvanha", roca: "aron lairon aggron nosepass torkoal trapinch makuhita bagon regirock solrock camerupt", aire: "swellow taillow wingull pelipper swablu altaria beautifly flygon tropius latias latios salamence masquerain", noche: "duskull shuppet banette sableye illumise mightyena lunatone absol", "compañía": "treecko torchic mudkip zigzagoon skitty ralts plusle minun azurill swablu" }],
+    ["Sinnoh", { pradera: "turtwig chimchar bidoof shinx luxray pachirisu buneary glameow happiny riolu lucario leafeon glaceon mamoswine hippopotas ambipom", hierba: "kricketot budew roserade burmy cherubi combee carnivine skorupi croagunk snover tangrowth", agua: "piplup prinplup empoleon buizel floatzel shellos gastrodon finneon lumineon mantyke bibarel", roca: "cranidos rampardos shieldon bastiodon bonsly gible garchomp hippowdon rhyperior probopass bronzor torterra abomasnow", aire: "staraptor staravia starly drifblim togekiss honchkrow mothim chatot yanmega vespiquen gliscor", noche: "drifloon mismagius honchkrow spiritomb weavile froslass dusknoir chingling bronzong", "compañía": "turtwig chimchar piplup shinx pachirisu buneary riolu happiny glameow" }]
+  ].forEach(function (par) {
+    var pref = par[0].toLowerCase() + "_", h = {};
+    Object.keys(par[1]).forEach(function (k) { h[k] = par[1][k].split(" ").map(function (n) { return pref + n; }); });
+    hábitatRegión[par[0]] = h;
+  });
+  function hab(r) { var h = hábitatRegión[r.nombre]; return h && root.SpritesViaje.disponible(h.pradera[0]) ? h : hábitat; }
   var entrenadores = ["iono", "hex", "bianca", "viajero0", "viajero1", "viajero2", "viajero3", "viajero4"];
   var paso = [0, 2, 1, 2];
 
@@ -39,7 +52,9 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
   function azar(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function elige(lista, n) { return lista[mod(n, lista.length)]; }
-  function habitante(grupo, semilla) {
+  function habitante(grupo, semilla, r) {
+    var región = hábitatRegión[r.nombre];
+    if (región && root.SpritesViaje.disponible(región.pradera[0])) return elige(región[grupo], semilla);
     var nuevos = candidatos[grupo], turno = grupo === "agua" ? 1 : 0;
     if (nuevos && mod(semilla, 2) === turno) {
       var id = elige(nuevos, Math.floor(semilla / 2));
@@ -398,7 +413,7 @@
           var seMete = px > x + 12, suelo = s + 15 + (seMete ? 2 * Math.sin(t * 5) : 0);
           if (!seMete) sombra(c, px, suelo, 4);
           var cara = t > 2 && t < 2.8 ? "espalda" : t > 5.4 && t < 6.15 ? "frente" : t < 4 ? "derecha" : "izquierda";
-          root.SpritesViaje.pintar(c, elige(hábitat.compañía, semilla), px, suelo, cara, t, true);
+          root.SpritesViaje.pintar(c, elige(hab(r).compañía, semilla), px, suelo, cara, t, true);
         }
         flora(c, o, r, x + 11, s + 21, o.t * (t > 2.1 && t < 3.8 ? 9 : 2), 10);
       } else if (tipo === 2 || (tipo === 4 && r.agua)) {
@@ -406,7 +421,7 @@
         estanque(c, o, x, agua, tipo === 4 ? 22 : 17);
         c.save(); c.beginPath(); c.rect(x - 27, agua - 34, 54, 35.5); c.clip();
         var salto = Math.max(0, Math.sin((t - 1.2) * 3)) * (t > 1.2 && t < 2.25 ? 7 : 0);
-        root.SpritesViaje.pintar(c, habitante("agua", semilla), bx, agua + 3 - salto, t < 2 || t > 6 ? "derecha" : "izquierda", t, true);
+        root.SpritesViaje.pintar(c, habitante("agua", semilla, r), bx, agua + 3 - salto, t < 2 || t > 6 ? "derecha" : "izquierda", t, true);
         c.restore();
         var onda = t - 2.18;
         if (onda > 0 && onda < 0.9) {
@@ -420,14 +435,14 @@
         var dx = Math.sin(t * Math.PI / 4) * 8, dir2 = t < 2 || t > 6 ? "derecha" : "izquierda";
         var y = s + (tipo === 1 ? 7 : 19), avance = tipo !== 4 || t < 3;
         if (tipo !== 1) sombra(c, x + dx, y, 4);
-        root.SpritesViaje.pintar(c, habitante(grupo, semilla), x + dx, y - (avance ? paso[Math.floor(t * 5) % 4] * 0.5 : 0), dir2, t, avance);
+        root.SpritesViaje.pintar(c, habitante(grupo, semilla, r), x + dx, y - (avance ? paso[Math.floor(t * 5) % 4] * 0.5 : 0), dir2, t, avance);
         if (tipo === 1) flora(c, o, r, x - 10, y + 1, t * 3, 9);
       }
     }
     var aire = Math.floor(o.m / 520);
     for (var n = aire - 2; n <= aire + 3; n++) {
       var xx = pantalla(o, n * 520 + 170, 0.56) + Math.sin(o.t * 0.6 + n) * 29;
-      if (xx > -26 && xx < o.W + 25) root.SpritesViaje.pintar(c, elige(hábitat.aire, n), xx,
+      if (xx > -26 && xx < o.W + 25) root.SpritesViaje.pintar(c, elige(hab(elige(regiones, Math.max(0, Math.floor((n * 520 + 170) / tramo)))).aire, n), xx,
         Math.max(29, s * (0.43 + azar(n) * 0.17)) + Math.sin(o.t * 2 + n) * 3,
         Math.cos(o.t * 0.6 + n) > 0 ? "derecha" : "izquierda", o.t + azar(n), true, 0.73);
     }

@@ -124,6 +124,23 @@
     });
   }
 
+  // Atlas de una región (Kanto, Johto, Hoenn, Sinnoh), recortado de las hojas de overworlds del dueño con
+  // referencias/overworlds.py. Cada Pokémon es un bloque de 2 x 4 cuadros de 32 px:
+  // columna 0 = espalda (2 cuadros) y frente (2); columna 1 = izquierda (2) y derecha (2).
+  var ESCALA_REGIÓN = 0.75;
+  function cargarRegión(región, a) {
+    return imagen(ruta(a.archivo)).then(function (img) {
+      var lam = raster(img), nx = lam.cv.width / 32, ny = lam.cv.height / 32, pref = región.toLowerCase() + "_";
+      a.nombres.forEach(function (n, i) {
+        var bx = (i % a.por_fila) * 2, by = Math.floor(i / a.por_fila) * 4;
+        function f(c, r) { return celda(lam, nx, ny, bx + c, by + r); }
+        var vistas = [[f(0, 2), f(0, 3)], [f(1, 0), f(1, 1)], [f(1, 2), f(1, 3)], [f(0, 0), f(0, 1)]], máximo = 0;
+        vistas.forEach(function (fila) { fila.forEach(function (c) { if (c) máximo = Math.max(máximo, c.h); }); });
+        if (máximo) preparar(pref + n, vistas, máximo * ESCALA_REGIÓN, 230);
+      });
+    }).catch(function (e) { console.warn("No se cargaron los Pokémon de " + región, e); });
+  }
+
   function pintar(ctx, id, x, piso, dirección, tiempo, camina, distancia) {
     var s = fichas[id];
     if (!s) return;
@@ -146,8 +163,9 @@
   }).then(function (datos) {
     var hojas = Object.keys(datos.hojas).map(function (id) { return cargarHoja(id, datos.hojas[id]); });
     var alternas = Object.keys(datos.alternas).map(function (nombre) { return cargarAlterna(nombre, datos.alternas[nombre]); });
+    var regiones = Object.keys(datos.regiones || {}).map(function (r) { return cargarRegión(r, datos.regiones[r]); });
     if (datos.compactas) hojas.push(cargarCompactas(datos.compactas));
-    return Promise.all(hojas.concat(alternas));
+    return Promise.all(hojas.concat(alternas, regiones));
   });
   root.SpritesViaje = { pintar: pintar, listo: listo, disponible: function (id) { return !!fichas[id]; } };
 })(window);
