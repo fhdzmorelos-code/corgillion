@@ -135,6 +135,27 @@
       pal: { O: "#1b1f3b", W: "#ffffff", K: "#1b1f3b", S: "#d5dbe2" },
       rows: ["....OOOO....", "..OOWWWWOO..", ".OWWWKKWWWO.", ".OWWKKKKWWO.", "OKWWWKKWWWKO", "OKKWWWWWWKKO",
         "OWWKWWWWKWWO", "OWKKKWWKKKSO", ".OWKWWWWKSO.", ".OWWWKKWSSO.", "..OOSKKSOO..", "....OOOO...."]
+    },
+    // Modo Personalizado (Party): timón y los íconos de sus opciones
+    timon: {
+      pal: {"O": "#1b1f3b", "M": "#b06a2c", "L": "#e3a35f", "D": "#7a4519", "Y": "#f6c12d"},
+      rows: ["....OMMO....", "...OOMMOO...", "..OMMLLMMO..", ".OMLOLLOLMO.", ".OML.LL.LMO.", "OMLLLYYLLLMO", "ODLLLYYLLLDO", ".ODL.LL.LDO.", ".ODLOLLOLDO.", "..ODDLLDDO..", "...OODDOO...", "....ODDO...."]
+    },
+    cartas: {
+      pal: {"O": "#1b1f3b", "W": "#ffffff", "S": "#cfd6de", "R": "#ff6e80", "B": "#7bd9ff"},
+      rows: ["....OOOOOOO.", "....OBBBBBO.", "..OOOOOOOBO.", "..OWWWWWOBO.", "OOOOOOOOOBO.", "OWWWWWWOWOO.", "OWRWRWWOWO..", "OWRRRWWOOO..", "OWWRWWWO....", "OWWWWWSO....", "OSSSSSSO....", "OOOOOOOO...."]
+    },
+    bandera: {
+      pal: {"O": "#1b1f3b", "P": "#cfd6de", "K": "#3a3f5c", "W": "#ffffff"},
+      rows: [".OO.........", ".OPOOOOOOOO.", ".OPWWKKWWKO.", ".OPWWKKWWKO.", ".OPKKWWKKWO.", ".OPKKWWKKWO.", ".OPOOOOOOOO.", ".OPO........", ".OPO........", ".OPO........", "OOPOO.......", "OOOOO......."]
+    },
+    ojo: {
+      pal: {"O": "#1b1f3b", "W": "#ffffff", "B": "#3f8fd6", "L": "#8fd3ff", "K": "#1b1f3b"},
+      rows: ["............", "............", "....OOOO....", "..OOWWWWOO..", ".OWWBBBBWWO.", "OWWBLKKBBWWO", "OWWBKKKBBWWO", ".OWWBBBBWWO.", "..OOWWWWOO..", "....OOOO....", "............", "............"]
+    },
+    mano: {
+      pal: {"O": "#1b1f3b", "S": "#ffd6a8", "D": "#e0a774"},
+      rows: ["...OO.......", "..OSSO......", "..OSSO......", "..OSSOOOO...", "..OSSOSSOOO.", "OOOSSOSSOSSO", "OSOSSSSSSSSO", "OSSSSSSSSSSO", ".OSSSSSSSSDO", ".OSSSSSSSDO.", "..OSSSSSDDO.", "...OOOOOOO.."]
     }
   };
 

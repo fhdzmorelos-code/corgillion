@@ -14,7 +14,7 @@
     { n: "Hueso de Oro", en: "Golden Bone", p: 100, s: 15, say: "¡¡HUESO DE ORO!!", sayEn: "GOLDEN BONE!!" }
   ];
   // Ícono pixelado de cada categoría (ver Corgi.icon).
-  var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta", cine: "claqueta", historia: "relojArena" };
+  var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta", cine: "claqueta", historia: "relojArena", personal: "timon" };
   function catIcon(id, size) { return CAT_ICON[id] ? Corgi.icon(CAT_ICON[id], size) : ""; }
   var QTIME = 25, RUN = 7, CLOCK = 45, FULL = 7000, SKIP_PEN = 5;
   var PX = 4;
@@ -27,7 +27,9 @@
     sinfinal: { n: "Sin final", en: "Endless", d: "Consignas sin parar. Vuela hasta que te retires.",
       de: "Prompts nonstop. Fly until you retire.", finite: false },
     contra: { n: "Contrarreloj", en: "Time attack", d: "0:45 en el reloj. Lo raro suma hasta +15 s; pasar resta 5 s.",
-      de: "0:45 on the clock. Rare answers add up to +15 s; skipping costs 5 s.", finite: false }
+      de: "0:45 on the clock. Rare answers add up to +15 s; skipping costs 5 s.", finite: false },
+    // solo para el modo Personalizado (Party): ronda de 25 a 300 consignas
+    ronda: { n: "Ronda", en: "Round", d: "", de: "", finite: true, oculto: true }
   };
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -75,8 +77,10 @@
     cine: ["Movies & TV", "Films, series, actors, directors, cartoons and characters."],
     historia: ["History", "Guess the year of each event. The closer you get, the more points you earn."]
   };
-  function cn(id) { return LANG === "en" && CAT_EN[id] ? CAT_EN[id][0] : CC.cats[id].name; }
-  function cd(id) { return LANG === "en" && CAT_EN[id] ? CAT_EN[id][1] : CC.cats[id].desc; }
+  function cn(id) { if (id === "personal") return L("Personalizado", "Custom"); return LANG === "en" && CAT_EN[id] ? CAT_EN[id][0] : CC.cats[id].name; }
+  function cd(id) {
+    if (id === "personal") return L("Arma su partida: mezclen categorías, elijan cuántas consignas y pónganse una meta.", "Build your game: mix categories, pick how many prompts and set a goal.");
+    return LANG === "en" && CAT_EN[id] ? CAT_EN[id][1] : CC.cats[id].desc; }
   function qt(q) { return LANG === "en" ? CC.qEN(q) : q; }
   function an(name, keys, q) { return LANG === "en" && name && !/nombre/.test(q || "") ? CC.nameEN(name, keys) : name; }
   // engrane pixelado para el botón de Ajustes
@@ -154,9 +158,11 @@
     return party ? new Date().toLocaleDateString("sv-SE", { timeZone: "America/Mexico_City" }) : today();
   }
   function bestOf(cat, mode, party) { return (recordsDe(party)[claveGuardado(cat)] || {})[mode] || 0; }
-  function tiempoConsigna(party) { return party ? 35 : QTIME; }
+  function tiempoConsigna(party) { return G && G.personal ? G.personal.tq : party ? 35 : QTIME; }
   // En Party, después de juntar respuestas hay 25 s para escoger una
   var ELEGIR_PARTY = 25;
+  // en Personalizado se elige; 0 es sin límite
+  function tiempoElegir() { return G && G.personal ? G.personal.te : ELEGIR_PARTY; }
   function tiempoContra(party) { return party ? 60 : CLOCK; }
   function bono(tier, party) { return tier.s + (party ? 5 : 0); }
   function juntaRespuestas() { return G.party && G.mode !== "contra"; }
@@ -178,7 +184,7 @@
 
   // ---------- Menú de categorías: carrusel de íconos ----------
   // Cada categoría es su ícono grande y animado; el del centro crece y abajo salen sus modos como boletos.
-  var COLOR_MODO = { diario: "#ffcf3f", clasico: "#ff7a59", sinfinal: "#4dabf7", contra: "#e8423f" };
+  var COLOR_MODO = { diario: "#ffcf3f", clasico: "#ff7a59", sinfinal: "#4dabf7", contra: "#e8423f", ronda: "#b06a2c" };
   function extraModo(id, m) {
     var d = diarioDe(save.party)[claveGuardado(id)], t = fechaDiario(save.party);
     if (m === "diario") {
@@ -190,13 +196,124 @@
     var best = bestOf(id, m, save.party);
     return best ? L("Récord ", "Best ") + meters(best) : L("Sin récord", "No record");
   }
-  function catSel() { return CC.cats[save.menuCat] ? save.menuCat : CC.order[0]; }
+  function catSel() { return CC.cats[save.menuCat] || (save.menuCat === "personal" && save.party) ? save.menuCat : CC.order[0]; }
+
+  // ---------- Modo Personalizado (solo con Party) ----------
+  // Se arma la partida: qué categorías se mezclan, cuántas consignas (Ronda) y, si quieren, una meta en común.
+  var PERS_COLOR = "#b06a2c", PERS_MIN = 25, PERS_MAX = 300;
+  // La meta pide estos puntos por consigna
+  var PERS_METAS = { facil: 25, normal: 40, dificil: 55 };
+  function modoVisible(m) { return !MODES[m].oculto; }
+  function ordenMenu() { return save.party ? CC.order.concat("personal") : CC.order; }
+  function colorCat(id) { return id === "personal" ? PERS_COLOR : CC.cats[id].color; }
+  function persTotal(cats) { var t = 0; cats.forEach(function (id) { t += pool(id).length; }); return t; }
+  function persMax(cats) { return Math.max(PERS_MIN, Math.min(PERS_MAX, persTotal(cats))); }
+  function persConf() {
+    var c = save.personal && typeof save.personal === "object" ? save.personal : (save.personal = {});
+    c.cats = (Array.isArray(c.cats) ? c.cats : CC.order).filter(function (id) { return CC.cats[id]; });
+    if (!c.cats.length) c.cats = CC.order.slice();
+    if (c.modo !== "sinfinal") c.modo = "ronda";
+    if ([20, 35, 50].indexOf(c.tq) < 0) c.tq = 35;
+    if ([15, 25, 0].indexOf(c.te) < 0) c.te = 25;
+    if (!PERS_METAS[c.meta] && c.meta !== "no") c.meta = "normal";
+    c.nuevas = c.nuevas !== false;
+    c.n = Math.max(PERS_MIN, Math.min(persMax(c.cats), Math.round(+c.n) || 50));
+    return c;
+  }
+  function panelPersonal() {
+    var c = persConf(), max = persMax(c.cats), ronda = c.modo === "ronda";
+    function op(g, v, on, html) {
+      return '<button type="button" class="pers-op' + (on ? " on" : "") + '" data-pers="' + g + '" data-val="' + v + '" aria-pressed="' + on + '">' + html + "</button>";
+    }
+    function fila(icono, tit, cuerpo, nota) {
+      return '<div class="pers-fila"><h3 class="pers-tit">' + (icono ? Corgi.icon(icono, 22) : "") + "<span>" + tit + "</span></h3>" +
+        '<div class="pers-ops">' + cuerpo + "</div>" + (nota ? '<p class="pers-nota">' + nota + "</p>" : "") + "</div>";
+    }
+    var nombresMeta = { facil: L("Fácil", "Easy"), normal: L("Normal", "Normal"), dificil: L("Difícil", "Hard") };
+    var metas = op("meta", "no", c.meta === "no", "<b>" + L("Sin meta", "No goal") + "</b><small>" + L("Solo jugar", "Just play") + "</small>") +
+      ["facil", "normal", "dificil"].map(function (k) {
+        return op("meta", k, c.meta === k, "<b>" + nombresMeta[k] + '</b><small data-meta-m="' + k + '">' + meters(PERS_METAS[k] * c.n) + "</small>");
+      }).join("");
+    return '<section class="panel boletos pers" id="boletos" style="--c:' + PERS_COLOR + '"><div class="mi-cab"><h2>' + catIcon("personal", 24) +
+      "<span>" + esc(cn("personal")) + "</span></h2><p>" + esc(cd("personal")) + "</p></div>" +
+      fila("timon", L("Modo", "Mode"),
+        op("modo", "ronda", ronda, "<b>" + L("Ronda personalizada", "Custom round") + "</b><small>" + L("De 25 a 300 consignas", "25 to 300 prompts") + "</small>") +
+        op("modo", "sinfinal", !ronda, "<b>" + mn("sinfinal") + "</b><small>" + L("Hasta que se retiren", "Until you retire") + "</small>")) +
+      fila(null, L("Categorías", "Categories"), CC.order.map(function (id) {
+        return op("cat", id, c.cats.indexOf(id) >= 0, catIcon(id, 28) + "<b>" + esc(cn(id)) + "</b>");
+      }).join(""), L("Hay ", "There are ") + persTotal(c.cats) + L(" consignas en lo que elegiste. El escenario sale al azar de una de estas categorías.",
+        " prompts in your picks. The scenery comes at random from one of these categories.")) +
+      (ronda
+        ? fila("cartas", L("Consignas", "Prompts"),
+            '<button type="button" class="btn ghost small pers-mas" data-pers="n" data-val="-5" aria-label="' + L("Cinco menos", "Five fewer") + '">−</button>' +
+            '<input type="range" id="persN" min="' + PERS_MIN + '" max="' + max + '" step="1" value="' + c.n + '" aria-label="' + L("Cuántas consignas", "How many prompts") + '"' +
+            (max <= PERS_MIN ? " disabled" : "") + ">" +
+            '<button type="button" class="btn ghost small pers-mas" data-pers="n" data-val="5" aria-label="' + L("Cinco más", "Five more") + '">+</button>' +
+            '<output id="persNval" class="pers-n">' + c.n + "</output>",
+            L("Mínimo 25 y máximo ", "Minimum 25 and maximum ") + max + L(" con estas categorías.", " with these categories.")) +
+          fila("bandera", L("Meta", "Goal"), metas, L("La meta crece con las consignas: Fácil pide 25 pts por consigna, Normal 40 y Difícil 55.",
+            "The goal grows with the prompts: Easy asks 25 pts per prompt, Normal 40 and Hard 55."))
+        : "") +
+      fila("relojArena", L("Tiempo por consigna", "Time per prompt"), [20, 35, 50].map(function (s) { return op("tq", s, c.tq === s, "<b>" + s + " s</b>"); }).join("")) +
+      fila("mano", L("Tiempo para escoger", "Time to choose"), [15, 25, 0].map(function (s) {
+        return op("te", s, c.te === s, "<b>" + (s ? s + " s" : L("Sin límite", "No limit")) + "</b>");
+      }).join("")) +
+      fila("ojo", L("Consignas que ya salieron", "Prompts already played"),
+        op("nuevas", 1, c.nuevas, "<b>" + L("Primero las que no han salido", "Unplayed ones first") + "</b>") +
+        op("nuevas", 0, !c.nuevas, "<b>" + L("Todas revueltas", "All shuffled") + "</b>")) +
+      '<div class="acts pers-acts"><button class="btn pers-ir" type="button" data-pers="ir">' + catIcon("personal", 24) + "<span>" + L("¡Despegar!", "Take off!") + "</span></button></div></section>";
+  }
+  function persClick(g, v) {
+    var c = persConf();
+    if (g === "ir") return otraPersonal({ cats: c.cats.slice(), n: c.modo === "ronda" ? c.n : 0, meta: c.modo === "ronda" && PERS_METAS[c.meta] ? PERS_METAS[c.meta] * c.n : 0,
+      tq: c.tq, te: c.te, nuevas: c.nuevas }, c.modo);
+    if (g === "cat") {
+      var i = c.cats.indexOf(v);
+      if (i < 0) c.cats.push(v); else if (c.cats.length > 1) c.cats.splice(i, 1);
+      c.cats = CC.order.filter(function (id) { return c.cats.indexOf(id) >= 0; });
+    } else if (g === "modo") c.modo = v;
+    else if (g === "meta") c.meta = v;
+    else if (g === "tq") c.tq = +v;
+    else if (g === "te") c.te = +v;
+    else if (g === "nuevas") c.nuevas = v === "1";
+    else if (g === "n") c.n += +v;
+    persConf(); persist();
+    var b = $("boletos");
+    if (b) b.outerHTML = panelPersonal();
+    var f = document.querySelector('[data-pers="' + g + '"][data-val="' + v + '"]');
+    if (f) f.focus();
+  }
+  // Mazo mezclado de las categorías elegidas; con "nuevas", primero las que no han salido en Party
+  function mazoPersonal(P, n) {
+    var nuevas = [], viejas = [], reg = vistasDe(true);
+    P.cats.forEach(function (id) {
+      var ya = {};
+      (reg[id] || []).forEach(function (x) { ya[x] = 1; });
+      pool(id).forEach(function (p) { (P.nuevas && ya[p.id] ? viejas : nuevas).push(p); });
+    });
+    return shuffle(nuevas).concat(shuffle(viejas)).slice(0, n);
+  }
+  // El escenario (fondo, montura y corgi) es el de una de las categorías elegidas, al azar
+  function otraPersonal(P, mode) {
+    start(P.cats[Math.floor(Math.random() * P.cats.length)], mode, null, Object.assign({}, P));
+  }
+  function festejarMeta() {
+    SFX.done(true, true);
+    confeti(5);
+    var aviso = document.createElement("div");
+    aviso.className = "meta-aviso";
+    aviso.setAttribute("role", "status");
+    aviso.innerHTML = Corgi.icon("bandera", 30) + "<b>" + L("¡Meta alcanzada!", "Goal reached!") + "</b>";
+    document.body.appendChild(aviso);
+    quitar(aviso, 2800);
+  }
 
   function desfase(i, k, n) { var off = ((i - k) % n + n) % n; return off > n / 2 ? off - n : off; }
   function boletos(id) {
+    if (id === "personal") return panelPersonal();
     return '<section class="panel boletos" id="boletos" style="--c:' + CC.cats[id].color + '"><div class="mi-cab"><h2>' + catIcon(id, 24) +
       "<span>" + esc(cn(id)) + "</span></h2><p>" + esc(cd(id)) + '</p></div><div class="bol-fila">' +
-      Object.keys(MODES).map(function (m, i) {
+      Object.keys(MODES).filter(modoVisible).map(function (m, i) {
         var desc = save.party && m === "contra"
           ? (id === "historia"
             ? L("1:00 en el reloj. Acercarte suma hasta +20 s; pasar resta 5 s.", "1:00 on the clock. Close guesses add up to +20 s; skipping costs 5 s.")
@@ -210,9 +327,9 @@
       }).join("") + "</div></section>";
   }
   function menuGlobos() {
-    var sel = catSel(), n = CC.order.length, k = CC.order.indexOf(sel);
-    var gl = CC.order.map(function (id, i) {
-      return '<button class="gcat" data-carr="' + id + '" data-off="' + desfase(i, k, n) + '" style="--c:' + CC.cats[id].color + '">' +
+    var orden = ordenMenu(), sel = catSel(), n = orden.length, k = orden.indexOf(sel);
+    var gl = orden.map(function (id, i) {
+      return '<button class="gcat" data-carr="' + id + '" data-off="' + desfase(i, k, n) + '" style="--c:' + colorCat(id) + '">' +
         '<span class="gcat-mece"><span class="gcat-icono"><i></i><i></i><i></i><i></i>' + catIcon(id, 180) + "</span></span>" +
         "<b>" + esc(cn(id)) + "</b></button>";
     }).join("");
@@ -221,7 +338,7 @@
   }
   function elegirGlobo(id) {
     save.menuCat = id; persist();
-    var n = CC.order.length, k = CC.order.indexOf(id);
+    var n = ordenMenu().length, k = ordenMenu().indexOf(id);
     document.querySelectorAll(".gcat").forEach(function (b, i) {
       var previo = Number(b.getAttribute("data-off")), nuevo = desfase(i, k, n);
       // El globo que da la vuelta por detrás reaparece por el otro lado.
@@ -235,8 +352,8 @@
     if (corgi) { corgi.outerHTML = panelCorgi(id); stickSide(); }
   }
   function girar(dir) {
-    var n = CC.order.length, k = CC.order.indexOf(catSel());
-    elegirGlobo(CC.order[(k + dir + n) % n]);
+    var o = ordenMenu(), n = o.length, k = o.indexOf(catSel());
+    elegirGlobo(o[(k + dir + n) % n]);
   }
 
   function montarMenu() {
@@ -422,7 +539,7 @@
   // Tus récords: lo más alto que has volado en cada categoría y modo.
   function recordsPanel() {
     var t = fechaDiario(save.party);
-    var modos = Object.keys(MODES);
+    var modos = Object.keys(MODES).filter(modoVisible);
     var celdas = '<span></span>' + modos.map(function (m) { return '<span class="rec-cab">' + mn(m) + "</span>"; }).join("");
     CC.order.forEach(function (id) {
       var d = diarioDe(save.party)[claveGuardado(id)];
@@ -434,6 +551,15 @@
           (v ? meters(v) : "—") + "<i></i></span>";
       });
     });
+    // Personalizado: solo Sin final guarda récord (la Ronda se mide con su meta)
+    if (save.party) {
+      celdas += '<span class="rec-cat" title="' + esc(cn("personal")) + '">' + catIcon("personal", 24) + "</span>";
+      modos.forEach(function (m) {
+        var v = m === "sinfinal" ? ((save.bestParty.personal || {}).sinfinal || 0) : 0;
+        celdas += '<span class="rec-celda' + (v ? "" : " vacia") + '" style="--m:' + COLOR_MODO[m] + ";--p:" + Math.round(100 * v / Math.max(700, v)) + '%">' +
+          (v ? meters(v) : "—") + "<i></i></span>";
+      });
+    }
     return '<section class="panel recs"><h2>' + (save.party ? L("Récords Party", "Party records") : L("Tus récords", "Your records")) +
       '</h2><div class="rec-tabla">' + celdas + "</div>" +
       '<p class="recs-note">' + L("El diario muestra lo de hoy; los demás, tu mejor altura. La barra llega al tope en 7,000 m.",
@@ -738,6 +864,9 @@
     ZONAS.forEach(function (z) {
       if (z[0] <= techoAlt() + 500) t += '<span class="zona" style="top:' + (sueloY() - z[0] * PXM - 34) + 'px">' + L(z[1], z[2]) + "</span>";
     });
+    // la meta del modo Personalizado: una bandera a esa altura
+    var meta = G && G.personal && G.personal.meta;
+    if (meta && meta * 10 <= techoAlt()) t += '<span class="zona meta-zona" style="top:' + (sueloY() - meta * 10 * PXM - 34) + 'px">' + Corgi.icon("bandera", 22) + L("Meta", "Goal") + "</span>";
     $("ticks").innerHTML = t;
   }
 
@@ -1094,7 +1223,7 @@
   }
 
   // ---------- partida ----------
-  function start(cat, mode, fecha) {
+  function start(cat, mode, fecha, P) {
     var party = !!save.party, t = fecha || fechaDiario(party), clave = claveGuardado(cat);
     var diarios = diarioDe(party), d = diarios[clave], deck, resume = null;
     if (mode === "diario") {
@@ -1106,13 +1235,15 @@
         diarios[clave] = { date: t, results: [], score: 0, done: false };
         persist();
       }
+    } else if (P) {
+      deck = mazoPersonal(P, P.n || 1e9);
     } else {
       deck = bolsa(cat, MODES[mode].finite ? RUN : 1, party);
       if (MODES[mode].finite) deck = deck.slice(0, RUN);
     }
     G = {
       cat: cat, mode: mode, party: party, deck: deck, idx: 0, results: [], score: 0, shown: 0,
-      clock: tiempoContra(party), phase: "ask", last: performance.now(), semilla: Math.random().toString(36).slice(2), x: 0
+      clock: tiempoContra(party), phase: "ask", last: performance.now(), semilla: Math.random().toString(36).slice(2), x: 0, personal: P || null
     };
     if (resume) { G.results = resume.results.slice(); G.score = resume.score; G.shown = G.score; G.idx = G.results.length; }
     if (G.idx >= deck.length && MODES[mode].finite) return finish();
@@ -1126,7 +1257,7 @@
   function chico() { return window.innerWidth < 700; }
   function medirFlyer() { FLY_W = chico() ? 84 : 120; FLY_H = Math.round(FLY_W * 80 / 48); }
   function derivaMax() { return Math.max(20, Math.min(170, window.innerWidth / 2 - FLY_W / 2 - 50)); }
-  function techoAlt() { return MODES[G.mode].finite ? FULL : 20000; }
+  function techoAlt() { return MODES[G.mode].finite && G.mode !== "ronda" ? FULL : 20000; }
   function altPx(pts) { return Math.min(pts * 10, techoAlt()) * PXM; }
   function mundoAlto() { return TECHO + techoAlt() * PXM + SUELO; }
   function sueloY() { return mundoAlto() - SUELO; }
@@ -1203,9 +1334,11 @@
     VJ.hechas = tope;
     var top = Math.max(VJ.hud, VJ.S0 * PX - 230), h = "";
     VJ.zonas = T.zonas(tope);
+    // la meta del modo Personalizado: una bandera en el camino
+    if (G.personal && G.personal.meta) VJ.zonas = VJ.zonas.concat([[G.personal.meta * 10, "Meta", "Goal", 1]]);
     VJ.zonas.forEach(function (z) {
-      h += '<span class="zona' + (T.centro ? " centro" : "") + '" style="left:' + (VJ.vx * PX + vjPx(z[0])) + "px;top:" + (T.centro ? VJ.S0 * PX + 10 : top) + 'px">' +
-        esc(L(z[1], z[2])) + "</span>";
+      h += '<span class="zona' + (T.centro ? " centro" : "") + (z[3] ? " meta-zona" : "") + '" style="left:' + (VJ.vx * PX + vjPx(z[0])) + "px;top:" + (T.centro ? VJ.S0 * PX + 10 : top) + 'px">' +
+        (z[3] ? Corgi.icon("bandera", 22) : "") + esc(L(z[1], z[2])) + "</span>";
     });
     $("ticks").innerHTML = h;
   }
@@ -1299,8 +1432,12 @@
       (juntaRespuestas() ? '<button class="btn small party-listo" data-go="party-listo" hidden>' + L("¡Listo!", "Ready!") + "</button>"
         : '<button class="btn ghost small pasar" data-go="skip">' + L("Pasar", "Skip") +
           (G.mode === "contra" ? '<span class="pasar-pen"> (-' + SKIP_PEN + " s)</span>" : "") + "</button>") + "</div>" +
-      '<div class="trailbox"><div class="hud-title" style="--c:' + c.color + '">' + catIcon(G.cat, 16) + esc(cn(G.cat)) + " · " + mn(G.mode) +
-      '</div><div class="trail" id="trail"></div></div>' +
+      '<div class="trailbox"><div class="hud-title" style="--c:' + (G.personal ? PERS_COLOR : c.color) + '">' + (G.personal
+        ? catIcon("personal", 16) + esc(cn("personal")) + " · " + mn(G.mode) + (G.personal.n ? ' <span id="hudCont"></span>' : "")
+        : catIcon(G.cat, 16) + esc(cn(G.cat)) + " · " + mn(G.mode)) +
+      '</div><div class="trail" id="trail"></div>' + (G.personal && G.personal.meta
+        ? '<div class="meta-barra" id="metaBarra">' + Corgi.icon("bandera", 14) + '<span class="meta-riel"><i id="metaFill"></i></span><span id="metaTxt"></span></div>' : "") +
+      "</div>" +
       '<div class="depth"><b id="dnum">0 m</b><span id="dpts">0 pts</span></div></header>' +
       '<section class="ask"><div class="timer"><div class="timer-fill" id="tfill"></div><span class="timer-txt" id="ttxt"></span></div>' +
       '<div class="q" id="q"></div><div id="zone"></div></section>'
@@ -1324,7 +1461,8 @@
   function drawTrail() {
     var el = $("trail"), h = "", i;
     if (!el) return;
-    if (MODES[G.mode].finite) {
+    if (G.personal && G.personal.n && $("hudCont")) $("hudCont").textContent = Math.min(G.idx + 1, G.personal.n) + "/" + G.personal.n;
+    if (MODES[G.mode].finite && G.mode !== "ronda") {
       for (i = 0; i < RUN; i++) {
         h += G.results[i] ? dot(G.results[i], G.phase === "dig" && i === G.results.length - 1) : '<i class="dot' + (i === G.idx && G.phase === "ask" ? " now" : "") + '"></i>';
       }
@@ -1356,7 +1494,7 @@
   }
   function marcarVista(p) {
     if (G.mode === "diario") return;
-    var vistas = vistasDe(G.party), l = vistas[G.cat] || (vistas[G.cat] = []);
+    var vistas = vistasDe(G.party), l = vistas[p.cat] || (vistas[p.cat] = []);
     if (l.indexOf(p.id) < 0) { l.push(p.id); persist(); }
   }
 
@@ -1404,6 +1542,7 @@
 
   function tick() {
     if (!G || (G.phase !== "ask" && G.phase !== "elegir")) return;
+    if (G.phase === "elegir" && !tiempoElegir()) return;
     var now = performance.now(), dt = (now - G.last) / 1000;
     G.last = now;
     if (G.mode === "contra") {
@@ -1436,7 +1575,7 @@
 
   function drawTimer() {
     var contra = G.mode === "contra";
-    var left = contra ? G.clock : G.qLeft, frac = Math.min(1, left / (contra ? tiempoContra(G.party) : G.phase === "elegir" ? ELEGIR_PARTY : tiempoConsigna(G.party)));
+    var left = contra ? G.clock : G.qLeft, frac = Math.min(1, left / (contra ? tiempoContra(G.party) : G.phase === "elegir" ? tiempoElegir() || 1 : tiempoConsigna(G.party)));
     var fill = $("tfill");
     if (!fill) return;
     fill.style.transform = "scaleX(" + frac + ")";
@@ -1523,8 +1662,8 @@
       return resolve(G.juntas[0].m, G.juntas[0].raw);
     }
     // Para escoger hay ELEGIR_PARTY segundos: el reloj se vuelve a llenar
-    G.phase = "elegir"; G.qLeft = ELEGIR_PARTY; G.last = performance.now(); G.lastTick = 0; G.partyPend = null;
-    drawTimer();
+    G.phase = "elegir"; G.qLeft = tiempoElegir(); G.last = performance.now(); G.lastTick = 0; G.partyPend = null;
+    if (G.qLeft) drawTimer(); else app.querySelector(".timer").hidden = true;
     mostrarEleccionParty(null);
   }
 
@@ -1632,6 +1771,10 @@
     var from = G.score;
     G.phase = "dig";
     G.results.push(r); G.score += r.pts; G.acierto = m ? m.a : null;
+    if (G.personal && G.personal.meta && !G.metaOk && G.score >= G.personal.meta) {
+      G.metaOk = true;
+      setTimeout(function () { if (G === g) festejarMeta(); }, 1100);
+    }
     if (t && G.mode === "contra") G.clock += bono(t, G.party);
     // en Contrarreloj, pasar una consigna cuesta segundos del reloj
     if (!m && raw === "Pasaste" && G.mode === "contra") { r.pen = SKIP_PEN; G.clock = Math.max(0, G.clock - SKIP_PEN); }
@@ -1827,7 +1970,7 @@
     G.idx++;
     if (G.idx >= G.deck.length) {
       if (MODES[G.mode].finite) return finish();
-      G.deck = G.deck.concat(bolsa(G.cat, 1, G.party));
+      G.deck = G.deck.concat(G.personal ? mazoPersonal(G.personal, 1e9) : bolsa(G.cat, 1, G.party));
     }
     ask();
   }
@@ -1836,6 +1979,12 @@
     var a = $("dnum");
     if (!a) return;
     a.textContent = meters(pts); $("dpts").textContent = Math.round(pts) + " pts";
+    var mf = $("metaFill");
+    if (mf && G && G.personal && G.personal.meta) {
+      mf.style.width = Math.min(100, 100 * pts / G.personal.meta) + "%";
+      $("metaTxt").textContent = L("Meta ", "Goal ") + meters(G.personal.meta);
+      $("metaBarra").classList.toggle("ok", pts >= G.personal.meta);
+    }
   }
   function countDepth(from, to, ms) {
     if (reduce || from === to) return drawDepth(to);
@@ -1852,12 +2001,13 @@
   function finish() {
     stopTimer();
     var g = G; G = null;
-    var clave = claveGuardado(g.cat), prev = bestOf(g.cat, g.mode, g.party), record = false;
+    var clave = g.personal ? "personal" : claveGuardado(g.cat), record = false;
+    var prev = g.personal ? ((recordsDe(true).personal || {})[g.mode] || 0) : bestOf(g.cat, g.mode, g.party);
     var diarios = diarioDe(g.party), records = recordsDe(g.party);
     if (g.mode === "diario") {
       var d = diarios[clave];
       d.results = g.results; d.score = g.score; d.done = true;
-    } else if (g.score > prev) {
+    } else if (g.mode !== "ronda" && g.score > prev) {
       (records[clave] = records[clave] || {})[g.mode] = g.score; record = true;
     }
     persist();
@@ -1869,12 +2019,12 @@
         send({ t: "record", apodo: pl.apodo, cat: g.cat, modo: g.mode, pts: g.score });
       }
     }
-    results({ cat: g.cat, mode: g.mode, party: g.party, results: g.results, score: g.score, record: record,
+    results({ cat: g.cat, mode: g.mode, party: g.party, personal: g.personal, results: g.results, score: g.score, record: record,
       fecha: g.mode === "diario" ? diarios[clave].date : null });
   }
 
   function shareText(o) {
-    return GAME_NAME + (o.party ? " PARTY" : "") + " - " + cn(o.cat) + " - " + mn(o.mode) + (o.mode === "diario" ? " " + (o.fecha || today()) : "") + "\n" +
+    return GAME_NAME + (o.party ? " PARTY" : "") + " - " + cn(o.personal ? "personal" : o.cat) + " - " + mn(o.mode) + (o.mode === "diario" ? " " + (o.fecha || today()) : "") + "\n" +
       o.results.map(function (r, i) { return (i + 1) + ". " + (r.tier < 0 ? L("nada", "nothing") : tn(r.tier)); }).join("\n") + "\n" +
       L("Volé ", "I flew ") + meters(o.score) + " (" + o.score + " pts)";
   }
@@ -1902,7 +2052,7 @@
   function campana(o) {
     var n = o.results.length;
     if (!n) return { html: "" };
-    var d = repartoTipico(n, o.cat), media = 0, v = 0, i;
+    var d = repartoTipico(n, o.personal ? "" : o.cat), media = 0, v = 0, i;
     for (i = 0; i < d.length; i++) media += d[i] * i * 5;
     for (i = 0; i < d.length; i++) v += d[i] * Math.pow(i * 5 - media, 2);
     var sd = Math.sqrt(v), max = Math.max(media + 3.2 * sd, o.score * 1.08, 60);
@@ -2046,7 +2196,7 @@
   function results(o) {
     stopTimer(); shown = o;
     vista = function () { results(Object.assign({}, o, { stored: true })); };
-    var c = CC.cats[o.cat], fin = MODES[o.mode].finite;
+    var c = o.personal ? { color: PERS_COLOR } : CC.cats[o.cat], fin = MODES[o.mode].finite && o.mode !== "ronda";
     var hits = o.results.filter(function (r) { return r.tier >= 0; }).length;
     var avg = hits ? o.score / hits : 0;
     if (!o.stored) SFX.done(hits > 0, !!o.record);
@@ -2055,6 +2205,9 @@
       : o.cat === "historia" ? L("¡Buen vuelo! Cada año cuenta.", "Nice flight! Every year counts.")
       : avg >= 45 ? L("¡Buen vuelo! Vi cosas muy raras allá arriba.", "Nice flight! I saw some rare stuff up there.")
       : L("Volé un poquito. La próxima, algo más raro.", "I flew a little. Next time, something rarer.");
+    var meta = o.personal && o.personal.meta;
+    if (meta && hits) say = o.score >= meta ? L("¡Llegamos a la meta! ¡Equipazo!", "We reached the goal! What a team!")
+      : L("Casi… la meta estaba un poco más arriba.", "So close… the goal was a bit higher.");
     var rows = o.results.map(function (r, i) {
       var anio = r.anio ? '<small class="rt-anio">' + L("Año correcto", "Correct year") + " " + esc(r.anio) +
         (r.ans ? " · " + diferenciaAnio(r) : "") + "</small>" : "";
@@ -2076,7 +2229,7 @@
     }).join("");
     show(
       '<header class="bar"><button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button>" +
-      '<h1 style="--c:' + c.color + '">' + catIcon(o.cat, 22) + esc(cn(o.cat)) + " · " + mn(o.mode) +
+      '<h1 style="--c:' + c.color + '">' + catIcon(o.personal ? "personal" : o.cat, 22) + esc(cn(o.personal ? "personal" : o.cat)) + " · " + mn(o.mode) +
       (o.party ? " · PARTY" : "") + "</h1><span></span></header>" +
       '<main class="results">' +
       '<section class="panel score"><div class="stage">' + viajero +
@@ -2084,6 +2237,9 @@
       '<div class="big" id="big">0 m</div><div class="haul">' + haul + "</div>" +
       '<div class="sub">' + o.score + " pts · " + hits + L(" de ", " of ") + o.results.length + L(" consignas", " prompts") +
       (fin ? L(" · máximo ", " · max ") + meters(700) : "") + (o.record ? ' · <b class="rec">' + L("NUEVO RÉCORD", "NEW RECORD") + "</b>" : "") + "</div>" +
+      (meta ? '<div class="sub meta-res' + (o.score >= meta ? " ok" : "") + '">' + Corgi.icon("bandera", 18) + (o.score >= meta
+        ? L("¡Meta alcanzada! ", "Goal reached! ") + meters(meta)
+        : L("Faltaron ", "Missed by ") + meters(meta - o.score) + L(" para la meta de ", " for the goal of ") + meters(meta)) + "</div>" : "") +
       (o.mode === "diario" ? '<div class="sub">' + L("Vuelve mañana por un diario nuevo.", "Come back tomorrow for a new daily.") + "</div>" : "") +
       '<div class="acts">' +
       (o.mode !== "diario" ? '<button class="btn" data-go="again">' + L("Jugar de nuevo", "Play again") + "</button>" : "") +
@@ -2306,8 +2462,9 @@
     if (el.dataset.carr) {
       var cr = $("carrusel");
       if (cr && cr._arrastre) { cr._arrastre = false; return; }
-      return el.getAttribute("data-off") === "0" ? document.querySelector(".boleto") && document.querySelector(".boleto").focus() : elegirGlobo(el.dataset.carr);
+      return el.getAttribute("data-off") === "0" ? document.querySelector(".boleto, .pers-op") && document.querySelector(".boleto, .pers-op").focus() : elegirGlobo(el.dataset.carr);
     }
+    if (el.dataset.pers) return persClick(el.dataset.pers, el.dataset.val);
     if (el.dataset.mode) return despegar(el);
     switch (el.dataset.go) {
       case "login": return loginScreen(home);
@@ -2329,7 +2486,7 @@
       case "quit":
         if (!G || MODES[G.mode].finite) return home();
         return finish();
-      case "again": return start(shown.cat, shown.mode);
+      case "again": return shown.personal ? otraPersonal(shown.personal, shown.mode) : start(shown.cat, shown.mode);
       case "share": return copy(shareText(shown), el);
       case "ajustes": return ajustes();
     }
@@ -2338,6 +2495,14 @@
     e.preventDefault();
     if (e.target.id === "loginform") return doLogin();
     submit();
+  });
+  // Personalizado: la barra de cuántas consignas cambia el número y las alturas de la meta sin volver a pintar el panel
+  app.addEventListener("input", function (e) {
+    if (e.target.id !== "persN") return;
+    var c = persConf();
+    c.n = +e.target.value; persConf(); persist();
+    $("persNval").textContent = c.n;
+    document.querySelectorAll("[data-meta-m]").forEach(function (s) { s.textContent = meters(PERS_METAS[s.getAttribute("data-meta-m")] * c.n); });
   });
   app.addEventListener("input", function (e) {
     var rango = $("anioRango"), campo = $("ans");

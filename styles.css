@@ -992,3 +992,53 @@ button.party-ficha:hover, button.party-ficha:focus-visible { background: #715b96
   .party-cuadro:first-of-type { opacity: 1; }
   .party-disco i { opacity: 0; }
 }
+
+/* ---------- Modo Personalizado (Party): panel de armado, meta y aviso ---------- */
+.pers .pers-fila { margin-top: 16px; }
+.pers-tit { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: var(--head); font-size: 11px; text-transform: uppercase; }
+.pers-ops { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pers-op {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 88px;
+  padding: 8px 12px; cursor: pointer; font-family: var(--body); font-size: 18px; line-height: 1.05;
+  color: var(--ink); background: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .15s var(--spring), box-shadow .15s;
+}
+.pers-op b { font-weight: 400; }
+.pers-op small { font-size: 15px; opacity: .75; }
+.pers-op:hover { transform: translateY(-2px); }
+.pers-op.on { background: var(--c); color: #fff; text-shadow: 2px 2px 0 var(--ink); transform: translateY(2px); box-shadow: 1px 1px 0 var(--ink); }
+.pers-op[data-pers="cat"] { flex-direction: row; gap: 8px; }
+.pers-op[data-pers="cat"]:not(.on) .icon { filter: grayscale(1); opacity: .45; }
+.pers-nota { margin: 6px 0 0; font-size: 16px; opacity: .75; }
+#persN { flex: 1; min-width: 140px; accent-color: var(--c); }
+.pers-n { font-family: var(--head); font-size: 16px; min-width: 3ch; text-align: right; }
+.pers-acts { margin-top: 20px; justify-content: center; }
+.pers-ir { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; padding: 12px 26px; }
+.meta-barra { display: flex; align-items: center; gap: 6px; width: 100%; font-size: 15px; }
+.meta-riel { flex: 1; min-width: 60px; height: 10px; border: 2px solid var(--ink); background: rgba(0, 0, 0, .25); }
+.meta-riel i { display: block; height: 100%; width: 0; background: #ffe076; transition: width .4s; }
+.meta-barra.ok .meta-riel i { background: #83f7ab; }
+.meta-zona { display: inline-flex; align-items: center; gap: 6px; background: rgba(27, 31, 59, .82); border-color: #83f7ab; }
+.meta-res { display: inline-flex; align-items: center; gap: 6px; }
+.meta-res.ok { color: #1f9a4c; }
+body.party .meta-res.ok { color: #83f7ab; }
+.meta-aviso {
+  position: fixed; left: 50%; top: 22%; z-index: 60; display: flex; align-items: center; gap: 12px;
+  padding: 14px 22px; font-family: var(--head); font-size: 18px; color: var(--ink);
+  background: #83f7ab; border: var(--px) solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  animation: meta-aviso 2.8s var(--spring) both; pointer-events: none;
+}
+.meta-aviso b { font-weight: 400; }
+@keyframes meta-aviso {
+  0% { opacity: 0; transform: translate(-50%, 30px) scale(.6); }
+  12%, 82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -20px); }
+}
+#hudCont { margin-left: 4px; }
+body.party .pers-op { background: var(--paper2); color: var(--party-texto); }
+body.party .pers-op.on { background: var(--c); color: #fff; }
+@media (max-width: 700px) {
+  .pers-op { min-width: 0; padding: 6px 9px; font-size: 16px; }
+  .pers-op small { font-size: 13px; }
+  .meta-aviso { font-size: 13px; top: 18%; }
+}
