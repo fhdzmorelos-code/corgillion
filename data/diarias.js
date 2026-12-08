@@ -2748,8 +2748,8 @@ CC.add("deportes", { since: "2026-12-02" }, [
     "Rafael Márquez/Rafa Márquez;Carlos Peña/Gullit Peña;Luis Montes/El Chapo Montes;Mauro Boselli/Boselli",
     "Ángel Mena;Rodolfo Cota;Elías Hernández;James Rodríguez/James;Andrés Guardado/Guardado;Landon Donovan/Donovan;Antonio Carbajal/La Tota Carbajal",
     "José Juan Vázquez/Gallito Vázquez;William Yarbrough/Yarbrough;Ignacio González/Nacho González;Jean Meneses;Víctor Dávila;Joel Campbell;Nicolás López/Diente López;Federico Viñas;William Tesillo/Tesillo;Yairo Moreno;Fernando Navarro;Matías Britos;Jonny Magallón",
-    "Miguel Sabah;Edwin Hernández;Andrés Mosquera;Ismael Sosa;Emmanuel Gigliotti/Gigliotti;Lucas Di Yorio;Santiago Ormeño;Hernán Burbano;Franco Arizala;Pedro Aquino;Jaine Barreiro;Osvaldo Rodríguez;Fidel Ambríz;Iván Moreno;Tita",
-    "Stiven Barreiro;Alfonso Blanco;Jhonder Cádiz;Adonis Frías;Stiven Mendoza;Paul Bellón;Salvador Reyes;Lucas Romero",
+    "Miguel Sabah;Edwin Hernández;Andrés Mosquera;Ismael Sosa;Emmanuel Gigliotti/Gigliotti;Lucas Di Yorio;Santiago Ormeño;Hernán Burbano;Franco Arizala;Pedro Aquino;Jaine Barreiro/Stiven Barreiro/Jaine Stiven Barreiro;Osvaldo Rodríguez;Fidel Ambríz;Iván Moreno;Tita",
+    "Alfonso Blanco;Jhonder Cádiz;Adonis Frías;Stiven Mendoza;Paul Bellón;Salvador Reyes;Lucas Romero",
     "Sigifredo Mercado;Carlos Turrubiates/Turrubiates"],
 
   ["Nombra un jugador que haya jugado en los Rams de Los Ángeles o de San Luis (actual o histórico)",
