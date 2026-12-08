@@ -14,8 +14,12 @@
     { n: "Hueso de Oro", en: "Golden Bone", p: 100, s: 15, say: "¡¡HUESO DE ORO!!", sayEn: "GOLDEN BONE!!" }
   ];
   // Ícono pixelado de cada categoría (ver Corgi.icon).
-  var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta", cine: "claqueta", historia: "relojArena", personal: "timon" };
-  function catIcon(id, size) { return CAT_ICON[id] ? Corgi.icon(CAT_ICON[id], size) : ""; }
+  var CAT_ICON = { clasica: "trofeo", pokemon: "pokeball", deportes: "balon", geografia: "planeta", cine: "claqueta", historia: "relojArena" };
+  function catIcon(id, size) {
+    // Personalizado: una bola disco como las de las esquinas, más grande y animada
+    if (id === "personal") return '<span class="icon party-disco disco-ic" style="--t:' + size + 'px;--disco:0" aria-hidden="true">' + bolaDisco() + "</span>";
+    return CAT_ICON[id] ? Corgi.icon(CAT_ICON[id], size) : "";
+  }
   var QTIME = 25, RUN = 7, CLOCK = 45, FULL = 7000, SKIP_PEN = 5;
   var PX = 4;
 
@@ -227,7 +231,7 @@
       return '<button type="button" class="pers-op' + (on ? " on" : "") + '" data-pers="' + g + '" data-val="' + v + '" aria-pressed="' + on + '">' + html + "</button>";
     }
     function fila(icono, tit, cuerpo, nota) {
-      return '<div class="pers-fila"><h3 class="pers-tit">' + (icono ? Corgi.icon(icono, 22) : "") + "<span>" + tit + "</span></h3>" +
+      return '<div class="pers-fila"><h3 class="pers-tit">' + (icono ? (icono === "personal" ? catIcon(icono, 22) : Corgi.icon(icono, 22)) : "") + "<span>" + tit + "</span></h3>" +
         '<div class="pers-ops">' + cuerpo + "</div>" + (nota ? '<p class="pers-nota">' + nota + "</p>" : "") + "</div>";
     }
     var nombresMeta = { facil: L("Fácil", "Easy"), normal: L("Normal", "Normal"), dificil: L("Difícil", "Hard") };
@@ -237,7 +241,7 @@
       }).join("");
     return '<section class="panel boletos pers" id="boletos" style="--c:' + PERS_COLOR + '"><div class="mi-cab"><h2>' + catIcon("personal", 24) +
       "<span>" + esc(cn("personal")) + "</span></h2><p>" + esc(cd("personal")) + "</p></div>" +
-      fila("timon", L("Modo", "Mode"),
+      fila("personal", L("Modo", "Mode"),
         op("modo", "ronda", ronda, "<b>" + L("Ronda personalizada", "Custom round") + "</b><small>" + L("De 25 a 300 consignas", "25 to 300 prompts") + "</small>") +
         op("modo", "sinfinal", !ronda, "<b>" + mn("sinfinal") + "</b><small>" + L("Hasta que se retiren", "Until you retire") + "</small>")) +
       fila(null, L("Categorías", "Categories"), CC.order.map(function (id) {

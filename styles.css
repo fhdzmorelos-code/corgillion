@@ -1042,3 +1042,14 @@ body.party .pers-op.on { background: var(--c); color: #fff; }
   .pers-op small { font-size: 13px; }
   .meta-aviso { font-size: 13px; top: 18%; }
 }
+
+/* Ícono de Personalizado: la bola disco de las esquinas, en grande */
+.party-disco.disco-ic {
+  position: relative; inset: auto; display: inline-block; flex: none; vertical-align: middle;
+  width: var(--t); filter: drop-shadow(2px 2px 0 rgba(27, 31, 59, .45));
+}
+.disco-ic svg { width: 100%; height: auto; }
+.disco-ic i, .gcat-icono .disco-ic i { width: 8%; height: auto; box-shadow: none; left: 20%; top: 75%; right: auto; bottom: auto; }
+.disco-ic i:nth-of-type(2), .gcat-icono .disco-ic i:nth-of-type(2) { left: 74%; top: 55%; }
+.disco-ic i:nth-of-type(3), .gcat-icono .disco-ic i:nth-of-type(3) { left: 68%; top: 90%; }
+.gcat-icono .disco-ic { filter: drop-shadow(5px 5px 0 rgba(27, 31, 59, .4)); animation: flota 2.4s ease-in-out infinite; }
