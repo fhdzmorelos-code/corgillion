@@ -34,7 +34,7 @@
 
   // ---------- guardado ----------
   var KEY = "corgicava.v2";
-  var save = { corgi: 0, vehiculo: 0, best: {}, daily: {} };
+  var save = { corgi: 0, vehiculo: 0, party: false, best: {}, bestParty: {}, daily: {}, dailyParty: {} };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* sin guardado */ }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* sin guardado */ } }
   if (!(save.vehiculo >= 0 && save.vehiculo < Corgi.vehiculos.length)) save.vehiculo = 0;   // el paraguas ya no existe
@@ -147,7 +147,17 @@
   function meters(pts) { return Math.round(pts * 10).toLocaleString(LANG === "en" ? "en-US" : "es-MX") + " m"; }
   // Historia por año tiene sus propios récords y Diario.
   function claveGuardado(cat) { return CC.cats[cat].guardado || cat; }
-  function bestOf(cat, mode) { return (save.best[claveGuardado(cat)] || {})[mode] || 0; }
+  function diarioDe(party) { return party ? save.dailyParty : save.daily; }
+  function recordsDe(party) { return party ? save.bestParty : save.best; }
+  function fechaDiario(party) {
+    // El Diario en línea cambia de día a medianoche de Ciudad de México.
+    return party ? new Date().toLocaleDateString("sv-SE", { timeZone: "America/Mexico_City" }) : today();
+  }
+  function bestOf(cat, mode, party) { return (recordsDe(party)[claveGuardado(cat)] || {})[mode] || 0; }
+  function tiempoConsigna(party) { return party ? 30 : QTIME; }
+  function tiempoContra(party) { return party ? 60 : CLOCK; }
+  function bono(tier, party) { return tier.s + (party ? 5 : 0); }
+  function juntaRespuestas() { return G.party && G.mode !== "contra"; }
   function chip(t) {
     return t < 0 ? '<span class="chip t-x">' + L("Nada", "Nothing") + "</span>"
       : '<span class="chip t-' + t + '">' + Corgi.item(t, 18) + tn(t) + "</span>";
@@ -168,14 +178,15 @@
   // Cada categoría es su ícono grande y animado; el del centro crece y abajo salen sus modos como boletos.
   var COLOR_MODO = { diario: "#ffcf3f", clasico: "#ff7a59", sinfinal: "#4dabf7", contra: "#e8423f" };
   function extraModo(id, m) {
-    var d = save.daily[claveGuardado(id)], t = today();
+    var d = diarioDe(save.party)[claveGuardado(id)], t = fechaDiario(save.party);
     if (m === "diario") {
       if (d && d.date === t && d.done) return L("Hoy: ", "Today: ") + meters(d.score);
       if (d && d.date === t) return L("En curso", "In progress");
-      if (enLinea(id) && !save.player) return L("Pide entrar", "Sign in first");
+      if (!save.party && enLinea(id) && !save.player) return L("Pide entrar", "Sign in first");
       return L("Nuevo hoy", "New today");
     }
-    return bestOf(id, m) ? L("Récord ", "Best ") + meters(bestOf(id, m)) : L("Sin récord", "No record");
+    var best = bestOf(id, m, save.party);
+    return best ? L("Récord ", "Best ") + meters(best) : L("Sin récord", "No record");
   }
   function catSel() { return CC.cats[save.menuCat] ? save.menuCat : CC.order[0]; }
 
@@ -184,7 +195,11 @@
     return '<section class="panel boletos" id="boletos" style="--c:' + CC.cats[id].color + '"><div class="mi-cab"><h2>' + catIcon(id, 24) +
       "<span>" + esc(cn(id)) + "</span></h2><p>" + esc(cd(id)) + '</p></div><div class="bol-fila">' +
       Object.keys(MODES).map(function (m, i) {
-        var desc = id === "historia" && m === "contra"
+        var desc = save.party && m === "contra"
+          ? (id === "historia"
+            ? L("1:00 en el reloj. Acercarte suma hasta +20 s; pasar resta 5 s.", "1:00 on the clock. Close guesses add up to +20 s; skipping costs 5 s.")
+            : L("1:00 en el reloj. Lo raro suma hasta +20 s; pasar resta 5 s.", "1:00 on the clock. Rare answers add up to +20 s; skipping costs 5 s."))
+          : id === "historia" && m === "contra"
           ? L("0:45 en el reloj. Acercarte suma hasta +15 s; pasar resta 5 s.", "0:45 on the clock. Close guesses add up to +15 s; skipping costs 5 s.")
           : L(MODES[m].d, MODES[m].de);
         return '<button class="boleto" data-cat="' + id + '" data-mode="' + m + '" style="--m:' + COLOR_MODO[m] + ";--i:" + i + '">' +
@@ -250,7 +265,7 @@
     if (el.classList.contains("despega")) return;
     el.classList.add("despega");
     SFX.sube(2);
-    setTimeout(function () { begin(el.dataset.cat, el.dataset.mode); }, 480);
+    setTimeout(function () { if (el.isConnected) begin(el.dataset.cat, el.dataset.mode); }, 480);
   }
 
   // El corgi de "Tu corgi" se ve en lo que usa para viajar en la categoría del centro del carrusel.
@@ -297,20 +312,80 @@
       panelMonturas(cat, corgi) + "</section>";
   }
 
+  var COLORES_PARTY = ["#ff6e80", "#ffe076", "#83f7ab", "#7bd9ff", "#ff9bea"];
+
+  function bolaDisco() {
+    var borde = [3, 2, 1, 0, 0, 0, 0, 0, 2, 3];
+    var espejo = ["#8580ae", "#beb5e3", "#f2e9ff", "#6b628f", "#a49ac9"];
+    var svg = '<svg viewBox="0 0 32 40" shape-rendering="crispEdges" focusable="false">' +
+      '<rect x="15" width="2" height="18" fill="#dfd3f5"/>' +
+      '<rect x="12" y="16" width="8" height="3" fill="#201831"/>';
+    for (var f = 0; f < 4; f++) {
+      svg += '<g class="party-cuadro" style="--cuadro:' + f + '">';
+      borde.forEach(function (lado, y) {
+        for (var x = lado; x < 10 - lado; x++) {
+          var contorno = !y || y === 9 || x === lado || x === 9 - lado;
+          var n = (x + f) % 5, brillo = (3 * x + 2 * y + f) % 13 === 0;
+          var color = contorno ? "#201831" : brillo ? COLORES_PARTY[(y + f) % 5] : espejo[(n + (y > 5 ? 3 : y % 2)) % 5];
+          svg += '<rect x="' + (6 + x * 2) + '" y="' + (19 + y * 2) + '" width="2" height="2" fill="' + color + '"/>';
+        }
+      });
+      svg += "</g>";
+    }
+    return svg + "</svg><i></i><i></i><i></i>";
+  }
+
+  function temaParty() {
+    document.body.classList.toggle("party", !!save.party);
+    if (!save.party || $("partyDiscos")) return;
+    var discos = document.createElement("div"), bola = bolaDisco();
+    discos.id = "partyDiscos";
+    discos.setAttribute("aria-hidden", "true");
+    discos.innerHTML = [0, 1, 2, 3].map(function (i) {
+      return '<div class="party-disco" style="--disco:' + i + '">' + bola + "</div>";
+    }).join("");
+    document.body.appendChild(discos);
+  }
+
+  function cambiarParty() {
+    save.party = !save.party;
+    persist();
+    home();
+    app.querySelector(".party-switch").focus();
+    if (!save.party || reduce) return;
+    var logo = app.querySelector(".logo h1");
+    for (var i = 0; i < 45; i++) {
+      var chispa = document.createElement("i"), lado = i % 2 ? 1 : -1;
+      chispa.className = "party-confeti";
+      chispa.setAttribute("aria-hidden", "true");
+      chispa.style.background = COLORES_PARTY[i % COLORES_PARTY.length];
+      chispa.style.setProperty("--x", lado * (25 + Math.round(Math.random() * 148)) + "px");
+      chispa.style.setProperty("--y", (-65 + Math.round(Math.random() * 137)) + "px");
+      chispa.style.animationDelay = Math.round(Math.random() * 450) + "ms";
+      logo.appendChild(chispa);
+      quitar(chispa, 2000);
+    }
+  }
+
   function home() {
     stopTimer(); G = null; vista = home;
+    temaParty();
     var cats = menuGlobos(), sel = catSel();
 
     show(
-      '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + "<span>" + GAME_NAME + "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
-      L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p></header>" +
+      '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + '<span class="logo-nombre">' + GAME_NAME +
+      (save.party ? '<span class="party-logo"> <span>P</span><span>A</span><span>R</span><span>T</span><span>Y</span></span>' : "") +
+      "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
+      L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p>" +
+      '<button class="btn ghost small party-switch" data-go="party" type="button" aria-pressed="' + !!save.party + '">' +
+      L("Modo Party", "Party Mode") + "</button></header>" +
       '<main class="home"><div class="col side">' +
       panelCorgi(sel) + whoPanel() +
       '</div><div class="col">' + cats + '<div class="info-fila">' + comoSeJuega() + recordsPanel() + "</div></div></main>"
     );
     stickSide();
     montarMenu();
-    flush();
+    if (!save.party) flush();
   }
 
   // Cómo se juega: tres pasos y lo que puedes atrapar en el aire
@@ -322,7 +397,7 @@
     ];
     var niveles = TIERS.map(function (x, i) {
       return '<li class="nivel t-' + i + '" style="--i:' + i + '">' + Corgi.item(i, 32) + "<b>" + tn(i) + "</b><span>" +
-        x.p + " pts · " + x.p * 10 + " m · +" + x.s + " s</span></li>";
+        x.p + " pts · " + x.p * 10 + " m · +" + bono(x, save.party) + " s</span></li>";
     }).join("");
     return '<section class="panel how"><h2>' + L("Cómo se juega", "How to play") + '</h2><ol class="pasos">' +
       pasos.map(function (p, i) { return '<li style="--i:' + i + '"><b>' + p[0] + "</b><span>" + p[1] + "</span></li>"; }).join("") +
@@ -333,20 +408,21 @@
 
   // Tus récords: lo más alto que has volado en cada categoría y modo.
   function recordsPanel() {
-    var t = today();
+    var t = fechaDiario(save.party);
     var modos = Object.keys(MODES);
     var celdas = '<span></span>' + modos.map(function (m) { return '<span class="rec-cab">' + mn(m) + "</span>"; }).join("");
     CC.order.forEach(function (id) {
-      var d = save.daily[claveGuardado(id)];
+      var d = diarioDe(save.party)[claveGuardado(id)];
       celdas += '<span class="rec-cat" title="' + esc(cn(id)) + '">' + catIcon(id, 24) + "</span>";
       modos.forEach(function (m) {
-        var v = m === "diario" ? (d && d.date === t && d.done ? d.score : 0) : bestOf(id, m);
+        var v = m === "diario" ? (d && d.date === t && d.done ? d.score : 0) : bestOf(id, m, save.party);
         var tope = MODES[m].finite ? 700 : Math.max(700, v);
         celdas += '<span class="rec-celda' + (v ? "" : " vacia") + '" style="--m:' + COLOR_MODO[m] + ";--p:" + Math.round(100 * v / tope) + '%">' +
           (v ? meters(v) : "—") + "<i></i></span>";
       });
     });
-    return '<section class="panel recs"><h2>' + L("Tus récords", "Your records") + '</h2><div class="rec-tabla">' + celdas + "</div>" +
+    return '<section class="panel recs"><h2>' + (save.party ? L("Récords Party", "Party records") : L("Tus récords", "Your records")) +
+      '</h2><div class="rec-tabla">' + celdas + "</div>" +
       '<p class="recs-note">' + L("El diario muestra lo de hoy; los demás, tu mejor altura. La barra llega al tope en 7,000 m.",
         "The daily shows today's score; the rest show your best height. The bar fills at 7,000 m.") + "</p></section>";
   }
@@ -1006,23 +1082,24 @@
 
   // ---------- partida ----------
   function start(cat, mode, fecha) {
-    var t = fecha || today(), clave = claveGuardado(cat), d = save.daily[clave], deck, resume = null;
+    var party = !!save.party, t = fecha || fechaDiario(party), clave = claveGuardado(cat);
+    var diarios = diarioDe(party), d = diarios[clave], deck, resume = null;
     if (mode === "diario") {
       deck = dailyDeck(cat, t);
       if (d && d.date === t) {
-        if (d.done) { return results({ cat: cat, mode: mode, results: d.results, score: d.score, stored: true, fecha: t }); }
+        if (d.done) { return results({ cat: cat, mode: mode, party: party, results: d.results, score: d.score, stored: true, fecha: t }); }
         resume = d;
       } else {
-        save.daily[clave] = { date: t, results: [], score: 0, done: false };
+        diarios[clave] = { date: t, results: [], score: 0, done: false };
         persist();
       }
     } else {
-      deck = bolsa(cat, MODES[mode].finite ? RUN : 1);
+      deck = bolsa(cat, MODES[mode].finite ? RUN : 1, party);
       if (MODES[mode].finite) deck = deck.slice(0, RUN);
     }
     G = {
-      cat: cat, mode: mode, deck: deck, idx: 0, results: [], score: 0, shown: 0,
-      clock: CLOCK, qLeft: QTIME, phase: "ask", last: performance.now(), semilla: Math.random().toString(36).slice(2), x: 0
+      cat: cat, mode: mode, party: party, deck: deck, idx: 0, results: [], score: 0, shown: 0,
+      clock: tiempoContra(party), phase: "ask", last: performance.now(), semilla: Math.random().toString(36).slice(2), x: 0
     };
     if (resume) { G.results = resume.results.slice(); G.score = resume.score; G.shown = G.score; G.idx = G.results.length; }
     if (G.idx >= deck.length && MODES[mode].finite) return finish();
@@ -1206,8 +1283,9 @@
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
       '">' + engrane(18) + "</button>" +
-      // Pasar va arriba, lejos de Volar, para no tocarlo sin querer en el celular
-      '<button class="btn ghost small pasar" data-go="skip">' + L("Pasar", "Skip") + (G.mode === "contra" ? '<span class="pasar-pen"> (-' + SKIP_PEN + " s)</span>" : "") + "</button></div>" +
+      (juntaRespuestas() ? '<button class="btn small party-listo" data-go="party-listo" hidden>' + L("¡Listo!", "Ready!") + "</button>"
+        : '<button class="btn ghost small pasar" data-go="skip">' + L("Pasar", "Skip") +
+          (G.mode === "contra" ? '<span class="pasar-pen"> (-' + SKIP_PEN + " s)</span>" : "") + "</button>") + "</div>" +
       '<div class="trailbox"><div class="hud-title" style="--c:' + c.color + '">' + catIcon(G.cat, 16) + esc(cn(G.cat)) + " · " + mn(G.mode) +
       '</div><div class="trail" id="trail"></div></div>' +
       '<div class="depth"><b id="dnum">0 m</b><span id="dpts">0 pts</span></div></header>' +
@@ -1249,25 +1327,29 @@
   // Modos libres (Libre, Sin final, Contrarreloj): cada categoría lleva en el navegador, sin mostrarlo,
   // la lista de consignas que ya salieron. Se reparten primero las que faltan; cuando ya salieron todas,
   // empieza otra vuelta con las mismas en otro orden. El diario no la usa ni la cambia.
-  function bolsa(cat, n) {
-    var p = pool(cat), vistas = (save.vistas = save.vistas || {})[cat] || [], ya = {};
+  function vistasDe(party) {
+    var clave = party ? "vistasParty" : "vistas";
+    return save[clave] || (save[clave] = {});
+  }
+  function bolsa(cat, n, party) {
+    var p = pool(cat), registro = vistasDe(party), vistas = registro[cat] || [], ya = {};
     vistas.forEach(function (id) { ya[id] = 1; });
     var faltan = shuffle(p.filter(function (x) { return !ya[x.id]; }));
     if (faltan.length >= n) return faltan;
     // se acabaron: las que quedaban van primero y detrás el resto revuelto; la vuelta nueva empieza vacía
-    save.vistas[cat] = [];
+    registro[cat] = [];
     persist();
     return faltan.concat(shuffle(p.filter(function (x) { return ya[x.id]; })));
   }
   function marcarVista(p) {
     if (G.mode === "diario") return;
-    var l = (save.vistas = save.vistas || {})[G.cat] || (save.vistas[G.cat] = []);
+    var vistas = vistasDe(G.party), l = vistas[G.cat] || (vistas[G.cat] = []);
     if (l.indexOf(p.id) < 0) { l.push(p.id); persist(); }
   }
 
   function selectorAnio(anio) {
     var limites = Historia.rango(anio), min = limites[0], max = limites[1], inicio = Math.round((min + max) / 2);
-    return '<div class="selector-anio"><input id="ans" type="text" inputmode="numeric" maxlength="16" value="' + inicio +
+    return '<div class="selector-anio"><input id="ans" type="text" inputmode="numeric" maxlength="16" value="' + (juntaRespuestas() ? "" : inicio) +
       '" aria-label="' + L("Tu año", "Your year") + '" aria-describedby="fb">' +
       '<input id="anioRango" type="range" min="' + min + '" max="' + max + '" step="1" value="' + inicio +
       '" aria-label="' + L("Seleccionar año", "Select year") + '" aria-describedby="fb">' +
@@ -1275,11 +1357,13 @@
   }
 
   function ayudaAnio() { return L("Desliza o escribe el año.", "Drag or type the year."); }
+  function ayudaParty() { return G.deck[G.idx].anio ? ayudaAnio() : L("Pulsa Volar para añadir cada respuesta.", "Press Fly to add each answer."); }
 
   function ask() {
     var p = G.deck[G.idx];
     marcarVista(p);
-    G.phase = "ask"; G.qLeft = QTIME; G.last = performance.now(); G.lastTick = 0;
+    G.phase = "ask"; G.qLeft = tiempoConsigna(G.party); G.last = performance.now(); G.lastTick = 0;
+    G.juntas = []; G.ops = null;
     drawTrail();
     var q = $("q");
     q.textContent = qt(p.q);
@@ -1288,12 +1372,16 @@
     var campo = p.anio ? selectorAnio(p.anio)
       : '<input id="ans" type="text" spellcheck="false" maxlength="60" placeholder="' + L("Escribe tu respuesta", "Type your answer") +
         '" aria-label="' + L("Tu respuesta", "Your answer") + '">';
-    var ayuda = p.anio ? ayudaAnio()
-      : L("Piensa en algo que casi nadie diría.", "Think of something almost nobody would say.");
+    var ayuda = p.anio ? ayudaAnio() : juntaRespuestas() ? ayudaParty() : L("Piensa en algo que casi nadie diría.", "Think of something almost nobody would say.");
     $("zone").innerHTML =
       '<form id="form" autocomplete="off"' + (p.anio ? ' class="form-anio"' : "") + ">" + campo +
       '<button class="btn" type="submit">' + L("Volar", "Fly") + "</button></form>" +
-      '<div class="fb" id="fb" role="status">' + ayuda + "</div>";
+      '<div class="fb" id="fb" role="status">' + ayuda + "</div>" + (juntaRespuestas()
+        ? '<ul class="party-juntas" id="partyJuntas" aria-label="' + L("Respuestas añadidas", "Added answers") + '" hidden></ul>' : "");
+    if (juntaRespuestas()) {
+      app.querySelector(".party-listo").hidden = false;
+      app.querySelector(".timer").hidden = false;
+    }
     $(p.anio ? "anioRango" : "ans").focus();
     // las consignas de cine arman sus miles de respuestas al primer uso: se adelanta mientras se lee la consigna
     setTimeout(function () { void p.answers; }, 60);
@@ -1310,7 +1398,10 @@
       if (G.clock <= 0) { G.clock = 0; drawTimer(); return enviarUltimo() || finish(); }
     } else {
       G.qLeft -= dt;
-      if (G.qLeft <= 0) { G.qLeft = 0; drawTimer(); return enviarUltimo() || resolve(null, "Se acabó el tiempo"); }
+      if (G.qLeft <= 0) {
+        G.qLeft = 0; drawTimer();
+        return juntaRespuestas() ? cerrarRondaParty() : enviarUltimo() || resolve(null, "Se acabó el tiempo");
+      }
     }
     var left = G.mode === "contra" ? G.clock : G.qLeft, lim = G.mode === "contra" ? 10 : 5, sec = Math.ceil(left);
     if (left <= lim && sec !== G.lastTick) { G.lastTick = sec; SFX.tick(); }
@@ -1325,13 +1416,13 @@
     if (p.anio && !G.anioElegido) return false;
     var m = p.anio ? Historia.evaluar(raw, p.anio) : CC.matchFinal(p, raw);
     if (!m) return false;
-    resolve(m, raw);
+    aceptar(m, raw, true);
     return true;
   }
 
   function drawTimer() {
     var contra = G.mode === "contra";
-    var left = contra ? G.clock : G.qLeft, frac = Math.min(1, left / (contra ? CLOCK : QTIME));
+    var left = contra ? G.clock : G.qLeft, frac = Math.min(1, left / (contra ? tiempoContra(G.party) : tiempoConsigna(G.party)));
     var fill = $("tfill");
     if (!fill) return;
     fill.style.transform = "scaleX(" + frac + ")";
@@ -1345,7 +1436,7 @@
     var p = G.deck[G.idx];
     if (p.anio) {
       var intento = Historia.evaluar(raw, p.anio);
-      if (intento) return resolve(intento, raw);
+      if (intento) return aceptar(intento, raw);
       $("fb").className = "fb bad";
       var rango = $("anioRango");
       $("fb").textContent = L("Elige un año entre ", "Choose a year between ") + rango.min + L(" y ", " and ") + rango.max + ".";
@@ -1354,7 +1445,7 @@
     }
     if (!raw) return;
     // Segundo Enter con lo mismo que ya se sugirió: se toma la primera sugerencia y se manda
-    if (G.ops && G.ops.length && G.opsIdx === G.idx && G.opsRaw === raw) return resolve({ a: G.ops[0], fixed: true }, raw);
+    if (G.ops && G.ops.length && G.opsIdx === G.idx && G.opsRaw === raw) return aceptar({ a: G.ops[0], fixed: true }, raw);
     var m = CC.match(p, raw);
     if (!m) {
       var h = CC.ayuda(p, raw), ops = h.opciones;
@@ -1364,7 +1455,98 @@
       fl.className = "flyer"; void fl.offsetWidth; fl.className = "flyer sad";
       return;
     }
-    resolve(m, raw);
+    aceptar(m, raw);
+  }
+
+  function aceptar(m, raw, alCerrar) {
+    if (!juntaRespuestas()) return resolve(m, raw);
+    var lista = $("partyJuntas"), input = $("ans"), fb = $("fb");
+    var repetida = G.juntas.some(function (j) { return j.m.a.name === m.a.name; });
+    var anterior = lista.lastElementChild;
+    if (anterior) anterior.classList.remove("party-nueva");
+    G.ops = null;
+    G.anioElegido = false;
+    input.value = "";
+    input.classList.remove("shake");
+    var rango = $("anioRango");
+    if (rango) rango.value = rango.defaultValue;
+    if (repetida) {
+      fb.className = "fb bad";
+      fb.textContent = L("Esa ya la tienen", "You already have that one");
+    } else {
+      var nom = nombreJunta(m), ficha = document.createElement("li");
+      G.juntas.push({ m: m, raw: raw });
+      ficha.className = "party-nueva";
+      ficha.innerHTML = "<b>" + esc(nom) + "</b>" + (m.fixed ? '<small>' + correccionParty(raw, nom) + "</small>" : "");
+      lista.appendChild(ficha);
+      lista.hidden = false;
+      lista.scrollTop = lista.scrollHeight;
+      fb.className = "fb party-aviso";
+      fb.textContent = L("¡Respuesta añadida!", "Answer added!");
+      SFX.added();
+      setTimeout(function () {
+        if (!fb.isConnected || fb.className !== "fb party-aviso" || lista.lastElementChild !== ficha) return;
+        fb.className = "fb";
+        fb.textContent = ayudaParty();
+      }, 1500);
+    }
+    if (!alCerrar) input.focus();
+  }
+
+  function nombreJunta(m) { return an(m.a.name, m.a.keys, G.deck[G.idx].q); }
+
+  function correccionParty(raw, nom) {
+    return L("Escribiste «" + esc(raw) + "»; lo tomé como «" + esc(nom) + "».",
+      "You typed “" + esc(raw) + "”; I took it as “" + esc(nom) + "”.");
+  }
+
+  function cerrarRondaParty() {
+    enviarUltimo();
+    app.querySelector(".party-listo").hidden = true;
+    app.querySelector(".timer").hidden = true;
+    if (!G.juntas.length) return resolve(null, "Se acabó el tiempo");
+    if (G.juntas.length === 1) return resolve(G.juntas[0].m, G.juntas[0].raw);
+    G.phase = "elegir";
+    mostrarEleccionParty(null);
+  }
+
+  function mostrarEleccionParty(i) {
+    if (!G || G.phase !== "elegir") return;
+    var elegida = G.juntas[i], html;
+    if (elegida) {
+      var nom = esc(nombreJunta(elegida.m));
+      html = '<h2 id="partyTit" tabindex="-1">' + L("¿Se quedan con " + nom + "?", "Keep " + nom + "?") + "</h2>" +
+        '<div class="party-acciones"><button class="btn" data-go="party-confirmar" data-party-idx="' + i + '">' + L("Sí", "Yes") + "</button>" +
+        '<button class="btn ghost" data-go="party-cambiar">' + L("Cambiar", "Change") + "</button></div>";
+    } else {
+      html = '<h2 id="partyTit" tabindex="-1">' + L("¿Con cuál se quedan?", "Which one will you keep?") + '</h2><div class="party-cuadricula">' +
+        G.juntas.map(function (j, k) {
+          return '<button class="party-ficha" data-go="party-elegir" data-party-idx="' + k + '">' + esc(nombreJunta(j.m)) + "</button>";
+        }).join("") + "</div>";
+    }
+    $("zone").innerHTML = '<div class="party-eleccion">' + html + "</div>";
+    $("partyTit").focus();
+  }
+
+  function ordenParty(a, b) { return b.tier - a.tier || (a.diferencia || 0) - (b.diferencia || 0); }
+
+  function revelarParty(r) {
+    var tarjetas = [r].concat(r.otras).sort(ordenParty);
+    var mejor = tarjetas[0], nombre = esc(an(mejor.ans, null, r.q));
+    var premio = mejor.tier < 0 ? L("Nada", "Nothing") : tn(mejor.tier);
+    var pts = mejor.tier < 0 ? 0 : TIERS[mejor.tier].p;
+    var titulo = ordenParty(r, mejor) === 0 ? L("¡Eligieron la mejor!", "You picked the best one!")
+      : L("La más rara era " + nombre, "The rarest answer was " + nombre) + " (" + premio + ", " + pts + " pts)";
+    return '<section class="party-eleccion"><h2>' + titulo + "</h2>" +
+      (r.anio ? '<p class="party-anio">' + L("Año correcto ", "Correct year ") + r.anio + "</p>" : "") +
+      '<div class="party-cuadricula">' + tarjetas.map(function (a) {
+        var elegida = a === r, pts = a.tier < 0 ? 0 : TIERS[a.tier].p;
+        var keys = elegida && G.acierto ? G.acierto.keys : null;
+        return '<div class="party-ficha' + (elegida ? " party-elegida" : "") + '"><b>' + esc(an(a.ans, keys, r.q)) + "</b>" +
+          (elegida ? '<small class="party-marca">' + L("Elegida", "Picked") + "</small>" : "") +
+          '<div class="party-premio">' + chip(a.tier) + "<span>+" + pts + " pts</span></div>" +
+          (r.anio ? "<small>" + diferenciaAnio(a) + "</small>" : "") + "</div>";
+      }).join("") + "</div>" + (r.tier >= 0 && !r.anio ? '<div class="rv-desc" id="rvDesc" hidden></div>' : "") + "</section>";
   }
 
   // Lo escrito no es una respuesta segura: si hay parecidas se preguntan ("¿Quisiste decir...?"); si no, se avisa.
@@ -1415,14 +1597,19 @@
       r.anio = p.anio;
       r.diferencia = m ? m.diferencia : null;
     }
+    if (G.phase === "elegir") {
+      r.otras = G.juntas.filter(function (j) { return j.m !== m; }).map(function (j) {
+        return { ans: j.m.a.name, tier: j.m.a.tier, diferencia: j.m.diferencia };
+      }).sort(ordenParty);
+    }
     var from = G.score;
     G.phase = "dig";
     G.results.push(r); G.score += r.pts; G.acierto = m ? m.a : null;
-    if (t && G.mode === "contra") G.clock += t.s;
+    if (t && G.mode === "contra") G.clock += bono(t, G.party);
     // en Contrarreloj, pasar una consigna cuesta segundos del reloj
     if (!m && raw === "Pasaste" && G.mode === "contra") { r.pen = SKIP_PEN; G.clock = Math.max(0, G.clock - SKIP_PEN); }
     if (G.mode === "diario") {
-      var d = save.daily[claveGuardado(G.cat)];
+      var d = diarioDe(G.party)[claveGuardado(G.cat)];
       d.results = G.results.slice(); d.score = G.score; persist();
     }
     drawTrail();
@@ -1573,8 +1760,10 @@
     G.phase = "reveal";
     var last = MODES[G.mode].finite && G.idx + 1 >= G.deck.length;
     var head;
-    if (r.anio) {
-      var ajuste = m && G.mode === "contra" ? " · +" + t.s + " s" : r.pen ? " · -" + r.pen + " s" : "";
+    if (r.otras) {
+      head = revelarParty(r);
+    } else if (r.anio) {
+      var ajuste = m && G.mode === "contra" ? " · +" + bono(t, G.party) + " s" : r.pen ? " · -" + r.pen + " s" : "";
       head = '<div class="rv-ans rv-anio">' + L("Año correcto", "Correct year") + " " + esc(r.anio) + "</div>" +
         '<div class="rv-row">' + chip(r.tier) + '<span class="rv-pts">+' + r.pts + " pts" + ajuste + "</span></div>" +
         '<div class="rv-desc">' + (r.ans
@@ -1585,7 +1774,7 @@
           "You typed “" + esc(r.typed) + "”; I took it as “" + esc(nom) + "”.") + "</div>" : "") +
         (r.en && LANG !== "en" ? '<div class="rv-fix">«' + esc(r.en) + "» en español es «" + esc(r.ans) + "».</div>" : "") +
         '<div class="rv-row">' + chip(r.tier) + '<span class="rv-pts">+' + r.pts + L(" pts · sube ", " pts · up ") + r.pts * 10 + " m" +
-        (G.mode === "contra" ? " · +" + t.s + " s" : "") + "</span></div>" +
+        (G.mode === "contra" ? " · +" + bono(t, G.party) + " s" : "") + "</span></div>" +
         '<div class="rv-desc" id="rvDesc" hidden></div>';
     } else {
       head = '<div class="rv-ans miss">' + esc(porque(r.why)) + '</div><div class="rv-row">' + chip(-1) +
@@ -1593,10 +1782,10 @@
         sugerencias(G.deck[G.idx]);
     }
     $("zone").innerHTML =
-      '<div class="reveal ' + (m ? "t-" + r.tier : "t-x") + '">' + head + "</div>" +
+      (r.otras ? head : '<div class="reveal ' + (m ? "t-" + r.tier : "t-x") + '">' + head + "</div>") +
       '<button class="btn" id="next" data-go="next">' + (last ? L("Ver resultado", "See results") : L("Siguiente", "Next")) + "</button>";
     $("next").focus();
-    if (m && G.acierto && !r.anio) describir(G.acierto, r.q, $("rvDesc"));
+    if (m && G.acierto && $("rvDesc")) describir(G.acierto, r.q, $("rvDesc"));
     drawTimer();
     if (G.mode === "contra") {
       var g = G;
@@ -1611,7 +1800,7 @@
     G.idx++;
     if (G.idx >= G.deck.length) {
       if (MODES[G.mode].finite) return finish();
-      G.deck = G.deck.concat(bolsa(G.cat, 1));
+      G.deck = G.deck.concat(bolsa(G.cat, 1, G.party));
     }
     ask();
   }
@@ -1636,28 +1825,29 @@
   function finish() {
     stopTimer();
     var g = G; G = null;
-    var clave = claveGuardado(g.cat), prev = bestOf(g.cat, g.mode), record = false;
+    var clave = claveGuardado(g.cat), prev = bestOf(g.cat, g.mode, g.party), record = false;
+    var diarios = diarioDe(g.party), records = recordsDe(g.party);
     if (g.mode === "diario") {
-      var d = save.daily[clave];
+      var d = diarios[clave];
       d.results = g.results; d.score = g.score; d.done = true;
     } else if (g.score > prev) {
-      (save.best[clave] = save.best[clave] || {})[g.mode] = g.score; record = true;
+      (records[clave] = records[clave] || {})[g.mode] = g.score; record = true;
     }
     persist();
     var pl = player();
-    if (pl && enLinea(g.cat)) {
+    if (!g.party && pl && enLinea(g.cat)) {
       if (g.mode === "diario") {
         send({ t: "diario", apodo: pl.apodo, cat: g.cat, pts: g.score, res: compact(g.results) });
       } else if (record) {
         send({ t: "record", apodo: pl.apodo, cat: g.cat, modo: g.mode, pts: g.score });
       }
     }
-    results({ cat: g.cat, mode: g.mode, results: g.results, score: g.score, record: record,
-      fecha: g.mode === "diario" ? save.daily[clave].date : null });
+    results({ cat: g.cat, mode: g.mode, party: g.party, results: g.results, score: g.score, record: record,
+      fecha: g.mode === "diario" ? diarios[clave].date : null });
   }
 
   function shareText(o) {
-    return GAME_NAME + " - " + cn(o.cat) + " - " + mn(o.mode) + (o.mode === "diario" ? " " + (o.fecha || today()) : "") + "\n" +
+    return GAME_NAME + (o.party ? " PARTY" : "") + " - " + cn(o.cat) + " - " + mn(o.mode) + (o.mode === "diario" ? " " + (o.fecha || today()) : "") + "\n" +
       o.results.map(function (r, i) { return (i + 1) + ". " + (r.tier < 0 ? L("nada", "nothing") : tn(r.tier)); }).join("\n") + "\n" +
       L("Volé ", "I flew ") + meters(o.score) + " (" + o.score + " pts)";
   }
@@ -1843,7 +2033,10 @@
         (r.ans ? " · " + diferenciaAnio(r) : "") + "</small>" : "";
       var cons = o.mode === "diario" ? '<button class="rt-ver" type="button" data-resp="' + i + '">' + esc(qt(r.q)) +
         "<small>" + L("Ver todas las respuestas", "See all answers") + "</small></button>" : esc(qt(r.q));
-      return '<tr style="--i:' + i + '"><td>' + cons + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + anio + "</td><td>" +
+      var otras = r.otras ? '<small class="rt-anio party-otras">' + L("También dijeron: ", "Also said: ") + r.otras.map(function (a) {
+        return esc(an(a.ans, null, r.q)) + " (" + (a.tier < 0 ? L("Nada", "Nothing") : tn(a.tier)) + ")";
+      }).join(" · ") + "</small>" : "";
+      return '<tr style="--i:' + i + '"><td>' + cons + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + anio + otras + "</td><td>" +
         chip(r.tier) + "</td><td>+" + r.pts + "</td></tr>";
     }).join("");
     var curva = campana(o);
@@ -1856,7 +2049,8 @@
     }).join("");
     show(
       '<header class="bar"><button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button>" +
-      '<h1 style="--c:' + c.color + '">' + catIcon(o.cat, 22) + esc(cn(o.cat)) + " · " + mn(o.mode) + "</h1><span></span></header>" +
+      '<h1 style="--c:' + c.color + '">' + catIcon(o.cat, 22) + esc(cn(o.cat)) + " · " + mn(o.mode) +
+      (o.party ? " · PARTY" : "") + "</h1><span></span></header>" +
       '<main class="results">' +
       '<section class="panel score"><div class="stage">' + viajero +
       '</div><div><div class="bubble">' + say + "</div>" +
@@ -1939,6 +2133,9 @@
 
   function whoPanel() {
     if (!Online.enabled) return "";
+    if (save.party) return '<section class="panel who"><h2>' + L("Jugador", "Player") + "</h2><p>" +
+      L("El Diario y los récords Party se guardan en este dispositivo.", "Party dailies and records are saved on this device.") +
+      '</p><button class="btn ghost" data-go="board">' + L("Ver tabla", "View leaderboard") + "</button></section>";
     return '<section class="panel who"><h2>' + L("Jugador", "Player") + "</h2>" + (save.player
       ? '<p class="whoami">' + L("Juegas como ", "Playing as ") + "<b>" + esc(save.player.apodo) + '</b></p><div class="acts">' +
         '<button class="btn" data-go="board">' + L("Tabla de posiciones", "Leaderboard") + "</button>" +
@@ -1997,7 +2194,7 @@
 
   // Empezar una partida. El diario, con conexión, pasa antes por el servidor, que lleva la cuenta de quién ya lo jugó.
   function begin(cat, mode) {
-    if (mode !== "diario" || !enLinea(cat)) return start(cat, mode);
+    if (save.party || mode !== "diario" || !enLinea(cat)) return start(cat, mode);
     if (!save.player) return loginScreen(function () { begin(cat, mode); }, L("Para jugar el diario necesitas entrar.", "You need to sign in to play the daily."));
     var again = function () { begin(cat, mode); };
     wait(L("Consultando el diario de hoy…", "Checking today's daily…"));
@@ -2065,7 +2262,7 @@
   app.addEventListener("click", function (e) {
     var op = e.target.closest("[data-op]");
     if (op && G && G.phase === "ask" && G.ops && G.ops[+op.getAttribute("data-op")]) {
-      return resolve({ a: G.ops[+op.getAttribute("data-op")], fixed: true }, $("ans").value.trim());
+      return aceptar({ a: G.ops[+op.getAttribute("data-op")], fixed: true }, juntaRespuestas() ? G.opsRaw : $("ans").value.trim());
     }
     var el = e.target.closest("button");
     if (!el) return;
@@ -2091,7 +2288,16 @@
       case "board": return board();
       case "retry": return retryFn && retryFn();
       case "home": return home();
-      case "skip": return G && G.phase === "ask" && resolve(null, "Pasaste");
+      case "party": return cambiarParty();
+      case "party-listo": return G && G.phase === "ask" && juntaRespuestas() && cerrarRondaParty();
+      case "party-elegir": return mostrarEleccionParty(+el.dataset.partyIdx);
+      case "party-cambiar": return mostrarEleccionParty(null);
+      case "party-confirmar":
+        if (!G || G.phase !== "elegir") return;
+        var j = G.juntas[+el.dataset.partyIdx];
+        if (j) return resolve(j.m, j.raw);
+        return;
+      case "skip": return G && G.phase === "ask" && !juntaRespuestas() && resolve(null, "Pasaste");
       case "next": return next();
       case "quit":
         if (!G || MODES[G.mode].finite) return home();

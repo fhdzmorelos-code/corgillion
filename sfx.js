@@ -70,6 +70,7 @@
       tone(1300, 0.025, "square", 0.025);
     },
     key: function () { tone(230 + Math.random() * 170, 0.03, "square", 0.035); },
+    added: function () { tone(520, 0.05, "square", 0.09); tone(820, 0.08, "triangle", 0.16, 0.04); },
     tick: function () { tone(1000, 0.04, "square", 0.08); },
 
     // el corgi se clava y rasca la tierra durante un segundo
