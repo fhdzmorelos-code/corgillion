@@ -798,7 +798,12 @@ button, .btn, input { touch-action: manipulation; }
 }
 
 /* ---------- Modo Party ---------- */
-.party-switch { align-self: center; margin-top: 8px; }
+.btn.party-switch {
+  position: absolute; top: 24px; left: 24px; z-index: 10;
+  background: #704fa7; color: #fff5ff;
+}
+#app.enter > .party-switch { animation: none; }
+body.party-menu .party-switch { left: calc(24px - max(0px, (100vw - 1320px) / 2)); }
 body.party .party-switch { background: #ff9bea; color: var(--ink); }
 
 body.party {
@@ -892,9 +897,8 @@ body.party-menu #partyDiscos { display: block; }
 }
 .party-disco:nth-child(odd) { left: 8px; }
 .party-disco:nth-child(even) { right: 8px; }
-.party-disco:nth-child(-n+2) { top: 12px; }
+.party-disco:nth-child(-n+2) { top: 78px; }
 .party-disco:nth-child(n+3) { bottom: 6px; }
-.party-disco:nth-child(2) { top: 78px; }
 .party-disco svg { display: block; width: 100%; overflow: visible; }
 .party-cuadro { opacity: 0; animation: party-giro 1.6s steps(1, end) infinite; animation-delay: calc(-.4s * var(--cuadro) - .2s * var(--disco)); }
 @keyframes party-giro { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
@@ -969,7 +973,11 @@ button.party-ficha:hover, button.party-ficha:focus-visible { background: #715b96
   body.party .ask { width: calc(100vw - 42px); }
   body.party .q { font-size: 14px; }
   body.party .party-logo { top: .54em; text-shadow: 2px 2px 0 var(--party-borde); }
-  .party-disco:nth-child(2) { top: 52px; }
+  body .btn.party-switch, body.party-menu .party-switch {
+    top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left));
+    font-size: 8px; padding: 8px 9px;
+  }
+  .party-disco:nth-child(-n+2) { top: 52px; }
   .party-disco { width: 29px; }
   .party-disco:nth-child(odd) { left: 2px; }
   .party-disco:nth-child(even) { right: 2px; }

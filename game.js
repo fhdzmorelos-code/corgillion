@@ -383,12 +383,12 @@
     var cats = menuGlobos(), sel = catSel();
 
     show(
+      '<button class="btn ghost small party-switch" data-go="party" type="button">' +
+      (save.party ? L("Modo normal", "Normal Mode") : L("Modo Party", "Party Mode")) + "</button>" +
       '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + '<span class="logo-nombre">' + GAME_NAME +
       (save.party ? tituloParty() : "") +
       "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
-      L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p>" +
-      '<button class="btn ghost small party-switch" data-go="party" type="button">' +
-      (save.party ? L("Modo normal", "Normal Mode") : L("Modo Party", "Party Mode")) + "</button></header>" +
+      L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p></header>" +
       '<main class="home"><div class="col side">' +
       panelCorgi(sel) + whoPanel() +
       '</div><div class="col">' + cats + '<div class="info-fila">' + comoSeJuega() + recordsPanel() + "</div></div></main>"
