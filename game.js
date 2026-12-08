@@ -154,7 +154,9 @@
     return party ? new Date().toLocaleDateString("sv-SE", { timeZone: "America/Mexico_City" }) : today();
   }
   function bestOf(cat, mode, party) { return (recordsDe(party)[claveGuardado(cat)] || {})[mode] || 0; }
-  function tiempoConsigna(party) { return party ? 30 : QTIME; }
+  function tiempoConsigna(party) { return party ? 35 : QTIME; }
+  // En Party, después de juntar respuestas hay 25 s para escoger una
+  var ELEGIR_PARTY = 25;
   function tiempoContra(party) { return party ? 60 : CLOCK; }
   function bono(tier, party) { return tier.s + (party ? 5 : 0); }
   function juntaRespuestas() { return G.party && G.mode !== "contra"; }
@@ -1401,7 +1403,7 @@
   }
 
   function tick() {
-    if (!G || G.phase !== "ask") return;
+    if (!G || (G.phase !== "ask" && G.phase !== "elegir")) return;
     var now = performance.now(), dt = (now - G.last) / 1000;
     G.last = now;
     if (G.mode === "contra") {
@@ -1411,6 +1413,7 @@
       G.qLeft -= dt;
       if (G.qLeft <= 0) {
         G.qLeft = 0; drawTimer();
+        if (G.phase === "elegir") return vencioEleccionParty();
         return juntaRespuestas() ? cerrarRondaParty() : enviarUltimo() || resolve(null, "Se acabó el tiempo");
       }
     }
@@ -1433,7 +1436,7 @@
 
   function drawTimer() {
     var contra = G.mode === "contra";
-    var left = contra ? G.clock : G.qLeft, frac = Math.min(1, left / (contra ? tiempoContra(G.party) : tiempoConsigna(G.party)));
+    var left = contra ? G.clock : G.qLeft, frac = Math.min(1, left / (contra ? tiempoContra(G.party) : G.phase === "elegir" ? ELEGIR_PARTY : tiempoConsigna(G.party)));
     var fill = $("tfill");
     if (!fill) return;
     fill.style.transform = "scaleX(" + frac + ")";
@@ -1514,16 +1517,27 @@
   function cerrarRondaParty() {
     enviarUltimo();
     app.querySelector(".party-listo").hidden = true;
-    app.querySelector(".timer").hidden = true;
-    if (!G.juntas.length) return resolve(null, "Se acabó el tiempo");
-    if (G.juntas.length === 1) return resolve(G.juntas[0].m, G.juntas[0].raw);
-    G.phase = "elegir";
+    if (G.juntas.length < 2) {
+      app.querySelector(".timer").hidden = true;
+      if (!G.juntas.length) return resolve(null, "Se acabó el tiempo");
+      return resolve(G.juntas[0].m, G.juntas[0].raw);
+    }
+    // Para escoger hay ELEGIR_PARTY segundos: el reloj se vuelve a llenar
+    G.phase = "elegir"; G.qLeft = ELEGIR_PARTY; G.last = performance.now(); G.lastTick = 0; G.partyPend = null;
+    drawTimer();
     mostrarEleccionParty(null);
+  }
+
+  // Si se acaba el tiempo de escoger, se quedan con la que estaban confirmando o, si no, con la primera que dijeron
+  function vencioEleccionParty() {
+    var j = G.juntas[G.partyPend != null ? G.partyPend : 0];
+    resolve(j.m, j.raw);
   }
 
   function mostrarEleccionParty(i) {
     if (!G || G.phase !== "elegir") return;
     var elegida = G.juntas[i], html;
+    G.partyPend = elegida ? i : null;
     if (elegida) {
       var nom = esc(nombreJunta(elegida.m));
       html = '<h2 id="partyTit" tabindex="-1">' + L("¿Se quedan con " + nom + "?", "Keep " + nom + "?") + "</h2>" +
@@ -1610,6 +1624,7 @@
       r.diferencia = m ? m.diferencia : null;
     }
     if (G.phase === "elegir") {
+      app.querySelector(".timer").hidden = true;
       r.otras = G.juntas.filter(function (j) { return j.m !== m; }).map(function (j) {
         return { ans: j.m.a.name, tier: j.m.a.tier, diferencia: j.m.diferencia };
       }).sort(ordenParty);
