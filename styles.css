@@ -799,7 +799,7 @@ button, .btn, input { touch-action: manipulation; }
 
 /* ---------- Modo Party ---------- */
 .party-switch { align-self: center; margin-top: 8px; }
-.party-switch[aria-pressed="true"] { background: #ff9bea; color: var(--ink); }
+body.party .party-switch { background: #ff9bea; color: var(--ink); }
 
 body.party {
   --paper: #4a3a6b;
@@ -829,7 +829,7 @@ body.party .q { font-size: clamp(20px, 1.65vw, 27px); }
 body.party .btn.ghost, body.party .tab, body.party .pick, body.party .mode-x {
   color: var(--party-texto);
 }
-body.party .tab.on, body.party .pick.on, body.party .party-switch[aria-pressed="true"],
+body.party .tab.on, body.party .pick.on, body.party .btn.party-switch,
 body.party .chip:not(.t-x), body.party .nivel, body.party .rec, body.party .hud-title,
 body.party .dot.done:not(.t-x), body.party .bol-talon, body.party .resp-ul li.tuya, body.party .rank tr.me td {
   color: var(--ink);
@@ -851,43 +851,50 @@ body.party .fb.bad { color: #ffd0d8; }
 body.party .party-aviso { color: #a5ffc2; }
 body.party .digging, body.party .rv-desc a, body.party .rt-ver:hover,
 body.party .rt-ver:focus-visible, body.party .aj-nota a { color: #dcd1ff; }
-body.party .logo h1 { position: relative; overflow: visible; }
-body.party .logo-nombre { display: inline-flex; align-items: baseline; gap: .18em; }
+body.party .logo h1 { position: relative; overflow: visible; margin-bottom: max(12px, .38em); }
+body.party .logo-nombre { position: relative; }
+body.party .logo-deco.flip { margin-left: 1.08em; }
 body.party .party-logo {
-  display: inline-block; white-space: nowrap; font-size: .64em; letter-spacing: .025em;
-  -webkit-text-stroke: .075em var(--party-borde); paint-order: stroke fill;
+  position: absolute; z-index: 1; right: -1.96em; top: .62em;
+  white-space: nowrap; font-size: .77em; letter-spacing: .015em;
+  -webkit-text-stroke: .13em var(--party-borde); paint-order: stroke fill;
   text-shadow: 3px 3px 0 var(--party-borde);
   transform: rotate(-12deg); animation: party-rebote 2.6s ease-in-out infinite;
 }
-.party-logo span:nth-child(1) { color: #ff6e80; }
-.party-logo span:nth-child(2) { color: #ffe076; }
-.party-logo span:nth-child(3) { color: #83f7ab; }
-.party-logo span:nth-child(4) { color: #7bd9ff; }
-.party-logo span:nth-child(5) { color: #ff9bea; }
+.party-logo span { animation: party-colores 3.75s step-end infinite; animation-delay: calc(-.75s * var(--letra)); }
+@keyframes party-colores {
+  0% { color: #ff6e80; }
+  20% { color: #ffe076; }
+  40% { color: #83f7ab; }
+  60% { color: #7bd9ff; }
+  80% { color: #ff9bea; }
+}
 @keyframes party-rebote { 50% { transform: translateY(-5px) rotate(-12deg); } }
+.party-rafaga {
+  position: absolute; z-index: 2; pointer-events: none; left: 50%; top: -50px;
+  width: min(96vw, 1080px); height: 238px; overflow: hidden; transform: translateX(-50%);
+}
 .party-confeti {
-  position: absolute; z-index: 1; pointer-events: none; left: 50%; top: 50%; width: 7px; height: 7px;
-  opacity: 0; box-shadow: 2px 2px 0 var(--party-borde); animation: party-confeti 1.48s ease-out both;
+  position: absolute; top: 74px; width: var(--lado); height: var(--lado);
+  opacity: 0; box-shadow: 2px 2px 0 var(--party-borde); animation: party-confeti 1.65s ease-out both;
 }
 @keyframes party-confeti {
   0% { transform: scale(.45); opacity: 0; }
-  12% { opacity: 1; }
-  65% { opacity: 1; }
-  100% { transform: translate(var(--x), var(--y)) rotate(145deg); opacity: 0; }
+  10%, 66% { opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--giro)); opacity: 0; }
 }
 
 #partyDiscos { display: none; }
-body.party #partyDiscos { display: block; }
+body.party-menu #partyDiscos { display: block; }
 .party-disco {
-  position: fixed; z-index: 7; width: clamp(32px, 4.7vw, 74px);
+  position: fixed; z-index: 9; width: clamp(48px, 5.6vw, 86px);
   pointer-events: none; filter: drop-shadow(2px 3px 0 #21172b80);
 }
 .party-disco:nth-child(odd) { left: 8px; }
 .party-disco:nth-child(even) { right: 8px; }
-.party-disco:nth-child(-n+2) { top: 0; }
+.party-disco:nth-child(-n+2) { top: 12px; }
 .party-disco:nth-child(n+3) { bottom: 6px; }
-body.party .party-disco:nth-child(2) { top: 40px; }
-body.party.jugando .party-disco:nth-child(-n+2) { top: 64px; }
+.party-disco:nth-child(2) { top: 78px; }
 .party-disco svg { display: block; width: 100%; overflow: visible; }
 .party-cuadro { opacity: 0; animation: party-giro 1.6s steps(1, end) infinite; animation-delay: calc(-.4s * var(--cuadro) - .2s * var(--disco)); }
 @keyframes party-giro { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
@@ -942,24 +949,28 @@ body.party .hud-izq .party-listo { background: #ff9bea; line-height: 1.4; paddin
 button.party-ficha { cursor: pointer; }
 button.party-ficha:hover, button.party-ficha:focus-visible { background: #715b96; outline: 3px solid #fff; outline-offset: -3px; }
 .party-ficha small { color: var(--party-suave); font-size: .73em; }
-.party-ficha .party-marca { color: #a5ffc2; }
-.party-premio { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .8em; }
+.party-ficha.party-revelada { background: var(--t); color: var(--ink); align-content: start; }
+.party-ficha.party-revelada.t-x { color: #fff; }
+.party-revelada small { color: inherit; }
+.party-revelada .party-marca { order: 1; font-weight: bold; text-transform: uppercase; }
+.party-premio { display: grid; justify-items: start; gap: 5px; font-size: .8em; }
 .party-premio > span:last-child { white-space: nowrap; }
-.party-ficha.party-elegida { border-color: #83f7ab; }
+.party-ficha.party-elegida { box-shadow: 0 0 0 2px var(--party-texto), 4px 4px 0 var(--party-borde); }
 .party-anio { margin: 0 0 6px; color: var(--party-suave); }
 .party-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
 .party-otras { overflow-wrap: anywhere; }
 
 @media (min-width: 901px) {
-  body.party:not(.jugando) #app { min-width: 0; padding-inline: clamp(46px, 5.7vw, 80px); }
+  body.party:not(.jugando) #app { min-width: 0; padding-inline: clamp(46px, 6.4vw, 88px); }
 }
 @media (max-width: 900px) {
   body.party .logo h1 { font-size: clamp(13px, 5.35vw, 24px); }
   body.party .logo-deco { width: clamp(17px, 5vw, 26px); }
   body.party .ask { width: calc(100vw - 42px); }
   body.party .q { font-size: 14px; }
-  body.party.jugando .party-disco:nth-child(-n+2) { top: 158px; }
-  .party-disco { width: 18px; }
+  body.party .party-logo { top: .54em; text-shadow: 2px 2px 0 var(--party-borde); }
+  .party-disco:nth-child(2) { top: 52px; }
+  .party-disco { width: 29px; }
   .party-disco:nth-child(odd) { left: 2px; }
   .party-disco:nth-child(even) { right: 2px; }
   .party-cuadricula { grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); max-height: 200px; }
@@ -969,7 +980,7 @@ button.party-ficha:hover, button.party-ficha:focus-visible { background: #715b96
   .party-juntas { max-height: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.party .party-logo, .party-cuadro, .party-disco i, .party-nueva { animation: none; }
+  body.party .party-logo, .party-logo span, .party-cuadro, .party-disco i, .party-nueva { animation: none; }
   .party-cuadro:first-of-type { opacity: 1; }
   .party-disco i { opacity: 0; }
 }

@@ -163,7 +163,7 @@
       : '<span class="chip t-' + t + '">' + Corgi.item(t, 18) + tn(t) + "</span>";
   }
   function show(html) {
-    document.body.classList.remove("jugando");
+    document.body.classList.remove("jugando", "party-menu");
     app.innerHTML = html;
     app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
     window.scrollTo(0, 0);
@@ -315,19 +315,17 @@
   var COLORES_PARTY = ["#ff6e80", "#ffe076", "#83f7ab", "#7bd9ff", "#ff9bea"];
 
   function bolaDisco() {
-    var borde = [3, 2, 1, 0, 0, 0, 0, 0, 2, 3];
+    var borde = [4, 2, 1, 1, 0, 0, 0, 0, 1, 1, 2, 4];
     var espejo = ["#8580ae", "#beb5e3", "#f2e9ff", "#6b628f", "#a49ac9"];
-    var svg = '<svg viewBox="0 0 32 40" shape-rendering="crispEdges" focusable="false">' +
-      '<rect x="15" width="2" height="18" fill="#dfd3f5"/>' +
-      '<rect x="12" y="16" width="8" height="3" fill="#201831"/>';
+    var svg = '<svg viewBox="0 0 24 24" shape-rendering="crispEdges" focusable="false">';
     for (var f = 0; f < 4; f++) {
       svg += '<g class="party-cuadro" style="--cuadro:' + f + '">';
       borde.forEach(function (lado, y) {
-        for (var x = lado; x < 10 - lado; x++) {
-          var contorno = !y || y === 9 || x === lado || x === 9 - lado;
-          var n = (x + f) % 5, brillo = (3 * x + 2 * y + f) % 13 === 0;
-          var color = contorno ? "#201831" : brillo ? COLORES_PARTY[(y + f) % 5] : espejo[(n + (y > 5 ? 3 : y % 2)) % 5];
-          svg += '<rect x="' + (6 + x * 2) + '" y="' + (19 + y * 2) + '" width="2" height="2" fill="' + color + '"/>';
+        for (var x = lado; x < borde.length - lado; x++) {
+          var contorno = !y || y === borde.length - 1 || x === lado || x === borde.length - 1 - lado;
+          var n = (x + f) % 5, brillo = (3 * x + 2 * y + f) % 11 === 0;
+          var color = contorno ? "#201831" : brillo ? COLORES_PARTY[(y + f) % 5] : espejo[(n + (y > 6 ? 3 : y % 2)) % 5];
+          svg += '<rect x="' + x * 2 + '" y="' + y * 2 + '" width="2" height="2" fill="' + color + '"/>';
         }
       });
       svg += "</g>";
@@ -337,6 +335,7 @@
 
   function temaParty() {
     document.body.classList.toggle("party", !!save.party);
+    document.body.classList.toggle("party-menu", !!save.party);
     if (!save.party || $("partyDiscos")) return;
     var discos = document.createElement("div"), bola = bolaDisco();
     discos.id = "partyDiscos";
@@ -353,36 +352,48 @@
     home();
     app.querySelector(".party-switch").focus();
     if (!save.party || reduce) return;
-    var logo = app.querySelector(".logo h1");
-    for (var i = 0; i < 45; i++) {
+    var logo = app.querySelector(".logo h1"), rafaga = document.createElement("span");
+    var alcance = Math.min(window.innerWidth * 0.43, 440);
+    rafaga.className = "party-rafaga";
+    rafaga.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 114; i++) {
       var chispa = document.createElement("i"), lado = i % 2 ? 1 : -1;
       chispa.className = "party-confeti";
-      chispa.setAttribute("aria-hidden", "true");
+      chispa.style.left = (22 + Math.random() * 56) + "%";
       chispa.style.background = COLORES_PARTY[i % COLORES_PARTY.length];
-      chispa.style.setProperty("--x", lado * (25 + Math.round(Math.random() * 148)) + "px");
-      chispa.style.setProperty("--y", (-65 + Math.round(Math.random() * 137)) + "px");
-      chispa.style.animationDelay = Math.round(Math.random() * 450) + "ms";
-      logo.appendChild(chispa);
-      quitar(chispa, 2000);
+      chispa.style.setProperty("--x", Math.round(lado * alcance * (0.18 + Math.random() * 0.82)) + "px");
+      chispa.style.setProperty("--y", Math.round(-95 + Math.random() * 228) + "px");
+      chispa.style.setProperty("--giro", lado * Math.round(140 + Math.random() * 440) + "deg");
+      chispa.style.setProperty("--lado", (4 + Math.floor(Math.random() * 7)) + "px");
+      chispa.style.animationDelay = Math.round(Math.random() * 340) + "ms";
+      rafaga.appendChild(chispa);
     }
+    logo.appendChild(rafaga);
+    quitar(rafaga, 2100);
+  }
+
+  function tituloParty() {
+    return '<span class="party-logo" aria-label="Party">' + "PARTY".split("").map(function (letra, i) {
+      return '<span aria-hidden="true" style="--letra:' + i + ";color:" + COLORES_PARTY[i] + '">' + letra + "</span>";
+    }).join("") + "</span>";
   }
 
   function home() {
     stopTimer(); G = null; vista = home;
-    temaParty();
     var cats = menuGlobos(), sel = catSel();
 
     show(
       '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + '<span class="logo-nombre">' + GAME_NAME +
-      (save.party ? '<span class="party-logo"> <span>P</span><span>A</span><span>R</span><span>T</span><span>Y</span></span>' : "") +
+      (save.party ? tituloParty() : "") +
       "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
       L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p>" +
-      '<button class="btn ghost small party-switch" data-go="party" type="button" aria-pressed="' + !!save.party + '">' +
-      L("Modo Party", "Party Mode") + "</button></header>" +
+      '<button class="btn ghost small party-switch" data-go="party" type="button">' +
+      (save.party ? L("Modo normal", "Normal Mode") : L("Modo Party", "Party Mode")) + "</button></header>" +
       '<main class="home"><div class="col side">' +
       panelCorgi(sel) + whoPanel() +
       '</div><div class="col">' + cats + '<div class="info-fila">' + comoSeJuega() + recordsPanel() + "</div></div></main>"
     );
+    temaParty();
     stickSide();
     montarMenu();
     if (!save.party) flush();
@@ -1542,7 +1553,8 @@
       '<div class="party-cuadricula">' + tarjetas.map(function (a) {
         var elegida = a === r, pts = a.tier < 0 ? 0 : TIERS[a.tier].p;
         var keys = elegida && G.acierto ? G.acierto.keys : null;
-        return '<div class="party-ficha' + (elegida ? " party-elegida" : "") + '"><b>' + esc(an(a.ans, keys, r.q)) + "</b>" +
+        return '<div class="party-ficha party-revelada ' + (a.tier < 0 ? "t-x" : "t-" + a.tier) +
+          (elegida ? " party-elegida" : "") + '"><b>' + esc(an(a.ans, keys, r.q)) + "</b>" +
           (elegida ? '<small class="party-marca">' + L("Elegida", "Picked") + "</small>" : "") +
           '<div class="party-premio">' + chip(a.tier) + "<span>+" + pts + " pts</span></div>" +
           (r.anio ? "<small>" + diferenciaAnio(a) + "</small>" : "") + "</div>";
