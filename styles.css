@@ -459,6 +459,7 @@ body.jugando #ajustes { display: none; }   /* en la partida, el engrane va junto
 .aj-fila > span { font-family: var(--head); font-size: 11px; text-transform: uppercase; }
 .aj-ops { display: flex; gap: 8px; }
 .aj-ops .tab { margin: 0; }
+.ajustes a.btn { text-decoration: none; }
 .aj-nota { margin: 0 0 6px; font-size: 19px; opacity: .8; }
 .aj-codigo { display: flex; gap: 8px; margin: 14px 0 6px; }
 .aj-codigo input { flex: 1; min-width: 0; font-family: var(--body); font-size: 20px; padding: 6px 10px; border: 3px solid var(--ink); background: #fff; color: var(--ink); }

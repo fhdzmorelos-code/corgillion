@@ -80,6 +80,10 @@
       4
     ]
   },
+  "compactas": {
+    "archivo": "sage.png",
+    "nombres": ["wooloo", "yamper", "scorbunny", "rolycoly", "grookey", "skwovet", "sobble", "chewtle"]
+  },
   "alternas": {
     "994163750.gif": {
       "columnas": 2,

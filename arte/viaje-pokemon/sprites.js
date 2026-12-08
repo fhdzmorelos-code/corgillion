@@ -70,6 +70,26 @@
     });
   }
 
+  function cargarCompactas(grupo) {
+    return imagen(ruta(grupo.archivo)).then(function (img) {
+      var lado = 32;
+      if (img.width !== lado * 2 || img.height !== grupo.nombres.length * lado * 4) {
+        throw new Error("Tamaño inesperado de la hoja de sprites: " + grupo.archivo);
+      }
+      grupo.nombres.forEach(function (id, i) {
+        var vistas = [];
+        for (var dirección = 0; dirección < 4; dirección++) {
+          // La celda completa conserva los desplazamientos dibujados entre cuadros.
+          var y = (i * 4 + dirección) * lado;
+          vistas.push([{ cv: img, x: 0, y: y, w: lado, h: lado }, { cv: img, x: lado, y: y, w: lado, h: lado }]);
+        }
+        preparar(id, vistas, lado / 2, 180);
+      });
+    }).catch(function (error) {
+      console.warn("No se pudieron cargar los sprites adicionales del viaje Pokémon.", error);
+    });
+  }
+
   function gif(url) {
     if (!root.ImageDecoder) return imagen(url).then(function (img) { return { láminas: [raster(img)], duración: 160 }; });
     return fetch(url).then(function (r) {
@@ -126,7 +146,8 @@
   }).then(function (datos) {
     var hojas = Object.keys(datos.hojas).map(function (id) { return cargarHoja(id, datos.hojas[id]); });
     var alternas = Object.keys(datos.alternas).map(function (nombre) { return cargarAlterna(nombre, datos.alternas[nombre]); });
+    if (datos.compactas) hojas.push(cargarCompactas(datos.compactas));
     return Promise.all(hojas.concat(alternas));
   });
-  root.SpritesViaje = { pintar: pintar, listo: listo };
+  root.SpritesViaje = { pintar: pintar, listo: listo, disponible: function (id) { return !!fichas[id]; } };
 })(window);

@@ -2555,12 +2555,12 @@
       opcion("sound", "1", L("Sí", "On"), save.sound !== false) + opcion("sound", "0", L("No", "Off"), save.sound === false) + "</div></div>" +
       (LANG === "en" ? '<p class="aj-nota">The answer bank is in Spanish. Common words and most names also work in English, ' +
         "and answers show in English when the game knows the translation.</p>" : "") +
-      '<p class="aj-nota"><a href="arte/viaje-pokemon/creditos.html" target="_blank" rel="noopener">' + L("Créditos del viaje Pokémon", "Pokémon journey credits") + "</a></p>" +
       (verCodigo
         ? '<form class="aj-codigo" id="ajCodigo"><input id="ajCodigoTxt" type="text" autocomplete="off" spellcheck="false" maxlength="30" placeholder="' +
           L("Escribe un código", "Type a code") + '"><button class="btn small" type="submit">' + L("Usar", "Use") + '</button></form><p class="aj-nota" id="ajCodigoMsg" aria-live="polite"></p>'
         : '<div class="aj-fila"><span>' + L("Códigos", "Codes") + '</span><div class="aj-ops"><button class="tab" type="button" data-aj="codigo">' + L("Código", "Code") + "</button></div></div>") +
-      '<div class="acts"><button class="btn" type="button" data-aj="cerrar">' + L("Listo", "Done") + "</button></div></section>";
+      '<div class="acts"><a class="btn ghost" href="arte/viaje-pokemon/creditos.html?v=2" target="_blank" rel="noopener">' +
+      L("Créditos", "Credits") + '</a><button class="btn" type="button" data-aj="cerrar">' + L("Listo", "Done") + "</button></div></section>";
     document.body.appendChild(capa);
     var on = verCodigo ? $("ajCodigoTxt") : capa.querySelector(".tab.on");
     if (on) on.focus();

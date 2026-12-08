@@ -24,6 +24,12 @@
     noche: ["houndstone", "woChien", "rabsca", "shroodle"],
     compañía: ["lechonk", "pawmot", "quaxwell", "arcanine", "ogerponPlanta", "farigiraf"]
   };
+  var candidatos = {
+    pradera: ["scorbunny", "yamper", "wooloo"],
+    hierba: ["grookey", "skwovet"],
+    agua: ["chewtle", "sobble"],
+    roca: ["rolycoly"]
+  };
   var entrenadores = ["iono", "hex", "bianca", "viajero0", "viajero1", "viajero2", "viajero3", "viajero4"];
   var paso = [0, 2, 1, 2];
 
@@ -33,6 +39,14 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
   function azar(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function elige(lista, n) { return lista[mod(n, lista.length)]; }
+  function habitante(grupo, semilla) {
+    var nuevos = candidatos[grupo], turno = grupo === "agua" ? 1 : 0;
+    if (nuevos && mod(semilla, 2) === turno) {
+      var id = elige(nuevos, Math.floor(semilla / 2));
+      if (root.SpritesViaje.disponible(id)) return id;
+    }
+    return elige(hábitat[grupo], semilla);
+  }
   function perfil(m) {
     if (m < transición) return { a: regiones[0], b: regiones[0], f: 0 };
     var i = Math.floor(m / tramo), f = mod(m, tramo);
@@ -392,7 +406,7 @@
         estanque(c, o, x, agua, tipo === 4 ? 22 : 17);
         c.save(); c.beginPath(); c.rect(x - 27, agua - 34, 54, 35.5); c.clip();
         var salto = Math.max(0, Math.sin((t - 1.2) * 3)) * (t > 1.2 && t < 2.25 ? 7 : 0);
-        root.SpritesViaje.pintar(c, elige(hábitat.agua, semilla), bx, agua + 3 - salto, t < 2 || t > 6 ? "derecha" : "izquierda", t, true);
+        root.SpritesViaje.pintar(c, habitante("agua", semilla), bx, agua + 3 - salto, t < 2 || t > 6 ? "derecha" : "izquierda", t, true);
         c.restore();
         var onda = t - 2.18;
         if (onda > 0 && onda < 0.9) {
@@ -402,11 +416,11 @@
           c.globalAlpha = 1;
         }
       } else {
-        var pool = o.noche && tipo === 5 ? hábitat.noche : tipo === 1 ? hábitat.hierba : tipo === 4 ? hábitat.roca : hábitat.pradera;
+        var grupo = o.noche && tipo === 5 ? "noche" : tipo === 1 ? "hierba" : tipo === 4 ? "roca" : "pradera";
         var dx = Math.sin(t * Math.PI / 4) * 8, dir2 = t < 2 || t > 6 ? "derecha" : "izquierda";
         var y = s + (tipo === 1 ? 7 : 19), avance = tipo !== 4 || t < 3;
         if (tipo !== 1) sombra(c, x + dx, y, 4);
-        root.SpritesViaje.pintar(c, elige(pool, semilla), x + dx, y - (avance ? paso[Math.floor(t * 5) % 4] * 0.5 : 0), dir2, t, avance);
+        root.SpritesViaje.pintar(c, habitante(grupo, semilla), x + dx, y - (avance ? paso[Math.floor(t * 5) % 4] * 0.5 : 0), dir2, t, avance);
         if (tipo === 1) flora(c, o, r, x - 10, y + 1, t * 3, 9);
       }
     }

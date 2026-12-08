@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=53">
+<link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body>
 <button id="ajustes" class="btn ghost small" type="button"></button>
@@ -28,8 +28,8 @@
 <script src="data/sprites_pokemon.js?v=1"></script>
 <script src="historia-viaje.js?v=5"></script>
 <script src="viajes.js?v=19"></script>
-<script src="arte/viaje-pokemon/sprites.js?v=1" data-manifiesto="arte/viaje-pokemon/manifiesto.json?v=1"></script>
-<script src="arte/viaje-pokemon/paisaje.js?v=1"></script>
+<script src="arte/viaje-pokemon/sprites.js?v=2" data-manifiesto="arte/viaje-pokemon/manifiesto.json?v=2"></script>
+<script src="arte/viaje-pokemon/paisaje.js?v=2"></script>
 <script src="data/core.js?v=30"></script>
 <script src="data/en_consignas.js?v=20261208"></script>
 <script src="data/en_cine.js?v=18"></script>
@@ -81,12 +81,12 @@
 <script src="data/fin.js?v=1"></script>
 <script src="config.js?v=11"></script>
 <script src="online.js?v=11"></script>
-<script src="game.js?v=69"></script>
+<script src="game.js?v=70"></script>
 <script>
 // Guarda el juego en el teléfono para jugar sin internet (ver sw.js). En localhost no, para no ver archivos viejos
 // mientras se edita, salvo con ?sw=1 en la dirección.
 if ("serviceWorker" in navigator) {
-  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]sw=1/.test(location.search)) navigator.serviceWorker.register("sw.js?v=2");
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]sw=1/.test(location.search)) navigator.serviceWorker.register("sw.js?v=3");
   else navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); if (rs.length) caches.delete("corgillion"); });
 }
 </script>
