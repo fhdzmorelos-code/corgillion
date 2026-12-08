@@ -1205,7 +1205,9 @@
           '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>') +
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
-      '">' + engrane(18) + "</button></div>" +
+      '">' + engrane(18) + "</button>" +
+      // Pasar va arriba, lejos de Volar, para no tocarlo sin querer en el celular
+      '<button class="btn ghost small pasar" data-go="skip">' + L("Pasar", "Skip") + (G.mode === "contra" ? '<span class="pasar-pen"> (-' + SKIP_PEN + " s)</span>" : "") + "</button></div>" +
       '<div class="trailbox"><div class="hud-title" style="--c:' + c.color + '">' + catIcon(G.cat, 16) + esc(cn(G.cat)) + " · " + mn(G.mode) +
       '</div><div class="trail" id="trail"></div></div>' +
       '<div class="depth"><b id="dnum">0 m</b><span id="dpts">0 pts</span></div></header>' +
@@ -1291,8 +1293,7 @@
     $("zone").innerHTML =
       '<form id="form" autocomplete="off"' + (p.anio ? ' class="form-anio"' : "") + ">" + campo +
       '<button class="btn" type="submit">' + L("Volar", "Fly") + "</button></form>" +
-      '<div class="fb" id="fb" role="status">' + ayuda + "</div>" +
-      '<button class="btn ghost small" data-go="skip">' + L("Pasar esta consigna", "Skip this prompt") + (G.mode === "contra" ? " (-" + SKIP_PEN + " s)" : "") + "</button>";
+      '<div class="fb" id="fb" role="status">' + ayuda + "</div>";
     $(p.anio ? "anioRango" : "ans").focus();
     // las consignas de cine arman sus miles de respuestas al primer uso: se adelanta mientras se lee la consigna
     setTimeout(function () { void p.answers; }, 60);

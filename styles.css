@@ -448,6 +448,7 @@ input.shake { animation: no .4s ease-in-out; border-color: #d8343a; }
 #ajustes { position: absolute; top: 24px; right: 24px; z-index: 20; display: inline-flex; align-items: center; gap: 8px; }
 .gear-ic { fill: var(--ink); filter: none; }
 .hud-izq .btn.small { padding: 9px 10px; line-height: 0; }
+.hud-izq .btn.pasar { line-height: 1.15; padding: 9px 12px; white-space: nowrap; }
 .ajustes.quieta { animation: none; }
 body.jugando #ajustes { display: none; }   /* en la partida, el engrane va junto a Salir */
 .hud-izq { justify-self: start; display: flex; gap: 10px; align-items: center; }
@@ -743,6 +744,9 @@ button, .btn, input { touch-action: manipulation; }
   .hud-izq { grid-area: izq; gap: 6px; }
   .hud .btn { font-size: 9px; padding: 9px 10px; }
   .hud-izq .btn.small { padding: 7px 8px; }
+  .hud-izq .btn.pasar { padding: 8px 9px; }
+  .pasar-pen { display: none; }   /* en el celular no cabe; el reloj ya lo muestra al pasar */
+  .hud .depth { white-space: nowrap; }
   .trailbox { grid-area: rastro; justify-self: stretch; padding: 6px 8px 8px; gap: 6px; }
   .hud-title { font-size: 8px; padding: 4px 6px; }
   .trail { gap: 4px; min-height: 26px; flex-wrap: wrap; justify-content: center; }
