@@ -27,8 +27,8 @@
 <script src="corgi.js?v=45"></script>
 <script src="historia-viaje.js?v=5"></script>
 <script src="viajes.js?v=21"></script>
-<script src="arte/viaje-pokemon/sprites.js?v=5" data-manifiesto="arte/viaje-pokemon/manifiesto.json?v=9"></script>
-<script src="arte/viaje-pokemon/paisaje.js?v=13"></script>
+<script src="arte/viaje-pokemon/sprites.js?v=5" data-manifiesto="arte/viaje-pokemon/manifiesto.json?v=10"></script>
+<script src="arte/viaje-pokemon/paisaje.js?v=14"></script>
 <script src="data/core.js?v=30"></script>
 <script src="data/en_consignas.js?v=20261208"></script>
 <script src="data/en_cine.js?v=18"></script>
@@ -80,12 +80,12 @@
 <script src="data/fin.js?v=1"></script>
 <script src="config.js?v=11"></script>
 <script src="online.js?v=11"></script>
-<script src="game.js?v=74"></script>
+<script src="game.js?v=75"></script>
 <script>
 // Guarda el juego en el teléfono para jugar sin internet (ver sw.js). En localhost no, para no ver archivos viejos
 // mientras se edita, salvo con ?sw=1 en la dirección.
 if ("serviceWorker" in navigator) {
-  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]sw=1/.test(location.search)) navigator.serviceWorker.register("sw.js?v=11");
+  if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]sw=1/.test(location.search)) navigator.serviceWorker.register("sw.js?v=12");
   else navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); if (rs.length) caches.delete("corgillion"); });
 }
 </script>
