@@ -106,20 +106,28 @@
     agua: ["chewtle", "sobble"],
     roca: ["rolycoly"]
   };
-  // Pokémon de cada región, de las hojas de overworlds del dueño (sprites/region_*.png). Las claves usan el prefijo de su región.
+  // Pokémon de cada región, de las hojas de overworlds del dueño (sprites/region_*.png). Las claves usan el prefijo de su región;
+  // las que ya traen "_" (extra_lapras, extra_lugia…) salen de sprites/extras.png y sprites/grandes.png.
   var hábitatRegión = {};
   [
-    ["Kanto", { pradera: "pikachu eevee rattata growlithe ponyta tauros meowth nidoran doduo kangaskhan cubone arcanine", hierba: "oddish bellsprout caterpie weedle paras exeggcute tangela venonat scyther bulbasaur", agua: "psyduck poliwag slowpoke magikarp goldeen horsea seel staryu lapras vaporeon krabby tentacool squirtle", roca: "geodude onix sandshrew diglett machop rhyhorn graveler snorlax cubone", aire: "pidgeot pidgeotto butterfree fearow zapdos articuno moltres dragonite aerodactyl mew", noche: "gastly haunter gengar zubat drowzee koffing clefairy jigglypuff", "compañía": "pikachu eevee bulbasaur charmander squirtle growlithe jigglypuff clefairy meowth" }],
-    ["Johto", { pradera: "cyndaquil chikorita sentret furret mareep aipom snubbull teddiursa phanpy stantler miltank girafarig entei raikou ampharos", hierba: "hoppip sunkern spinarak ledyba pineco bellossom heracross natu dunsparce", agua: "totodile marill azumarill wooper quagsire politoed chinchou qwilfish corsola remoraid suicune", roca: "sudowoodo larvitar tyranitar donphan shuckle slugma gligar swinub ursaring typhlosion", aire: "noctowl togetic skarmory crobat jumpluff ledian xatu yanma mantine", noche: "hoothoot umbreon murkrow misdreavus houndour sneasel spinarak gligar", "compañía": "cyndaquil chikorita totodile togepi marill pichu teddiursa espeon umbreon phanpy" }],
+    ["Kanto", { pradera: "pikachu eevee rattata growlithe ponyta tauros meowth nidoran doduo kangaskhan cubone arcanine", hierba: "oddish bellsprout caterpie weedle paras exeggcute tangela venonat scyther bulbasaur", agua: "psyduck poliwag slowpoke magikarp goldeen horsea seel staryu extra_lapras vaporeon krabby tentacool squirtle", roca: "geodude onix sandshrew diglett machop rhyhorn graveler snorlax cubone", aire: "pidgeot pidgeotto butterfree fearow zapdos articuno moltres dragonite aerodactyl mew", noche: "gastly haunter gengar zubat drowzee koffing clefairy jigglypuff", "compañía": "pikachu eevee bulbasaur charmander squirtle growlithe jigglypuff clefairy meowth" }],
+    ["Johto", { pradera: "cyndaquil chikorita sentret furret mareep aipom snubbull teddiursa phanpy stantler miltank girafarig entei raikou ampharos", hierba: "hoppip sunkern spinarak ledyba pineco bellossom heracross natu dunsparce", agua: "totodile marill azumarill wooper quagsire politoed chinchou qwilfish corsola remoraid suicune extra_gyaradosShiny", roca: "sudowoodo larvitar tyranitar donphan shuckle slugma gligar swinub ursaring typhlosion", aire: "noctowl togetic skarmory crobat jumpluff ledian xatu yanma mantine extra_lugia extra_hooh", noche: "hoothoot umbreon murkrow misdreavus houndour sneasel spinarak gligar", "compañía": "cyndaquil chikorita totodile togepi marill pichu teddiursa espeon umbreon phanpy" }],
     ["Hoenn", { pradera: "torchic treecko poochyena zigzagoon linoone skitty electrike manectric plusle minun spinda zangoose numel absol slakoth ralts", hierba: "wurmple seedot shroomish breloom roselia cacnea kecleon seviper nincada volbeat", agua: "mudkip marshtomp lotad lombre ludicolo surskit azurill wailmer barboach corphish feebas milotic spheal luvdisc carvanha", roca: "aron lairon aggron nosepass torkoal trapinch makuhita bagon regirock solrock camerupt", aire: "swellow taillow wingull pelipper swablu altaria beautifly flygon tropius latias latios salamence masquerain", noche: "duskull shuppet banette sableye illumise mightyena lunatone absol", "compañía": "treecko torchic mudkip zigzagoon skitty ralts plusle minun azurill swablu" }],
     ["Sinnoh", { pradera: "turtwig chimchar bidoof shinx luxray pachirisu buneary glameow happiny riolu lucario leafeon glaceon mamoswine hippopotas ambipom", hierba: "kricketot budew roserade burmy cherubi combee carnivine skorupi croagunk snover tangrowth", agua: "piplup prinplup empoleon buizel floatzel shellos gastrodon finneon lumineon mantyke bibarel", roca: "cranidos rampardos shieldon bastiodon bonsly gible garchomp hippowdon rhyperior probopass bronzor torterra abomasnow", aire: "staraptor staravia starly drifblim togekiss honchkrow mothim chatot yanmega vespiquen gliscor", noche: "drifloon mismagius honchkrow spiritomb weavile froslass dusknoir chingling bronzong", "compañía": "turtwig chimchar piplup shinx pachirisu buneary riolu happiny glameow" }],
     ["Kalos", { pradera: "fennekin chespin bunnelby diggersby litleo pyroar skiddo gogoat furfrou espurr meowstic helioptile sylveon dedenne pancham xerneas", hierba: "scatterbug spewpa flabebe flabebeAzul floette phantump pumpkaboo swirlix spritzee quilladin", agua: "froakie frogadier greninja binacle barbaracle skrelp clauncher clawitzer inkay goomy", roca: "tyrunt tyrantrum amaura aurorus carbink bergmite avalugg honedge chesnaught diancie pangoro", aire: "fletchling fletchinder talonflame vivillon vivillonAzul vivillonAmarillo vivillonRojo vivillonNaranja noivern hawlucha yveltal noibat", noche: "noibat phantump trevenant pumpkaboo gourgeist honedge doublade aegislash malamar inkay klefki", "compañía": "fennekin chespin froakie dedenne espurr sylveon litleo bunnelby swirlix pancham" }]
   ].forEach(function (par) {
     var pref = par[0].toLowerCase() + "_", h = {};
-    Object.keys(par[1]).forEach(function (k) { h[k] = par[1][k].split(" ").map(function (n) { return pref + n; }); });
+    Object.keys(par[1]).forEach(function (k) { h[k] = par[1][k].split(" ").map(function (n) { return n.indexOf("_") >= 0 ? n : pref + n; }); });
     hábitatRegión[par[0]] = h;
   });
   var entrenadores = ["iono", "hex", "bianca", "viajero0", "viajero1", "viajero2", "viajero3", "viajero4"];
+  // Entrenadores de la hoja de Dragoon (sprites/entrenadores.png). En las regiones de las primeras generaciones solo
+  // salen estos; en las demás se mezclan con los de arriba.
+  function entrenadorDe(semilla, mezclar) {
+    var nuevos = root.SpritesViaje.entrenadores ? root.SpritesViaje.entrenadores() : [];
+    var lista = mezclar || !nuevos.length ? entrenadores.concat(nuevos) : nuevos;
+    return elige(lista, semilla);
+  }
   var aguasAnchas = ["melemele", "furia", "portual", "saeta", "porcelana"];
   var paso = [0, 2, 1, 2];
 
@@ -859,7 +867,7 @@
       var x = pantalla(o, m, 1) + Math.sin(fase) * 17, y = s + 11 + mod(i, 3) * 2;
       if (x < -15 || x > o.W + 15) continue;
       sombra(c, x, y, 3);
-      original.viajeroPokemon(c, x, y, i, Math.cos(fase) > 0 ? "derecha" : "izquierda", Math.floor(o.t * 5 + i) % 2, o.tono);
+      root.SpritesViaje.pintar(c, entrenadorDe(i * 7 + 3, false), x, y, Math.cos(fase) > 0 ? "derecha" : "izquierda", o.t + azar(i), true);
     }
   }
 
@@ -876,8 +884,7 @@
         var tx = x - 9 + Math.min(t, 2.5, (8 - t) * 1.25) * 3;
         var cerca = suave(t / 2.3) * suave((8 - t) / 2.6), px = x - 3 + 22 * cerca;
         sombra(c, tx, s + 14, 4);
-        if (regional) original.viajeroPokemon(c, tx, s + 14, semilla, dir, anda ? Math.floor(t * 5) % 2 : 0, o.tono);
-        else root.SpritesViaje.pintar(c, elige(entrenadores, semilla), tx, s + 14, t >= 4.8 && t < 5.4 ? "frente" : dir, t, anda);
+        root.SpritesViaje.pintar(c, entrenadorDe(semilla, !regional), tx, s + 14, t >= 4.8 && t < 5.4 ? "frente" : dir, t, anda);
         flora(c, o, r, x + 13, s + 15, o.t * 2, 8);
         if (t < 3.35 || t > 5.4) {
           var seMete = px > x + 12, suelo = s + 15 + (seMete ? 2 * Math.sin(t * 5) : 0);

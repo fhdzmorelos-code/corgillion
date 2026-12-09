@@ -5,7 +5,7 @@
 // - Los demás archivos llevan ?v= en su dirección, así que nunca cambian: salen directo de lo guardado.
 // - Lo de otros sitios (marcador en línea, Wikipedia) no se toca; las fuentes de Google se guardan la primera vez.
 var CACHE = "corgillion";
-var FIJOS = ["manifest.webmanifest", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png", "arte/viaje-pokemon/creditos.html?v=2"];
+var FIJOS = ["manifest.webmanifest", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png", "arte/viaje-pokemon/creditos.html?v=3"];
 var FUENTES = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
 function abs(u) { return new URL(u, self.registration.scope).href; }
@@ -35,6 +35,7 @@ function archivosDelViaje(html, cache) {
     var nombres = Object.keys(datos.hojas).map(function (id) { return datos.hojas[id][0]; });
     if (datos.compactas) nombres.push(datos.compactas.archivo);
     Object.keys(datos.regiones || {}).forEach(function (región) { nombres.push(datos.regiones[región].archivo); });
+    ["extras", "entrenadores", "grandes"].forEach(function (k) { if (datos[k]) nombres.push(datos[k].archivo); });
     return [manifiesto.href].concat(nombres.concat(Object.keys(datos.alternas)).map(function (nombre) {
       var ruta = new URL(nombre, base);
       ruta.search = manifiesto.search;

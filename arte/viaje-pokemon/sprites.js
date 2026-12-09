@@ -141,6 +141,36 @@
     }).catch(function (e) { console.warn("No se cargaron los Pokémon de " + región, e); });
   }
 
+  // Entrenadores de la hoja de Dragoon: bloques de 3 x 4 cuadros (filas: frente, izquierda, derecha, espalda;
+  // columnas: parado, paso 1, paso 2). Al caminar: parado, paso 1, parado, paso 2.
+  var entrenadores = [];
+  function cargarEntrenadores(a) {
+    return imagen(ruta(a.archivo)).then(function (img) {
+      var lam = raster(img), nx = lam.cv.width / 32, ny = lam.cv.height / 32;
+      a.nombres.forEach(function (n, i) {
+        var bx = (i % a.por_fila) * 3, by = Math.floor(i / a.por_fila) * 4, vistas = [], máximo = 0;
+        for (var r = 0; r < 4; r++) {
+          var quieto = celda(lam, nx, ny, bx, by + r);
+          vistas.push([quieto, celda(lam, nx, ny, bx + 1, by + r), quieto, celda(lam, nx, ny, bx + 2, by + r)]);
+        }
+        vistas.forEach(function (fila) { fila.forEach(function (c) { if (c) máximo = Math.max(máximo, c.h); }); });
+        if (máximo) { preparar(n, vistas, máximo * ESCALA_REGIÓN, 150); entrenadores.push(n); }
+      });
+    }).catch(function (e) { console.warn("No se cargaron los entrenadores", e); });
+  }
+
+  // Pokémon grandes que vuelan de frente (Lugia, Ho-Oh): una fila de cuadros por Pokémon. Quedan como extra_<nombre>.
+  function cargarGrandes(a) {
+    return imagen(ruta(a.archivo)).then(function (img) {
+      var lam = raster(img), nx = lam.cv.width / a.celda, ny = lam.cv.height / a.celda;
+      a.nombres.forEach(function (n, i) {
+        var fila = [], máximo = 0;
+        for (var c = 0; c < nx; c++) { var f = celda(lam, nx, ny, c, i); if (f) { fila.push(f); máximo = Math.max(máximo, f.h); } }
+        if (máximo) preparar("extra_" + n, [fila], máximo * 0.6, 170);
+      });
+    }).catch(function (e) { console.warn("No se cargaron los Pokémon grandes", e); });
+  }
+
   function pintar(ctx, id, x, piso, dirección, tiempo, camina, distancia) {
     var s = fichas[id];
     if (!s) return;
@@ -165,7 +195,11 @@
     var alternas = Object.keys(datos.alternas).map(function (nombre) { return cargarAlterna(nombre, datos.alternas[nombre]); });
     var regiones = Object.keys(datos.regiones || {}).map(function (r) { return cargarRegión(r, datos.regiones[r]); });
     if (datos.compactas) hojas.push(cargarCompactas(datos.compactas));
+    if (datos.extras) regiones.push(cargarRegión("Extra", datos.extras));
+    if (datos.entrenadores) regiones.push(cargarEntrenadores(datos.entrenadores));
+    if (datos.grandes) regiones.push(cargarGrandes(datos.grandes));
     return Promise.all(hojas.concat(alternas, regiones));
   });
-  root.SpritesViaje = { pintar: pintar, listo: listo, disponible: function (id) { return !!fichas[id]; } };
+  root.SpritesViaje = { pintar: pintar, listo: listo, disponible: function (id) { return !!fichas[id]; },
+    entrenadores: function () { return entrenadores; } };
 })(window);
