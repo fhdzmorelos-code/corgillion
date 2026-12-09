@@ -5,7 +5,7 @@
 // - Los demás archivos llevan ?v= en su dirección, así que nunca cambian: salen directo de lo guardado.
 // - Lo de otros sitios (marcador en línea, Wikipedia) no se toca; las fuentes de Google se guardan la primera vez.
 var CACHE = "corgillion";
-var FIJOS = ["manifest.webmanifest", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png", "arte/viaje-pokemon/creditos.html?v=3"];
+var FIJOS = ["manifest.webmanifest", "iconos/icono-180.png", "iconos/icono-192.png", "iconos/icono-512.png", "arte/viaje-pokemon/creditos.html?v=4"];
 var FUENTES = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
 function abs(u) { return new URL(u, self.registration.scope).href; }
