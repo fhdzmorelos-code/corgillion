@@ -1593,7 +1593,7 @@
 
   // =====================================================================
   // POKÉMON: volando en un ave por regiones inspiradas en las de los juegos, en orden.
-  // Casas, árboles, hierba, entrenadores y criaturas son sprites con contorno y sombra
+  // Casas, árboles, hierba y caminantes son sprites con contorno y sombra
   // (diseños propios, al estilo de los juegos portátiles); se pintan una vez y luego solo se pegan.
   // =====================================================================
   var REGION = 1300;
@@ -2180,69 +2180,6 @@
   ];
   REG.forEach(function (R) { R.arbol = arbolDe(R.n); R.techos = TECHOS[R.n] || TECHOS.Kanto; });
 
-  // ---------- Pokémon reales (sprites animados de PokeAPI en data/sprites_pokemon.js) ----------
-  // Cada región con los Pokémon de su generación, por hábitat:
-  // s = pradera y camino, h = escondidos en la hierba alta, w = en el estanque, b = revolotean junto a los árboles,
-  // a = volando, n = de noche, d = dormido, m = en el mar (salta, chico, sube, nada, flota)
-  var POKE = {
-    Kanto: { s: [25, 133, 52, 39, 4], h: [1, 19], w: [7], b: [12], a: [16, 12], n: [92, 35], d: 143 },
-    Johto: { s: [155, 179, 175, 161], h: [152, 161], w: [158, 183], b: [165], a: [187, 165], n: [163], d: 216 },
-    Hoenn: { s: [255, 300, 311, 312, 280], h: [252, 263], w: [258], b: [333], a: [276, 333], n: [355], d: 287, m: { salta: 320, chico: 129, sube: 130, flota: 72 } },
-    Sinnoh: { s: [390, 403, 427, 417, 459], h: [387, 399], w: [393, 399], b: [396], a: [396], n: [425], d: 446 },
-    Teselia: { s: [498, 506, 572, 585], h: [495, 504], w: [501], b: [540, 587], a: [519, 587], n: [607], d: 531 },
-    Kalos: { s: [653, 700, 702, 674], h: [650, 659], w: [656], b: [669], a: [661], n: [708], d: 143 },
-    Alola: { s: [725, 744, 734, 778], h: [722, 778], w: [728], b: [742], a: [731, 741], n: [778], d: 775, m: { salta: 226, chico: 746, nada: 131, flota: 222 } },
-    Galar: { s: [813, 831, 835, 819], h: [810, 827], w: [816], b: [821], a: [821], n: [854], d: 831 },
-    Paldea: { s: [909, 915, 921, 926, 924], h: [906, 928], w: [912], b: [940], a: [940], n: [971], d: 915 }
-  };
-  var ALF = {}, CICLO = [0, 1, 2, 1];
-  "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function (c, i) { ALF[c] = i; });
-  // sprite de un Pokémon (cuadro f): las letras son colores de la paleta, "." es transparente y un número repite
-  function spPk(id, f) {
-    return spr("pk" + id + "_" + f, function () {
-      var e = root.POKE_SPR && root.POKE_SPR[id];
-      if (!e) return null;
-      var w = e[0], h = e[1], s = e[3 + f] || e[3], d = new Int16Array(w * h), i = 0, n = 0;
-      for (var j = 0; j < s.length; j++) {
-        var c = s.charCodeAt(j);
-        if (c >= 48 && c <= 57) { n = n * 10 + c - 48; continue; }
-        var v = c === 46 ? -1 : ALF[s.charAt(j)], r2 = n || 1;
-        while (r2-- > 0 && i < d.length) d[i++] = v;
-        n = 0;
-      }
-      return { w: w, h: h, d: d, pal: e[2].split(",").map(function (x) { return "#" + x; }) };
-    });
-  }
-  // a la mitad (para los que se ven lejos: en el cielo o en el mar); cada 2 x 2 toma el color que más se repite
-  function spPkLejos(id, f) {
-    return spr("pkl" + id + "_" + f, function () {
-      var s = spPk(id, f);
-      if (!s) return null;
-      var w = Math.ceil(s.w / 2), h = Math.ceil(s.h / 2), d = new Int16Array(w * h);
-      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
-        var cu = {}, mejor = -1, max = 0, op = 0;
-        for (var q = 0; q < 4; q++) {
-          var xx = x * 2 + (q & 1), yy = y * 2 + (q >> 1);
-          if (xx >= s.w || yy >= s.h) continue;
-          var v = s.d[yy * s.w + xx];
-          if (v < 0) continue;
-          op++; cu[v] = (cu[v] || 0) + 1;
-          if (cu[v] > max) { max = cu[v]; mejor = v; }
-        }
-        d[y * w + x] = op >= 2 ? mejor : -1;
-      }
-      return { w: w, h: h, d: d, pal: s.pal };
-    });
-  }
-  // dibuja un Pokémon de pie, a la mitad de su tamaño (de la altura de un entrenador), con su sombra en el piso.
-  // x = centro, piso = donde pisa; dir 1 mira a la derecha (los sprites miran a la izquierda); aire = sin sombra (vuela, nada o se asoma)
-  function pokemon(k, id, x, piso, o, dir, ph, salto, aire) {
-    var f = CICLO[Math.floor(o.t * 5 + (ph || 0) * 7) % 4], s = spPkLejos(id, f);
-    if (!s) return null;
-    if (!aire) sombraSuelo(k, x, piso - 1, Math.max(6, s.w / Z * 0.7) - (salto || 0), 0.22);
-    pegar(k, s, x * Z - s.w / 2, (piso - (salto || 0)) * Z - s.h, (dir || 1) > 0, o);
-    return s;
-  }
   // estanque chiquito en el pasto de atrás (x = centro, y = línea del agua)
   function charco(k, x, y, rx, ry, o) {
     var A = o.tono("#4aa8e0"), Ad = o.tono("#2f7fc0"), Al = o.tono("#9fdcff"), B = o.tono("#3a7a3a");
@@ -2252,11 +2189,7 @@
     }
     hilo(k, x - rx * 0.5, y + ry * 0.4, x - rx * 0.1, y + ry * 0.4, Al);
   }
-  REG.forEach(function (R) { R.pk = POKE[R.n]; });
-  function elige(lista, i) { return lista[((i % lista.length) + lista.length) % lista.length]; }
-
-
-  // ---------- entrenadores (al estilo de los muñequitos de los juegos portátiles: cabeza grande) ----------
+  // ---------- caminantes de perfil ----------
   var GENTE = [
     { id: 0, ropa: "#e8423f", gorra: "#e8423f", pelo: "#3a2a20", piel: "#ffd8a8", pant: "#3b5bb0", moch: "#ffd43b" },
     { id: 1, ropa: "#3b9bd8", pelo: "#a8542a", piel: "#f0c090", pant: "#e8423f", moch: "#f4ead8", falda: true, largo: true },
@@ -2267,10 +2200,8 @@
     { id: 6, ropa: "#ff7ab0", pelo: "#2a2030", piel: "#a0663c", pant: "#f4f4f4", moch: "#3fb8b0", falda: true, largo: true },
     { id: 7, ropa: "#26304f", gorra: "#d8343a", pelo: "#e8e0d0", piel: "#ffd8a8", pant: "#26304f", moch: "#d8343a" }
   ];
-  var ENTRENADOR_PALDEA = { id: 8, ropa: "#6454a4", gorra: "#4b3979", pelo: "#29243c", piel: "#e2ac80", pant: "#343451", moch: "#b67849" };
-  // paso: 0 o 1 (camina); pose: 0 normal, 1 brazo arriba (lanza), 2 señala al frente
-  function spGente(t, paso, pose) {
-    return spr("g" + t.id + paso + pose, function () {
+  function spGente(t, paso) {
+    return spr("g" + t.id + paso, function () {
       var g = PIX.lienzo(22, 31), R = t.ropa, Rd = mezcla(R, INK, 0.28), sk = t.piel, a = paso ? 6 : 8, b = paso ? 12 : 10;
       // piernas y zapatos
       if (t.falda) { g.re(a + 1, 22, 2, 5, sk); g.re(b, 22, 2, 5, sk); }
@@ -2283,9 +2214,7 @@
       if (t.falda) g.po([6, 20, 16, 20, 17.5, 24, 4.5, 24], t.pant);
       g.re(13, 15, 1, 6, Rd);
       // brazo
-      if (pose === 1) { g.ln(11, 15, 15, 8, Rd, 2); g.el(15.5, 7, 1.6, 1.6, sk); }
-      else if (pose === 2) { g.ln(11, 15, 17, 16, Rd, 2); g.el(18, 16, 1.6, 1.6, sk); }
-      else { g.re(10, 15, 2, 6, Rd); g.re(10, 21, 2, 2, sk); }
+      g.re(10, 15, 2, 6, Rd); g.re(10, 21, 2, 2, sk);
       // cabeza grande, nuca con pelo y cara
       g.el(11.5, 9.5, 5.8, 5.4, sk);
       g.el(8.8, 8, 4.8, 4.8, t.pelo);
@@ -2298,111 +2227,34 @@
       return PIX.terminar(g, { plano: { "#ffffff": 1 } });
     });
   }
-  function gente(k, x, piso, o, t, dir, pose, paso) { pon(k, spGente(t, paso || 0, pose || 0), x, piso, dir, o); }
+  function gente(k, x, piso, o, t, dir, paso) { pon(k, spGente(t, paso || 0), x, piso, dir, o); }
+
+  // Reutiliza el caminante del motor original en las coordenadas del lienzo nuevo.
+  function viajeroPokemon(c, x, piso, indice, direccion, cuadro, tono) {
+    var t = GENTE[1 + (indice % 6 + 6) % 6];
+    var s = spGente(t, cuadro ? 1 : 0), color = tono && tono("#808080");
+    var imagen = s.viajero;
+    if (!imagen) s.viajero = imagen = { canvas: root.document.createElement("canvas") };
+    if (imagen.color !== color || !imagen.canvas._vj) {
+      var k = capa(imagen.canvas, s.w / Z, s.h / Z);
+      pegar(k, s, 0, 0, false, { tono: tono });
+      k.c.putImageData(k.img, 0, 0);
+      imagen.color = color;
+    }
+    var w = s.w / Z, h = s.h / Z;
+    if (direccion === "izquierda") {
+      c.save();
+      c.translate(Math.round(x * Z) / Z, 0);
+      c.scale(-1, 1);
+      x = 0;
+    }
+    c.drawImage(imagen.canvas, Math.round((x - w / 2) * Z) / Z, Math.round((piso - h) * Z) / Z, w, h);
+    if (direccion === "izquierda") c.restore();
+  }
   // pokébola: roja arriba, blanca abajo, con botón
   function bola(k, x, y) {
     var s = spr("bola", function () { var g = PIX.lienzo(10, 10); g.el(5, 5, 4.3, 4.3, "#ffffff"); for (var yy = 0; yy < 5; yy++) for (var xx = 0; xx < 10; xx++) if (g.at(xx, yy)) g.px(xx, yy, "#e8423f"); g.re(0, 5, 10, 1, INK); g.el(5, 5.5, 1.8, 1.8, INK); g.px(5, 5, "#ffffff"); g.px(3, 2, "#ffb0b0"); return PIX.terminar(g, { plano: { "#ffffff": 1, "#ffb0b0": 1 } }); });
     pegar(k, s, x * Z - 5, y * Z - 5, false);
-  }
-  // escena: un entrenador intenta atrapar a un Pokémon que se asoma de la hierba alta
-  function escenaCaptura(k, x, S, o, i, R) {
-    var c = (o.t + i * 3.3) % 9, id = elige(R.pk.h, i * 3 + 1), gx = x + 22, P = S + 12;
-    gente(k, x, P, o, GENTE[(i * 3) % GENTE.length], 1, c > 2 && c < 3 ? 1 : 0);
-    hierbaAlta(k, gx - 11, P - 1, 5, o, R);
-    if (c < 3 || c >= 7) {
-      var asoma = c < 2 ? Math.min(1, c * 1.5) : c < 3 ? 1 : Math.min(1, (c - 7) * 1.5);
-      k.clip = P - 2;
-      pokemon(k, id, gx, P - 1 + (1 - asoma) * 14, o, -1, i * 0.3, 0, true);
-      k.clip = 0;
-      hierbaAlta(k, gx - 11, P + 1, 5, o, R);
-      if (c >= 2 && c < 3) { var f = c - 2, bx = x + 3 + (gx - x - 3) * f, by = P - 14 - Math.sin(f * Math.PI) * 10 + f * 2; bola(k, bx, by); if (f > 0.85) luz(k, gx, P - 8, 11, "#ffffff", 0.8); }
-    } else if (c < 6) { var mv = Math.sin((c - 3) * 9) * (c < 5.4 ? 0.6 : 0); bola(k, gx + mv, P - 3); hierbaAlta(k, gx - 11, P + 1, 5, o, R); }
-    else { bola(k, gx, P - 3); hierbaAlta(k, gx - 11, P + 1, 5, o, R); for (var e = 0; e < 3; e++) { var sx = gx - 2 + e * 2, sy = P - 6 - (c - 6) * 6 - e; d1(k, sx, sy, "#ffe14f"); d1(k, sx - 0.5, sy, "#fff6c2"); d1(k, sx + 0.5, sy, "#fff6c2"); d1(k, sx, sy - 0.5, "#fff6c2"); } }
-  }
-  // barra de vida al estilo de los juegos
-  function vida(k, x, y, v) {
-    r(k, x - 0.5, y - 0.5, 11, 2.5, INK); r(k, x, y, 10, 1.5, "#f4f4f4"); r(k, x + 0.5, y + 0.5, 9, 0.5, "#3a3f5c");
-    r(k, x + 0.5, y + 0.5, 9 * v, 0.5, v < 0.25 ? "#e8423f" : v < 0.5 ? "#ffd43b" : "#69db7c");
-  }
-  // escena: batalla entre dos entrenadores con sus Pokémon
-  function escenaBatalla(k, x, S, o, i, R) {
-    var c = (o.t + i) % 4, P = S + 12, a1 = elige(R.pk.s, i * 5 + 2), a2 = elige(R.pk.h.concat(R.pk.w), i * 5 + 5);
-    gente(k, x, P, o, GENTE[(i * 3 + 1) % GENTE.length], 1, c > 0.8 && c < 1.4 ? 2 : 0);
-    gente(k, x + 58, P, o, GENTE[(i * 3 + 2) % GENTE.length], -1, c < 0.6 ? 2 : 0);
-    var ataca = c > 1 && c < 1.6, lunge = ataca ? Math.sin((c - 1) / 0.6 * Math.PI) * 7 : 0, recibe = c > 1.3 && c < 2;
-    var s1 = pokemon(k, a1, x + 17 + lunge, P + 1, o, 1, 0.1, ataca ? 2 : 0);
-    var s2 = pokemon(k, a2, x + 41 + (recibe ? 1.5 : 0), P + 1, o, -1, 0.6);
-    if (recibe && !(Math.floor(o.t * 16) % 2)) { var cx = x + 40, cy = P - 7; for (var e = 0; e < 8; e++) { var an = e * 0.785 + c * 4; hilo(k, cx + Math.cos(an) * 1.5, cy + Math.sin(an) * 1.5, cx + Math.cos(an) * 4.5, cy + Math.sin(an) * 4.5, "#ffe14f"); } luz(k, cx, cy, 7, "#fff6c2", 0.7); }
-    if (s1) vida(k, x + 12, P + 1 - s1.h / Z - 4, 1);
-    if (s2) vida(k, x + 36, P + 1 - s2.h / Z - 4, 1 - ((o.t + i) % 12) / 14);
-  }
-  // escena: Pokémon jugando alrededor de un árbol, o uno grande dormido con otro que lo acompaña
-  function escenaJuego(k, x, S, o, i, R) {
-    var P = S + 12;
-    if (i % 2) {
-      var an = o.t * 1.2, t1 = elige(R.pk.s, i + 5), t2 = elige(R.pk.h, i + 6);
-      R.arbol(k, x + 16, S, o, 0.3);
-      pokemon(k, t1, x + 16 + Math.cos(an) * 14, P + Math.sin(an) * 1.5, o, Math.sin(an) > 0 ? -1 : 1, 0.3, Math.abs(Math.sin(o.t * 6)) * 1.5);
-      pokemon(k, t2, x + 16 + Math.cos(an + 3.1) * 14, P + Math.sin(an + 3.1) * 1.5, o, Math.sin(an + 3.1) > 0 ? -1 : 1, 0.8, Math.abs(Math.sin(o.t * 6 + 1)) * 1.5);
-    } else {
-      var s = spPkLejos(R.pk.d, 0);
-      if (s) { sombraSuelo(k, x + 16, P - 1, s.w / Z * 0.8, 0.25); pegar(k, s, (x + 16) * Z - s.w / 2, P * Z - s.h, false, o); }
-      var top = s ? P - s.h / Z : P - 12;
-      for (var z = 0; z < 3; z++) { var zt = ((o.t * 0.5 + z / 3) % 1), zx = x + 22 + zt * 6, zy = top - 1 - zt * 9; r(k, zx, zy, 2, 0.5, "#ffffff"); d1(k, zx + 1, zy + 0.5, "#ffffff"); d1(k, zx + 0.5, zy + 1, "#ffffff"); r(k, zx, zy + 1.5, 2, 0.5, "#ffffff"); }
-      pokemon(k, elige(R.pk.s, i + 2), x + 36, P, o, -1, 0.5);
-    }
-  }
-  // Lechonk cruza el sendero, se esconde entre las matas y vuelve a asomarse.
-  function escenaLechonk(k, x, S, o, R) {
-    var t = o.t % 8, gx = x + 27, frente = S + 15;
-    var seAcerca = t < 2.4, escondido = t >= 3.1 && t < 4.6;
-    var avance = Math.min(t / 2.4, 1), vuelta = Math.max(0, Math.min((t - 5.2) / 2.8, 1));
-    var px = gx - 21 + avance * 21 - vuelta * 21;
-    var piso = S + 9 + avance * 6 - vuelta * 6;
-    var mira = t >= 0.9 && t < 6.5;
-    var tx = x - 8 + Math.min(t, 0.9, (8 - t) * 0.75) * 4;
-    sombraSuelo(k, tx, S + 10, 6, 0.25);
-    gente(k, tx, S + 11, o, ENTRENADOR_PALDEA, mira ? 1 : -1,
-      t >= 2.5 && t < 4.6 ? 2 : 0, mira ? 0 : Math.floor(t * 7) % 2);
-    hierbaAlta(k, gx - 6, frente - 1, 4, o, R);
-    if (!escondido) {
-      var entreMatas = px > gx - 6;
-      var hocico = t >= 4.6 && t < 5.2;
-      var salto = (seAcerca || vuelta > 0) ? Math.max(0, Math.sin(t * 14)) : 0;
-      if (entreMatas) k.clip = frente - 1;
-      pokemon(k, 915, px, piso + (hocico ? 3 : 0), o, t < 5.2 ? 1 : -1, 0.3, salto, entreMatas);
-      k.clip = 0;
-    }
-    var roce = t >= 2.1 && t < 3.3;
-    hierbaAlta(k, gx - 12 + (roce ? Math.sin(t * 22) : 0), frente + 2, 5, o, R);
-    if (roce) {
-      var hoja = o.tono("#c4d66b"), vuelo = (t - 2.1) / 1.2;
-      d1(k, gx - 4 - vuelo * 4, frente - 8 - Math.sin(vuelo * Math.PI) * 4, hoja);
-      d1(k, gx + 2 + vuelo * 4, frente - 7 - Math.sin(vuelo * Math.PI) * 3, hoja);
-    }
-  }
-  // Quaxly salta al estanque y deja ondas que se abren a partir del chapuzón.
-  function escenaQuaxly(k, x, S, o) {
-    var t = o.t % 6, agua = S + 7, salto = Math.min(t / 1.25, 1);
-    var vuelve = Math.max(0, Math.min((t - 3.8) / 2.2, 1));
-    var px = x - 20 + salto * 23 - vuelve * 23;
-    charco(k, x, agua, 15, 4, o);
-    if (t < 1.25 || t >= 4.8) {
-      pokemon(k, 912, px, agua + 3, o, t < 1.25 ? 1 : -1, 0.5,
-        t < 1.25 ? Math.sin(salto * Math.PI) * 9 : Math.max(0, Math.sin(t * 13)));
-    } else {
-      k.clip = agua + 1.5;
-      pokemon(k, 912, px, agua + 5 + Math.sin(t * 5) * 0.5, o, t < 3.8 ? 1 : -1, 0.5, 0, true);
-      k.clip = 0;
-    }
-    var onda = t - 1.25;
-    if (onda >= 0 && onda < 1.25) {
-      var bordeAgua = o.tono("#b9ecff"), ancho = 2 + onda * 8;
-      ra(k, x + 3 - ancho, agua + 2, ancho * 2, 0.5, bordeAgua, 1 - onda / 1.25);
-      if (onda < 0.5) for (var d = -1; d <= 1; d++) {
-        d1(k, x + 3 + d * (2 + onda * 9), agua - Math.sin(onda * Math.PI * 2) * (5 - Math.abs(d)), bordeAgua);
-      }
-    }
   }
   // hierba alta: n matas seguidas (cada una mide 9 puntos)
   function hierbaAlta(k, x, piso, n, o, R) {
@@ -2427,45 +2279,15 @@
   }
   // pueblo: [metros desde el inicio de la región, qué es]
   var PUEBLO = [[12, "letrero"], [30, "casa0"], [104, "buzon"], [118, "centro"], [244, "farol"], [256, "tienda"], [362, "casa1"], [462, "farol"]];
-  var ESCENAS = [[560, 655], [820, 990], [1120, 1240]];
-  // Pokémon del mar (Hoenn y Alola), lejos y a la mitad del tamaño; el agua tapa lo que está abajo de la línea
-  function mar(k, o, R, m0, S, a, b) {
-    var M = R.pk.m, L = S - 24, x, u, P = 600, base = Math.floor(o.m * 0.3 / P);
-    function dentro(x, m) { return x > a + m && x < b - m; }
-    function salpica(x, y) { for (var q = 0; q < 6; q++) d1(k, x - 3 + q * 1.2, y - (q % 2) - Math.abs(q - 2.5) * 0.4, "#e8fbff"); }
-    k.clip = L + 2;
-    for (var j = -1; j <= 2; j++) {
-      var m = (base + j) * P, ph = hash(base + j + 300) * 3;
-      // uno grande que salta en arco
-      if (M.salta) { u = (o.t * 0.22 + ph) % 1.6; x = col(o, m + 40, 0.3); if (u < 1 && dentro(x, 6)) { pokemon(k, M.salta, x + u * 26, L + 8 - Math.sin(u * Math.PI) * 15, o, 1, 0, 0, true); if (u < 0.12 || u > 0.88) salpica(x + u * 26, L + 1); } }
-      // dos chiquitos que brincan seguido
-      if (M.chico) for (var c = 0; c < 2; c++) { u = (o.t * 0.5 + c * 0.6 + ph) % 1.3; x = col(o, m + 170 + c * 45, 0.3); if (u < 1 && dentro(x, 4)) { pokemon(k, M.chico, x + u * 10, L + 5 - Math.sin(u * Math.PI) * 9, o, -1, c, 0, true); if (u < 0.15 || u > 0.85) salpica(x + u * 10, L + 1); } }
-      // uno que sale del agua, se queda un rato y se vuelve a meter
-      if (M.sube) { u = (o.t / 11 + ph) % 1; x = col(o, m + 330, 0.3); var hh = u < 0.2 ? u / 0.2 : u < 0.65 ? 1 : u < 0.85 ? 1 - (u - 0.65) / 0.2 : 0; if (hh > 0 && dentro(x, 14)) { pokemon(k, M.sube, x, L + 3 + (1 - hh) * 30, o, -1, 0.2, Math.sin(o.t * 2) * 0.6, true); if (hh > 0.2) salpica(x, L + 1); } }
-      // uno que nada de un lado a otro
-      if (M.nada) { x = col(o, m + 430 + Math.sin(o.t * 0.15 + ph) * 60, 0.3); if (dentro(x, 12)) { pokemon(k, M.nada, x, L + 8 + Math.sin(o.t * 1.4) * 0.5, o, Math.cos(o.t * 0.15 + ph) > 0 ? 1 : -1, 0.4, 0, true); hilo(k, x - 10, L + 2, x + 10, L + 2, "#e8fbff"); } }
-      // uno que flota en las olas
-      if (M.flota) { x = col(o, m + 540, 0.3); if (dentro(x, 8)) { pokemon(k, M.flota, x, L + 7 + Math.sin(o.t * 1.8 + ph) * 0.6, o, 1, 0.7, 0, true); hilo(k, x - 6, L + 2, x + 6, L + 2, "#e8fbff"); } }
-    }
-    k.clip = 0;
-  }
   function pokeDibujar(k, o) {
-    var W = k.W, H = k.H, S = o.S, rg = rango(o), i, x;
+    var W = k.W, H = k.H, S = o.S, rg = rango(o), i;
     cielo(k, o, S - 6);
     nubes(k, o, 4, Math.max(8, S - 80), Math.ceil(W / 50));
-    // Pokémon que vuelan lejos (de día) o fantasmas que flotan (de noche), de la región que se ve
-    var Rv = REG[((Math.floor(Math.max(0, o.m) / REGION) % REG.length) + REG.length) % REG.length];
-    for (var av = 0; av < 2; av++) {
-      var anch = W + 160, axx = (((hash(av + 600) * anch + o.t * (9 + av * 4)) % anch) + anch) % anch - 80, ayy = 22 + hash(av + 601) * Math.max(10, S - 110) + Math.sin(o.t * 0.9 + av) * 3;
-      if (o.noche) pokemon(k, elige(Rv.pk.n, av), W - axx, ayy + Math.sin(o.t * 1.6 + av) * 2, o, -1, av, 0, true);
-      else pokemon(k, elige(Rv.pk.a, av), axx, ayy, o, 1, av * 0.4, 0, true);
-    }
     for (i = Math.floor(rg[0] / REGION); i <= Math.floor(rg[1] / REGION); i++) {
       var ii = ((i % 360) + 360) % 360, R = REG[ii % REG.length], x0 = col(o, i * REGION), x1 = col(o, (i + 1) * REGION), m0 = i * REGION;
       var a = Math.max(0, x0), b = Math.min(W, x1);
       if (b <= a) continue;
       R.fondo(k, o, S, a, b);
-      if (R.pk.m) mar(k, o, R, m0, S, a, b);
       suelo(k, o, R, a, b, S, H);
       // pueblo al empezar la región
       PUEBLO.forEach(function (p) {
@@ -2480,59 +2302,28 @@
         });
         if (p[1] === "farol" && (o.noche || o.tarde)) luz(k, px0 + 2.5, S - 16, 9, "#fff3b0", o.noche ? 0.6 : 0.3);
       });
-      // gente del pueblo: alguien pasea con su Pokémon
+      // gente que pasea por el pueblo
       var ida = (o.t * 0.06 + ii * 0.37) % 2, pos = ida < 1 ? ida : 2 - ida, gx = col(o, m0 + 60 + pos * 360), dirp = ida < 1 ? 1 : -1;
-      if (gx > -40 && gx < W + 40) { gente(k, gx, S + 11, o, GENTE[(ii + 3) % GENTE.length], dirp, 0, Math.floor(o.t * 4) % 2); pokemon(k, elige(R.pk.s, ii + 4), gx - dirp * 10, S + 12, o, dirp, 0.4, Math.abs(Math.sin(o.t * 7)) * 1.2); }
+      if (gx > -40 && gx < W + 40) gente(k, gx, S + 11, o, GENTE[(ii + 3) % GENTE.length], dirp, Math.floor(o.t * 4) % 2);
       var qx = col(o, m0 + 180);
       if (qx > -20 && qx < W + 20) gente(k, qx, S + 11, o, GENTE[5], 1, 0);
-      // ruta: cada Pokémon en su hábitat (árboles con bichos, hierba alta, estanques, pradera), matas, cercas y pokébolas
+      // árboles, hierba, estanques y cercas a lo largo de la ruta
       for (var mm = m0 + 476; mm < m0 + REGION - 6; mm += 22) {
-        var tx = col(o, mm), q = h2(mm, ii), q2 = h2(mm, 5), dm = mm - m0, ix = Math.floor(mm / 22) + ii;
+        var tx = col(o, mm), q = h2(mm, ii);
         if (tx < -40 || tx > W + 40) continue;
-        if (ESCENAS.some(function (e) { return dm > e[0] - 20 && dm < e[1]; })) continue;
-        if (q < 0.34) {
-          R.arbol(k, tx, S, o, h2(mm, 3));
-          // un bicho o un hada revolotea junto a la copa, o alguien descansa a la sombra
-          if (q2 < 0.45) pokemon(k, elige(R.pk.b, ix), tx + Math.sin(o.t * 0.8 + q2 * 9) * 7, S - 14 + Math.sin(o.t * 3 + q2 * 7) * 1.5, o, Math.cos(o.t * 0.8 + q2 * 9) > 0 ? 1 : -1, q2 * 5, 0, true);
-          else if (q2 < 0.75) pokemon(k, elige(R.pk.s, ix), tx + 9, S + 4, o, -1, q2 * 9);
-        } else if (q < 0.52) {
-          // hierba alta: un Pokémon se asoma y se vuelve a esconder
-          hierbaAlta(k, tx - 9, S + 2, 4, o, R);
-          var as = Math.max(0, Math.sin(o.t * 0.9 + q2 * 20)), hx = tx - 1 + q2 * 4;
-          k.clip = S + 1; pokemon(k, elige(R.pk.h, ix), hx, S + 2 + (1 - as) * 12, o, q2 < 0.5 ? 1 : -1, q2 * 9, 0, true); k.clip = 0;
-          hierbaAlta(k, tx - 9, S + 4, 4, o, R);
-        } else if (q < 0.64) {
-          // estanque con un Pokémon de agua que flota
+        if (q < 0.34) R.arbol(k, tx, S, o, h2(mm, 3));
+        else if (q < 0.52) hierbaAlta(k, tx - 9, S + 4, 4, o, R);
+        else if (q < 0.64) {
+          var onda = Math.sin(o.t * 0.5 + h2(mm, 5) * 9) * 4;
           charco(k, tx, S + 1.5, 12, 2.5, o);
-          k.clip = S + 1.5; pokemon(k, elige(R.pk.w, ix), tx + Math.sin(o.t * 0.5 + q2 * 9) * 4, S + 4 + Math.sin(o.t * 2 + q2) * 0.4, o, Math.cos(o.t * 0.5 + q2 * 9) > 0 ? 1 : -1, q2 * 9, 0, true); k.clip = 0;
-          hilo(k, tx - 5 + Math.sin(o.t * 0.5 + q2 * 9) * 4, S + 1.5, tx + 5 + Math.sin(o.t * 0.5 + q2 * 9) * 4, S + 1.5, "#e8fbff");
-        } else if (q < 0.8) {
-          // pradera: uno o dos Pokémon que juegan o brincan
-          pokemon(k, elige(R.pk.s, ix), tx, S + 4, o, q2 < 0.5 ? 1 : -1, q2 * 9, (q2 * 100 | 0) % 3 ? 0 : Math.max(0, Math.sin(o.t * 5 + q2 * 20)) * 2);
-          if (q2 > 0.6) pokemon(k, elige(R.pk.s, ix + 1), tx + 11, S + 4, o, -1, q2 * 4, Math.max(0, Math.sin(o.t * 5 + q2 * 20 + 1.5)) * 1.5);
-        }
+          hilo(k, tx - 5 + onda, S + 1.5, tx + 5 + onda, S + 1.5, "#e8fbff");
+        } else if (q < 0.8) continue;
         else if (q < 0.84) bola(k, tx, S + 14);
         else if (q < 0.94) pon(k, spMata(R.n === "Sinnoh" ? "#4f8a6a" : "#3f9a44"), tx, S + 3, 1, o);
         else { pon(k, spCerca(), tx, S + 3, 1, o); pon(k, spCerca(), tx + 9, S + 3, 1, o); }
       }
-      // en el pasto de adelante, alguno pasea de vez en cuando
-      for (var fp = 0; fp < 5; fp++) {
-        var fpm = m0 + 120 + fp * 250 + Math.sin(o.t * 0.12 + fp) * 20, fpx = col(o, fpm);
-        if (fpx > -20 && fpx < W + 20) pokemon(k, elige(R.pk.s.concat(R.pk.h), ii * 3 + fp), fpx, S + 17, o, Math.cos(o.t * 0.12 + fp) > 0 ? 1 : -1, fp, Math.abs(Math.sin(o.t * 6 + fp)) * 1);
-      }
       // flores que se mecen en el pasto de adelante
       for (var fl = 0; fl < 15; fl++) { var fm = m0 + 30 + fl * 87, fxx = col(o, fm); if (fxx > -4 && fxx < W + 4) pon(k, spFlor(["#ff6b9a", "#ffffff", "#ffd43b", "#e8423f"][fl % 4], Math.floor(o.t * 1.5 + fl) % 2), fxx, S + 17, 1, o); }
-      // escenas de la ruta: una captura, una batalla y Pokémon jugando o dormidos
-      var e1 = col(o, m0 + ESCENAS[0][0] + 10), e2 = col(o, m0 + ESCENAS[1][0] + 10), e3 = col(o, m0 + ESCENAS[2][0] + 10);
-      if (e1 > -60 && e1 < W + 20) {
-        if (R.n === "Paldea") escenaLechonk(k, e1, S, o, R);
-        else if (e1 > -40 && e1 < W + 10) escenaCaptura(k, e1, S, o, ii, R);
-      }
-      if (e2 > -70 && e2 < W + 10) escenaBatalla(k, e2, S, o, ii, R);
-      if (e3 > -70 && e3 < W + 25) {
-        if (R.n === "Paldea") escenaQuaxly(k, e3, S, o);
-        else if (e3 < W + 10) escenaJuego(k, e3, S, o, ii, R);
-      }
       // de noche, bichos de luz sobre la hierba
       if (o.noche) for (var lc = 0; lc < 6; lc++) { var lx2 = a + hash(lc + ii * 9) * (b - a) + Math.sin(o.t * 0.7 + lc) * 4, ly2 = S - 4 - hash(lc + 40) * 14 + Math.cos(o.t * 0.9 + lc) * 2, br = Math.max(0, Math.sin(o.t * 2 + lc * 1.7)); if (br > 0.1) { d1(k, lx2, ly2, "#e6ff7a", br); luz(k, lx2, ly2, 3, "#c8ff5a", br * 0.5); } }
     }
@@ -2575,5 +2366,6 @@
     brillos(k);
     k.c.putImageData(k.img, 0, 0);
   }
-  root.Viajes = { CPM: CPM, tiene: function (cat) { return !!TEMAS[cat]; }, tema: function (cat) { return TEMAS[cat]; }, dibujar: dibujar };
+  root.Viajes = { CPM: CPM, tiene: function (cat) { return !!TEMAS[cat]; }, tema: function (cat) { return TEMAS[cat]; },
+    dibujar: dibujar, viajeroPokemon: viajeroPokemon };
 })(typeof window !== "undefined" ? window : globalThis);

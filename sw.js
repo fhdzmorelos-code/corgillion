@@ -34,6 +34,7 @@ function archivosDelViaje(html, cache) {
   }).then(function (datos) {
     var nombres = Object.keys(datos.hojas).map(function (id) { return datos.hojas[id][0]; });
     if (datos.compactas) nombres.push(datos.compactas.archivo);
+    Object.keys(datos.regiones || {}).forEach(function (región) { nombres.push(datos.regiones[región].archivo); });
     return [manifiesto.href].concat(nombres.concat(Object.keys(datos.alternas)).map(function (nombre) {
       var ruta = new URL(nombre, base);
       ruta.search = manifiesto.search;
