@@ -1,7 +1,7 @@
 (function (root) {
   "use strict";
 
-  var original = root.Viajes, cpm = original.CPM, tramo = 1300, transición = 155;
+  var original = root.Viajes, cpm = original.CPM, transición = 150;
   // Cielo, horizonte, sierra lejana, sierra cercana, hierba, camino, copa, muros y cubierta.
   var regiones = [
     { nombre: "Kanto", clima: "brisa", árbol: "redondo", edificio: "torre", altura: 27, color: ["#5a9bc0", "#d3e5d8", "#9ab1bc", "#658c81", "#71974f", "#c9aa79", "#537e4e", "#d1bca3", "#625476"] },
@@ -15,6 +15,82 @@
     { nombre: "Paldea", clima: "polvo", árbol: "olivo", edificio: "arcos", altura: 38, color: ["#578ebd", "#f2d7a8", "#c4a992", "#aa9073", "#a8a45f", "#d5ac77", "#788652", "#e4c99d", "#b56f50"] },
     { nombre: "Hisui", clima: "nieve", árbol: "abeto", edificio: "aldea", altura: 64, nieve: true, color: ["#6689a5", "#d0dcce", "#9eabb8", "#798d9d", "#849c77", "#b2a083", "#456f5e", "#b4a68c", "#465e5c"] }
   ];
+  // Cada región ampliada tiene tres paisajes unidos por franjas de transición.
+  var paisajes = {
+    Kanto: [
+      { clave: "paleta", lugar: "Camino a Pueblo Paleta", en: "Pallet Town Road", metros: 900, agua: true, arbolado: 0.27, altura: 17, edificio: "aldea" },
+      { clave: "bosqueVerde", lugar: "Bosque Verde", en: "Viridian Forest", metros: 950, clima: "niebla", arbolado: 0.94,
+        árbol: "robusto", altura: 24, color: ["#5f9a90", "#bfcdb0", "#8faa91", "#547d62", "#638854", "#b79a6e", "#3e6e53", "#c8b194", "#5d6752"] },
+      { clave: "luna", lugar: "Faldas del Monte Moon", en: "Mt. Moon Foothills", metros: 900, arbolado: 0.23, altura: 54,
+        color: ["#7896bd", "#dfd7d6", "#acb1c8", "#8589a4", "#869461", "#bcb4a1", "#537760", "#c3b7a5", "#6c677d"] }
+    ],
+    Johto: [
+      { clave: "encinar", lugar: "Bosque Encinar", en: "Ilex Forest", metros: 900, arbolado: 0.83, altura: 25 },
+      { clave: "iris", lugar: "Alrededores de Ciudad Iris", en: "Ecruteak Outskirts", metros: 1000, arbolado: 0.38, altura: 34,
+        color: ["#958cba", "#f0d1a8", "#c5a1a0", "#a77b69", "#a78e54", "#cfaa7f", "#b8804e", "#dfb688", "#8e534b"] },
+      { clave: "furia", lugar: "Lago de la Furia", en: "Lake of Rage", metros: 1000, clima: "lluvia", arbolado: 0.36, agua: true, altura: 28,
+        color: ["#70859a", "#c9cbb9", "#9aadb2", "#668d8a", "#83905c", "#b6a781", "#876a4e", "#c1a482", "#6e5662"] }
+    ],
+    Hoenn: [
+      { clave: "portual", lugar: "Costa de Ciudad Portual", en: "Slateport Shore", metros: 1000, clima: "brisa", arbolado: 0.29,
+        árbol: "palma", edificio: "playa", altura: 19 },
+      { clave: "arborada", lugar: "Dosel de Ciudad Arborada", en: "Fortree Canopy", metros: 1050, arbolado: 0.86, agua: false, altura: 37,
+        color: ["#519297", "#adceac", "#7ca28d", "#527e68", "#63894f", "#b6a472", "#34745b", "#b9a06f", "#536d59"] },
+      { clave: "cenizo", lugar: "Faldas del Monte Cenizo", en: "Mt. Chimney Foothills", metros: 1000, clima: "ceniza", arbolado: 0.13, agua: false, altura: 57,
+        color: ["#9b8490", "#edc6a7", "#bc9a96", "#94716d", "#938579", "#b69c82", "#726950", "#bc9c87", "#786460"] }
+    ],
+    Sinnoh: [
+      { clave: "aromaflor", lugar: "Pradera de Aromaflor", en: "Floaroma Meadow", metros: 1000, clima: "pétalos", arbolado: 0.26, nieve: false, altura: 26,
+        color: ["#779ed0", "#f0e3d2", "#acb4c8", "#819687", "#8faf70", "#cfb594", "#58896b", "#d3bc9e", "#69798d"] },
+      { clave: "corona", lugar: "Paso del Monte Corona", en: "Mt. Coronet Pass", metros: 1050, clima: "viento", arbolado: 0.25, nieve: false, altura: 64 },
+      { clave: "ruta217", lugar: "Nieves de la Ruta 217", en: "Route 217 Snowfields", metros: 1000, arbolado: 0.44, altura: 47,
+        color: ["#7694bc", "#dfebee", "#b4c4d5", "#879db6", "#d3e0e3", "#b5c7d4", "#587f87", "#d7e1e9", "#5c738f"] }
+    ],
+    Teselia: [
+      { clave: "porcelana", lugar: "Puerto de Ciudad Porcelana", en: "Castelia Harbor", metros: 1050, arbolado: 0.17, altura: 15 },
+      { clave: "saeta", lugar: "Ribera del Puente Saeta", en: "Skyarrow Bridge Shore", metros: 1000, arbolado: 0.29, altura: 23,
+        color: ["#81a2be", "#e0d8b7", "#b1bac6", "#819ba4", "#879768", "#c4b195", "#638370", "#c2b7a8", "#708690"] },
+      { clave: "electrorroca", lugar: "Entrada a Cueva Electrorroca", en: "Chargestone Cave Entrance", metros: 1000, clima: "niebla", arbolado: 0.19,
+        agua: false, altura: 46, color: ["#697eaa", "#b9ced0", "#91a2bb", "#656e9a", "#788476", "#9ca8a5", "#536e68", "#a8aabc", "#5f6580"] }
+    ],
+    Kalos: [
+      { clave: "luminalia", lugar: "Ciudad Luminalia", en: "Lumiose City", metros: 900, clima: "pétalos", arbolado: 0.35, altura: 20 },
+      { clave: "laverre", lugar: "Bosque de Laverre", en: "Laverre Forest", metros: 950, clima: "hojas", arbolado: 0.90,
+        árbol: "otoño", altura: 29, color: ["#8096ad", "#d4c9ac", "#b2aa9e", "#848e68", "#87845b", "#bbaa85", "#7f7150", "#ccb397", "#776172"] },
+      { clave: "kalosNieve", lugar: "Ruta 17", en: "Route 17", metros: 900, clima: "nieve", arbolado: 0.50,
+        árbol: "pino", nieve: true, altura: 51, color: ["#7e9ab9", "#e8edeb", "#b6c5d4", "#829bb2", "#d8ded8", "#bac7ce", "#517d79", "#dce4e4", "#5b7190"] }
+    ],
+    Alola: [
+      { clave: "melemele", lugar: "Costa de Melemele", en: "Melemele Coast", metros: 1000, clima: "brisa", arbolado: 0.50, agua: true, altura: 23 },
+      { clave: "akala", lugar: "Selva de Akala", en: "Akala Jungle", metros: 950, clima: "lluvia", arbolado: 0.94,
+        árbol: "selva", agua: false, altura: 39, color: ["#6da5a8", "#bfdfbb", "#6f9e88", "#407c66", "#62904e", "#b8ac73", "#39825b", "#b7bf93", "#427369"] },
+      { clave: "wela", lugar: "Laderas de Wela", en: "Wela Slopes", metros: 950, clima: "ceniza", arbolado: 0.17,
+        agua: false, altura: 54, color: ["#987e82", "#e9ba8d", "#b49586", "#7c655b", "#896b58", "#b28c62", "#746249", "#cbaf8a", "#805354"] }
+    ],
+    Galar: [
+      { clave: "galarBosque", lugar: "Bosque con niebla", en: "Misty Woodland", metros: 1000, clima: "niebla", arbolado: 0.90,
+        árbol: "pino", altura: 31, color: ["#6b858f", "#c7d3c5", "#95aca2", "#577972", "#6d9062", "#a2a688", "#3d6860", "#9b9a83", "#4c6667"] },
+      { clave: "galarCampo", lugar: "Área Silvestre", en: "Wild Area", metros: 1050, clima: "lluvia", arbolado: 0.25, altura: 35,
+        color: ["#59768b", "#a3b9b7", "#88a4af", "#5d817c", "#75916c", "#a6a58d", "#4b7563", "#a1a995", "#566874"] },
+      { clave: "piston", lugar: "Ciudad Pistón", en: "Motostoke", metros: 900, clima: "viento", arbolado: 0.12, altura: 14 }
+    ],
+    Paldea: [
+      { clave: "meseta", lugar: "Alrededores de Ciudad Meseta", en: "Mesagoza Outskirts", metros: 1000, clima: "polvo", arbolado: 0.62, altura: 34 },
+      { clave: "paldeaLago", lugar: "Ribera de Paldea", en: "Paldean Lakeshore", metros: 950, clima: "brisa", arbolado: 0.43, agua: true,
+        altura: 30, color: ["#629dbe", "#d8e3c0", "#99b7bc", "#77978e", "#909951", "#d9c889", "#698952", "#dac69b", "#a97651"] },
+      { clave: "paldeaSierra", lugar: "Sierra de Paldea", en: "Paldean Highlands", metros: 1000, clima: "nieve", arbolado: 0.46,
+        árbol: "abeto", nieve: true, altura: 60, color: ["#7094b5", "#e2e7df", "#b0c3d2", "#829fb3", "#d9e3de", "#bac8cc", "#537b73", "#d8d9ce", "#678098"] }
+    ]
+  };
+  var tramos = [], largo = 0;
+  regiones.forEach(function (r, índiceRegión) {
+    var escenas = paisajes[r.nombre] || [{ lugar: r.nombre, en: r.en || r.nombre, metros: 1300 }];
+    escenas.forEach(function (escena, índice) {
+      var ficha = Object.assign({}, r, escena, { inicio: largo, primero: índice === 0, primerasGeneraciones: índiceRegión < 5 });
+      tramos.push(ficha);
+      largo += ficha.metros;
+    });
+  });
   var hábitat = {
     pradera: ["lechonk", "farigiraf", "pawmot", "ironHands", "arcanine", "naclstack", "quaxwell"],
     hierba: ["shroodle", "ogerponPlanta", "lechonk", "woChien", "rabsca"],
@@ -30,7 +106,7 @@
     agua: ["chewtle", "sobble"],
     roca: ["rolycoly"]
   };
-  // Pokémon de cada región, de las hojas de overworlds del dueño (sprites/region_*.png). Las demás regiones usan los de arriba.
+  // Pokémon de cada región, de las hojas de overworlds del dueño (sprites/region_*.png). Las claves usan el prefijo de su región.
   var hábitatRegión = {};
   [
     ["Kanto", { pradera: "pikachu eevee rattata growlithe ponyta tauros meowth nidoran doduo kangaskhan cubone arcanine", hierba: "oddish bellsprout caterpie weedle paras exeggcute tangela venonat scyther bulbasaur", agua: "psyduck poliwag slowpoke magikarp goldeen horsea seel staryu lapras vaporeon krabby tentacool squirtle", roca: "geodude onix sandshrew diglett machop rhyhorn graveler snorlax cubone", aire: "pidgeot pidgeotto butterfree fearow zapdos articuno moltres dragonite aerodactyl mew", noche: "gastly haunter gengar zubat drowzee koffing clefairy jigglypuff", "compañía": "pikachu eevee bulbasaur charmander squirtle growlithe jigglypuff clefairy meowth" }],
@@ -42,8 +118,8 @@
     Object.keys(par[1]).forEach(function (k) { h[k] = par[1][k].split(" ").map(function (n) { return pref + n; }); });
     hábitatRegión[par[0]] = h;
   });
-  function hab(r) { var h = hábitatRegión[r.nombre]; return h && root.SpritesViaje.disponible(h.pradera[0]) ? h : hábitat; }
   var entrenadores = ["iono", "hex", "bianca", "viajero0", "viajero1", "viajero2", "viajero3", "viajero4"];
+  var aguasAnchas = ["melemele", "furia", "portual", "saeta", "porcelana"];
   var paso = [0, 2, 1, 2];
 
   function mod(n, d) { return ((n % d) + d) % d; }
@@ -52,22 +128,42 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
   function azar(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
   function elige(lista, n) { return lista[mod(n, lista.length)]; }
-  function habitante(grupo, semilla, r) {
+  function habitante(r, grupo, semilla) {
     var región = hábitatRegión[r.nombre];
-    if (región && root.SpritesViaje.disponible(región.pradera[0])) return elige(región[grupo], semilla);
+    if (región) {
+      var lista = región[grupo];
+      for (var i = 0; i < lista.length; i++) {
+        var id = elige(lista, semilla + i);
+        if (root.SpritesViaje.disponible(id)) return id;
+      }
+      return null;
+    }
+    if (r.primerasGeneraciones) return null;
     var nuevos = candidatos[grupo], turno = grupo === "agua" ? 1 : 0;
     if (nuevos && mod(semilla, 2) === turno) {
-      var id = elige(nuevos, Math.floor(semilla / 2));
-      if (root.SpritesViaje.disponible(id)) return id;
+      var candidato = elige(nuevos, Math.floor(semilla / 2));
+      if (root.SpritesViaje.disponible(candidato)) return candidato;
     }
     return elige(hábitat[grupo], semilla);
   }
+  function tramoEn(m) {
+    var posición = mod(Math.max(0, m), largo), a = 0, b = tramos.length - 1;
+    while (a < b) {
+      var medio = Math.ceil((a + b) / 2);
+      if (tramos[medio].inicio > posición) b = medio - 1;
+      else a = medio;
+    }
+    return a;
+  }
   function perfil(m) {
-    if (m < transición) return { a: regiones[0], b: regiones[0], f: 0 };
-    var i = Math.floor(m / tramo), f = mod(m, tramo);
-    if (f < transición) return { a: elige(regiones, i - 1), b: elige(regiones, i), f: suave((f + transición) / (transición * 2)) };
-    if (f > tramo - transición) return { a: elige(regiones, i), b: elige(regiones, i + 1), f: suave((f - tramo + transición) / (transición * 2)) };
-    return { a: elige(regiones, i), b: elige(regiones, i), f: 0 };
+    var i = tramoEn(m), actual = tramos[i], f = mod(Math.max(0, m), largo) - actual.inicio;
+    if (m >= transición && f < transición) {
+      return { a: elige(tramos, i - 1), b: actual, f: suave((f + transición) / (transición * 2)) };
+    }
+    if (f > actual.metros - transición) {
+      return { a: actual, b: elige(tramos, i + 1), f: suave((f - actual.metros + transición) / (transición * 2)) };
+    }
+    return { a: actual, b: actual, f: 0 };
   }
   function mezcla(a, b, t) {
     if (a === b || t === 0) return a;
@@ -95,46 +191,133 @@
   }
   function sombra(c, x, y, w) { óvalo(c, x, y, w, 1.4, "rgba(25,32,37,.25)"); }
 
-  function cielo(c, o, s) {
-    for (var x = 0; x < o.W; x += 8) {
-      var p = perfil(mundo(o, x + 4));
-      var alto = mezcla(color(p, 0), o.hora.cielo[0], o.noche ? 0.8 : o.tarde ? 0.65 : 0.10);
-      var bajo = mezcla(color(p, 1), o.hora.cielo[6], o.noche ? 0.82 : o.tarde ? 0.55 : 0.08);
-      for (var y = 0; y < s; y += 4) rect(c, x, y, 8, 4, mezcla(alto, bajo, y / Math.max(1, s)));
-    }
-    var solX = o.W * 0.75, solY = Math.max(14, s * 0.3);
-    if (o.noche) for (var a = 0; a < Math.ceil(o.W / 4); a++) {
-      var sx = mod(azar(a + 16) * o.W - o.m * 0.006, o.W), sy = azar(a + 375) * Math.max(10, s - 25);
-      rect(c, sx, sy, a % 6 ? 0.5 : 1, a % 6 ? 0.5 : 1, a % 3 ? "#a1b6d2" : "#f1ded0");
-    }
-    óvalo(c, solX, solY, 8, 8, o.noche ? "#f5e8bf" : "#ffdfa0");
-    if (o.noche) óvalo(c, solX + 4, solY - 2, 7.6, 7.6, mezcla(color(perfil(mundo(o, solX)), 0), o.hora.cielo[0], 0.80));
-    var nubes = Math.ceil(o.W / 50) + 1;
-    for (var n = 0; n < nubes; n++) {
-      var nx = mod(n * 54 - o.m * 0.014 + o.t * 1.6, nubes * 54) - 24;
-      var ny = 10 + azar(n + 291) * Math.max(12, s * 0.33);
-      var nube = o.noche ? "#354665" : o.tarde ? "#cfa9ab" : "#edf0d9";
-      forma(c, nube, [nx, ny + 4, nx + 4, ny + 1, nx + 7, ny + 1, nx + 11, ny - 3, nx + 19, ny - 3, nx + 23, ny, nx + 29, ny, nx + 34, ny + 4, nx + 33, ny + 6, nx, ny + 6]);
-      rect(c, nx + 4, ny + 5, 25, 1, mezcla(nube, "#68798b", 0.23));
+  function nubosidad(r, clima) {
+    clima = clima || r.clima;
+    if (clima === "lluvia" || clima === "ceniza") return 0.90;
+    if (clima === "nieve" || clima === "niebla") return 0.64;
+    return clima === "despejado" ? 0 : 0.20;
+  }
+
+  // Secciones escalonadas de cada nube. Cada par indica el borde izquierdo y su ancho.
+  var formasNube = [
+    [[6, 5], [4, 10], [3, 13], [1, 17], [0, 21], [0, 22], [3, 16]],
+    [[11, 5], [9, 9], [5, 15], [3, 19], [0, 24], [2, 21], [5, 16]],
+    [[9, 6], [5, 13], [4, 17], [1, 21], [0, 24], [3, 18]],
+    [[13, 6], [7, 16], [4, 23], [0, 29], [2, 24]]
+  ];
+  function nubes(c, o, s, p, cubierto) {
+    var sombra = o.noche ? "#293952" : o.tarde ? "#ab91a9" : mezcla(color(p, 1), "#8499ba", 0.40);
+    var luz = o.noche ? "#576482" : o.tarde ? "#fed3b5" : mezcla("#f8f4df", "#a5b7c1", cubierto * 0.66);
+    for (var capa = 0; capa < 2; capa++) {
+      var vel = capa ? 0.039 : 0.017, separación = capa ? 91 : 66;
+      var viaje = o.m * vel - o.t * (capa ? 1.65 : 0.62);
+      var comienzo = Math.floor((viaje - 70) / separación), final = Math.ceil((o.W + viaje) / separación);
+      for (var n = comienzo; n <= final; n++) {
+        var semilla = n + capa * 319;
+        if (azar(semilla + 79) > 0.82 + cubierto * 0.18) continue;
+        var x = n * separación + azar(semilla + 53) * 25 - viaje;
+        var y = Math.max(5, s * ((capa ? 0.13 : 0.35) + azar(semilla + 61) * 0.19));
+        var talla = (capa ? 1.7 : 1.1) + azar(semilla + 255) * (capa ? 1.25 : 0.65) + cubierto * 0.45;
+        var filas = capa ? elige(formasNube, semilla) : formasNube[3], pasoY = Math.max(1, Math.round(talla * (capa ? 0.8 : 0.65)));
+        for (var f = 0; f < filas.length; f++) {
+          var a = filas[f][0], ancho = filas[f][1], peso = f / (filas.length - 1);
+          var tono = mezcla(luz, sombra, Math.pow(peso, 1.55) * 0.8 + (capa ? 0 : 0.13));
+          rect(c, x + a * talla, y + f * pasoY, ancho * talla, pasoY, tono);
+          if (capa && f > 1 && f < filas.length - 2) {
+            rect(c, x + (a + 2) * talla, y + f * pasoY, ancho * talla * 0.38, 1, mezcla(luz, tono, 0.45));
+          }
+        }
+      }
     }
   }
 
-  function sierras(c, o, s) {
-    var noche = o.tono;
-    for (var capa = 0; capa < 3; capa++) for (var x = 0; x < o.W; x += 2) {
-      var p = perfil(mundo(o, x)), u = x + o.m * (0.035 + capa * 0.025);
-      var relieve = lerp(p.a.altura, p.b.altura, p.f), pico = Math.abs(Math.sin(u / (36 - capa * 6))) * 0.51 + (0.5 + 0.5 * Math.sin(u / (10 + capa * 3))) * 0.37;
-      var y = s - 8 + capa * 3 - pico * relieve * (1 - capa * 0.18);
-      var C = noche(capa === 2 ? mezcla(color(p, 3), color(p, 4), 0.34) : color(p, capa + 2));
-      rect(c, x, y, 2, s - y + 1, C);
-      var nieve = lerp(p.a.nieve ? 1 : 0, p.b.nieve ? 1 : 0, p.f);
-      if (capa === 0 && nieve > 0 && pico > 0.53) rect(c, x, y, 2, 2 + (pico - 0.53) * 22, noche(mezcla(color(p, 2), "#eeefe0", nieve * 0.85)));
-      if (capa === 1 && pico > 0.40) {
-        var cara = Math.sin(u / 7) * 0.5 + Math.sin(u / 19) * 0.5;
-        if (cara > 0.2) rect(c, x, y + 2, 2, Math.round((s - y) * cara * 0.7), mezcla(C, "#d2c5ad", 0.20));
-        else if (cara < -0.3) rect(c, x, y + 4, 2, Math.round((s - y) * -cara * 0.56), mezcla(C, "#39495a", 0.23));
+  function astro(c, o, x, y, cubierto) {
+    var radio = o.noche ? 6 : o.tarde ? 8 : 6.5;
+    var centro = o.noche ? "#e1e9eb" : o.tarde ? "#ffe1aa" : "#fff1ba";
+    c.globalAlpha = (1 - cubierto * 0.83) * 0.18;
+    óvalo(c, x, y, radio * 2.5, radio * 2.1, centro);
+    c.globalAlpha = 0.31 + (1 - cubierto) * 0.69;
+    var borde = mezcla(centro, "#d29275", o.noche ? 0.16 : 0.29);
+    for (var f = -Math.floor(radio); f <= radio; f++) {
+      var mitad = Math.floor(Math.sqrt(radio * radio - f * f));
+      var ancho = mitad * 2 - (o.noche ? Math.round((f + radio) * 0.29) : 0);
+      if (ancho > 0) rect(c, x - mitad, y + f, ancho, 1, f > radio / 3 ? borde : centro);
+    }
+    c.globalAlpha = 1;
+  }
+
+  function cielo(c, o, s) {
+    var centro = perfil(o.m);
+    var cubierto = lerp(nubosidad(centro.a, o.climaVista), nubosidad(centro.b, o.climaVista), centro.f);
+    for (var x = 0; x < o.W; x += 8) {
+      var p = perfil(mundo(o, x + 4));
+      var gris = lerp(nubosidad(p.a, o.climaVista), nubosidad(p.b, o.climaVista), p.f);
+      var alto = mezcla(color(p, 0), o.hora.cielo[0], o.noche ? 0.87 : o.tarde ? 0.72 : 0.23);
+      var medio = mezcla(alto, color(p, 1), o.noche ? 0.12 : 0.39);
+      var bajo = mezcla(color(p, 1), o.hora.cielo[6], o.noche ? 0.83 : o.tarde ? 0.67 : 0.09);
+      alto = mezcla(alto, "#566980", gris * (o.noche ? 0.08 : 0.31));
+      bajo = mezcla(bajo, "#d2d9d8", gris * (o.noche ? 0.08 : 0.34));
+      if (o.tarde) medio = mezcla(medio, "#b990ab", 0.51);
+      for (var y = 0; y < s; y += 3) {
+        var h = y / s;
+        rect(c, x, y, 8, 3, h < 0.64 ? mezcla(alto, medio, h / 0.64) : mezcla(medio, bajo, (h - 0.64) / 0.36));
       }
-      if (capa === 2 && mod(Math.floor(u), 7) < 2) rect(c, x, y + 2, 2, 1, noche(mezcla(C, "#cad3a6", 0.19)));
+    }
+    if (o.noche) for (var a = 0; a < Math.ceil(o.W / 5); a++) {
+      var sx = mod(azar(a + 16) * o.W - o.m * 0.008, o.W), sy = Math.round(azar(a + 375) * s * 0.66);
+      c.globalAlpha = (0.38 + Math.sin(o.t * 1.6 + a) * 0.24) * (1 - cubierto * 0.75);
+      rect(c, sx, sy, 1, 1, a % 3 ? "#c5d7e9" : "#fff1cc");
+      if (a % 13 === 0) {
+        rect(c, sx - 1, sy, 3, 1, "#c5d7e9");
+        rect(c, sx, sy - 1, 1, 3, "#c5d7e9");
+      }
+    }
+    c.globalAlpha = 1;
+    astro(c, o, o.W * 0.79, Math.max(14, s * (o.tarde ? 0.56 : 0.22)), cubierto);
+    nubes(c, o, s, centro, cubierto);
+  }
+
+  var capasSierra = [
+    { avance: 0.028, ancho: 92, altura: 1.18, horizonte: 18 },
+    { avance: 0.057, ancho: 75, altura: 0.96, horizonte: 12 },
+    { avance: 0.096, ancho: 67, altura: 0.79, horizonte: 7 }
+  ];
+  function cresta(u, ancho, semilla) {
+    var q = u / ancho, isla = Math.floor(q), f = q - isla;
+    var centro = 0.28 + azar(isla + semilla) * 0.43;
+    var perfil = f < centro ? f / centro : (1 - f) / (1 - centro);
+    var h = 0.36 + azar(isla + semilla + 900) * 0.57;
+    return perfil * h * 0.73 + 0.12 + Math.sin(u * 0.13 + semilla) * 0.065 + Math.sin(u * 0.29) * 0.024;
+  }
+
+  function cimaSierra(o, s, capa, x, p) {
+    var plano = capasSierra[capa], u = x - o.vx + o.m * plano.avance + capa * 211;
+    var altura = 12 + lerp(p.a.altura, p.b.altura, p.f);
+    return Math.round(s - plano.horizonte - cresta(u, plano.ancho, capa * 47) * altura * plano.altura);
+  }
+
+  function sierras(c, o, s) {
+    for (var x = 0; x < o.W; x += 2) {
+      var p = perfil(mundo(o, x)), horizonte = color(p, 1), cerca = color(p, 3), lejos = color(p, 2);
+      var nieve = lerp(p.a.nieve || p.a.clave === "corona" ? 1 : 0, p.b.nieve || p.b.clave === "corona" ? 1 : 0, p.f);
+      for (var capa = 0; capa < capasSierra.length; capa++) {
+        var u = x - o.vx + o.m * capasSierra[capa].avance;
+        var y = cimaSierra(o, s, capa, x, p), ladera = s - y;
+        var base = capa === 0 ? mezcla(lejos, horizonte, 0.32) : capa === 1 ? mezcla(cerca, lejos, 0.38) : cerca;
+        var tinta = o.tono(base), lomo = Math.sin(u / 8 + capa) * 0.56 + Math.sin(u / 17 + capa * 2) * 0.44;
+        rect(c, x, y, 2, ladera + 1, tinta);
+        if (ladera > 12) {
+          var tono = o.tono(lomo > 0 ? mezcla(base, horizonte, 0.22 + capa * 0.045) : mezcla(base, "#425976", 0.22 + capa * 0.055));
+          var alto = Math.max(1, Math.round(Math.abs(lomo) * ladera * 0.86));
+          rect(c, x, y + 2, 2, alto, tono);
+          if (capa > 0 && mod(Math.floor(u / 2), 7) < 2) rect(c, x, y + alto + 3, 2, 1, tono);
+        }
+        if (nieve > 0.03 && ladera > 31 - capa * 1.5) {
+          var nevero = Math.round((ladera - 27) * (0.39 + Math.max(lomo, 0) * 0.23));
+          var blanco = lomo < -0.18 ? "#d3e0e9" : "#f2f3ea";
+          rect(c, x, y, 2, Math.max(1, nevero), o.tono(mezcla(base, blanco, nieve * 0.91)));
+        }
+      }
     }
   }
 
@@ -156,6 +339,65 @@
         c.globalAlpha = (1 - agua) * suave((0.40 - paso) / 0.24);
         rect(c, x, s - 4 - Math.round(ladera * 0.27), 2, 1.5 + (1 - paso) * 1.2, arroyo);
         c.globalAlpha = 1;
+      }
+    }
+  }
+
+  var caseríos = {
+    paleta: ["faro", 0.82], bosqueVerde: ["aldea", 0.25], luna: ["mirador", 0.79],
+    iris: ["aleros", 0.19], furia: ["aldea", 0.78],
+    portual: ["faro", 0.20], arborada: ["palafito", 0.79], cenizo: ["mirador", 0.21],
+    aromaflor: ["aldea", 0.82], corona: ["refugio", 0.25], ruta217: ["refugio", 0.75],
+    porcelana: ["ciudad", 0.83], saeta: ["ciudad", 0.23], electrorroca: ["mirador", 0.82],
+    luminalia: ["ciudad", 0.21], galarCampo: ["aldea", 0.74], meseta: ["mirador", 0.23],
+    paldeaSierra: ["refugio", 0.76]
+  };
+  function caserío(c, o, r, x, y, estilo) {
+    var ladera = o.tono(mezcla(r.color[3], r.color[1], 0.39));
+    var fachada = o.tono(mezcla(r.color[7], r.color[1], 0.42));
+    var sombra = o.tono(mezcla(r.color[8], r.color[2], 0.48));
+    var tejado = o.tono(mezcla(r.color[8], r.color[1], 0.25));
+    var luz = o.noche ? mezcla("#ffce82", fachada, 0.29) : sombra;
+
+    forma(c, ladera, [x - 23, y + 5, x - 14, y - 1, x + 15, y - 1, x + 25, y + 4]);
+    rect(c, x - 15, y, 31, 1, fachada);
+    for (var n = -1; n <= 1; n++) {
+      var bx = x + n * 11, piso = y + (n ? 1 : -1);
+      var ancho = 7 + (n === 0 ? 2 : 0), alto = 4 + mod(n, 2) + (n === 0 ? 3 : 0);
+      var torre = (estilo === "faro" || estilo === "mirador") && n === 0;
+      if (torre) alto += 6;
+      if (estilo === "ciudad") alto += 4 + mod(n * 13, 5);
+      rect(c, bx - ancho / 2, piso - alto, ancho, alto, fachada);
+      rect(c, bx + ancho / 2 - 2, piso - alto, 2, alto, sombra);
+      if (torre || estilo === "ciudad") {
+        rect(c, bx - ancho / 2 - 1, piso - alto - 2, ancho + 2, 2, tejado);
+        rect(c, bx - 1, piso - alto - (torre ? 5 : 4), 2, 3, sombra);
+      } else {
+        var alturaTecho = estilo === "refugio" ? 5 : estilo === "aleros" ? 2 : 3;
+        forma(c, tejado, [bx - ancho / 2 - 2, piso - alto, bx - ancho / 2 + 2, piso - alto - alturaTecho,
+          bx + ancho / 2 - 2, piso - alto - alturaTecho, bx + ancho / 2 + 2, piso - alto]);
+        if (estilo === "refugio") rect(c, bx - 2, piso - alto - alturaTecho, 5, 1, o.tono("#e1e7e6"));
+        if (estilo === "palafito") rect(c, bx + 1, piso + 1, 1, 3, sombra);
+      }
+      for (var f = piso - alto + 2; f < piso - 1; f += 4) rect(c, bx - 2, f, 2, 1, luz);
+      if (estilo === "aleros" && n === 0) rect(c, bx - 6, piso - 4, 12, 1, tejado);
+    }
+  }
+
+  function caseríosEnLadera(c, o, s) {
+    var capa = 2, avance = capasSierra[capa].avance;
+    var desde = o.m + (-o.vx - 27) / avance;
+    var hasta = o.m + (o.W - o.vx + 27) / avance;
+    for (var vuelta = Math.max(0, Math.floor(desde / largo)); vuelta * largo <= hasta; vuelta++) {
+      for (var i = 0; i < tramos.length; i++) {
+        var r = tramos[i], caseríoDelTramo = caseríos[r.clave];
+        if (!caseríoDelTramo) continue;
+        var m = vuelta * largo + r.inicio + r.metros * caseríoDelTramo[1];
+        if (m < desde || m > hasta) continue;
+        var x = Math.round(o.vx + (m - o.m) * avance);
+        var p = perfil(mundo(o, x));
+        var y = Math.min(s - 7, cimaSierra(o, s, capa, x, p) + 6);
+        caserío(c, o, r, x, y, caseríoDelTramo[0]);
       }
     }
   }
@@ -183,10 +425,12 @@
       var cantidad = lerp(p.a.agua ? 1 : 0, p.b.agua ? 1 : 0, p.f);
       if (cantidad < 0.02) continue;
       var u = m * cpm, profundidad = (10 + 4 * Math.sin(u / 26)) * cantidad;
+      profundidad *= lerp(aguasAnchas.includes(p.a.clave) ? 2.1 : 1, aguasAnchas.includes(p.b.clave) ? 2.1 : 1, p.f);
       c.globalAlpha = cantidad;
       rect(c, x, s - profundidad - 4, 2, profundidad + 4, agua);
       rect(c, x, s - 2 - Math.sin(u / 11), 2, 3, orilla);
       if (mod(u + o.t * 4, 18) < 7) rect(c, x, s - 5 - Math.sin(u / 11), 2, 0.7, espuma);
+      if (profundidad > 14 && mod(u - o.t * 3, 33) < 10) rect(c, x, s - 8 - profundidad * 0.42, 2, 0.6, espuma);
     }
     c.globalAlpha = 1;
   }
@@ -396,32 +640,257 @@
     rect(c, x + 3 - r * 3, y - 1.5, 4, 0.6, o.tono("#b4dfd2"));
   }
 
-  function criaturas(c, o, s) {
-    var a = Math.floor(mundo(o, -42) / 108), b = Math.ceil(mundo(o, o.W + 45) / 108);
+  function torrePrisma(c, o, x, y) {
+    var acero = o.tono("#77799a"), luz = o.tono("#e8c38a"), sombra = o.tono("#505878");
+    c.save();
+    c.translate(0, y);
+    c.scale(1, Math.min(1, (y - 5) / 93));
+    y = 0;
+    forma(c, sombra, [x - 21, y, x - 11, y - 26, x - 6, y - 54, x - 3, y - 77, x + 3, y - 77,
+      x + 6, y - 54, x + 11, y - 26, x + 21, y, x + 10, y, x + 5, y - 22,
+      x - 5, y - 22, x - 10, y]);
+    for (var i = 0; i < 3; i++) {
+      var nivel = y - 17 - i * 18, ancho = 18 - i * 4;
+      rect(c, x - ancho, nivel, ancho * 2, 3, acero);
+      línea(c, x - ancho, nivel, x + ancho, nivel, luz);
+    }
+    rect(c, x - 1, y - 91, 2, 14, acero);
+    rect(c, x - 1, y - 93, 2, 3, o.noche ? "#ffe2a5" : luz);
+    c.restore();
+  }
+
+  function volcán(c, o, x, y) {
+    var base = o.tono("#66535d"), cara = o.tono("#8f695e"), brillo = o.tono("#d58659");
+    forma(c, base, [x - 115, y, x - 82, y - 10, x - 43, y - 36, x - 20, y - 61,
+      x + 1, y - 65, x + 15, y - 60, x + 50, y - 28, x + 105, y]);
+    forma(c, cara, [x - 76, y, x - 35, y - 31, x - 18, y - 58, x + 2, y - 62,
+      x - 5, y - 47, x - 18, y - 29, x - 18, y - 17, x - 33, y]);
+    línea(c, x - 19, y - 60, x + 12, y - 59, brillo);
+    humo(c, o, x - 3, y - 64, "#b1a3a3");
+  }
+
+  function humo(c, o, x, y, color) {
+    for (var i = 0; i < 6; i++) {
+      var edad = mod(o.t * 0.30 + i / 6, 1), radio = 2 + edad * 10;
+      c.globalAlpha = (1 - edad) * 0.37;
+      óvalo(c, x + edad * 26, y - edad * 29, radio, radio * 0.48, o.tono(color));
+    }
+    c.globalAlpha = 1;
+  }
+
+  function chimeneas(c, o, x, y) {
+    for (var i = 0; i < 5; i++) {
+      var z = 17 + (i * 13 % 27), cx = x + (i - 2) * 16;
+      rect(c, cx - 6, y - z, 10, z, o.tono("#78575c"));
+      rect(c, cx - 7, y - z, 12, 3, o.tono("#594c59"));
+      rect(c, cx - 5, y - z + 8, 8, 2, o.tono("#a47a72"));
+      humo(c, o, cx, y - z, "#b5a7a1");
+    }
+  }
+
+  function gruta(c, o, r, x, y) {
+    var base = o.tono(r.color[3]), cara = o.tono(r.color[2]), hondo = mezcla(base, "#303443", 0.77);
+    forma(c, base, [x - 79, y, x - 50, y - 15, x - 38, y - 32, x - 23, y - 40, x + 5, y - 49, x + 22, y - 40, x + 46, y - 23, x + 65, y]);
+    forma(c, cara, [x - 50, y - 15, x - 38, y - 32, x - 23, y - 40, x + 5, y - 49, x + 24, y - 39, x + 7, y - 39, x - 16, y - 31]);
+    forma(c, hondo, [x - 19, y, x - 16, y - 12, x - 8, y - 23, x + 8, y - 24, x + 19, y - 16, x + 22, y]);
+    línea(c, x + 8, y - 24, x + 19, y - 16, cara);
+    for (var i = -2; i <= 2; i++) {
+      var cx = x + i * 22, cy = y - 5 - azar(i + 8) * 9;
+      if (r.clave === "electrorroca") {
+        óvalo(c, cx, cy + 1, 10, 6, "rgba(125,205,222,.17)");
+        forma(c, o.tono("#698eae"), [cx - 6, cy, cx - 3, cy - 7, cx + 2, cy - 10, cx + 6, cy - 2, cx + 3, cy + 4]);
+        forma(c, o.tono("#93d5d8"), [cx - 3, cy - 7, cx + 2, cy - 10, cx + 3, cy - 4, cx - 3, cy + 1]);
+        rect(c, cx + 1, cy - 8, 1, 1, o.tono("#e7eadc"));
+      } else if (i !== 0) {
+        forma(c, cara, [cx - 6, cy + 4, cx - 4, cy - 1, cx + 2, cy - 4, cx + 6, cy + 4]);
+      }
+    }
+  }
+
+  function puente(c, o, x, y) {
+    var acero = o.tono("#687e92"), luz = o.tono("#a4bac6"), tablero = y - 12;
+    for (var i = -2; i <= 2; i++) {
+      var px = x + i * 34;
+      rect(c, px - 2, tablero, 4, 15, acero);
+      rect(c, px - 3, tablero - 26, 6, 27, acero);
+      rect(c, px - 4, tablero - 27, 8, 2, luz);
+      if (i === 2) continue;
+      for (var j = 0; j < 34; j += 2) {
+        var cable = tablero - 25 + Math.sin(j * Math.PI / 34) * 18;
+        rect(c, px + j, cable, 2, 1.4, acero);
+        if (j % 8 === 4) rect(c, px + j, cable, 0.7, tablero - cable, luz);
+      }
+    }
+    rect(c, x - 82, tablero, 164, 3, acero);
+    rect(c, x - 82, tablero - 1, 164, 1, luz);
+  }
+
+  function señalesDelPaisaje(c, o, r, x, s) {
+    switch (r.clave) {
+    case "paleta":
+      edificio(c, o, r, x - 32, s, false);
+      edificio(c, o, r, x + 14, s + 2, false);
+      detalle(c, o, r, x + 46, s + 3);
+      return;
+    case "bosqueVerde":
+    case "encinar":
+      for (var i = -2; i <= 2; i++) árbol(c, o, r, x + i * 28, s, 30 + 4 * mod(i, 3));
+      if (r.clave === "encinar") detalle(c, o, r, x + 8, s);
+      return;
+    case "luna":
+    case "electrorroca":
+      gruta(c, o, r, x, s + 1);
+      return;
+    case "iris":
+      edificio(c, o, r, x - 52, s, false);
+      edificio(c, o, r, x, s, true);
+      detalle(c, o, r, x + 50, s + 1);
+      return;
+    case "furia":
+      for (var orilla = -2; orilla <= 2; orilla++) flora(c, o, r, x + orilla * 23, s, o.t * 2.1 + orilla, 6);
+      return;
+    case "portual":
+      edificio(c, o, r, x - 38, s, false);
+      edificio(c, o, r, x + 42, s + 1, false);
+      detalle(c, o, r, x + 4, s + 1);
+      return;
+    case "arborada":
+      árbol(c, o, r, x - 32, s, 46);
+      árbol(c, o, r, x + 25, s, 41);
+      edificio(c, o, r, x - 30, s - 22, false);
+      edificio(c, o, r, x + 29, s - 16, false);
+      línea(c, x - 21, s - 25, x + 9, s - 18, o.tono("#a28b66"));
+      línea(c, x - 21, s - 29, x + 9, s - 22, o.tono("#bdad79"));
+      return;
+    case "aromaflor":
+      for (var prado = -3; prado <= 3; prado++) flores(c, o, x + prado * 17, s - mod(prado, 3) * 2, prado);
+      return;
+    case "corona":
+      forma(c, o.tono("#76899f"), [x - 89, s, x - 43, s - 18, x - 31, s - 40, x + 4, s - 62, x + 15, s - 52, x + 35, s - 43, x + 46, s - 23, x + 83, s]);
+      forma(c, o.tono("#dae3e4"), [x - 29, s - 41, x + 4, s - 62, x + 15, s - 52, x + 32, s - 44, x + 17, s - 44, x + 11, s - 48, x + 1, s - 43, x - 5, s - 46]);
+      detalle(c, o, r, x + 27, s);
+      return;
+    case "ruta217":
+      detalle(c, o, r, x - 31, s + 1);
+      edificio(c, o, r, x + 15, s, false);
+      return;
+    case "porcelana":
+      edificio(c, o, r, x - 53, s - 9, false);
+      edificio(c, o, r, x - 15, s - 8, true);
+      edificio(c, o, r, x + 43, s - 12, true);
+      detalle(c, o, r, x + 5, s + 2);
+      return;
+    case "saeta":
+      puente(c, o, x, s);
+      return;
+    }
+    if (r.clave === "luminalia") {
+      edificio(c, o, r, x - 54, s, false);
+      torrePrisma(c, o, x, s);
+      edificio(c, o, r, x + 52, s, false);
+    } else if (r.clave === "wela" || r.clave === "cenizo") volcán(c, o, x, s);
+    else if (r.clave === "piston") {
+      chimeneas(c, o, x + 51, s);
+      edificio(c, o, r, x - 21, s, true);
+      detalle(c, o, r, x - 69, s);
+    } else if (r.clave === "meseta") {
+      edificio(c, o, r, x, s, true);
+      detalle(c, o, r, x + 57, s);
+    } else if (r.clave === "laverre") {
+      árbol(c, o, r, x, s, 42);
+      detalle(c, o, r, x + 32, s);
+    } else if (r.clave === "galarCampo") {
+      for (var i = -2; i <= 2; i++) {
+        var tx = x + i * 14, alto = i === 0 ? 13 : 6 + mod(i, 3);
+        forma(c, o.tono("#6c7880"), [tx - 5, s, tx - 2, s - alto, tx + 3, s - alto - 2, tx + 6, s]);
+      }
+    } else if (r.clave === "melemele" || r.clave === "paldeaLago") {
+      detalle(c, o, r, x, s);
+    }
+  }
+
+  function flores(c, o, x, y, i) {
+    var colores = ["#f3d474", "#efd8ce", "#dd8db1", "#a18dc2"];
+    for (var j = 0; j < 8; j++) {
+      var dx = azar(i * 19 + j) * 16, dy = azar(i * 19 + j + 8) * 4, alto = 1 + j % 3;
+      var brisa = Math.sin(o.t * 1.5 + j) * 0.65;
+      línea(c, x + dx, y - dy, x + dx + brisa, y - dy - alto, o.tono("#5e814f"));
+      rect(c, x + dx + brisa - 0.7, y - dy - alto - 1, 1.7, 1.4, o.tono(elige(colores, i + j)));
+    }
+  }
+
+  function sueloVivo(c, o, s) {
+    var desde = Math.floor(mundo(o, -10) / 32), hasta = Math.ceil(mundo(o, o.W + 10) / 32);
+    for (var i = desde; i <= hasta; i++) {
+      var m = i * 32, x = pantalla(o, m, 1), p = perfil(m);
+      var r = azar(i + 8) < p.f ? p.b : p.a, semilla = azar(i + 64), y = s + 21 + Math.round(semilla * 2);
+      if (!r.clave || semilla < 0.43) continue;
+      if (r.nieve) {
+        óvalo(c, x, y, 3 + semilla * 3, 1.2, o.tono("#edf1f2"));
+        if (semilla > 0.77) flora(c, o, r, x, y, o.t * 0.8, 2);
+      } else if (r.clave === "aromaflor") {
+        flores(c, o, x - 8, y + 1, i);
+      } else if (r.clave === "wela" || r.clave === "cenizo" || r.clave === "galarCampo" || r.clave === "corona") {
+        forma(c, o.tono(r.clave === "wela" || r.clave === "cenizo" ? "#5b4e55" : "#586568"),
+          [x - 3, y, x - 2, y - 2, x + 1, y - 3, x + 3, y - 1, x + 3, y]);
+      } else if (r.clave === "akala" || r.clave === "galarBosque" || r.clave === "paldeaLago") {
+        flora(c, o, r, x - 4, y, o.t * 2, 4);
+      } else {
+        var vaivén = Math.sin(o.t * 1.8 + i) * 0.65;
+        línea(c, x, y, x + vaivén, y - 2, o.tono("#63794a"));
+        rect(c, x + vaivén, y - 3, 1, 1, o.tono(r.clave === "luminalia" ? "#e49cae" : "#edc871"));
+      }
+    }
+  }
+
+  function dibujarHabitante(c, r, grupo, semilla, x, y, cara, t, anda, distancia) {
+    var id = habitante(r, grupo, semilla);
+    if (id) root.SpritesViaje.pintar(c, id, x, y, cara, t, anda, distancia);
+  }
+
+  function viajeros(c, o, s) {
+    var intervalo = 390, a = Math.max(0, Math.floor(mundo(o, -30) / intervalo));
+    var b = Math.ceil(mundo(o, o.W + 30) / intervalo);
     for (var i = a; i <= b; i++) {
-      var m = i * 108 + 45, x = pantalla(o, m, 1), r = elige(regiones, Math.max(0, Math.floor(m / tramo)));
-      if (x < -40 || x > o.W + 40) continue;
-      var tipo = mod(i, 6), t = mod(o.t + azar(i) * 8, 8), semilla = Math.floor(i / 6) + tipo * 3;
+      var m = i * intervalo + 44 + azar(i + 20) * 54;
+      if (tramos[tramoEn(m)].nombre !== "Teselia") continue;
+      var fase = o.t * 0.62 + azar(i) * 6;
+      var x = pantalla(o, m, 1) + Math.sin(fase) * 17, y = s + 11 + mod(i, 3) * 2;
+      if (x < -15 || x > o.W + 15) continue;
+      sombra(c, x, y, 3);
+      original.viajeroPokemon(c, x, y, i, Math.cos(fase) > 0 ? "derecha" : "izquierda", Math.floor(o.t * 5 + i) % 2, o.tono);
+    }
+  }
+
+  function criaturasEn(c, o, s, intervalo) {
+    var a = Math.max(0, Math.floor(mundo(o, -42) / intervalo)), b = Math.ceil(mundo(o, o.W + 45) / intervalo);
+    for (var i = a; i <= b; i++) {
+      var m = i * intervalo + 45, x = pantalla(o, m, 1), r = tramos[tramoEn(m)];
+      var regional = r.primerasGeneraciones;
+      if (regional !== (intervalo === 168) || r.nombre === "Teselia" || x < -40 || x > o.W + 40) continue;
+      var tipo = mod(i, 6), t = mod(o.t + azar(i) * 8, 8);
+      var semilla = regional ? i + Math.floor(i / 6) * 2 + Math.floor(r.inicio / 11) : Math.floor(i / 6) + tipo * 3;
       if (tipo === 0) {
         var anda = t < 2.5 || t >= 6, dir = t < 4.8 ? "derecha" : "izquierda";
         var tx = x - 9 + Math.min(t, 2.5, (8 - t) * 1.25) * 3;
         var cerca = suave(t / 2.3) * suave((8 - t) / 2.6), px = x - 3 + 22 * cerca;
         sombra(c, tx, s + 14, 4);
-        root.SpritesViaje.pintar(c, elige(entrenadores, semilla), tx, s + 14, t >= 4.8 && t < 5.4 ? "frente" : dir, t, anda);
+        if (regional) original.viajeroPokemon(c, tx, s + 14, semilla, dir, anda ? Math.floor(t * 5) % 2 : 0, o.tono);
+        else root.SpritesViaje.pintar(c, elige(entrenadores, semilla), tx, s + 14, t >= 4.8 && t < 5.4 ? "frente" : dir, t, anda);
         flora(c, o, r, x + 13, s + 15, o.t * 2, 8);
         if (t < 3.35 || t > 5.4) {
           var seMete = px > x + 12, suelo = s + 15 + (seMete ? 2 * Math.sin(t * 5) : 0);
           if (!seMete) sombra(c, px, suelo, 4);
           var cara = t > 2 && t < 2.8 ? "espalda" : t > 5.4 && t < 6.15 ? "frente" : t < 4 ? "derecha" : "izquierda";
-          root.SpritesViaje.pintar(c, elige(hab(r).compañía, semilla), px, suelo, cara, t, true);
+          dibujarHabitante(c, r, "compañía", semilla, px, suelo, cara, t, true);
         }
         flora(c, o, r, x + 11, s + 21, o.t * (t > 2.1 && t < 3.8 ? 9 : 2), 10);
-      } else if (tipo === 2 || (tipo === 4 && r.agua)) {
+      } else if (!r.nieve && r.clave !== "wela" && (tipo === 2 || (tipo === 4 && r.agua))) {
         var agua = s + 13, vuelta = Math.sin(t * Math.PI / 4), bx = x + vuelta * 11;
         estanque(c, o, x, agua, tipo === 4 ? 22 : 17);
         c.save(); c.beginPath(); c.rect(x - 27, agua - 34, 54, 35.5); c.clip();
         var salto = Math.max(0, Math.sin((t - 1.2) * 3)) * (t > 1.2 && t < 2.25 ? 7 : 0);
-        root.SpritesViaje.pintar(c, habitante("agua", semilla, r), bx, agua + 3 - salto, t < 2 || t > 6 ? "derecha" : "izquierda", t, true);
+        dibujarHabitante(c, r, "agua", semilla, bx, agua + 3 - salto, t < 2 || t > 6 ? "derecha" : "izquierda", t, true);
         c.restore();
         var onda = t - 2.18;
         if (onda > 0 && onda < 0.9) {
@@ -431,20 +900,28 @@
           c.globalAlpha = 1;
         }
       } else {
-        var grupo = o.noche && tipo === 5 ? "noche" : tipo === 1 ? "hierba" : tipo === 4 ? "roca" : "pradera";
+        var grupo = tipo === 4 || (r.nieve && tipo < 3) ? "roca" : o.noche && tipo === 5 ? "noche" : tipo === 1 ? "hierba" : "pradera";
         var dx = Math.sin(t * Math.PI / 4) * 8, dir2 = t < 2 || t > 6 ? "derecha" : "izquierda";
         var y = s + (tipo === 1 ? 7 : 19), avance = tipo !== 4 || t < 3;
         if (tipo !== 1) sombra(c, x + dx, y, 4);
-        root.SpritesViaje.pintar(c, habitante(grupo, semilla, r), x + dx, y - (avance ? paso[Math.floor(t * 5) % 4] * 0.5 : 0), dir2, t, avance);
+        dibujarHabitante(c, r, grupo, semilla, x + dx, y - (avance ? paso[Math.floor(t * 5) % 4] * 0.5 : 0), dir2, t, avance);
         if (tipo === 1) flora(c, o, r, x - 10, y + 1, t * 3, 9);
       }
     }
+  }
+
+  function criaturas(c, o, s) {
+    criaturasEn(c, o, s, 168);
+    criaturasEn(c, o, s, 108);
     var aire = Math.floor(o.m / 520);
     for (var n = aire - 2; n <= aire + 3; n++) {
       var xx = pantalla(o, n * 520 + 170, 0.56) + Math.sin(o.t * 0.6 + n) * 29;
-      if (xx > -26 && xx < o.W + 25) root.SpritesViaje.pintar(c, elige(hab(elige(regiones, Math.max(0, Math.floor((n * 520 + 170) / tramo)))).aire, n), xx,
-        Math.max(29, s * (0.43 + azar(n) * 0.17)) + Math.sin(o.t * 2 + n) * 3,
-        Math.cos(o.t * 0.6 + n) > 0 ? "derecha" : "izquierda", o.t + azar(n), true, 0.73);
+      if (xx > -26 && xx < o.W + 25) {
+        var región = tramos[tramoEn(mundo(o, xx))];
+        dibujarHabitante(c, región, "aire", n, xx,
+          Math.max(29, s * (0.43 + azar(n) * 0.17)) + Math.sin(o.t * 2 + n) * 3,
+          Math.cos(o.t * 0.6 + n) > 0 ? "derecha" : "izquierda", o.t + azar(n), true, 0.73);
+      }
     }
   }
 
@@ -452,14 +929,31 @@
     var n = Math.ceil(o.W / 5);
     for (var i = 0; i < n; i++) {
       var x = mod(azar(i + 53) * o.W + o.t * (3 + i % 4), o.W), p = perfil(mundo(o, x));
-      var r = azar(i + 129) < p.f ? p.b : p.a, y = mod(azar(i + 47) * Math.max(25, s) + o.t * (r.clima === "lluvia" ? 45 : 5), Math.max(25, s));
-      if (r.clima === "lluvia") línea(c, x, y, x - 2, y + 5, "rgba(207,236,240,.40)");
-      else if (r.clima === "nieve") rect(c, x + Math.sin(o.t + i) * 3, y, 0.9, 0.9, "rgba(247,246,221,.72)");
-      else if (r.clima === "niebla") {
-        if (i % 5 === 0) rect(c, x - 18, s - 12 - Math.floor(i % 7), 45, 1.4, "rgba(212,231,226,.13)");
-      } else if (r.clima === "hojas" || r.clima === "pétalos" || r.clima === "polvo") {
-        if (i % 3 === 0) rect(c, x, s * 0.55 + y * 0.48, 1.2, 0.7, r.clima === "pétalos" ? "#e9adaf" : r.clima === "hojas" ? "#ce995e" : "#d4b781");
-      } else if (o.noche && i % 4 === 0) {
+      var r = azar(i + 129) < p.f ? p.b : p.a, clima = o.climaVista || r.clima;
+      var y = mod(azar(i + 47) * Math.max(25, s) + o.t * (clima === "lluvia" ? 45 : 5), Math.max(25, s));
+      if (clima === "lluvia") {
+        línea(c, x, y, x - 2.6, y + 7 + i % 4, "rgba(222,243,245,.57)");
+        if (i % 6 === 0 && y > s * 0.55) rect(c, x - 1, s + 5 + i % 10, 2, 0.6, "rgba(215,238,237,.55)");
+      } else if (clima === "nieve") rect(c, x + Math.sin(o.t + i) * 3, y, i % 5 === 0 ? 1.5 : 0.75, 1, "rgba(255,253,240,.83)");
+      else if (clima === "niebla") {
+        if (i % 4 === 0) {
+          var capa = s - 10 - i % 14;
+          óvalo(c, x, capa, 24 + i % 10, 2.2, "rgba(212,231,226,.18)");
+          rect(c, x - 12, capa, 31, 1, "rgba(220,237,228,.10)");
+        }
+      } else if (clima === "ceniza") {
+        if (i % 2 === 0) rect(c, x + Math.sin(o.t + i) * 3, y, 0.9, 0.9, i % 8 ? "#b69889" : "#e5a06b");
+      } else if (clima === "brisa" || clima === "viento") {
+        if (i % 8 === 0) {
+          var tramoAire = mod(o.t + azar(i) * 5, 3) / 3;
+          c.globalAlpha = Math.sin(tramoAire * Math.PI) * 0.31;
+          línea(c, x, y, x + 7 + i % 9, y - 1, o.tono("#eef2e0"));
+          c.globalAlpha = 1;
+        }
+      } else if (clima === "hojas" || clima === "pétalos" || clima === "polvo") {
+        if (i % 3 === 0) rect(c, x + Math.sin(o.t * 2 + i) * 4, s * 0.55 + y * 0.48, 1.2, 0.7,
+          clima === "pétalos" ? "#e9adaf" : clima === "hojas" ? "#ce995e" : "#d4b781");
+      } else if (o.noche && clima !== "despejado" && i % 4 === 0) {
         c.globalAlpha = 0.35 + Math.sin(o.t * 2 + i) * 0.3;
         rect(c, x, s - 2 - azar(i + 13) * 12, 1, 1, "#f0e095"); c.globalAlpha = 1;
       }
@@ -471,23 +965,33 @@
     if (canvas.width !== o.W * 2 || canvas.height !== o.H * 2) { canvas.width = o.W * 2; canvas.height = o.H * 2; }
     var c = canvas.getContext("2d"), s = Math.max(24, Math.min(o.H - 25, o.S));
     c.setTransform(2, 0, 0, 2, 0, 0); c.imageSmoothingEnabled = false;
-    cielo(c, o, s); sierras(c, o, s); valles(c, o, s); costa(c, o, s);
-    var desde = Math.floor(mundo(o, -80) / tramo), hasta = Math.floor(mundo(o, o.W + 80) / tramo);
-    for (var i = Math.max(0, desde); i <= hasta; i++) {
-      var r = elige(regiones, i), base = i * tramo;
-      for (var j = 0; j < 4; j++) {
-        var bx = pantalla(o, base + [260, 380, 490, 610][j], 0.79);
-        if (bx > -35 && bx < o.W + 35) edificio(c, o, r, bx, s - 2, j === 2);
-      }
-      var hito = pantalla(o, base + 725, 0.79);
-      if (hito > -30 && hito < o.W + 30) detalle(c, o, r, hito, s + 1);
+    cielo(c, o, s); sierras(c, o, s); valles(c, o, s); caseríosEnLadera(c, o, s); costa(c, o, s);
+    var límite = o.m + (o.W - o.vx + 120) / (cpm * 0.79);
+    var desde = Math.max(0, Math.floor((o.m - (o.vx + 120) / (cpm * 0.79)) / largo));
+    for (var vuelta = desde; vuelta * largo <= límite; vuelta++) {
+      tramos.forEach(function (r) {
+        var base = vuelta * largo + r.inicio;
+        if (r.clave) {
+          var x = pantalla(o, base + r.metros * 0.48, 0.79);
+          if (x > -120 && x < o.W + 120) señalesDelPaisaje(c, o, r, x, s - 2);
+        } else {
+          [260, 380, 490, 610].forEach(function (distancia, i) {
+            var bx = pantalla(o, base + distancia, 0.79);
+            if (bx > -35 && bx < o.W + 35) edificio(c, o, r, bx, s - 2, i === 2);
+          });
+          var hito = pantalla(o, base + 725, 0.79);
+          if (hito > -30 && hito < o.W + 30) detalle(c, o, r, hito, s + 1);
+        }
+      });
     }
     var ar = Math.floor(mundo(o, -18) / 52), fin = Math.ceil(mundo(o, o.W + 18) / 52);
     for (var k = ar; k < fin; k++) {
       var m = k * 52, p = perfil(m), reg = azar(k + 42) < p.f ? p.b : p.a;
-      if (azar(k + 19) > 0.30) árbol(c, o, reg, pantalla(o, m, 1), s + 2, 14 + Math.round(azar(k) * 12));
+      if (azar(k + 19) < (reg.arbolado || 0.70)) árbol(c, o, reg, pantalla(o, m, 1), s + 2, 14 + Math.round(azar(k) * 12));
     }
     tierra(c, o, s);
+    sueloVivo(c, o, s);
+    viajeros(c, o, s);
     criaturas(c, o, s);
     if (o.noche) rect(c, 0, s + 4, o.W, o.H - s - 4, "rgba(19,29,62,.25)");
     if (o.veh) sombra(c, o.veh.x + o.veh.w * o.veh.u * 0.55, s + 13, o.veh.w * o.veh.u * 0.3);
@@ -496,19 +1000,23 @@
 
   function zonas(max) {
     var salida = [];
-    for (var i = 0; i * tramo <= max + 200; i++) {
-      var r = elige(regiones, i);
-      salida.push([i * tramo + 40, r.nombre, r.en || r.nombre]);
+    for (var vuelta = 0; vuelta * largo <= max + 200; vuelta++) {
+      tramos.forEach(function (r) {
+        var m = vuelta * largo + r.inicio + 40;
+        if (r.primero && m <= max + 200) salida.push([m, r.nombre, r.nombre === "Teselia" ? "Unova" : r.nombre]);
+      });
     }
     return salida;
   }
 
   // Deja la franja de los sprites por encima de la tarjeta de la consigna.
-  var tema = Object.assign({}, original.tema("pokemon"), { zonas: zonas, subir: [54, 60] });
-  var spritesListos = false;
-  root.SpritesViaje.listo.then(function () { spritesListos = true; }, function (error) {
-    console.warn("Corgillion conserva el fondo anterior mientras no estén disponibles los sprites de Pokémon.", error);
+  var tema = Object.assign({}, original.tema("pokemon"), { zonas: zonas, subir: [54, 60], largo: largo,
+    paradas: tramos.map(function (r) {
+      return { región: r.nombre, lugar: r.lugar, clima: r.clima, m: r.inicio, largo: r.metros };
+    }) });
+  root.SpritesViaje.listo.catch(function (error) {
+    console.warn("No pudieron cargarse todos los personajes del viaje Pokémon.", error);
   });
   root.Viajes = { CPM: cpm, tiene: original.tiene, tema: function (cat) { return cat === "pokemon" ? tema : original.tema(cat); },
-    dibujar: function (cat, canvas, o) { return cat === "pokemon" && spritesListos ? dibujar(canvas, o) : original.dibujar(cat, canvas, o); } };
+    dibujar: function (cat, canvas, o) { return cat === "pokemon" ? dibujar(canvas, o) : original.dibujar(cat, canvas, o); } };
 })(window);
