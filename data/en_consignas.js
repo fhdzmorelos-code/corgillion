@@ -1106,7 +1106,7 @@ CC.traducciones({
   "Nombra una película en la que actúe Johnny Depp": "Name a movie Johnny Depp acts in",
   "Nombra un anime de aventuras (Adventure en AniList)": "Name an adventure anime (Adventure on AniList)",
   "Nombra un movimiento que pueda quemar al objetivo": "Name a move that can burn the target",
-  "Nombra un movimiento con 120 o más de potencia base": "Name a move with 120 or more base power",
+  "Nombra un movimiento con 100 o más de potencia base": "Name a move with 100 or more base power",
   "Nombra un juego de Pokémon que haya salido para Nintendo Switch": "Name a Pokémon game released on Nintendo Switch",
   "Nombra un Pokémon de tipo Planta que también tenga otro tipo": "Name a Grass-type Pokémon that also has another type",
   "Nombra un Pokémon cuyo nombre en español empiece con la letra K": "Name a Pokémon whose Spanish name starts with the letter K",
