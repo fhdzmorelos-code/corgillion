@@ -184,3 +184,13 @@ CC.regla("pokemon", { since: "2026-12-09" }, [
   ["Nombra un Pokémon de la primera a la cuarta generación cuyo nombre en español tenga exactamente seis letras", {"gen_max": 4, "letras": 6}],
   ["Nombra un Pokémon de color amarillo que no sea de tipo Eléctrico", {"color": "Amarillo", "sin_tipo": ["Eléctrico"]}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-10" }, [
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra W", {"empieza": "w"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Nado Rápido", {"habilidad": "Nado Rápido"}],
+  ["Nombra un Pokémon cuyas estadísticas base sumen 250 o menos", {"total_max": 250}],
+  ["Nombra un Pokémon de tipo Hada de la sexta generación o posterior", {"tipo": ["Hada"], "gen_min": 6}],
+  ["Nombra un Pokémon que mida tres metros o más", {"alt_min": 3}],
+  ["Nombra un Pokémon de tipo Hielo de la quinta generación o posterior", {"tipo": ["Hielo"], "gen_min": 5}],
+  ["Nombra un Pokémon de tipo Volador que pese 5 kilos o menos", {"tipo": ["Volador"], "peso_max": 5}]
+]);

@@ -3730,3 +3730,188 @@ CC.add("geografia", { since: "2026-12-09" }, [
     "Castillo de Warwick/Warwick Castle;Castillo de Conwy/Conwy Castle;Palacio de Blenheim/Blenheim Palace;Castillo de Alnwick/Alnwick Castle;Eden Project/Proyecto Edén;Durdle Door;Albert Dock/Royal Albert Dock;Castillo de Stirling/Stirling Castle;Glastonbury Tor;Estadio del Principado/Millennium Stadium/Principality Stadium;Avebury",
     "Castillo de Caernarfon/Caernarfon Castle;St Michael's Mount/Monte de San Miguel;Ironbridge/Iron Bridge;Monumento a Wallace/Wallace Monument;The Kelpies/Kelpies;Castillo de Eilean Donan/Eilean Donan;Skara Brae;Catedral de Durham/Durham Cathedral;Titanic Belfast"]
 ]);
+
+
+CC.add("clasica", { since: "2026-12-10" }, [
+  ["Nombra un alimento o una bebida de color blanco",
+    "Leche/Milk;Arroz/Rice;Azúcar/Sugar;Sal/Salt;Coliflor/Cauliflower",
+    "Harina/Flour;Yogur/Yogurt/Yoghurt;Crema/Nata/Cream;Mayonesa/Mayo/Mayonnaise;Queso fresco/Queso blanco;Malvavisco/Bombón/Marshmallow;Coco/Coconut;Palomitas/Palomitas de maíz/Popcorn",
+    "Ajo/Garlic;Cebolla blanca/Cebolla/Onion;Champiñón/Champiñones/Mushroom;Tofu;Horchata;Merengue/Meringue;Chocolate blanco/White chocolate;Requesón/Ricotta;Mozzarella/Mozarela;Queso Oaxaca/Quesillo;Crema batida/Chantilly/Whipped cream",
+    "Leche condensada/Condensed milk;Arroz con leche/Rice pudding;Frijol blanco/Alubia/Judía blanca/White beans;Jícama;Nabo/Turnip;Rábano blanco/Daikon;Leche de coco/Coconut milk;Atole blanco;Pan blanco/White bread",
+    "Tapioca;Lichi/Lychee;Espárrago blanco/White asparagus;Chirivía/Parsnip;Calamar/Squid;Kéfir/Kefir;Azúcar glas/Azúcar glass/Azúcar impalpable/Powdered sugar",
+    "Pulque;Jocoque;Mochi;Queso feta/Feta;Leche de almendras/Leche de almendra/Almond milk;Clara de huevo/Clara/Egg white"],
+
+  ["Nombra un animal que tenga pico",
+    "Pato/Duck;Gallina/Hen/Chicken;Loro/Perico/Parrot;Tucán/Toucan;Águila/Eagle;Pájaro carpintero/Carpintero/Woodpecker",
+    "Pingüino/Penguin;Paloma/Pigeon/Dove;Ornitorrinco/Platypus;Flamenco/Flamingo;Pelícano/Pelican;Búho/Owl;Colibrí/Hummingbird;Gallo/Rooster;Cuervo/Crow/Raven;Avestruz/Ostrich",
+    "Pulpo/Octopus;Tortuga/Turtle;Calamar/Squid;Cisne/Swan;Ganso/Oca/Goose;Halcón/Falcon;Guacamaya/Guacamayo/Macaw;Cigüeña/Stork;Gaviota/Seagull;Garza/Heron;Pavo/Guajolote/Turkey;Canario/Canary",
+    "Equidna/Echidna;Pez loro/Parrotfish;Kiwi;Frailecillo/Puffin;Albatros/Albatross;Grulla/Crane;Ibis;Buitre/Zopilote/Vulture;Cóndor/Condor;Gorrión/Sparrow;Golondrina/Swallow",
+    "Calao/Hornbill;Picozapato/Shoebill;Espátula/Spoonbill;Martín pescador/Kingfisher;Correcaminos/Roadrunner;Codorniz/Quail;Faisán/Pheasant",
+    "Sepia/Cuttlefish;Nautilo/Nautilus;Pez globo/Pufferfish;Dodo;Ave lira/Lyrebird"],
+
+  ["Nombra un objeto que tenga un resorte",
+    "Colchón/Mattress;Bolígrafo/Pluma/Pen;Trampolín/Cama elástica/Brincolín/Trampoline",
+    "Engrapadora/Grapadora/Stapler;Pinza de ropa/Gancho de ropa/Clothespin;Sillón/Sofá/Couch;Tostador/Tostadora/Toaster;Trampa para ratones/Ratonera/Mousetrap;Amortiguador/Shock absorber",
+    "Slinky/Resorte de juguete;Reloj/Watch/Clock;Flexómetro/Cinta métrica/Tape measure;Báscula/Balanza/Scale;Cerradura/Chapa/Lock;Silla de oficina/Office chair;Bicicleta/Bici/Bike",
+    "Candado/Padlock;Encendedor/Mechero/Lighter;Pinzas de cocina/Tenazas/Tongs;Tijeras de podar/Pruning shears;Pinball;Puerta mosquitera/Puerta de malla/Screen door",
+    "Caja sorpresa/Caja de sorpresa/Jack-in-the-box;Dinamómetro/Dynamometer;Pogo saltarín/Pogo/Pogo stick;Persiana enrollable/Cortina enrollable/Roller blind;Metrónomo/Metronome",
+    "Ejercitador de manos/Hand grip/Handgrip;Juguete de cuerda/Wind-up toy;Lámpara de brazo articulado/Lámpara de escritorio/Anglepoise;Box spring/Base de colchón;Pinza para el cabello/Pasador/Hair clip"],
+
+  ["Nombra un animal que pase por una metamorfosis",
+    "Mariposa/Butterfly;Rana/Frog;Sapo/Toad",
+    "Polilla/Palomilla/Moth;Gusano de seda/Silkworm;Mosca/Fly;Abeja/Bee;Mosquito/Zancudo;Escarabajo/Beetle;Catarina/Mariquita/Ladybug",
+    "Salamandra/Salamander;Tritón/Newt;Libélula/Dragonfly;Saltamontes/Chapulín/Grasshopper;Hormiga/Ant;Avispa/Wasp;Luciérnaga/Firefly;Cigarra/Chicharra/Cicada",
+    "Pulga/Flea;Cucaracha/Cockroach;Grillo/Cricket;Mantis religiosa/Mantis/Praying mantis;Cangrejo/Crab;Langosta/Lobster;Estrella de mar/Starfish",
+    "Erizo de mar/Sea urchin;Anguila/Eel;Medusa/Jellyfish;Lamprea/Lamprey;Camarón/Gamba/Shrimp;Percebe/Barnacle",
+    "Lenguado/Sole;Platija/Flounder;Efímera/Mayfly;Hormiga león/Antlion"],
+
+  ["Nombra una canción de Selena (Selena Quintanilla)",
+    "Como la flor;Amor prohibido;Bidi bidi bom bom",
+    "Baila esta cumbia;Si una vez;No me queda más;La carcacha;Techno cumbia;Fotos y recuerdos",
+    "El chico del apartamento 512;I Could Fall in Love;Dreaming of You;Tú sólo tú;Buenos amigos;La llamada",
+    "Missing My Baby;Enamorada de ti;Donde quiera que estés/Dondequiera que estés;Qué creías;Siempre hace frío;El toro relajo",
+    "Tú robaste mi corazón;Sukiyaki;Contigo quiero estar;Costumbres;God's Child/God's Child (Baila conmigo)",
+    "Ven conmigo;Captive Heart;I'm Getting Used to You"],
+
+  ["Nombra un estampado o un patrón para tela",
+    "Rayas/Rayado/Stripes;Cuadros/Cuadriculado/Checkered/Checks;Lunares/Bolitas/Puntos/Polka dots;Flores/Floral/Flowers",
+    "Animal print/Estampado animal;Leopardo/Leopard;Cebra/Zebra;Camuflaje/Militar/Camouflage;Escocés/Tartán/Tartan/Plaid",
+    "Pata de gallo/Pied de poule/Houndstooth;Cachemira/Paisley;Rombos/Argyle;Tie-dye/Teñido;Vichy/Cuadro vichy/Gingham;Tigre/Tiger;Piel de serpiente/Snakeskin;Corazones/Hearts;Estrellas/Stars",
+    "Espiga/Espiguilla/Herringbone;Zigzag/Chevron;Príncipe de Gales/Prince of Wales check;Tropical;Geométrico/Geometric;Vaca/Cow print;Jaspeado/Marmoleado/Marbled",
+    "Damasco/Damask;Toile de Jouy;Ikat;Batik;Raya diplomática/Diplomática/Pinstripe;Abstracto/Abstract",
+    "Madrás/Madras;Pixelado/Pixel;Bordado otomí/Tenango;Liberty;Ojo de perdiz/Bird's eye;Shibori"],
+
+  ["Nombra un trabajo que se pueda hacer a bordo de un barco",
+    "Capitán/Captain;Marinero/Sailor;Pescador/Fisherman;Cocinero/Cocinera/Chef/Cook",
+    "Grumete/Cabin boy;Timonel/Helmsman;Mesero/Camarero/Waiter;Maquinista/Engineer;Piloto/Pilot;Médico/Doctor;Mecánico/Mechanic",
+    "Contramaestre/Boatswain/Bosun;Vigía/Lookout;Animador/Animadora/Entertainer;Sobrecargo/Purser;Oficial/Officer;Enfermero/Enfermera/Nurse;Radiotelegrafista/Radioperador/Radio operator;Músico/Musician",
+    "Biólogo marino/Marine biologist;Oceanógrafo/Oceanographer;Cantinero/Bartender/Barman;Camarista/Recamarero/Housekeeper;Buzo/Diver;Guía turístico/Tour guide;Fotógrafo/Photographer",
+    "Primer oficial/Segundo de a bordo/First mate;Electricista/Electrician;Carpintero/Carpenter;Mayordomo/Steward;Guardiamarina/Midshipman;Masajista/Massage therapist;Crupier/Croupier",
+    "Capellán/Chaplain;Fogonero/Stoker;Estibador/Stevedore;Calafate/Caulker;Sonarista/Sonar operator;Práctico/Práctico de puerto/Harbor pilot"],
+
+  ["Nombra una empresa de tecnología que no sea de Estados Unidos",
+    "Samsung;Sony;Huawei;Nintendo;Xiaomi",
+    "LG;Lenovo;Toshiba;Panasonic;Philips;Nokia;Spotify;ByteDance/TikTok",
+    "Siemens;Ericsson;Alibaba;Tencent;Asus;Acer;Canon;Nikon;Mercado Libre;Oppo;BlackBerry;Sharp;Hitachi;Casio",
+    "SAP;TSMC;Foxconn;Baidu;Fujitsu;Bosch;Logitech;Epson;Vivo;OnePlus;Honor;Realme;Rakuten;BYD;Shopify;Kaspersky;HTC",
+    "ASML;ARM;ZTE;Infosys;Tata Consultancy Services/TCS;Wipro;Yandex;Kyocera;Olympus;Ricoh;Sega;Bandai Namco;Ubisoft;DJI",
+    "Nothing;Skyscanner;Revolut;Klarna;Nubank;Rappi;Kakao;Naver;MediaTek;Hikvision;Lazada"]
+]);
+
+CC.add("pokemon", { since: "2026-12-10" }, [
+  ["Nombra un movimiento que golpee varias veces en un mismo turno",
+    "Doble Patada/Double Kick;Pin Misil/Pin Missile;Doble Bofetón/Double Slap",
+    "Ataque Furia/Fury Attack;Golpes Furia/Fury Swipes;Semilladora/Bullet Seed;Shuriken de Agua/Water Shuriken;Huesomerang/Bonemerang;Puño Cometa/Comet Punch",
+    "Doble Ataque/Twineedle;Pedrada/Rock Blast;Carámbano/Icicle Spear;Triple Patada/Triple Kick;Ataque Óseo/Bone Rush;Dracoflechas/Dragon Darts",
+    "Clavo Cañón/Spike Cannon;Bombardeo/Barrage;Empujón/Arm Thrust;Doble Golpe/Double Hit;Golpe Bis/Dual Chop;Plumerazo/Tail Slap;Paliza/Beat Up",
+    "Ráfaga Escamas/Scale Shot;Azote Torrencial/Surging Strikes;Ala Bis/Dual Wingbeat;Rueda Doble/Gear Grind;Ferropuño Doble/Double Iron Bash",
+    "Proliferación/Population Bomb;Láser Doble/Twin Beam;Triple Inmersión/Triple Dive;Tajo Taquión/Tachyon Cutter"],
+
+  ["Nombra un movimiento cuyo nombre en español lleve la palabra Garra, Colmillo o Cola (también dentro de otra palabra, como Agitacola)",
+    "Garra Dragón/Dragon Claw;Cola Férrea/Iron Tail;Colmillo Ígneo/Fire Fang;Colmillo Rayo/Thunder Fang",
+    "Colmillo Hielo/Ice Fang;Garra Umbría/Shadow Claw;Garra Metal/Metal Claw;Acua Cola/Aqua Tail;Hipercolmillo/Hyper Fang;Agitacola/Tail Whip",
+    "Cola Dragón/Dragon Tail;Colmillo Veneno/Poison Fang;Psicocolmillo/Psychic Fangs;Afilagarras/Hone Claws;Cola Veneno/Poison Tail",
+    "Garra Brutal/Crush Claw;Luminicola/Tail Glow",
+    "Garra Nociva/Dire Claw",
+    ""],
+
+  ["Nombra un juego de Pokémon que haya salido para Game Boy, Game Boy Color o Game Boy Advance",
+    "Pokémon Rojo/Rojo/Pokemon Red/Red;Pokémon Azul/Azul/Pokemon Blue/Blue;Pokémon Amarillo/Amarillo/Pokemon Yellow/Yellow;Pokémon Oro/Oro/Pokemon Gold/Gold;Pokémon Plata/Plata/Pokemon Silver/Silver",
+    "Pokémon Cristal/Cristal/Pokemon Crystal/Crystal;Pokémon Rubí/Rubí/Pokemon Ruby/Ruby;Pokémon Zafiro/Zafiro/Pokemon Sapphire/Sapphire;Pokémon Esmeralda/Esmeralda/Pokemon Emerald/Emerald",
+    "Pokémon Rojo Fuego/Rojo Fuego/Pokemon FireRed/FireRed;Pokémon Verde Hoja/Verde Hoja/Pokemon LeafGreen/LeafGreen;Pokémon Verde/Verde/Pokemon Green/Green;Pokémon Pinball",
+    "Pokémon Trading Card Game/Pokémon TCG;Pokémon Puzzle Challenge;Pokémon Mundo Misterioso: Equipo de Rescate Rojo/Equipo de Rescate Rojo/Pokemon Mystery Dungeon: Red Rescue Team;Pokémon Pinball: Rubí y Zafiro/Pokemon Pinball: Ruby & Sapphire",
+    "Pokémon Card GB2/Pokémon Trading Card Game 2",
+    ""]
+]);
+
+CC.add("deportes", { since: "2026-12-10" }, [
+  ["Nombra un futbolista belga (actual o histórico)",
+    "Eden Hazard/Hazard;Kevin De Bruyne/De Bruyne;Romelu Lukaku/Lukaku;Thibaut Courtois/Courtois",
+    "Vincent Kompany/Kompany;Axel Witsel/Witsel;Dries Mertens/Mertens;Marouane Fellaini/Fellaini;Jan Vertonghen/Vertonghen;Toby Alderweireld/Alderweireld;Yannick Carrasco/Carrasco",
+    "Jérémy Doku/Doku;Leandro Trossard/Trossard;Youri Tielemans/Tielemans;Divock Origi/Origi;Michy Batshuayi/Batshuayi;Adnan Januzaj/Januzaj;Christian Benteke/Benteke;Radja Nainggolan/Nainggolan;Mousa Dembélé;Thomas Meunier/Meunier;Simon Mignolet/Mignolet",
+    "Enzo Scifo/Scifo;Jean-Marie Pfaff/Pfaff;Jan Ceulemans/Ceulemans;Marc Wilmots/Wilmots;Daniel Van Buyten/Van Buyten;Thomas Vermaelen/Vermaelen;Charles De Ketelaere/De Ketelaere;Loïs Openda/Openda;Amadou Onana;Arthur Theate/Theate",
+    "Eric Gerets/Gerets;Émile Mpenza/Mpenza;Paul Van Himst/Van Himst;Michel Preud'homme/Preud'homme;Kevin Mirallas/Mirallas;Nacer Chadli/Chadli;Steven Defour/Defour;Thorgan Hazard/Thorgan",
+    "Franky Van der Elst/Van der Elst;Lorenzo Staelens/Staelens;Philippe Albert;Wilfried Van Moer/Van Moer;Bart Goor/Goor;Timmy Simons"],
+
+  ["Nombra un mediocampista mexicano de fútbol (actual o histórico)",
+    "Andrés Guardado/Guardado;Héctor Herrera/HH;Edson Álvarez/Edson",
+    "Pável Pardo/Pardo;Gerardo Torrado/Torrado;Luis Chávez;Orbelín Pineda/Orbelín;Ramón Ramírez;Alberto García Aspe/García Aspe;Jonathan dos Santos/Jona dos Santos",
+    "Zinha/Sinha/Antônio Naelson;Manuel Negrete/Negrete;Tomás Boy;Benjamín Galindo;Marco Fabián;Carlos Rodríguez/Charly Rodríguez;Erick Gutiérrez;Luis Romo;Sebastián Córdova;Javier Aguirre/Vasco Aguirre",
+    "Braulio Luna;Germán Villa;Marcelino Bernal;Gonzalo Pineda;Israel Castro;Juan Pablo Rodríguez;Fernando Arce;Jesús Arellano/Cabrito Arellano;Javier Güémez",
+    "Jaime Lozano;Rodolfo Pizarro;Érick Sánchez;Obed Vargas;Marcel Ruiz;Jesús Molina",
+    "Alberto Coyote;Ramón Morales;Juan Carlos Medina;Jaime Ordiales"],
+
+  ["Nombra un club que haya jugado una final de la Champions League o de la Copa de Europa",
+    "Real Madrid;FC Barcelona/Barcelona/Barça;Bayern de Múnich/Bayern/Bayern Munich;Liverpool;Manchester United/Man United;AC Milan/Milan",
+    "Juventus/Juve;Inter de Milán/Inter/Inter Milan;Chelsea;Manchester City/Man City;Borussia Dortmund/Dortmund;Atlético de Madrid/Atlético/Atletico Madrid;Paris Saint-Germain/PSG;Ajax",
+    "Benfica;Porto/FC Porto;Arsenal;Tottenham/Tottenham Hotspur/Spurs;Valencia;Olympique de Marsella/Marsella/Marseille;Roma/AS Roma;Bayer Leverkusen/Leverkusen;Mónaco/AS Mónaco",
+    "PSV Eindhoven/PSV;Feyenoord;Celtic;Hamburgo/Hamburgo SV/Hamburger SV;Nottingham Forest;Aston Villa;Sampdoria;Steaua de Bucarest/Steaua/FCSB;Estrella Roja/Estrella Roja de Belgrado/Red Star Belgrade",
+    "Leeds United/Leeds;Borussia Mönchengladbach/Mönchengladbach;Saint-Étienne;Club Brujas/Brujas/Club Brugge;Malmö/Malmö FF;Panathinaikos;Eintracht Frankfurt/Eintracht;Stade de Reims/Reims;Fiorentina",
+    "Partizán de Belgrado/Partizan Belgrade"],
+
+  ["Nombra un jugador que haya jugado en los Falcons de Atlanta (actual o histórico)",
+    "Michael Vick/Vick;Matt Ryan;Julio Jones;Deion Sanders/Prime Time",
+    "Bijan Robinson/Bijan;Tony Gonzalez;Roddy White;Kirk Cousins/Cousins;Brett Favre/Favre;Michael Turner;Drake London;Kyle Pitts/Pitts",
+    "Jamal Anderson;Warrick Dunn;Steven Jackson;Devonta Freeman;Calvin Ridley;Michael Penix Jr./Michael Penix/Penix;Matt Bryant;Morten Andersen;Grady Jarrett;Andre Rison",
+    "Steve Bartkowski/Bartkowski;William Andrews;Jessie Tuggle;Claude Humphrey;John Abraham;Keith Brooking;Alge Crumpler;Desmond Trufant;Vic Beasley;DeAngelo Hall;Chris Chandler",
+    "Mohamed Sanu;Deion Jones;Patrick Kerney;Jerious Norwood;Tommy Nobis;Gerald Riggs;Bobby Butler;Jeff Van Note",
+    "Bill Fralic;Mike Kenn;Chuck Smith"],
+
+  ["Nombra un jugador que haya jugado en los Browns de Cleveland (actual o histórico)",
+    "Jim Brown;Baker Mayfield/Mayfield;Myles Garrett/Garrett;Odell Beckham Jr./Odell Beckham/OBJ",
+    "Nick Chubb/Chubb;Joe Thomas;Jarvis Landry/Landry;Deshaun Watson;Bernie Kosar/Kosar;Otto Graham;Joe Flacco/Flacco;Johnny Manziel/Manziel;Kareem Hunt",
+    "Josh Gordon;Amari Cooper;David Njoku/Njoku;Denzel Ward;Jabrill Peppers;Colt McCoy;Ozzie Newsome;Lou Groza;Paul Warfield;Tim Couch;Brady Quinn;Peyton Hillis;Jameis Winston",
+    "Marion Motley;Leroy Kelly;Brian Sipe;Clay Matthews Jr.;Derek Anderson;Braylon Edwards;Kevin Mack;Earnest Byner;Shedeur Sanders",
+    "Dante Lavelli;Bill Willis;Gene Hickerson;Hanford Dixon;Frank Minnifield;Michael Dean Perry;Greg Pruitt;Mike Pruitt;Gary Collins",
+    "Dub Jones;Mac Speedie;Doug Dieken;Bob Golic"],
+
+  ["Nombra un jugador que haya jugado en los Clippers (actual o histórico)",
+    "Chris Paul/CP3;Blake Griffin/Griffin;Kawhi Leonard/Kawhi;Paul George/PG13",
+    "DeAndre Jordan;James Harden/Harden;Russell Westbrook/Westbrook;Lou Williams;Elton Brand;Lamar Odom;Ivica Zubac/Zubac",
+    "Montrezl Harrell;JJ Redick/Redick;Jamal Crawford;Patrick Beverley;Eric Gordon;Baron Davis;Corey Maggette;Danny Manning;Norman Powell;Bradley Beal",
+    "Sam Cassell;Chauncey Billups;Grant Hill;Terance Mann;Marcus Morris;Reggie Jackson;Shaun Livingston;Chris Kaman;Michael Olowokandi;Bill Walton;Dominique Wilkins",
+    "Ron Harper;Cuttino Mobley;Quentin Richardson;Darius Miles;Matt Barnes;Danny Granger;Nicolas Batum;Serge Ibaka;Rajon Rondo;Kris Dunn;Derrick Jones Jr.",
+    "Loy Vaught;Gary Grant;Benoit Benjamin;Pooh Richardson;Spencer Hawes;Ken Norman"],
+
+  ["Nombra un tenista o una tenista que haya ganado Wimbledon en individuales",
+    "Roger Federer/Federer;Novak Djokovic/Djokovic;Rafael Nadal/Nadal/Rafa Nadal;Serena Williams/Serena;Carlos Alcaraz/Alcaraz",
+    "Venus Williams/Venus;Andy Murray/Murray;Pete Sampras/Sampras;Andre Agassi/Agassi;Steffi Graf/Graf;Martina Navratilova/Navratilova;Björn Borg/Borg;John McEnroe/McEnroe;Jannik Sinner/Sinner;Maria Sharapova/Sharapova",
+    "Boris Becker/Becker;Stefan Edberg/Edberg;Jimmy Connors/Connors;Chris Evert/Evert;Billie Jean King;Garbiñe Muguruza/Muguruza;Conchita Martínez;Lleyton Hewitt/Hewitt;Goran Ivanišević/Ivanisevic;Iga Świątek/Swiatek;Petra Kvitová/Kvitova",
+    "Ashleigh Barty/Ash Barty/Barty;Simona Halep/Halep;Elena Rybakina/Rybakina;Markéta Vondroušová/Vondrousova;Barbora Krejčíková/Krejcikova;Angelique Kerber/Kerber;Amélie Mauresmo/Mauresmo;Lindsay Davenport/Davenport;Marion Bartoli/Bartoli;Martina Hingis/Hingis;Jana Novotná/Novotna;Rod Laver/Laver;Pat Cash;Richard Krajicek/Krajicek;Michael Stich/Stich",
+    "Arthur Ashe/Ashe;John Newcombe/Newcombe;Roy Emerson/Emerson;Manuel Santana/Manolo Santana;Margaret Court;Evonne Goolagong;Virginia Wade;Stan Smith;Jan Kodeš/Kodes;Fred Perry",
+    "Althea Gibson;Maria Bueno;Alex Olmedo;Lew Hoad;Ashley Cooper;Neale Fraser;Chuck McKinley"]
+]);
+
+CC.add("geografia", { since: "2026-12-10" }, [
+  ["Nombra un lugar o monumento famoso de Yucatán o de Quintana Roo",
+    "Chichén Itzá;Cancún;Tulum;Cozumel",
+    "Uxmal;Isla Mujeres;Playa del Carmen;Xcaret;Holbox/Isla Holbox;Bacalar/Laguna de Bacalar",
+    "Cenote Ik Kil/Ik Kil;Cobá;Mérida;Valladolid;Izamal;Xel-Há;Ek Balam;Paseo de Montejo",
+    "Las Coloradas;Río Lagartos;Celestún;Sian Ka'an/Reserva de Sian Ka'an;Mayapán;Dzibilchaltún;Catedral de Mérida/Catedral de San Ildefonso;Akumal;Xplor;Puerto Morelos",
+    "Kabah;Gran Museo del Mundo Maya;Cenote Dos Ojos/Dos Ojos;Mahahual;Isla Contoy;Gran Cenote;Kohunlich;Chetumal",
+    "Muyil;Cenotes de Cuzamá/Cuzamá;Labná;Sayil;Puerto Progreso/Progreso;Hacienda Yaxcopoil"],
+
+  ["Nombra un lugar o monumento famoso de Australia o de Nueva Zelanda",
+    "Ópera de Sídney/Casa de la Ópera de Sídney/Sydney Opera House;Gran Barrera de Coral/Great Barrier Reef;Uluru/Ayers Rock",
+    "Puente de la Bahía de Sídney/Puente de Sídney/Sydney Harbour Bridge;Playa Bondi/Bondi/Bondi Beach;Hobbiton;Milford Sound;Doce Apóstoles/Twelve Apostles",
+    "Great Ocean Road/Gran Carretera Oceánica;Montañas Azules/Blue Mountains;Sky Tower/Torre del Cielo;Aoraki/Monte Cook/Mount Cook;Queenstown;Rotorua;Parque Nacional Kakadu/Kakadu;Isla Fraser/K'gari/Fraser Island;Islas Whitsunday/Whitsundays",
+    "Kata Tjuta/Las Olgas/The Olgas;Bosque de Daintree/Daintree;Cuevas de Waitomo/Waitomo;Parque Nacional Tongariro/Tongariro;Lago Tekapo/Tekapo;Glaciar Franz Josef/Franz Josef;Bahía de las Islas/Bay of Islands;Gold Coast/Costa Dorada;Federation Square;Casa del Parlamento de Australia/Parlamento de Australia/Parliament House",
+    "Museo Te Papa/Te Papa;Isla Rottnest/Rottnest;Los Pináculos/Pinnacles;Byron Bay/Bahía Byron;Parque Nacional Fiordland/Fiordland;Port Arthur;Wave Rock;Monte Kosciuszko/Kosciuszko",
+    "Cabo Reinga/Cape Reinga;Hot Water Beach;Lago Wanaka/Wanaka;Rocas de Moeraki/Moeraki Boulders;Bahía Shark/Shark Bay;Bungle Bungles/Purnululu"],
+
+  ["Nombra un departamento de Honduras, de El Salvador o de Nicaragua",
+    "San Salvador;Managua;Francisco Morazán;León;Granada;Santa Ana",
+    "San Miguel;Cortés;Atlántida;Masaya;La Libertad;Copán;Islas de la Bahía;Estelí",
+    "Choluteca;Olancho;Matagalpa;Chinandega;Rivas;Sonsonate;Usulután;La Unión;Colón;Yoro;Comayagua;La Paz;Jinotega",
+    "Santa Bárbara;Valle;Gracias a Dios;Lempira;Ahuachapán;Chalatenango;San Vicente;Morazán;Río San Juan;Carazo;Boaco;Chontales",
+    "Intibucá;Ocotepeque;El Paraíso;Cuscatlán;Cabañas;Nueva Segovia;Madriz",
+    ""],
+
+  ["Nombra un lugar o monumento famoso de Oaxaca o de Chiapas",
+    "Monte Albán;Palenque;Cañón del Sumidero/Sumidero",
+    "Hierve el Agua;San Cristóbal de las Casas/San Cristóbal;Cascadas de Agua Azul/Agua Azul;Árbol del Tule/Tule;Puerto Escondido;Huatulco/Bahías de Huatulco",
+    "Mitla;Templo de Santo Domingo/Santo Domingo de Guzmán;Lagunas de Montebello/Montebello;Misol-Ha;Mazunte;Zipolite;Bonampak;Yaxchilán;Zócalo de Oaxaca",
+    "Cascada El Chiflón/El Chiflón;Toniná;Chiapa de Corzo;San Juan Chamula/Chamula;Teatro Macedonio Alcalá;Auditorio Guelaguetza;Yagul;Sima de las Cotorras",
+    "Zinacantán;Selva Lacandona;Laguna Miramar;Teotitlán del Valle;Lagunas de Chacahua/Chacahua;Mercado 20 de Noviembre",
+    "Zaachila;Dainzú;Lambityeco;Izapa;Chinkultic;Tenam Puente"]
+]);

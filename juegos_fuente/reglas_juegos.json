@@ -55,6 +55,9 @@
   ]},
   {"since": "2026-12-08", "filas": [
     ["Nombra un videojuego que se pueda jugar en Wii U", {"plataforma": "Q56942"}]
+  ]},
+  {"since": "2026-12-10", "filas": [
+    ["Nombra un videojuego de Sega Genesis (Mega Drive)", {"plataforma": "Q10676"}]
   ]}
 ],
  "completar": [

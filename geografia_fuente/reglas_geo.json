@@ -141,6 +141,14 @@
     ["Nombra un país cuyo nombre en español tenga exactamente nueve letras", {"tipo": "pais", "letras": 9}],
     ["Nombra un país que tenga frontera terrestre con Guatemala, Níger o Laos", {"tipo": "pais", "frontera_con": ["GTM", "NER", "LAO"]}],
     ["Nombra un río que pase por Argentina o por Chile", {"tipo": "rio", "pais": ["ARG", "CHL"]}]
+  ]},
+  {"since": "2026-12-10", "filas": [
+    ["Nombra un país cuyo nombre en español empiece con la letra S", {"tipo": "pais", "empieza": "s"}],
+    ["Nombra la capital de un país donde el español sea idioma oficial", {"tipo": "capital", "idioma": "Spanish"}],
+    ["Nombra un volcán de más de 5,000 metros de altura", {"tipo": "volcan", "medida_min": 5000, "fama_min": 20}],
+    ["Nombra un país de Europa cuyo nombre en español termine en la letra A", {"tipo": "pais", "continente": "Europa", "termina": "a"}],
+    ["Nombra un país que tenga frontera terrestre con exactamente cuatro países", {"tipo": "pais", "fronteras_min": 4, "fronteras_max": 4}],
+    ["Nombra un país de Asia cuyo nombre en español termine en la letra N", {"tipo": "pais", "continente": "Asia", "termina": "n"}]
   ]}
  ],
  "completar": [
