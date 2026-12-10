@@ -140,8 +140,12 @@
   }
 
   // Consignas en inglés: primero la traducción exacta y, si no hay, un molde ("de tipo Fuego" -> "Fire-type").
-  var QEN = {}, QPAT = [], QWORDS = {};
-  function traducciones(o) { for (var k in o) QEN[k] = o[k]; }
+  var QEN = {}, QES = {}, QPAT = [], QWORDS = {};
+  function traducciones(o, rotulos) {
+    for (var k in o) QEN[k] = o[k];
+    for (var q in rotulos || {}) QES[q] = rotulos[q];
+  }
+  function qES(q) { return QES[q] || q; }
   function traduccionesPatron(pats, words) {
     QPAT = QPAT.concat(pats);
     for (var k in words || {}) QWORDS[k] = words[k];
@@ -209,6 +213,10 @@
 
   // Devuelve {a, fixed, en, clara} o null. "clara" = la corrección no deja dudas (suena igual, plural, número en letra).
   function match(p, raw) {
+    if (p.resolver) {
+      var resuelta = p.resolver(raw);
+      return resuelta ? { a: resuelta, fixed: false } : null;
+    }
     var n = norm(raw), a, i;
     if (!n) return null;
     if ((a = exacta(p, n))) return { a: a, fixed: false };
@@ -223,6 +231,7 @@
 
   // Para cuando match no encontró nada seguro: {opciones: respuestas parecidas (hasta 3), varias: cuántas comparten esas palabras}.
   function ayuda(p, raw) {
+    if (p.resolver) return { opciones: [], varias: 0 };
     var n = norm(raw);
     return n ? corregir(p, raw, n) : { opciones: [], varias: 0 };
   }
@@ -351,6 +360,7 @@
 
   // Para lo que quedó escrito al acabarse el tiempo: la respuesta exacta o, si no, la más parecida, solo si se parece de verdad.
   function matchFinal(p, raw) {
+    if (p.resolver) return match(p, raw);
     var m = match(p, raw), n = norm(raw), grande = p.answers.length > 1500, mejor = null, ms = 0, hits = [], hs = 0;
     if (m && (!m.fixed || m.clara)) return m;
     if (n.length < 4) return null;
@@ -375,5 +385,5 @@
   }
 
   root.CC = { add: add, build: build, cats: cats, order: order, match: match, ayuda: ayuda, matchFinal: matchFinal, norm: norm, english: english, EN: EN,
-    nameEN: nameEN, englishAuto: englishAuto, bilingue: bilingue, traducciones: traducciones, traduccionesPatron: traduccionesPatron, qEN: qEN };
+    nameEN: nameEN, englishAuto: englishAuto, bilingue: bilingue, traducciones: traducciones, traduccionesPatron: traduccionesPatron, qEN: qEN, qES: qES };
 })(typeof window !== "undefined" ? window : globalThis);

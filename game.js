@@ -85,7 +85,7 @@
   function cd(id) {
     if (id === "personal") return L("Arma su partida: mezclen categorías, elijan cuántas consignas y pónganse una meta.", "Build your game: mix categories, pick how many prompts and set a goal.");
     return LANG === "en" && CAT_EN[id] ? CAT_EN[id][1] : CC.cats[id].desc; }
-  function qt(q) { return LANG === "en" ? CC.qEN(q) : q; }
+  function qt(q) { return LANG === "en" ? CC.qEN(q) : CC.qES(q); }
   function an(name, keys, q) { return LANG === "en" && name && !/nombre/.test(q || "") ? CC.nameEN(name, keys) : name; }
   // engrane pixelado para el botón de Ajustes
   function engrane(size) {
@@ -1209,23 +1209,35 @@
       quitar(l, ms + 1000);
     }
   }
-  // al llegar: chispas y confeti alrededor del globo
-  function confeti(tier) {
-    if (reduce || tier < 3) return;
-    var fl = $("flyer"), w = $(G.viaje ? "efectos" : "world"), n = tier * 9;
-    var cols = tier >= 5 ? ["#ffcf3f", "#fff7c2", "#ffa94d", "#ffffff"] : ["#ff5a5a", "#ffe066", "#69db7c", "#4dabf7", "#cc5de8", "#ffffff"];
-    var cx = fl.offsetLeft + (G.viaje ? fl.offsetWidth : FLY_W) / 2, cy = fl.offsetTop + (G.viaje ? 10 : 60);
+  // El efecto va con la montura, incluso cuando se mueve la cámara o cambia el tamaño de la pantalla.
+  function reaccionRespuesta(tipo, tier) {
+    var fl = $("flyer"), previo = fl.querySelector(".respuesta-efecto");
+    if (previo) previo.remove();
+    if (tipo && fl.classList.contains(tipo)) { fl.className = "flyer"; void fl.offsetWidth; }
+    fl.className = tipo ? "flyer " + tipo + (tipo === "up" ? " t" + tier : "") : "flyer";
+    if (!tipo || reduce) return;
+    var salida = tipo === "up", llegada = tipo === "cheer", premio = salida || llegada;
+    var fuerza = premio ? 0.85 + tier * 0.14 : 1;
+    fl.style.setProperty("--fuerza", fuerza);
+    var efecto = document.createElement("div"), n = premio ? (llegada ? 8 : 6) + tier * 2 : 4;
+    efecto.className = "respuesta-efecto" + (premio && tier >= 4 ? " premio-raro" : "");
+    efecto.setAttribute("aria-hidden", "true");
+    // La salida abre un abanico por detrás. Al llegar, el premio dispersa las chispas alrededor.
+    var escala = chico() ? 0.72 : 1, abanico = salida ? Math.PI * 0.95 : Math.PI * 2;
+    var rumbo = salida ? (G.viaje ? Math.PI : Math.PI / 2) : 0;
     for (var i = 0; i < n; i++) {
-      var s = document.createElement("i"), ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 120;
-      s.className = "chispa";
-      s.style.left = cx + "px"; s.style.top = cy + "px";
-      s.style.background = cols[i % cols.length];
+      var s = document.createElement("i");
+      var ang = rumbo + ((i + Math.random()) / n - 0.5) * abanico;
+      var dist = (premio ? 35 + Math.random() * 42 : 17 + Math.random() * 15) * escala * fuerza;
       s.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
-      s.style.setProperty("--dy", Math.round(Math.sin(ang) * dist * 0.8 - 30) + "px");
-      s.style.animationDelay = Math.round(Math.random() * 250) + "ms";
-      w.appendChild(s);
-      quitar(s, 1700);
+      s.style.setProperty("--dy", Math.round(Math.sin(ang) * dist * 0.75) + "px");
+      s.style.setProperty("--lado", (premio ? 4 + (i % 4) * 2 : 4) + "px");
+      s.style.setProperty("--giro", ang + "rad");
+      s.style.animationDelay = i % 4 * 34 + "ms";
+      efecto.appendChild(s);
     }
+    fl.appendChild(efecto);
+    quitar(efecto, 1150);
   }
 
   // ---------- partida ----------
@@ -1399,14 +1411,14 @@
   function estelaViaje(desde, hasta, ms, tier) {
     var w = $("world"), fl = $("flyer"), fw = fl.offsetWidth, fh = fl.offsetHeight, n = 6 + tier * 3, aire = G.cat === "geografia";
     var m0 = desde * 10, m1 = hasta * 10;
-    var cols = tier >= 4 ? ["#ff5a5a", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#9775fa"] : aire ? ["#ffffff", "#e6eef8"] : ["#e8d6b0", "#d9c49a", "#ffffff"];
+    var cols = tier >= 4 ? ["#ff5a5a", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#9775fa"] : null;
     for (var i = 0; i < n; i++) {
       var p = (i + 0.5) / n, m = m0 + (m1 - m0) * suave(p);
       var s = document.createElement("i");
       s.className = "humo" + (tier >= 5 ? " oro" : "");
       s.style.left = Math.round(VJ.vx * PX + vjPx(m) - fw * 0.42 + (Math.random() - 0.5) * 10) + "px";
       s.style.top = Math.round(VJ.arriba + (aire ? fh * 0.55 : fh - 14) + (Math.random() - 0.5) * 10) + "px";
-      s.style.background = cols[i % cols.length];
+      if (cols) s.style.background = cols[i % cols.length];
       s.style.setProperty("--t", Math.round(8 + Math.random() * 8 + tier * 2) + "px");
       s.style.animationDelay = Math.round(140 + p * ms) + "ms";
       w.appendChild(s);
@@ -1448,6 +1460,7 @@
       '<section class="ask"><div class="timer"><div class="timer-fill" id="tfill"></div><span class="timer-txt" id="ttxt"></span></div>' +
       '<div class="q" id="q"></div><div id="zone"></div></section>'
     );
+    $("scene").setAttribute("data-categoria", G.cat);
     document.body.classList.add("jugando");
     if (G.viaje) VJ.m = VJ.hasta = G.score * 10, VJ.ms = 0;
     else {
@@ -1527,7 +1540,7 @@
     q.classList.remove("in"); void q.offsetWidth; q.classList.add("in");
     G.anioElegido = false;
     var campo = p.anio ? selectorAnio(p.anio)
-      : '<input id="ans" type="text" spellcheck="false" maxlength="60" placeholder="' + L("Escribe tu respuesta", "Type your answer") +
+      : '<input id="ans" type="text" spellcheck="false" maxlength="' + (p.maxRespuesta || 60) + '" placeholder="' + L("Escribe tu respuesta", "Type your answer") +
         '" aria-label="' + L("Tu respuesta", "Your answer") + '">';
     var ayuda = p.anio ? ayudaAnio() : juntaRespuestas() ? ayudaParty() : L("Piensa en algo que casi nadie diría.", "Think of something almost nobody would say.");
     $("zone").innerHTML =
@@ -1542,7 +1555,7 @@
     $(p.anio ? "anioRango" : "ans").focus();
     // las consignas de cine arman sus miles de respuestas al primer uso: se adelanta mientras se lee la consigna
     setTimeout(function () { void p.answers; }, 60);
-    $("flyer").className = "flyer";
+    reaccionRespuesta();
     drawTimer();
   }
 
@@ -1599,6 +1612,7 @@
       $("fb").className = "fb bad";
       var rango = $("anioRango");
       $("fb").textContent = L("Elige un año entre ", "Choose a year between ") + rango.min + L(" y ", " and ") + rango.max + ".";
+      reaccionRespuesta("duda");
       input.focus();
       return;
     }
@@ -1610,8 +1624,7 @@
       var h = CC.ayuda(p, raw), ops = h.opciones;
       SFX.miss();
       pedirOtra(raw, ops, h.varias);
-      var fl = $("flyer");
-      fl.className = "flyer"; void fl.offsetWidth; fl.className = "flyer sad";
+      reaccionRespuesta(ops.length || h.varias ? "duda" : "sad");
       return;
     }
     aceptar(m, raw);
@@ -1632,6 +1645,7 @@
     if (repetida) {
       fb.className = "fb bad";
       fb.textContent = L("Esa ya la tienen", "You already have that one");
+      reaccionRespuesta("duda");
     } else {
       var nom = nombreJunta(m), ficha = document.createElement("li");
       G.juntas.push({ m: m, raw: raw });
@@ -1643,6 +1657,7 @@
       fb.className = "fb party-aviso";
       fb.textContent = L("¡Respuesta añadida!", "Answer added!");
       SFX.added();
+      reaccionRespuesta("anotada");
       setTimeout(function () {
         if (!fb.isConnected || fb.className !== "fb party-aviso" || lista.lastElementChild !== ficha) return;
         fb.className = "fb";
@@ -1792,16 +1807,15 @@
 
     var fl = $("flyer"), found = $("found");
     if (!t) {
-      fl.className = "flyer sad";
+      reaccionRespuesta("sad");
       SFX.miss();
       $("zone").innerHTML = '<div class="digging">' + esc(m ? L("Fuera del rango", "Out of range") : porque(raw)) + "…</div>";
       return setTimeout(function () { if (G === g) reveal(r); }, reduce ? 0 : 650);
     }
-    // 1) se enciende el quemador y el globo sube meciéndose  2) la cámara lo sigue  3) atrapa lo que encontró
+    // La montura toma impulso, avanza y atrapa el hallazgo.
     var dur = reduce ? 0 : 1250 + tier * 300, n0 = G.results.length - 1;
     $("zone").innerHTML = '<div class="digging"><span>' + L("Subiendo", "Climbing") + "</span><i></i><i></i><i></i></div>";
-    fl.className = "flyer up t" + tier;
-    $("scene").className = "scene" + (G.viaje ? " viaje" : "") + (tier >= 4 ? " sacudida" : "");
+    reaccionRespuesta("up", tier);
     SFX.sube(tier);
     var mas = document.createElement("b");
     mas.className = "mas t-" + tier; mas.textContent = "+" + (r.pts * 10).toLocaleString(LANG === "en" ? "en-US" : "es-MX") + " m";
@@ -1813,12 +1827,9 @@
     countDepth(from, G.score, dur);
     setTimeout(function () {
       if (G !== g) return;
-      $("scene").className = "scene" + (G.viaje ? " viaje" : "") + (tier >= 4 ? " flash" : "") + (tier >= 5 ? " zoom" : "");
-      fl.className = "flyer cheer";
-      confeti(tier);
+      reaccionRespuesta("cheer", tier);
       SFX.found(tier);
-      // a un lado del globo, hacia donde hay más espacio
-      // a un lado del globo, hacia donde hay más espacio; en el celular, arriba de él
+      // A un lado de la montura o arriba de ella en el celular.
       if (G.viaje) {
         // arriba del vehículo en el celular; a su derecha en pantallas grandes
         var fw = $("flyer").offsetWidth, fcx = VJ.vx * PX;

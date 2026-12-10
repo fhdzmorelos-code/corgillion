@@ -172,13 +172,6 @@ td { padding: 8px; border-bottom: 3px dashed rgba(27, 31, 59, .25); vertical-ali
 
 /* ---------- partida: el cielo ocupa toda la pantalla y el globo sube ---------- */
 .scene { position: fixed; inset: 0; overflow: hidden; background: #5fb8ff; z-index: 0; }
-.scene.sacudida { animation: sacudida .09s linear 7; }
-.scene.flash::after { content: ""; position: absolute; inset: 0; background: #fff; animation: flash .55s ease-out both; pointer-events: none; z-index: 6; }
-.scene.zoom .world { animation: zoom .9s var(--spring) both; }
-@keyframes sacudida { 25% { transform: translate(3px, 2px); } 50% { transform: translate(-3px, 0); } 75% { transform: translate(2px, -2px); } }
-@keyframes flash { from { opacity: .75; } to { opacity: 0; } }
-@keyframes zoom { 40% { scale: 1.035; } }
-
 .world { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
 .world canvas { position: absolute; left: 50%; top: 0; }
 .world canvas.vivo { z-index: 1; pointer-events: none; }
@@ -202,16 +195,137 @@ body.jugando #fondoCat { display: none; }
 .flyer { position: absolute; left: calc(50% - 60px); top: 0; width: 120px; z-index: 3; }
 .flyer .sway { transform-origin: 50% 6%; animation: mece 3.4s ease-in-out infinite; }
 .flyer .flyer-svg { animation: flota 2.3s ease-in-out infinite; }
-.flyer.up .sway { animation: meceFuerte .95s ease-in-out infinite; }
-.flyer.up.t4 .sway, .flyer.up.t5 .sway { animation-duration: .7s; }
+.flyer.up .sway { animation: var(--impulso) .66s var(--ease) both; }
+.scene:not(.viaje) .flyer.up .sway {
+  animation: var(--impulso) .66s var(--ease) both, meceFuerte 1s ease-in-out .66s infinite;
+}
 .flyer.cheer .sway { animation: festejo .8s var(--spring) both; }
-.flyer.sad .sway { animation: caida 1s ease-in-out both; }
+.flyer.sad .sway { animation: caida .58s ease-in-out both; }
+.flyer.duda .sway { animation: dudaRespuesta .44s ease-out both; }
+.flyer.anotada .sway { animation: anotaRespuesta .42s ease-out both; }
 .flyer.sad .flyer-svg { filter: grayscale(.5); transition: filter .3s; }
 @keyframes mece { 0%, 100% { transform: rotate(-2.5deg) translateX(-4px); } 50% { transform: rotate(2.5deg) translateX(4px); } }
-@keyframes meceFuerte { 0%, 100% { transform: rotate(-7deg) translateX(-9px); } 50% { transform: rotate(7deg) translateX(9px); } }
+@keyframes meceFuerte { 25% { transform: rotate(-5deg) translateX(-6px); } 75% { transform: rotate(5deg) translateX(6px); } }
 @keyframes flota { 50% { transform: translateY(-5px); } }
-@keyframes festejo { 0% { transform: rotate(5deg); } 30% { transform: translateY(-16px) scale(1.06, .95); } 65% { transform: translateY(3px) rotate(-3deg); } 100% { transform: none; } }
-@keyframes caida { 25% { transform: translateY(18px) rotate(-7deg); } 55% { transform: translateY(8px) rotate(5deg); } 100% { transform: none; } }
+@keyframes festejo {
+  32% { transform: translateY(var(--salto-premio)) rotate(var(--giro-premio)) scale(1.08, 1.03); }
+  68% { transform: translateY(3px) scale(1.04, .96); }
+}
+@keyframes caida { 32% { transform: translateY(10px) rotate(5deg); } 70% { transform: translateY(3px) rotate(-2deg); } }
+@keyframes dudaRespuesta { 32% { transform: translateX(-5px) rotate(-5deg); } 66% { transform: translateX(2px) rotate(2deg); } }
+@keyframes anotaRespuesta { 40% { transform: translateY(-9px) rotate(-4deg); } }
+
+/* Cada montura responde con un impulso y partículas propias. */
+.scene {
+  --impulso: impulsoGlobo;
+  --chispa-clara: #fff9dc; --chispa-media: #c0eaff; --chispa-oscura: #79a8ed;
+  --origen-x: 51%; --origen-y: 76%; --ancho-chispa: 1; --alto-chispa: 1;
+  --salto-premio: -18px; --giro-premio: -4deg;
+}
+.scene[data-categoria="pokemon"] {
+  --impulso: impulsoPokemon;
+  --chispa-clara: #f9eeff; --chispa-media: #ffd96e; --chispa-oscura: #bd83ff;
+  --origen-x: 24%; --origen-y: 51%; --pivote: 50% 55%;
+  --salto-premio: -23px; --giro-premio: -11deg;
+  --forma-chispa: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 37% 64%, 0 50%, 37% 36%);
+}
+.scene[data-categoria="geografia"] {
+  --impulso: impulsoAvion;
+  --chispa-clara: #fff; --chispa-media: #cbf6ff; --chispa-oscura: #64c2f0;
+  --origen-x: 11%; --origen-y: 55%; --pivote: 48% 57%;
+  --salto-premio: -12px; --giro-premio: 8deg; --ancho-chispa: 2.6; --alto-chispa: .48;
+}
+.scene[data-categoria="deportes"] {
+  --impulso: impulsoCorredor;
+  --chispa-clara: #fff0a6; --chispa-media: #ffcc58; --chispa-oscura: #eba972;
+  --origen-x: 35%; --origen-y: 85%;
+  --salto-premio: -24px; --giro-premio: 5deg; --ancho-chispa: 1.4; --alto-chispa: .65;
+}
+.scene[data-categoria="cine"] {
+  --impulso: impulsoCine;
+  --chispa-clara: #fff2c0; --chispa-media: #ff91bc; --chispa-oscura: #ffbf53;
+  --origen-x: 14%; --origen-y: 71%;
+  --salto-premio: -12px; --giro-premio: -6deg; --ancho-chispa: 1.8; --alto-chispa: .8;
+}
+.scene[data-categoria="historia"] {
+  --impulso: impulsoHistoria;
+  --chispa-clara: #ffdf93; --chispa-media: #cb9560; --chispa-oscura: #916550;
+  --origen-x: 14%; --origen-y: 75%;
+  --salto-premio: -8px; --giro-premio: 5deg;
+}
+@keyframes impulsoGlobo {
+  0%, 100% { transform: none; }
+  19% { transform: translateY(9px) scale(1.06, .94); }
+  49% { transform: translateY(calc(-19px * var(--fuerza))) rotate(-6deg); }
+  76% { transform: translateY(-4px) rotate(3deg); }
+}
+@keyframes impulsoPokemon {
+  0%, 100% { transform: none; }
+  21% { transform: translate(-8px, 10px) rotate(7deg) scaleY(.94); }
+  53% { transform: translate(13px, calc(-26px * var(--fuerza))) rotate(-12deg); }
+  77% { transform: translate(9px, -10px) rotate(-5deg); }
+}
+@keyframes impulsoAvion {
+  0%, 100% { transform: none; }
+  16% { transform: translateX(-9px) rotate(4deg); }
+  48% { transform: translate(calc(23px * var(--fuerza)), -19px) rotate(-12deg); }
+  79% { transform: translate(9px, -10px) rotate(4deg); }
+}
+@keyframes impulsoCorredor {
+  0%, 100% { transform: none; }
+  17% { transform: translateX(-6px) rotate(-5deg) scaleY(.86); }
+  44% { transform: translate(calc(21px * var(--fuerza)), -14px) rotate(8deg); }
+  65% { transform: translate(13px, 1px) scaleY(.89); }
+  82% { transform: translate(7px, -7px); }
+}
+@keyframes impulsoCine {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-8px) rotate(4deg) scaleY(.94); }
+  44% { transform: translate(calc(24px * var(--fuerza)), -10px) rotate(-7deg); }
+  73% { transform: translate(12px, 2px) rotate(3deg); }
+}
+@keyframes impulsoHistoria {
+  0%, 100% { transform: none; }
+  12% { transform: translate(-4px, -2px) rotate(-3deg); }
+  27% { transform: translate(-7px, 2px) rotate(3deg); }
+  55% { transform: translate(calc(18px * var(--fuerza)), -7px) rotate(-5deg); }
+  78% { transform: translate(8px, 2px) rotate(2deg); }
+}
+
+/* Una ráfaga breve sigue al corgi y deja despejada la consigna. */
+.respuesta-efecto { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.respuesta-efecto::before {
+  content: ""; position: absolute; left: var(--origen-x); top: var(--origen-y); width: 36px; height: 22px;
+  opacity: 0; border: 3px solid var(--chispa-clara); border-radius: 38%; box-shadow: 0 0 11px var(--chispa-media);
+  animation: pulsoRespuesta .65s ease-out both;
+}
+.respuesta-efecto i {
+  position: absolute; left: var(--origen-x); top: var(--origen-y); opacity: 0;
+  width: calc(var(--lado) * var(--ancho-chispa)); height: calc(var(--lado) * var(--alto-chispa));
+  background: var(--chispa-clara); box-shadow: 2px 2px 0 #1b1f3b38;
+  clip-path: var(--forma-chispa, none); animation: chispaRespuesta .78s cubic-bezier(.16,.68,.29,1) both;
+}
+.respuesta-efecto i:nth-child(3n + 2) { background: var(--chispa-media); }
+.respuesta-efecto i:nth-child(3n + 3) { background: var(--chispa-oscura); }
+.flyer.cheer .respuesta-efecto { --origen-x: 51%; --origen-y: 42%; }
+.respuesta-efecto.premio-raro::before { width: 48px; height: 32px; border-color: #fff2af; }
+.respuesta-efecto.premio-raro i:nth-child(4n) { background: #ffda62; }
+.flyer.sad .respuesta-efecto, .flyer.duda .respuesta-efecto {
+  --chispa-clara: #dee0e9; --chispa-media: #bab6d2; --chispa-oscura: #adaabd;
+}
+.flyer.sad .respuesta-efecto::before, .flyer.duda .respuesta-efecto::before, .flyer.anotada .respuesta-efecto::before { content: none; }
+.flyer.sad .respuesta-efecto i, .flyer.duda .respuesta-efecto i, .flyer.anotada .respuesta-efecto i { animation-duration: .43s; }
+@keyframes pulsoRespuesta {
+  0% { opacity: .72; transform: translate(-50%, -50%) scale(.5); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.5); }
+}
+@keyframes chispaRespuesta {
+  0% { opacity: 0; transform: scale(.3); }
+  16% { opacity: 1; }
+  55% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--giro)) scale(.5); }
+}
+
 
 .llama { opacity: 0; }
 .flyer.up .llama { opacity: 1; animation: llama .14s steps(2) infinite; }
@@ -243,13 +357,6 @@ body.jugando #fondoCat { display: none; }
 }
 .humo.oro { box-shadow: 0 0 10px 2px rgba(255, 214, 80, .8); }
 @keyframes humo { 0% { opacity: 0; transform: scale(.3); } 10% { opacity: .95; } 100% { opacity: 0; transform: translateY(30px) scale(1.7); } }
-.chispa { position: absolute; width: 8px; height: 8px; z-index: 4; opacity: 0; animation: chispa 1.2s cubic-bezier(.2, .7, .4, 1) both; box-shadow: 0 0 0 1px rgba(27, 31, 59, .5); }
-@keyframes chispa {
-  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
-  50% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(180deg); }
-  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.2), calc(var(--dy) + 90px)) rotate(340deg); }
-}
-
 .found {
   position: absolute; left: 50%; width: 260px; margin-left: -130px; z-index: 5; pointer-events: none;
   display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -273,13 +380,16 @@ body.jugando #fondoCat { display: none; }
 /* ---------- viajes de lado (Geografía, Deportes, Cine y Pokémon) ---------- */
 .scene.viaje { background: #2a7ee8; }
 #viaje { position: absolute; left: 0; top: 0; z-index: 0; image-rendering: pixelated; }
-.scene.viaje.zoom #viaje { animation: zoom .9s var(--spring) both; }
 .viaje .world { bottom: 0; z-index: 1; }
 .viaje .zona { right: auto; margin-left: -4px; border-left-width: 6px; }
 .viaje .zona.centro { margin-left: 0; transform: translateX(-50%); border-left-width: 3px; }
 .viaje .flyer { z-index: 3; }
-.viaje .flyer:not(.cheer):not(.sad) .sway { animation: none; }
-.viaje .flyer .sway { transform-origin: 50% 100%; }
+.viaje .flyer:not(.up):not(.cheer):not(.sad):not(.duda):not(.anotada) .sway { animation: none; }
+.viaje .flyer .sway { transform-origin: var(--pivote, 50% 100%); }
+.viaje .humo { background: var(--chispa-media); }
+.viaje .humo:nth-of-type(3n) { background: var(--chispa-clara); }
+.scene[data-categoria="geografia"] .humo { height: calc(var(--t) * .36); width: calc(var(--t) * 1.5); }
+.scene[data-categoria="pokemon"] .humo { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .viajero-svg { display: block; }
 .stage .vj-veterano { margin: auto; }
 .rueda-historia { transform-origin: center; transform-box: fill-box; }
@@ -302,6 +412,8 @@ body.jugando #fondoCat { display: none; }
 .viajero-svg { --paso: .14s; }
 .vj-avion { --paso: .07s; }
 .vj-ave { --paso: .17s; }
+.viaje .flyer.up .viajero-svg { --paso: .10s; }
+.viaje .flyer.up .vj-avion { --paso: .045s; }
 .kennel .fr, .viaje .flyer.up .fr, .vj-avion .fr, .vj-ave .fr {
   animation: fr4 calc(var(--n) * var(--paso)) steps(1) infinite; animation-delay: calc(var(--k) * var(--paso));
 }
