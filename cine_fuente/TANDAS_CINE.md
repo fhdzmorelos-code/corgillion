@@ -5,6 +5,7 @@ Cada tanda agrega entre 20 y 40 consignas nuevas y se publica sola. Úsalo así 
 ## 1. Elegir consignas que todavía no existan
 - Mira qué hay: los textos en `reglas_cine.json` (bloques) y en `data/cine_mano.js`.
 - Ideas que salen por REGLA (se generan con IMDb + Wikidata, sin escribir respuestas):
+  - Actores y directores: el dueño casi no los ubica. Nunca hagas uno solo; júntalos de 2 o 3 en una consigna ("Tom Hanks o Robin Williams") y solo con súper conocidos (los que reconoce: Hanks, DiCaprio, Pitt, Will Smith, Cruise, Depp, Robin Williams, Keanu Reeves, Jim Carrey, Morgan Freeman, Samuel L. Jackson, Nicolas Cage, Adam Sandler, Schwarzenegger, Gosling, Hugh Jackman, Damon, Bale, Al Pacino, La Roca, Jackie Chan, Derbez, McConaughey, Robert Downey Jr., Chris Evans; directores: Nolan, Spielberg, Del Toro, Tarantino, Scorsese). Prefiere otras tandas.
   - `"reparto": "Q…"` actores y actrices (busca el QID con `python buscar.py "reparto:nombre"`), también actores mexicanos y latinos.
   - `"director": "Nombre"` directores (mínimo 15 películas en la base o queda fuera de rango).
   - `"productora"`, `"cadena"` (Netflix, HBO, Disney+, Prime Video, Apple TV+, Nickelodeon, Cartoon Network, BBC…), `"franquicia"`, `"saga"`, `"universo"`.

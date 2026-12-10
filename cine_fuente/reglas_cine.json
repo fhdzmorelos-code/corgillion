@@ -131,9 +131,12 @@
      }
     ],
     [
-     "Nombra una película dirigida por Steven Spielberg",
+     "Nombra una película dirigida por Christopher Nolan o Steven Spielberg",
      {
-      "director": "Steven Spielberg"
+      "director": [
+       "Christopher Nolan",
+       "Steven Spielberg"
+      ]
      }
     ],
     [
@@ -143,18 +146,6 @@
        "Quentin Tarantino",
        "Martin Scorsese"
       ]
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Tom Hanks",
-     {
-      "reparto": "Q2263"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Leonardo DiCaprio",
-     {
-      "reparto": "Q38111"
      }
     ],
     [
@@ -325,6 +316,125 @@
       "tipo": "serie",
       "idioma": "es"
      }
+    ],
+    [
+     "Nombra una película en la que actúe Tom Hanks o Robin Williams",
+     {
+      "reparto": [
+       "Q2263",
+       "Q83338"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Leonardo DiCaprio o Brad Pitt",
+     {
+      "reparto": [
+       "Q38111",
+       "Q35332"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Will Smith o Samuel L. Jackson",
+     {
+      "reparto": [
+       "Q40096",
+       "Q172678"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Tom Cruise o Keanu Reeves",
+     {
+      "reparto": [
+       "Q37079",
+       "Q43416"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Johnny Depp o Nicolas Cage",
+     {
+      "reparto": [
+       "Q37175",
+       "Q42869"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Jim Carrey o Adam Sandler",
+     {
+      "reparto": [
+       "Q40504",
+       "Q132952"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Morgan Freeman o Al Pacino",
+     {
+      "reparto": [
+       "Q48337",
+       "Q41163"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Arnold Schwarzenegger, Dwayne Johnson o Jackie Chan",
+     {
+      "reparto": [
+       "Q2685",
+       "Q10738",
+       "Q36970"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Ryan Gosling o Matthew McConaughey",
+     {
+      "reparto": [
+       "Q193815",
+       "Q188955"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Hugh Jackman, Chris Evans o Robert Downey Jr.",
+     {
+      "reparto": [
+       "Q129591",
+       "Q178348",
+       "Q165219"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Matt Damon o Christian Bale",
+     {
+      "reparto": [
+       "Q175535",
+       "Q45772"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película o serie en la que haya participado Eugenio Derbez (actuando o con su voz)",
+     {
+      "reparto": "Q3304492",
+      "tipo": "todo"
+     }
     ]
    ]
   },
@@ -353,14 +463,7 @@
   },
   {
    "since": "2026-11-25",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Brad Pitt",
-     {
-      "reparto": "Q35332"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": "2026-11-26",
@@ -398,25 +501,11 @@
   },
   {
    "since": "2026-11-29",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Will Smith",
-     {
-      "reparto": "Q40096"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": "2026-11-30",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Tom Cruise",
-     {
-      "reparto": "Q37079"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": "2026-12-01",
@@ -446,14 +535,7 @@
   },
   {
    "since": "2026-12-04",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Johnny Depp",
-     {
-      "reparto": "Q37175"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": "2026-12-06",
@@ -536,42 +618,6 @@
      }
     ],
     [
-     "Nombra una película dirigida por Alfred Hitchcock",
-     {
-      "director": "Alfred Hitchcock"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Tim Burton",
-     {
-      "director": "Tim Burton"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Ridley Scott",
-     {
-      "director": "Ridley Scott"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Pedro Almodóvar",
-     {
-      "director": "Pedro Almodóvar"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Clint Eastwood",
-     {
-      "director": "Clint Eastwood"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Woody Allen",
-     {
-      "director": "Woody Allen"
-     }
-    ],
-    [
      "Nombra una película de DreamWorks Animation",
      {
       "productora": "Q500088"
@@ -593,36 +639,6 @@
      "Nombra una película en la que actúe Scarlett Johansson",
      {
       "reparto": "Q34436"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Denzel Washington",
-     {
-      "reparto": "Q42101"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Gael García Bernal",
-     {
-      "reparto": "Q179576"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Keanu Reeves",
-     {
-      "reparto": "Q43416"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Robert De Niro",
-     {
-      "reparto": "Q36949"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jim Carrey",
-     {
-      "reparto": "Q40504"
      }
     ],
     [
@@ -688,69 +704,9 @@
    "cat": "cine",
    "filas": [
     [
-     "Nombra una película en la que actúe Morgan Freeman",
-     {
-      "reparto": "Q48337"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Samuel L. Jackson",
-     {
-      "reparto": "Q172678"
-     }
-    ],
-    [
      "Nombra una película en la que actúe Julia Roberts",
      {
       "reparto": "Q40523"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Nicolas Cage",
-     {
-      "reparto": "Q42869"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Adam Sandler",
-     {
-      "reparto": "Q132952"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Eddie Murphy",
-     {
-      "reparto": "Q43874"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Arnold Schwarzenegger",
-     {
-      "reparto": "Q2685"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Sylvester Stallone",
-     {
-      "reparto": "Q40026"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Ryan Gosling",
-     {
-      "reparto": "Q193815"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Hugh Jackman",
-     {
-      "reparto": "Q129591"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Diego Luna",
-     {
-      "reparto": "Q313044"
      }
     ],
     [
@@ -846,114 +802,6 @@
        "James Cameron"
       ]
      }
-    ],
-    [
-     "Nombra una película dirigida por David Fincher o Denis Villeneuve",
-     {
-      "director": [
-       "David Fincher",
-       "Denis Villeneuve"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Francis Ford Coppola",
-     {
-      "director": "Francis Ford Coppola"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Spike Lee",
-     {
-      "director": "Spike Lee"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Ron Howard",
-     {
-      "director": "Ron Howard"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Robert Rodriguez",
-     {
-      "director": "Robert Rodriguez"
-     }
-    ],
-    [
-     "Nombra una película dirigida por M. Night Shyamalan o Wes Anderson",
-     {
-      "director": [
-       "M. Night Shyamalan",
-       "Wes Anderson"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por John Carpenter o Wes Craven",
-     {
-      "director": [
-       "John Carpenter",
-       "Wes Craven"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Akira Kurosawa",
-     {
-      "director": "Akira Kurosawa"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Federico Fellini o Ingmar Bergman",
-     {
-      "director": [
-       "Federico Fellini",
-       "Ingmar Bergman"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Oliver Stone o Brian De Palma",
-     {
-      "director": [
-       "Oliver Stone",
-       "Brian De Palma"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Michael Bay o Zack Snyder",
-     {
-      "director": [
-       "Michael Bay",
-       "Zack Snyder"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Richard Linklater o Rob Reiner",
-     {
-      "director": [
-       "Richard Linklater",
-       "Rob Reiner"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Roman Polanski",
-     {
-      "director": "Roman Polanski"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Joel y Ethan Coen",
-     {
-      "director": [
-       "Joel Coen",
-       "Ethan Coen"
-      ]
-     }
     ]
    ]
   },
@@ -998,99 +846,9 @@
      }
     ],
     [
-     "Nombra una película en la que actúe Matt Damon",
-     {
-      "reparto": "Q175535"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Christian Bale",
-     {
-      "reparto": "Q45772"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Joaquin Phoenix",
-     {
-      "reparto": "Q185140"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Al Pacino",
-     {
-      "reparto": "Q41163"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jack Nicholson",
-     {
-      "reparto": "Q39792"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Harrison Ford",
-     {
-      "reparto": "Q81328"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Ben Stiller",
-     {
-      "reparto": "Q47100"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Dwayne Johnson",
-     {
-      "reparto": "Q10738"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jackie Chan",
-     {
-      "reparto": "Q36970"
-     }
-    ],
-    [
      "Nombra una película en la que actúe Penélope Cruz",
      {
       "reparto": "Q39666"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Antonio Banderas",
-     {
-      "reparto": "Q41548"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Javier Bardem",
-     {
-      "reparto": "Q134895"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Ricardo Darín",
-     {
-      "reparto": "Q463860"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Eugenio Derbez",
-     {
-      "reparto": "Q3304492"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Mark Wahlberg",
-     {
-      "reparto": "Q164119"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Tom Hardy",
-     {
-      "reparto": "Q208026"
      }
     ],
     [
@@ -1223,81 +981,9 @@
      }
     ],
     [
-     "Nombra una película en la que actúe Humphrey Bogart",
-     {
-      "reparto": "Q16390"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Cary Grant",
-     {
-      "reparto": "Q83410"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe James Stewart",
-     {
-      "reparto": "Q102462"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Clint Eastwood",
-     {
-      "reparto": "Q43203"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jason Statham",
-     {
-      "reparto": "Q169963"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Liam Neeson",
-     {
-      "reparto": "Q58444"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Zac Efron",
-     {
-      "reparto": "Q45229"
-     }
-    ],
-    [
      "Nombra una película en la que actúe Emma Watson",
      {
       "reparto": "Q39476"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Daniel Radcliffe",
-     {
-      "reparto": "Q38119"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Tom Holland",
-     {
-      "reparto": "Q2023710"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Chris Hemsworth",
-     {
-      "reparto": "Q54314"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Chris Evans",
-     {
-      "reparto": "Q178348"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Robert Downey Jr.",
-     {
-      "reparto": "Q165219"
      }
     ],
     [
@@ -1712,165 +1398,16 @@
      }
     ],
     [
-     "Nombra una película en la que actúe Kevin Costner",
-     {
-      "reparto": "Q11930"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Mel Gibson",
-     {
-      "reparto": "Q42229"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Russell Crowe",
-     {
-      "reparto": "Q129817"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Bradley Cooper",
-     {
-      "reparto": "Q205707"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Matthew McConaughey",
-     {
-      "reparto": "Q188955"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jake Gyllenhaal",
-     {
-      "reparto": "Q133313"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Ryan Reynolds",
-     {
-      "reparto": "Q192682"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Steve Carell",
-     {
-      "reparto": "Q216221"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Owen Wilson",
-     {
-      "reparto": "Q161916"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Vin Diesel",
-     {
-      "reparto": "Q178166"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Shah Rukh Khan",
-     {
-      "reparto": "Q9535"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Benicio del Toro",
-     {
-      "reparto": "Q193668"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Pedro Pascal",
-     {
-      "reparto": "Q14752155"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Oscar Isaac",
-     {
-      "reparto": "Q336788"
-     }
-    ],
-    [
      "Nombra una película en la que actúe Emma Thompson",
      {
       "reparto": "Q168724"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Bill Murray",
-     {
-      "reparto": "Q29250"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Sam Raimi o Guy Ritchie",
-     {
-      "director": [
-       "Sam Raimi",
-       "Guy Ritchie"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Danny Boyle o Steven Soderbergh",
-     {
-      "director": [
-       "Danny Boyle",
-       "Steven Soderbergh"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Robert Zemeckis",
-     {
-      "director": "Robert Zemeckis"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Chris Columbus o John Hughes",
-     {
-      "director": [
-       "Chris Columbus",
-       "John Hughes"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Paul Thomas Anderson o Sofia Coppola",
-     {
-      "director": [
-       "Paul Thomas Anderson",
-       "Sofia Coppola"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Jon Favreau o Taika Waititi",
-     {
-      "director": [
-       "Jon Favreau",
-       "Taika Waititi"
-      ]
      }
     ]
    ]
   },
   {
    "since": "2026-12-07",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Robin Williams",
-     {
-      "tipo": "pelicula",
-      "reparto": "Q83338"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": null,
@@ -2074,99 +1611,9 @@
      }
     ],
     [
-     "Nombra una película en la que actúe Ben Affleck",
-     {
-      "reparto": "Q483118"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Bruce Willis",
-     {
-      "reparto": "Q2680"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe George Clooney",
-     {
-      "reparto": "Q23844"
-     }
-    ],
-    [
      "Nombra una película en la que actúe Amy Adams",
      {
       "reparto": "Q481832"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Paul Rudd",
-     {
-      "reparto": "Q276525"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Mark Ruffalo",
-     {
-      "reparto": "Q41422"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Gary Oldman",
-     {
-      "reparto": "Q83492"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Anthony Hopkins",
-     {
-      "reparto": "Q65932"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Michael Caine",
-     {
-      "reparto": "Q123351"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Willem Dafoe",
-     {
-      "reparto": "Q188772"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Woody Harrelson",
-     {
-      "reparto": "Q201279"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jamie Foxx",
-     {
-      "reparto": "Q171905"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Idris Elba",
-     {
-      "reparto": "Q342604"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Kevin Hart",
-     {
-      "reparto": "Q618352"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Seth Rogen",
-     {
-      "reparto": "Q220308"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Channing Tatum",
-     {
-      "reparto": "Q212064"
      }
     ],
     [
@@ -2179,69 +1626,6 @@
      "Nombra una película en la que actúe Sigourney Weaver",
      {
       "reparto": "Q102124"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Ian McKellen",
-     {
-      "reparto": "Q170510"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jeff Bridges",
-     {
-      "reparto": "Q174843"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Ang Lee o Luc Besson",
-     {
-      "director": [
-       "Ang Lee",
-       "Luc Besson"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por David Lynch o Terry Gilliam",
-     {
-      "director": [
-       "David Lynch",
-       "Terry Gilliam"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Billy Wilder",
-     {
-      "director": "Billy Wilder"
-     }
-    ],
-    [
-     "Nombra una película dirigida por Stanley Kubrick o Sergio Leone",
-     {
-      "director": [
-       "Stanley Kubrick",
-       "Sergio Leone"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Mel Brooks o Judd Apatow",
-     {
-      "director": [
-       "Mel Brooks",
-       "Judd Apatow"
-      ]
-     }
-    ],
-    [
-     "Nombra una película dirigida por Paul Verhoeven o Gore Verbinski",
-     {
-      "director": [
-       "Paul Verhoeven",
-       "Gore Verbinski"
-      ]
      }
     ]
    ]
@@ -2464,12 +1848,6 @@
      }
     ],
     [
-     "Nombra una película en la que actúe Timothée Chalamet",
-     {
-      "reparto": "Q19877770"
-     }
-    ],
-    [
      "Nombra una película en la que actúe Florence Pugh",
      {
       "reparto": "Q22277803"
@@ -2494,72 +1872,6 @@
      }
     ],
     [
-     "Nombra una película en la que actúe Ewan McGregor",
-     {
-      "reparto": "Q165518"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jude Law",
-     {
-      "reparto": "Q160432"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Colin Firth",
-     {
-      "reparto": "Q162492"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Hugh Grant",
-     {
-      "reparto": "Q163286"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Orlando Bloom",
-     {
-      "reparto": "Q44467"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Chris Pratt",
-     {
-      "reparto": "Q503706"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jason Momoa",
-     {
-      "reparto": "Q315271"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe John Travolta",
-     {
-      "reparto": "Q80938"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Sean Connery",
-     {
-      "reparto": "Q4573"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Kurt Russell",
-     {
-      "reparto": "Q103157"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Michael B. Jordan",
-     {
-      "reparto": "Q3308007"
-     }
-    ],
-    [
      "Nombra una película en la que actúe Zoe Saldaña",
      {
       "reparto": "Q190162"
@@ -2569,12 +1881,6 @@
      "Nombra una película en la que actúe Octavia Spencer",
      {
       "reparto": "Q229254"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Demián Bichir",
-     {
-      "reparto": "Q449940"
      }
     ],
     [
@@ -2622,22 +1928,24 @@
   },
   {
    "since": "2026-12-08",
+   "filas": []
+  },
+  {
+   "since": "2026-12-09",
    "filas": [
     [
-     "Nombra una película en la que actúe Danny DeVito",
+     "Nombra una película en la que actúe Emma Stone",
      {
       "tipo": "pelicula",
-      "reparto": "Q26806"
+      "reparto": "Q147077"
      }
     ]
    ]
   },
-  {"since": "2026-12-09", "filas": [
-    ["Nombra una película en la que actúe Emma Stone", {"tipo": "pelicula", "reparto": "Q147077"}]
-  ]},
-  {"since": "2026-12-10", "filas": [
-    ["Nombra una película en la que actúe Gerard Butler", {"tipo": "pelicula", "reparto": "Q169982"}]
-  ]}
+  {
+   "since": "2026-12-10",
+   "filas": []
+  }
  ],
  "completar": [
   [
@@ -2657,12 +1965,6 @@
    "Nombra una película de Studio Ghibli",
    {
     "productora": "Q182950"
-   }
-  ],
-  [
-   "Nombra una película dirigida por Christopher Nolan",
-   {
-    "director": "Christopher Nolan"
    }
   ],
   [

@@ -229,3 +229,10 @@ CC.completarFilas("clasica", [
   ["Nombra algo hecho de vidrio o de cristal (al menos en parte)", "", "", "Pantalla de televisión;Monitor;Puerta del horno", "Puerta del microondas;Vaso de la licuadora;Tarro;Caballito/Vaso tequilero;Salero;Espejo retrovisor;Lámpara de araña", "Prensa francesa;Cancel de baño/Cancel;Mampara;Domo;Cristal del reloj;Botella de vino;Botella de cerveza", "Gotero;Frasco de mermelada;Vitrolero;Pisapapeles;Cenicero de cristal"],
   ["Nombra algo que se coma o se beba en el desayuno", "", "Quesadilla;Huevos revueltos;Frijoles", "Huevo estrellado;Concha;Donas;Sándwich;Café de olla;Fresas", "Huevos a la mexicana;Tacos de canasta;Menudo;Barbacoa;Torta;Galletas;Melón;Manzana;Jugo verde;Fruta picada", "Bisquet;Sincronizadas;Gorditas;Tlacoyo;Nopales con huevo;Pan con aguacate/Avocado toast;Jugo de toronja;Jugo de zanahoria;Huevo cocido", "Bowl de açaí/Açaí;Barra de granola;Enchiladas;Pan de elote;Chocolate de agua"]
 ]);
+
+// Eugenio Derbez también cuenta por su voz en el doblaje latino (pedido del dueño, 2026-12-10).
+["clasica", "cine"].forEach(function (c) {
+  CC.completarFilas(c, [
+    ["Nombra una película o serie en la que haya participado Eugenio Derbez (actuando o con su voz)", "Shrek", "Shrek 2;Mulán/Mulan", "Shrek tercero/Shrek 3/Shrek the Third;Shrek para siempre/Shrek 4/Shrek Forever After;La familia P. Luche", "Dr. Dolittle/Doctor Dolittle;XHDRBZ;Derbez en cuando;De viaje con los Derbez", "Dr. Dolittle 2/Doctor Dolittle 2;Al derecho y al Derbez", ""]
+  ]);
+});

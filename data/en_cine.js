@@ -385,5 +385,18 @@ CC.traducciones({
   "Nombra a alguien que haya actuado en una película dirigida por Wes Anderson": "Name someone who acted in a movie directed by Wes Anderson",
   "Nombra a alguien que haya dirigido una película de superhéroes": "Name someone who directed a superhero movie",
   "Nombra a alguien que haya dirigido una comedia (Comedy en IMDb, 1,000+ votos)": "Name someone who directed a comedy (Comedy on IMDb, 1,000+ votes)",
-  "Nombra un estudio de anime (por ejemplo, Studio Ghibli o Toei Animation)": "Name an anime studio (for example, Studio Ghibli or Toei Animation)"
+  "Nombra un estudio de anime (por ejemplo, Studio Ghibli o Toei Animation)": "Name an anime studio (for example, Studio Ghibli or Toei Animation)",
+  "Nombra una película dirigida por Christopher Nolan o Steven Spielberg": "Name a movie directed by Christopher Nolan or Steven Spielberg",
+  "Nombra una película en la que actúe Tom Hanks o Robin Williams": "Name a movie starring Tom Hanks or Robin Williams",
+  "Nombra una película en la que actúe Leonardo DiCaprio o Brad Pitt": "Name a movie starring Leonardo DiCaprio or Brad Pitt",
+  "Nombra una película en la que actúe Will Smith o Samuel L. Jackson": "Name a movie starring Will Smith or Samuel L. Jackson",
+  "Nombra una película en la que actúe Tom Cruise o Keanu Reeves": "Name a movie starring Tom Cruise or Keanu Reeves",
+  "Nombra una película en la que actúe Johnny Depp o Nicolas Cage": "Name a movie starring Johnny Depp or Nicolas Cage",
+  "Nombra una película en la que actúe Jim Carrey o Adam Sandler": "Name a movie starring Jim Carrey or Adam Sandler",
+  "Nombra una película en la que actúe Morgan Freeman o Al Pacino": "Name a movie starring Morgan Freeman or Al Pacino",
+  "Nombra una película en la que actúe Arnold Schwarzenegger, Dwayne Johnson o Jackie Chan": "Name a movie starring Arnold Schwarzenegger, Dwayne Johnson or Jackie Chan",
+  "Nombra una película en la que actúe Ryan Gosling o Matthew McConaughey": "Name a movie starring Ryan Gosling or Matthew McConaughey",
+  "Nombra una película en la que actúe Hugh Jackman, Chris Evans o Robert Downey Jr.": "Name a movie starring Hugh Jackman, Chris Evans or Robert Downey Jr.",
+  "Nombra una película en la que actúe Matt Damon o Christian Bale": "Name a movie starring Matt Damon or Christian Bale",
+  "Nombra una película o serie en la que haya participado Eugenio Derbez (actuando o con su voz)": "Name a movie or show Eugenio Derbez took part in (acting or voicing)"
 });

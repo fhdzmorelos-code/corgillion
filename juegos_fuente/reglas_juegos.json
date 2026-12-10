@@ -41,7 +41,7 @@
   ["Nombra un videojuego de Xbox One", {"plataforma": "Q13361286"}]
  ]},
   {"since": "2026-11-30", "filas": [
-    ["Nombra un videojuego de Electronic Arts (EA)", {"empresa": "Q173941"}]
+    ["Nombra un videojuego publicado por Xbox (Microsoft)", {"editora": ["Q73801", "Q2283"]}]
    ]},
   {"since": "2026-12-02", "filas": [
     ["Nombra un videojuego publicado por Sony (PlayStation)", {"editora": ["Q18594", "Q41187", "Q54150925", "Q7562488"]}]

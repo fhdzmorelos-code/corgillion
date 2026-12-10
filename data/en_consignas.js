@@ -1205,7 +1205,7 @@ CC.traducciones({
   "Nombra una capital nacional cuyo nombre en español termine en la letra O": "Name a national capital whose Spanish name ends with the letter O",
   "Nombra un río que pase por China": "Name a river that flows through China",
   "Nombra un país que tenga frontera terrestre con Hungría, Afganistán o Camerún": "Name a country that shares a land border with Hungary, Afghanistan or Cameroon",
-  "Nombra un país de Asia con menos de 8 millones de habitantes": "Name an Asian country with fewer than 8 million inhabitants",
+  "Nombra un país de Asia con menos de 10 millones de habitantes": "Name an Asian country with fewer than 10 million inhabitants",
   "Nombra un país que tenga frontera terrestre con exactamente tres países": "Name a country that shares land borders with exactly three countries",
   "Nombra una ciudad mexicana que esté en la frontera con Estados Unidos": "Name a Mexican city on the border with the United States",
   "Nombra un municipio del Estado de México": "Name a municipality in the State of Mexico",
@@ -1335,5 +1335,6 @@ CC.traducciones({
   "Nombra una película en la que actúe Gerard Butler": "Name a movie starring Gerard Butler",
   "Nombra un videojuego de Sega Genesis (Mega Drive)": "Name a Sega Genesis (Mega Drive) video game",
   "Nombra una marca de relojes (por ejemplo, Rolex o Casio)": "Name a watch brand (for example, Rolex or Casio)",
-  "Nombra un modelo de carro (por ejemplo, Nissan Tsuru o Ford Mustang)": "Name a car model (for example, Nissan Tsuru or Ford Mustang)"
+  "Nombra un modelo de carro (por ejemplo, Nissan Tsuru o Ford Mustang)": "Name a car model (for example, Nissan Tsuru or Ford Mustang)",
+  "Nombra un videojuego publicado por Xbox (Microsoft)": "Name a game published by Xbox (Microsoft)"
 });
