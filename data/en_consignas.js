@@ -1379,3 +1379,14 @@ CC.traducciones({
   "Nombra un lago compartido por dos países o más": "Name a lake shared by two or more countries",
   "Nombra un país que tenga frontera terrestre con Venezuela, Chad, Suiza o Mongolia": "Name a country that shares a land border with Venezuela, Chad, Switzerland or Mongolia"
 });
+
+CC.traducciones({
+  "Nombra una figura retórica que se use en literatura": "Name a figure of speech used in literature",
+  "Nombra un circuito donde se haya corrido un Gran Premio del Mundial de Fórmula 1": "Name a circuit that has hosted a Formula One World Championship Grand Prix",
+  "Nombra un entrenador principal que haya ganado las Finales de la NBA": "Name a head coach who has won the NBA Finals",
+  "Nombra una península con nombre propio": "Name a peninsula with a proper name",
+  "Nombra un país africano cuya bandera nacional tenga al menos una estrella. También cuentan las del escudo": "Name an African country with at least one star on its national flag. Stars on the coat of arms count",
+  "Nombra un país o territorio cuyo nombre y el de su capital empiecen con la misma letra en español": "Name a country or territory whose name and capital begin with the same letter in Spanish",
+  "Nombra un Pokémon cuyo nombre en español empiece y termine con la misma letra": "Name a Pokémon whose Spanish name starts and ends with the same letter",
+  "Nombra un Pokémon que pueda evolucionar en dos especies distintas, contando las formas regionales de origen": "Name a Pokémon that can evolve into two different species, counting regional forms of the original Pokémon"
+});

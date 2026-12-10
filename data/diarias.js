@@ -4071,3 +4071,57 @@ CC.add("geografia", { since: "2026-12-11" }, [
     "Santa María Tonantzintla/Tonantzintla;Casa del Alfeñique;Museo Amparo;Cantona;Jalpan de Serra/Jalpan;Sótano del Barro;Arco de la Calzada;Mercado Hidalgo;Zona arqueológica de Peralta/Peralta",
     "San Francisco Acatepec/Acatepec;Toluquilla;Las Ranas;El Cerrito"]
 ]);
+
+CC.add("clasica", { since: "2026-12-11" }, [
+  ["Nombra una figura retórica que se use en literatura",
+    "Metáfora/Metaphor;Símil/Comparación/Simile;Hipérbole/Hyperbole;Personificación/Prosopopeya/Personification",
+    "Ironía/Irony;Onomatopeya/Onomatopoeia;Aliteración/Alliteration;Anáfora/Anaphora",
+    "Antítesis/Antithesis;Paradoja/Paradox;Oxímoron/Oxymoron;Metonimia/Metonymy;Enumeración/Enumeration",
+    "Sinécdoque/Synecdoche;Hipérbaton/Hyperbaton;Elipsis/Ellipsis;Epíteto/Epithet;Apóstrofe/Apostrophe",
+    "Asíndeton/Asyndeton;Polisíndeton/Polysyndeton;Quiasmo/Chiasmus;Gradación/Gradation;Pleonasmo/Pleonasm",
+    "Zeugma;Anadiplosis;Epanadiplosis;Políptoton/Polyptoton;Retruécano/Antimetabole;Paronomasia"]
+]);
+
+CC.add("deportes", { since: "2026-12-11" }, [
+  ["Nombra un circuito donde se haya corrido un Gran Premio del Mundial de Fórmula 1",
+    "Circuito de Mónaco/Mónaco/Montecarlo/Monte Carlo;Monza/Autodromo Nazionale Monza/Autodromo Nazionale di Monza;Silverstone/Silverstone Circuit;Autódromo Hermanos Rodríguez/Hermanos Rodríguez/Magdalena Mixhuca",
+    "Spa-Francorchamps/Spa/Circuit de Spa-Francorchamps;Suzuka/Suzuka Circuit;Interlagos/Autódromo José Carlos Pace;Imola/Autodromo Enzo e Dino Ferrari;Circuit de Barcelona-Catalunya/Barcelona-Cataluña/Montmeló/Circuito de Cataluña;Red Bull Ring/Spielberg/A1 Ring;Yas Marina/Yas Marina Circuit;Nürburgring/Nurburgring GP-Strecke/Nordschleife;Albert Park/Albert Park Circuit",
+    "Circuito Gilles Villeneuve/Gilles Villeneuve/Circuito de Montreal;Circuito de las Américas/Circuit of the Americas/COTA;Indianapolis Motor Speedway/Indianápolis;Circuito de Marina Bay/Marina Bay;Hungaroring;Hockenheimring/Hockenheim;Circuito de Zandvoort/Zandvoort;Circuito callejero de Las Vegas/Las Vegas Strip Circuit/Las Vegas Strip Street Circuit;Miami International Autodrome/Autódromo Internacional de Miami;Circuito Internacional de Baréin/Bahrain International Circuit/Sakhir;Circuito Urbano de Bakú/Baku City Circuit/Bakú;Circuito Internacional de Shanghái/Shanghai International Circuit/Shanghái;Circuito de Madring/Madring",
+    "Circuito Paul Ricard/Paul Ricard/Le Castellet;Brands Hatch;Circuito de Jerez/Jerez/Circuito de Jerez-Ángel Nieto;Circuito del Jarama/Jarama;Fuji Speedway/Fuji;Circuito Internacional de Sepang/Sepang;Istanbul Park/Parque de Estambul;Circuito de la Corniche de Yeda/Jeddah Corniche Circuit/Jeddah/Yeda;Circuito Internacional de Lusail/Lusail/Losail;Autódromo de Sochi/Sochi/Sirius Autodrom;Watkins Glen/Watkins Glen International;Autódromo Internacional del Algarve/Portimão;Circuito de Mugello/Mugello;Circuito de Adelaida/Adelaide Street Circuit/Adelaida;Circuito urbano de Valencia/Valencia Street Circuit;Circuit de Nevers Magny-Cours/Magny-Cours;Autódromo do Estoril/Estoril",
+    "Autódromo Oscar y Juan Gálvez/Autódromo Juan y Oscar Gálvez/Autódromo de Buenos Aires;Kyalami/Kyalami Racing Circuit;Circuito de Long Beach/Long Beach;Circuito de Montjuïc/Montjuïc;Caesars Palace/Circuito del Caesars Palace;Circuito Internacional de Corea/Korean International Circuit/Yeongam;Circuito Internacional de Buddh/Buddh;Circuito de Donington Park/Donington Park;Circuito Bugatti/Le Mans Bugatti/Le Mans;Circuito de Okayama/Okayama International Circuit/TI Circuit Aida/Aida;Sebring International Raceway/Sebring;Dijon-Prenois/Dijon;Circuito de Zolder/Zolder;Österreichring;Circuito de Jacarepaguá/Jacarepaguá/Autódromo Internacional Nelson Piquet;Circuito callejero de Detroit/Detroit Street Circuit;Circuito callejero de Phoenix/Phoenix Street Circuit;Mosport International Raceway/Mosport/Canadian Tire Motorsport Park",
+    "Aintree/Aintree Motor Racing Circuit;AVUS;Circuito de Anderstorp/Anderstorp Raceway/Scandinavian Raceway;Circuito de Ain-Diab/Ain-Diab;Circuito da Boavista/Boavista;Circuito de Bremgarten/Bremgarten;Circuito de Charade/Charade/Clermont-Ferrand;Fair Park/Fair Park Dallas;Circuito de Monsanto/Monsanto;Circuito Mont-Tremblant/Mont-Tremblant;Circuito de Nivelles-Baulers/Nivelles-Baulers/Nivelles;Circuito de Pedralbes/Pedralbes;Circuito de Pescara/Pescara;Prince George Circuit/Circuito Prince George/East London;Reims-Gueux/Reims;Riverside International Raceway/Riverside;Rouen-Les-Essarts/Rouen;Circuito de Zeltweg/Zeltweg"],
+
+  ["Nombra un entrenador principal que haya ganado las Finales de la NBA",
+    "Phil Jackson;Gregg Popovich;Steve Kerr;Pat Riley;Red Auerbach/Arnold Auerbach",
+    "Doc Rivers/Glenn Rivers;Erik Spoelstra;Bill Russell;Tyronn Lue/Ty Lue;Mike Brown/Michael Brown",
+    "Larry Brown;Rick Carlisle;Chuck Daly;Rudy Tomjanovich/Rudy T;Nick Nurse;Joe Mazzulla",
+    "Frank Vogel;Mike Budenholzer;Mark Daigneault;Michael Malone/Mike Malone;Tom Heinsohn/Tommy Heinsohn;Lenny Wilkens;K.C. Jones/KC Jones;Bill Sharman",
+    "Red Holzman/William Holzman;John Kundla;Alex Hannum;Jack Ramsay/Dr. Jack Ramsay;Al Attles/Alvin Attles;Bill Fitch;Billy Cunningham;Paul Westhead",
+    "Dick Motta;Larry Costello;Les Harrison;George Senesky;Al Cervi;Eddie Gottlieb/Edward Gottlieb;Buddy Jeannette/Harry Jeannette"]
+]);
+
+CC.add("geografia", { since: "2026-12-11" }, [
+  ["Nombra una península con nombre propio",
+    "Península de Yucatán/Yucatán;Península de Baja California/Baja California;Península ibérica/Iberia",
+    "Península arábiga/Arabia/Península de Arabia;Península itálica/Península italiana;Península de Florida/Florida;Península de Corea/Península coreana",
+    "Península escandinava/Escandinavia;Península de Alaska;Península de Crimea/Crimea;Península del Sinaí/Sinaí;Península de los Balcanes/Península balcánica/Balcanes",
+    "Península de Kamchatka/Kamchatka;Península de Labrador/Labrador;Península de Anatolia/Anatolia/Asia Menor;Península de Jutlandia/Jutlandia;Península malaya/Península de Malaca;Península Antártica",
+    "Península de Kola/Kola;Península de Indochina/Península indochina/Indochina;Península del Peloponeso/Peloponeso;Península de Istria/Istria;Península del Cabo York/Cabo York;Península de Valdés/Península Valdés",
+    "Península de Taymyr/Taimyr;Península de Ungava/Ungava;Península de Yamal/Yamal;Península de Liaodong/Liaodong;Península de Kenai/Kenai;Península de Delmarva/Delmarva;Península de Paraguaná/Paraguaná;Península de Nicoya/Nicoya"],
+
+  ["Nombra un país africano cuya bandera nacional tenga al menos una estrella. También cuentan las del escudo",
+    "Marruecos/Morocco;Ghana;Senegal",
+    "Argelia/Algeria;Túnez/Tunisia;Camerún/Cameroon;Somalia",
+    "Etiopía/Ethiopia;Libia/Libya;Mozambique;Angola;Zimbabue/Zimbabwe",
+    "Liberia;República Democrática del Congo/RD Congo/Congo-Kinsasa/DR Congo;Sudán del Sur/South Sudan;Cabo Verde/Cape Verde;Togo",
+    "Burkina Faso;Burundi;Guinea-Bisáu/Guinea-Bissau;Guinea Ecuatorial/Equatorial Guinea;Mauritania",
+    "Comoras/Comoros;Yibuti/Djibouti;República Centroafricana/Centroáfrica/Central African Republic;Santo Tomé y Príncipe/Sao Tome and Principe"],
+
+  ["Nombra un país o territorio cuyo nombre y el de su capital empiecen con la misma letra en español",
+    "Brasil/Brazil;Bélgica/Belgium;Egipto/Egypt",
+    "Singapur/Singapore;Túnez/Tunisia;Argelia/Algeria",
+    "Luxemburgo/Luxembourg;Mónaco;Andorra;Taiwán/Taiwan",
+    "Belice/Belize;San Marino;Guyana;Mozambique",
+    "Maldivas/Maldives;Barbados;Níger/Niger;Papúa Nueva Guinea/Papua New Guinea",
+    "Brunéi/Brunei;Yibuti/Djibouti;Santo Tomé y Príncipe/Sao Tome and Principe"]
+]);

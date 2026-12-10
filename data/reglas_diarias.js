@@ -204,3 +204,13 @@ CC.regla("pokemon", { since: "2026-12-11" }, [
   ["Nombra un Pokémon de tipo Hada que pese 10 kilos o menos", {"tipo": ["Hada"], "peso_max": 10}],
   ["Nombra un Pokémon de tipo Agua de la tercera generación o posterior que pueda evolucionar", {"tipo": ["Agua"], "gen_min": 3, "evo": "evoluciona"}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-11" }, [
+  ["Nombra un Pokémon cuyo nombre en español empiece y termine con la misma letra", function (p) {
+    var letras = p.es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+    return letras.charAt(0) === letras.charAt(letras.length - 1);
+  }],
+  ["Nombra un Pokémon que pueda evolucionar en dos especies distintas, contando las formas regionales de origen", function (p) {
+    return p.a.some(function (evolucion) { return evolucion.n !== p.a[0].n; });
+  }]
+]);
