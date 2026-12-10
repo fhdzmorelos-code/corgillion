@@ -8,45 +8,30 @@
    ["Nombra un anime estrenado antes del año 2000", {"anio_max": 1999}],
    ["Nombra un anime de los años 2000", {"anio_min": 2000, "anio_max": 2009}],
    ["Nombra un anime estrenado de 2020 en adelante", {"anio_min": 2020}],
-   ["Nombra un anime shonen", {"etiqueta": "Shounen"}],
-   ["Nombra un anime seinen", {"etiqueta": "Seinen"}],
-   ["Nombra un anime shojo", {"etiqueta": "Shoujo"}],
-   ["Nombra un anime isekai", {"etiqueta": "Isekai"}],
+   ["Nombra un anime shonen (para chicos adolescentes, como Dragon Ball)", {"etiqueta": "Shounen"}],
+   ["Nombra un anime seinen (para adultos, como Berserk)", {"etiqueta": "Seinen"}],
+   ["Nombra un anime shojo (para chicas adolescentes, como Sailor Moon)", {"etiqueta": "Shoujo"}],
    ["Nombra un anime de romance", {"genero": "Romance"}],
    ["Nombra un anime de terror", {"genero": "Horror"}],
-   ["Nombra un anime de robots gigantes (mecha)", {"genero": "Mecha"}],
    ["Nombra un anime de comedia", {"genero": "Comedy"}],
-   ["Nombra un anime de misterio", {"genero": "Mystery"}],
-   ["Nombra un anime de ciencia ficción", {"genero": "Sci-Fi"}],
-   ["Nombra un anime de chicas mágicas (Mahou Shoujo)", {"genero": "Mahou Shoujo"}],
    ["Nombra un anime de vida cotidiana (Slice of Life)", {"genero": "Slice of Life"}],
-   ["Nombra un anime con 100 episodios o más", {"formato": "serie", "episodios_min": 100}],
-   ["Nombra un anime con calificación de 85 o más en AniList", {"calif_min": 85}],
-   ["Nombra un anime del estudio MAPPA", {"estudio": "MAPPA"}],
-   ["Nombra un anime del estudio Toei Animation", {"estudio": "Toei Animation"}],
-   ["Nombra un anime del estudio Madhouse", {"estudio": "MADHOUSE"}],
-   ["Nombra un anime de Kyoto Animation, ufotable o Bones", {"estudio": ["Kyoto Animation", "ufotable", "BONES"]}]
+   ["Nombra un anime con 100 episodios o más", {"formato": "serie", "episodios_min": 100}]
   ]},
   {"since": "2026-11-25", "filas": [
-   ["Nombra un anime psicológico (Psychological en AniList)", {"genero": "Psychological"}]
   ]},
  {"since": "2026-11-27", "filas": [
-   ["Nombra un anime de chicas mágicas (Mahou Shoujo en AniList)", {"formato": "serie", "genero": "Mahou Shoujo"}]
   ]},
  {"since": "2026-11-29", "filas": [
    ["Nombra un anime de fantasía (Fantasy en AniList)", {"genero": "Fantasy"}]
   ]},
   {"since": "2026-12-01", "filas": [
-    ["Nombra un anime sobrenatural (Supernatural en AniList)", {"genero": "Supernatural"}]
    ]},
   {"since": "2026-12-04", "filas": [
-   ["Nombra un anime de aventuras (Adventure en AniList)", {"genero": "Adventure"}]
   ]},
   {"since": "2026-12-07", "filas": [
    ["Nombra un anime de acción (Action en AniList)", {"genero": "Action"}]
   ]},
   {"since": "2026-12-09", "filas": [
-    ["Nombra un anime ambientado en una escuela (etiqueta School en AniList)", {"etiqueta": "School"}]
   ]}
  ],
  "completar": [

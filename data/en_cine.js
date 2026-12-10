@@ -384,5 +384,6 @@ CC.traducciones({
   "Nombra a alguien que haya actuado en una película dirigida por Quentin Tarantino": "Name someone who acted in a movie directed by Quentin Tarantino",
   "Nombra a alguien que haya actuado en una película dirigida por Wes Anderson": "Name someone who acted in a movie directed by Wes Anderson",
   "Nombra a alguien que haya dirigido una película de superhéroes": "Name someone who directed a superhero movie",
-  "Nombra a alguien que haya dirigido una comedia (Comedy en IMDb, 1,000+ votos)": "Name someone who directed a comedy (Comedy on IMDb, 1,000+ votes)"
+  "Nombra a alguien que haya dirigido una comedia (Comedy en IMDb, 1,000+ votos)": "Name someone who directed a comedy (Comedy on IMDb, 1,000+ votes)",
+  "Nombra un estudio de anime (por ejemplo, Studio Ghibli o Toei Animation)": "Name an anime studio (for example, Studio Ghibli or Toei Animation)"
 });

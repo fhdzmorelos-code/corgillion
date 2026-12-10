@@ -3609,13 +3609,6 @@ CC.add("pokemon", { since: "2026-12-09" }, [
     "Rodillo de Púas/Steamroller;Brazo Pincho/Needle Arm;Ferropuño Doble/Double Iron Bash",
     ""],
 
-  ["Nombra un Pokémon que hayan tenido Aura (May), Maya (Dawn) o Serena en el anime",
-    "Piplup;Torchic;Fennekin;Eevee",
-    "Blaziken;Combusken;Buneary;Pachirisu;Braixen;Sylveon;Glaceon;Munchlax",
-    "Skitty;Beautifly;Wurmple;Silcoon;Squirtle;Wartortle;Pancham;Ambipom;Aipom",
-    "Mamoswine;Piloswine;Swinub;Togekiss;Quilava;Cyndaquil",
-    "Bulbasaur;Venusaur",
-    ""]
 ]);
 
 CC.add("deportes", { since: "2026-12-09" }, [
