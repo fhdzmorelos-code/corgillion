@@ -379,7 +379,7 @@ CC.add("clasica", { since: "2026-11-19" }, [
     "Nyckelharpa;Kantele;Gusli;Rebec;Biwa;Gayageum;Sanxian;Yangqin;Tambura;Veena;Sarod;Dombra;Tres",
     "Octobajo;Dilruba;Esraj;Gadulka;Setar;Tanbur"],
 
-  ["Nombra una saga de videojuegos de Nintendo que no sea de Mario, Zelda ni Pokémon",
+  ["Nombra una saga de videojuegos de Nintendo",
     "Donkey Kong;Kirby;Animal Crossing;Splatoon;Super Smash Bros.",
     "Metroid;Pikmin;Star Fox;Fire Emblem;Wii Sports/Wii Fit;Xenoblade Chronicles;F-Zero",
     "Kid Icarus;Punch-Out!;Ice Climber;Earthbound/Mother;Pilotwings;Advance Wars;Brain Training;Nintendogs;Arms;Ring Fit Adventure;Tomodachi Life;Duck Hunt;Excitebike",
@@ -1027,7 +1027,7 @@ CC.add("clasica", { since: "2026-11-23" }, [
     "Eland;Markhor;Tahr;Saola;Camaleón de Jackson;Víbora cornuda;Lagarto cornudo",
     "Bongo;Nyala;Gaur;Banteng;Takín;Anoa;Saiga;Antílope sable;Dik-dik"],
 
-  ["Nombra algo que se guarde en un clóset",
+  ["Nombra algo que se guarde en un clóset (por ejemplo, zapatos)",
     "Ropa;Zapatos/Zapato;Camisa/Camisas;Pantalón/Pantalones;Vestido/Vestidos",
     "Ganchos/Gancho/Perchas/Percha;Chamarra/Chaqueta;Suéter/Suéteres;Abrigo;Cobija/Cobijas/Manta;Playera/Playeras;Tenis",
     "Maleta/Maletas;Sábanas/Sábana;Bolsa/Bolsas/Bolso;Cinturón/Cinturones;Corbata/Corbatas;Almohada/Almohadas;Toallas/Toalla;Calcetines/Calcetín",
@@ -1035,7 +1035,7 @@ CC.add("clasica", { since: "2026-11-23" }, [
     "Aspiradora;Plancha;Burro de planchar/Tabla de planchar;Paraguas/Sombrilla;Guantes;Álbum de fotos;Adornos de Navidad/Árbol de Navidad",
     "Naftalina;Disfraz/Disfraces;Caja fuerte;Bolsa de dormir/Saco de dormir;Zapatera;Deshumidificador"],
 
-  ["Nombra un negocio que se encuentre en un centro comercial",
+  ["Nombra un negocio que se encuentre en un centro comercial (por ejemplo, una zapatería)",
     "Cine;Tienda de ropa;Zapatería;Restaurante;Cafetería/Café",
     "Banco;Joyería;Librería;Farmacia;Óptica;Juguetería;Heladería",
     "Tienda de celulares/Telefonía;Perfumería;Supermercado;Gimnasio;Barbería/Estética/Peluquería;Tienda departamental/Departamental;Dulcería;Panadería",
@@ -1219,7 +1219,7 @@ CC.add("clasica", { since: "2026-11-24" }, [
     "Escarabajo rinoceronte;Escarabajo Hércules;Mariposa monarca;Polilla atlas;Tijereta;Caballito del diablo;Escarabajo pelotero",
     "Frigánea;Mosca de la fruta/Drosófila;Mosca tsetsé/Tsetsé;Murciélago vampiro/Vampiro común;Zorro volador;Hormiga león;Mosca escorpión"],
 
-  ["Nombra algo que se encuentre en una recámara",
+  ["Nombra algo que se encuentre en una recámara (por ejemplo, una almohada)",
     "Cama;Almohada;Clóset/Armario/Ropero;Buró/Mesita de noche;Cobija/Manta/Frazada",
     "Colchón;Sábana/Sábanas;Lámpara;Espejo;Cómoda;Televisión/Tele/Televisor",
     "Cortina/Cortinas;Tocador;Despertador;Edredón;Cojín;Alfombra/Tapete;Ropa;Cargador",
@@ -1403,7 +1403,7 @@ CC.add("clasica", { since: "2026-11-25" }, [
     "Charrán ártico;Págalo/Skúa;Petrel;Glotón;Lagópodo/Perdiz nival;Lobo marino antártico/Lobo fino antártico",
     "Calamar colosal;Gerifalte/Halcón gerifalte;Bacalao ártico/Bacalao polar;Tiburón de Groenlandia"],
 
-  ["Nombra un cuarto o un espacio de una casa",
+  ["Nombra un cuarto o un espacio de una casa (por ejemplo, la cocina)",
     "Cocina;Baño;Recámara/Dormitorio/Cuarto/Habitación;Sala/Sala de estar",
     "Comedor;Cochera/Garaje/Garage;Jardín;Patio;Estudio/Oficina/Despacho",
     "Azotea;Sótano;Ático/Desván;Lavandería/Cuarto de lavado;Pasillo;Balcón;Terraza",
@@ -1579,7 +1579,7 @@ CC.add("clasica", { since: "2026-11-26" }, [
     "Aye-aye;Loris/Lori perezoso;Gálago;Kinkajú/Martucha;Chotacabras;Mono nocturno/Mono búho",
     "Nictibio/Pájaro estaca/Potoo;Kakapo/Kākāpō;Ornitorrinco;Wombat/Uombat"],
 
-  ["Nombra algo que se pueda encontrar en un jardín",
+  ["Nombra algo que se pueda encontrar en un jardín (por ejemplo, una flor)",
     "Pasto/Césped/Zacate;Flor/Flores;Árbol/Árboles;Manguera",
     "Maceta/Macetas;Planta/Plantas;Rosal/Rosas;Regadera;Tierra;Banca/Banco;Fuente",
     "Podadora/Cortadora de pasto;Rastrillo;Pala;Columpio/Columpios;Asador/Parrilla;Arbusto/Arbustos;Lombriz/Lombrices;Caracol/Caracoles;Mariposa/Mariposas;Hormiga/Hormigas;Piedra/Piedras;Composta/Abono",
@@ -2108,7 +2108,7 @@ CC.add("clasica", { since: "2026-11-29" }, [
     "Lamprea/Lamprey;Desmán/Desman;Arapaima/Pirarucú;Mojarra;Charal;Somormujo/Grebe",
     "Tortuga caimán/Alligator snapping turtle;Pez pulmonado/Lungfish;Tiburón toro/Bull shark;Baiji/Delfín del Yangtsé"],
 
-  ["Nombra algo que se encuentre en una sala de estar",
+  ["Nombra algo que se encuentre en una sala de estar (por ejemplo, un sillón)",
     "Sillón/Sofá/Sofa/Couch;Televisión/Tele/Televisor/TV/Television;Mesa de centro/Mesita/Coffee table;Lámpara/Lamp",
     "Alfombra/Tapete/Rug/Carpet;Cojín/Cojines/Cushion;Cortina/Cortinas/Curtain;Control remoto/Control/Remote;Cuadro/Pintura/Painting;Planta/Plantas/Plant;Librero/Estantería/Bookshelf",
     "Chimenea/Fireplace;Florero/Jarrón/Vase;Reloj/Reloj de pared/Clock;Repisa/Shelf;Mueble de TV/Mueble para la tele/TV stand;Consola de videojuegos/Consola/Game console;Bocina/Bocinas/Altavoz/Speaker;Sillón reclinable/Reposet/Recliner;Ventana/Window;Portarretratos/Picture frame",
@@ -2284,13 +2284,6 @@ CC.add("clasica", { since: "2026-11-30" }, [
     "Jineta/Genet;Chital/Ciervo axis/Axis deer;Pez globo/Pufferfish;Raya águila moteada/Spotted eagle ray;Leopardo nublado/Clouded leopard",
     "Gato de Bengala/Bengal cat;Rana dardo/Rana venenosa/Poison dart frog"],
 
-  ["Nombra algo que tenga tapa o tapón",
-    "Botella/Bottle;Olla/Pot;Frasco/Jar;Caja/Box",
-    "Bote de basura/Basurero/Cubo de basura/Trash can;Inodoro/Excusado/Taza del baño/Retrete/Toilet;Termo/Thermos;Táper/Tupper/Tupperware/Recipiente;Lata/Can",
-    "Pluma/Bolígrafo/Lapicero/Pen;Plumón/Marcador/Marker;Pasta de dientes/Pasta dental/Toothpaste;Champú/Shampoo;Lavadora/Washing machine;Hielera/Nevera portátil/Cooler;Licuadora/Blender;Tetera/Teapot/Kettle",
-    "Piano;Baúl/Cofre/Chest;Ataúd/Féretro/Coffin;Alcantarilla/Coladera/Manhole;Tanque de gasolina/Gas tank;Lonchera/Fiambrera/Lunch box;Salero/Salt shaker;Garrafón/Bidón/Jug",
-    "Tinaco/Water tank;Cisterna;Perfume;Pegamento/Pegamento en barra/Glue;Olla exprés/Olla a presión/Pressure cooker;Lápiz labial/Labial/Pintalabios/Lipstick;Desodorante/Deodorant",
-    "Pozo/Well;Bañera/Tina/Bathtub;Lavabo/Lavamanos/Sink;Caja de música/Cajita de música/Music box"],
 
   ["Nombra una parte de la mano o del pie",
     "Dedo/Dedos/Finger/Toe;Uña/Uñas/Nail;Palma/Palm;Talón/Heel",
@@ -2508,7 +2501,7 @@ CC.add("clasica", { since: "2026-12-01" }, [
     "Animador/Animador turístico/Entertainer;Organizador de eventos/Coordinador de eventos/Event planner;Chofer/Conductor/Driver;Auditor nocturno/Night auditor;Encargado de compras/Comprador/Buyer;Almacenista/Encargado de almacén/Storekeeper;Community manager;Carnicero/Butcher;Sushero/Itamae/Sushi chef;Nutriólogo/Nutricionista/Nutritionist;DJ/Pinchadiscos;Telefonista/Operador telefónico/Switchboard operator;Instructor de yoga/Yoga instructor;Cantante/Singer;Mixólogo/Mixologist",
     "Salsero/Saucier;Garde manger;Jefe de partida/Chef de partie;Piscinero/Pool attendant;Niñera/Niñero/Babysitter;Ascensorista/Elevadorista/Elevator operator;Florista/Florist"],
 
-  ["Nombra algo que se proteja con contraseña o con PIN",
+  ["Nombra algo que se proteja con contraseña o con PIN (por ejemplo, el celular)",
     "Celular/Teléfono/Teléfono celular/Phone;Computadora/Ordenador/Computer;Correo electrónico/Correo/Email/Gmail;Red wifi/Wifi/Internet/Wi-Fi;Tarjeta de crédito/Credit card;Facebook",
     "Instagram;Tarjeta de débito/Tarjeta/Debit card;Cajero automático/ATM;Cuenta bancaria/Banca en línea/App del banco/Bank account;Netflix;Caja fuerte/Safe;Tableta/Tablet/iPad;WhatsApp",
     "Laptop;Alarma/Alarma de casa/Alarm;Candado/Candado de combinación/Padlock;Cuenta de redes sociales/Red social/Social media;Puerta/Cerradura/Cerradura electrónica/Smart lock;TikTok;Cuenta de Google/Google;Spotify;Consola de videojuegos/Videojuego/Video game;PayPal;Maleta/Suitcase;Twitter/X;YouTube;Tarjeta SIM/Chip/SIM",
@@ -2660,7 +2653,7 @@ CC.add("clasica", { since: "2026-12-02" }, [
     "Fibra óptica/Optical fiber;Vaso de precipitados/Beaker;Caja de Petri/Placa de Petri/Petri dish;Bola de nieve/Esfera de nieve/Snow globe;Decantador/Decanter;Faro de auto/Faro/Headlight;Ojo de vidrio/Prótesis ocular/Glass eye;Cuenta de vidrio/Abalorio/Glass bead;Prisma/Prism;Portarretratos/Marco de fotos/Picture frame;Biberón/Mamila/Baby bottle;Fibra de vidrio/Fiberglass;Tetera/Teapot",
     "Pipeta/Pipette;Bureta/Burette;Ampolleta/Ampolla/Ampoule;Damajuana/Demijohn;Tubo de neón/Letrero de neón/Neon sign;Lámpara de lava/Lava lamp;Armónica de cristal/Glass harmonica;Tubo de rayos catódicos/Cinescopio/Cathode ray tube;Panel solar/Solar panel;Bloque de vidrio/Vitroblock/Glass block;Periscopio/Periscope;Caleidoscopio/Kaleidoscope"],
 
-  ["Nombra algo que se encuentre en un parque público",
+  ["Nombra algo que se encuentre en un parque público (por ejemplo, una banca)",
     "Árbol/Tree;Banca/Banco/Bench;Columpio/Swing;Resbaladilla/Tobogán/Resbaladero/Slide",
     "Pasto/Césped/Grass;Fuente/Fountain;Perro/Dog;Juegos infantiles/Área de juegos/Playground;Niño/Niños/Children;Sube y baja/Subibaja/Seesaw;Flor/Flores/Flower;Pájaro/Ave/Bird;Lago/Estanque/Lake/Pond",
     "Bote de basura/Basurero/Trash can;Paloma/Pigeon;Ardilla/Squirrel;Carrito de helados/Vendedor de helados/Heladero/Paletero/Ice cream cart;Pelota/Balón/Ball;Bicicleta/Bike;Cancha/Cancha de fútbol/Cancha de básquetbol/Court;Globo/Globero/Balloon;Pasamanos/Monkey bars;Arenero/Sandbox;Kiosco/Quiosco/Bandstand;Estatua/Monumento/Statue;Pato/Duck;Farol/Farola/Lamppost",
@@ -2836,7 +2829,7 @@ CC.add("clasica", { since: "2026-12-04" }, [
     "Pika;Pinzón/Finch;Pez luna/Sunfish;Perro de la pradera/Prairie dog;Pez gato/Catfish;Pez sierra/Sawfish;Pez ángel/Angelfish;Pez volador/Flying fish;Petrel;Pulgón/Aphid",
     "Paca;Pudú/Pudu;Pejerrey;Piquero/Booby;Pirarucú/Arapaima;Pez remo/Oarfish;Petauro del azúcar/Petauro/Sugar glider"],
 
-  ["Nombra algo que se pueda encontrar en un botiquín",
+  ["Nombra algo que se pueda encontrar en un botiquín (por ejemplo, curitas)",
     "Curitas/Curita/Tiritas/Banditas/Band-Aid;Alcohol;Algodón/Cotton;Gasas/Gasa/Gauze;Vendas/Venda/Bandage",
     "Agua oxigenada/Peróxido/Hydrogen peroxide;Termómetro/Thermometer;Tijeras/Scissors;Paracetamol/Acetaminofén/Tylenol;Aspirina/Aspirin;Ibuprofeno/Ibuprofen;Pastillas/Medicinas/Medicamentos/Pills",
     "Cinta adhesiva/Micropore/Esparadrapo/Tela adhesiva/Tape;Pinzas/Tweezers;Guantes/Guantes de látex/Gloves;Isodine/Yodo/Povidona yodada/Iodine;Pomada/Ungüento/Crema/Ointment;Mertiolate/Merthiolate;Cubrebocas/Mascarilla/Tapabocas/Face mask;Suero oral/Electrolitos/Vida Suero Oral;Antiséptico/Antiseptic",
@@ -3020,13 +3013,6 @@ CC.add("clasica", { since: "2026-12-06" }, [
     "Gaur;Gavial/Gharial;Gálago/Galago/Bushbaby;Guácharo/Oilbird;Gato de Pallas/Manul/Pallas's cat;Gerenuk;Gallipato;Garduña/Beech marten",
     "Gelada;Guiña/Kodkod;Gurami/Gourami;Gallito de las rocas/Cock-of-the-rock"],
 
-  ["Nombra algo que se pueda encontrar en una cochera o un garaje",
-    "Coche/Carro/Auto/Automóvil/Car;Bicicleta/Bici/Bicycle/Bike;Herramientas/Herramienta/Tools;Llantas/Neumáticos/Tires/Tyres",
-    "Moto/Motocicleta/Motorcycle;Escalera/Ladder;Caja de herramientas/Toolbox;Manguera/Hose;Aceite/Aceite de motor/Motor oil;Gato hidráulico/Gato/Jack;Cajas de cartón/Cajas/Boxes;Podadora/Cortadora de césped/Lawn mower",
-    "Taladro/Drill;Martillo/Hammer;Pintura/Botes de pintura/Paint;Cubeta/Balde/Cubo/Bucket;Banco de trabajo/Mesa de trabajo/Workbench;Extensión/Extension cord;Escoba/Broom;Pala/Shovel;Carretilla/Wheelbarrow;Congelador/Refrigerador/Freezer;Patineta/Skate/Skateboard;Patines/Skates",
-    "Compresor/Compresor de aire/Air compressor;Cables pasacorriente/Cables de corriente/Jumper cables;Anticongelante/Coolant/Antifreeze;Portón/Puerta de cochera/Garage door;Bomba de aire/Inflador/Air pump;Lavadora/Washing machine;Rastrillo/Rake;Tabla de surf/Surfboard;Casa de campaña/Tienda de campaña/Tent;Adornos navideños/Árbol de Navidad/Christmas decorations",
-    "Sierra/Serrucho/Saw;Esmeril/Grinder;Tornillo de banco/Prensa/Vise;Pesas/Mancuernas/Weights/Dumbbells;Hielera/Cooler;Bote de basura/Trash can;Generador/Planta de luz/Generator",
-    "Cargador para auto eléctrico/EV charger;Lona/Tarp;Cinta canela/Duct tape;Diablito/Hand truck"],
 
   ["Nombra una parte del cuerpo humano cuyo nombre en español empiece con la letra C",
     "Cabeza/Head;Cara/Face;Cuello/Neck;Corazón/Heart;Codo/Elbow;Cabello/Hair",
@@ -3204,13 +3190,6 @@ CC.add("clasica", { since: "2026-12-07" }, [
     "Caballito de mar/Hipocampo/Seahorse;Oso hormiguero/Anteater;Perezoso/Oso perezoso/Sloth;Zorrillo/Skunk;Pájaro carpintero/Carpintero/Woodpecker;Pez globo/Pufferfish;Bacalao/Cod;Langostino/Prawn;Abejorro/Bumblebee;Tábano/Horsefly;Dragón de Komodo/Komodo dragon;Potro/Colt;Mulo/Mule;Lobo marino/Sea lion",
     "Mirlo/Blackbird;Jilguero/Goldfinch;Petirrojo/Robin;Pez payaso/Clownfish;Tiburón martillo/Hammerhead shark;Armiño/Ermine;Cerdo hormiguero/Oricteropo/Aardvark;Elefante marino/Elephant seal;Pejelagarto;Gamo/Fallow deer"],
 
-  ["Nombra algo que se pueda encontrar en un cuarto de lavado",
-    "Lavadora/Washing machine/Washer;Secadora/Dryer;Detergente/Jabón en polvo/Detergent;Ropa sucia/Dirty laundry",
-    "Suavizante/Suavizante de telas/Fabric softener;Cloro/Lejía/Blanqueador/Bleach;Cesto de ropa/Canasta de ropa/Cesto de ropa sucia/Laundry basket;Plancha/Iron;Burro de planchar/Tabla de planchar/Ironing board;Pinzas para ropa/Pinzas de ropa/Clothespins;Tendedero/Clothesline",
-    "Ganchos/Perchas/Colgadores/Hangers;Cubeta/Balde/Cubo/Bucket;Lavadero/Pileta;Jabón de barra/Bar soap;Escoba/Broom;Trapeador/Fregona/Mop;Toallas/Toalla/Towels;Calcetines/Calcetas/Socks",
-    "Quitamanchas/Stain remover;Almidón/Starch;Recogedor/Dustpan;Guantes de hule/Guantes de goma/Rubber gloves;Cepillo para ropa/Cepillo/Brush;Lazo/Mecate/Cuerda/Rope;Trapos/Jergas/Rags;Calentador de agua/Boiler/Water heater",
-    "Pelusa/Lint;Vaporizador de ropa/Vaporera/Steamer;Bolsa de red para ropa/Bolsa de lavado/Laundry bag;Hojas para secadora/Toallitas para secadora/Dryer sheets;Rodillo quitapelusas/Lint roller",
-    "Vinagre/Vinegar;Bicarbonato/Bicarbonato de sodio/Baking soda;Coladera/Desagüe/Drain"],
 
   ["Nombra algo que se pueda ver con un microscopio",
     "Bacteria/Bacterias;Célula/Células/Cell;Virus;Microbios/Microorganismos/Microbes",
@@ -3564,7 +3543,7 @@ CC.add("clasica", { since: "2026-12-09" }, [
     "Lemming/Leming;Lori/Lorikeet;Lagópodo/Ptarmigan;Lisa/Mullet;Licaón/African wild dog",
     "Leopardo nublado/Clouded leopard;Lución/Slow worm;Lobo de Tasmania/Tilacino/Thylacine;Langur;Lavandera/Wagtail"],
 
-  ["Nombra algo que se pueda encontrar en un comedor",
+  ["Nombra algo que se pueda encontrar en un comedor (por ejemplo, la mesa)",
     "Mesa/Table;Silla/Sillas/Chair;Plato/Platos/Plate;Vaso/Vasos/Glass",
     "Mantel/Tablecloth;Cubiertos/Cutlery;Servilleta/Servilletas/Napkin;Lámpara/Lamp;Tenedor/Fork;Cuchara/Spoon;Cuchillo/Knife",
     "Vitrina/Trinchador/Aparador/Bufetero/Cristalero/China cabinet/Sideboard;Centro de mesa/Centerpiece;Salero/Salt shaker;Pimentero/Pepper shaker;Jarra/Pitcher;Florero/Jarrón/Vase;Candelabro/Candlestick;Copa/Copas;Taza/Tazas/Cup",

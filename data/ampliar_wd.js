@@ -1,7 +1,7 @@
 // Respuestas de Wikidata para consignas que ya existen (lo genera ampliar_fuente/wd_ampliar.py; no editar a mano).
 // Solo agregan lo que falta: si una respuesta ya estaba, sus otros nombres (también en inglés) pasan a ser alias.
 (function (filas) {
-  ["clasica", "deportes", "geografia", "pokemon"].forEach(function (c) { CC.completarFilas(c, filas); });
+  ["clasica", "deportes", "geografia", "pokemon", "cine"].forEach(function (c) { CC.completarFilas(c, filas); });
 })([
 [
 "Nombra una raza de perro",

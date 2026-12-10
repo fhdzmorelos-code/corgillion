@@ -23,7 +23,7 @@ CC.add("clasica", { name: "Clásica", color: "#f6c12d", desc: "De todo un poco: 
     "Virtual Boy;Game & Watch/Game and Watch;2DS/Nintendo 2DS;Game Boy Pocket;Game Boy Advance SP;Famicom;Super Famicom",
     "Color TV-Game;Pokémon Mini;64DD;Game Boy Micro;Game Boy Light;Famicom Disk System;New 3DS;Wii Mini"],
 
-  ["Nombra una consola que NO sea de Nintendo",
+  ["Nombra una consola que NO sea de Nintendo (por ejemplo, Xbox)",
     "PlayStation/PS1/PSX;PlayStation 2/PS2;Xbox",
     "PlayStation 4/PS4;PlayStation 5/PS5;Xbox 360;PlayStation 3/PS3;Xbox One",
     "PSP;Xbox Series X;Sega Genesis/Mega Drive/Genesis;Atari 2600/Atari",
@@ -55,7 +55,7 @@ CC.add("clasica", { name: "Clásica", color: "#f6c12d", desc: "De todo un poco: 
     "It Takes Two",
     "Dragon Age: Inquisition/Dragon Age Inquisition"],
 
-  ["Nombra una criatura (mob) de Minecraft",
+  ["Nombra una criatura (mob) de Minecraft (por ejemplo, un zombi o un creeper)",
     "Creeper",
     "Zombi/Zombie;Esqueleto;Enderman",
     "Araña;Aldeano;Cerdo;Vaca;Oveja;Gallina/Pollo;Dragón del End/Ender Dragon/Enderdragon;Lobo/Perro",

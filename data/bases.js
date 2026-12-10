@@ -40,7 +40,8 @@
   }
 
   // anime por género, demografía, estudio, número de episodios o años: muy difíciles para Clásica y el diario, van solo en Cine y series
-  var ANIME_ESPECIFICO = /^Nombra un anime (shonen|seinen|shojo|isekai|psicol|sobrenatural|con |del estudio|estrenado |de )/;
+  // y los personajes de un anime en específico (Dragon Ball, Naruto…) también se van a Cine y series, a pedido del dueño
+  var ANIME_ESPECIFICO = /^Nombra un anime (shonen|seinen|shojo|isekai|psicol|sobrenatural|con |del estudio|estrenado |de )|^Nombra un personaje de (Dragon Ball|Naruto|One Piece|Attack on Titan|Demon Slayer)/;
   ["CC_CINE", "CC_JUEGOS", "CC_ANIME"].forEach(function (nombre) {
     var N = root[nombre], R = root[nombre + "_REGLAS"];
     if (!N || !R) { return; }
