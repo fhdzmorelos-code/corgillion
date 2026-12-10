@@ -1333,5 +1333,7 @@ CC.traducciones({
   "Nombra un país que tenga frontera terrestre con exactamente cuatro países": "Name a country that shares a land border with exactly four countries",
   "Nombra un país de Asia cuyo nombre en español termine en la letra N": "Name an Asian country whose Spanish name ends in N",
   "Nombra una película en la que actúe Gerard Butler": "Name a movie starring Gerard Butler",
-  "Nombra un videojuego de Sega Genesis (Mega Drive)": "Name a Sega Genesis (Mega Drive) video game"
+  "Nombra un videojuego de Sega Genesis (Mega Drive)": "Name a Sega Genesis (Mega Drive) video game",
+  "Nombra una marca de relojes (por ejemplo, Rolex o Casio)": "Name a watch brand (for example, Rolex or Casio)",
+  "Nombra un modelo de carro (por ejemplo, Nissan Tsuru o Ford Mustang)": "Name a car model (for example, Nissan Tsuru or Ford Mustang)"
 });
