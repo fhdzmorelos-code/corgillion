@@ -148,6 +148,14 @@
     ["Nombra un país de Europa cuyo nombre en español termine en la letra A", {"tipo": "pais", "continente": "Europa", "termina": "a"}],
     ["Nombra un país que tenga frontera terrestre con exactamente cuatro países", {"tipo": "pais", "fronteras_min": 4, "fronteras_max": 4}],
     ["Nombra un país de Asia cuyo nombre en español termine en la letra N", {"tipo": "pais", "continente": "Asia", "termina": "n"}]
+  ]},
+  {"since": "2026-12-11", "filas": [
+   ["Nombra un país cuyo nombre en español empiece con la letra G o con la letra K", {"tipo": "pais", "empieza": ["g", "k"]}],
+   ["Nombra la capital de un país miembro de la OTAN", {"tipo": "capital", "otan": true}],
+   ["Nombra un país de África donde el inglés sea idioma oficial", {"tipo": "pais", "continente": "África", "idioma": "English"}],
+   ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra D, con la P o con la R", {"tipo": "ciudad", "pais": "USA", "empieza": ["d", "p", "r"]}],
+   ["Nombra un lago compartido por dos países o más", {"tipo": "lago", "varios_paises": true, "fama_min": 20, "excluir": ["Lago Agassiz", "Lago Donuzlav"]}],
+   ["Nombra un país que tenga frontera terrestre con Venezuela, Chad, Suiza o Mongolia", {"tipo": "pais", "frontera_con": ["VEN", "TCD", "CHE", "MNG"]}]
   ]}
  ],
  "completar": [

@@ -1749,7 +1749,10 @@
   {
    "since": "2026-12-10",
    "filas": []
-  }
+  },
+  {"since": "2026-12-11", "filas": [
+   ["Nombra una película de acción de los años 90 (Action en IMDb, 1,000+ votos)", {"genero": "Action", "anio_min": 1990, "anio_max": 1999}]
+  ]}
  ],
  "completar": [
   [

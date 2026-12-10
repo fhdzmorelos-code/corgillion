@@ -27,3 +27,13 @@ CC.add("historia", { since: "2026-12-10", anios: true }, [
   ["¿En qué año salió Nelson Mandela de prisión en Sudáfrica tras 27 años de encierro?", "1990", "In what year was Nelson Mandela released from prison in South Africa after 27 years behind bars?"],
   ["¿En qué año salió a la venta el primer iPhone de Apple?", "2007", "In what year did Apple's first iPhone go on sale?"]
 ]);
+
+CC.add("historia", { since: "2026-12-11", anios: true }, [
+  ["¿En qué año convocó el papa Urbano II la Primera Cruzada en el Concilio de Clermont?", "1095", "In what year did Pope Urban II call for the First Crusade at the Council of Clermont?"],
+  ["¿En qué año expidió el rey Carlos I de España la cédula real que fundó la Real Universidad de México?", "1551", "In what year did King Charles I of Spain issue the royal decree that founded the Royal University of Mexico?"],
+  ["¿En qué año ocurrió el Motín del Té de Boston, en las colonias británicas de Norteamérica?", "1773", "In what year did the Boston Tea Party take place in the British colonies of North America?"],
+  ["¿En qué año se convirtió Nueva Zelanda en el primer país autónomo en reconocer el voto de las mujeres en elecciones nacionales?", "1893", "In what year did New Zealand become the first self-governing country to give women the vote in national elections?"],
+  ["¿En qué año descubrió Alexander Fleming la penicilina en su laboratorio de Londres?", "1928", "In what year did Alexander Fleming discover penicillin in his London laboratory?"],
+  ["¿En qué año se inauguró el Cristo Redentor del cerro del Corcovado, en Río de Janeiro?", "1931", "In what year was the Christ the Redeemer statue on Corcovado mountain in Rio de Janeiro inaugurated?"],
+  ["¿En qué año se inauguró el Burj Khalifa en Dubái, el edificio más alto del mundo?", "2010", "In what year was the Burj Khalifa in Dubai, the world's tallest building, inaugurated?"]
+]);

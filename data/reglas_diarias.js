@@ -194,3 +194,13 @@ CC.regla("pokemon", { since: "2026-12-10" }, [
   ["Nombra un Pokémon de tipo Hielo de la quinta generación o posterior", {"tipo": ["Hielo"], "gen_min": 5}],
   ["Nombra un Pokémon de tipo Volador que pese 5 kilos o menos", {"tipo": ["Volador"], "peso_max": 5}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-11" }, [
+  ["Nombra un Pokémon de tipo Fuego que mida un metro y medio o más", {"tipo": ["Fuego"], "alt_min": 1.5}],
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra S", {"termina": "s"}],
+  ["Nombra un Pokémon de tipo Planta con 90 o más de velocidad base", {"tipo": ["Planta"], "velocidad_min": 90}],
+  ["Nombra un Pokémon de tipo Volador de la cuarta generación o posterior que no sea legendario ni mítico", {"tipo": ["Volador"], "gen_min": 4, "leg": "no"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Robustez", {"habilidad": "Robustez"}],
+  ["Nombra un Pokémon de tipo Hada que pese 10 kilos o menos", {"tipo": ["Hada"], "peso_max": 10}],
+  ["Nombra un Pokémon de tipo Agua de la tercera generación o posterior que pueda evolucionar", {"tipo": ["Agua"], "gen_min": 3, "evo": "evoluciona"}]
+]);

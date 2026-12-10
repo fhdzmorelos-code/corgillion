@@ -32,6 +32,9 @@
    ["Nombra un anime de acción (Action en AniList)", {"genero": "Action"}]
   ]},
   {"since": "2026-12-09", "filas": [
+  ]},
+  {"since": "2026-12-11", "filas": [
+   ["Nombra un anime de los años 2010", {"anio_min": 2010, "anio_max": 2019}]
   ]}
  ],
  "completar": [
