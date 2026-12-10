@@ -13,6 +13,7 @@
 
   // Datos extra (data/pokedex_extra.js): formas regionales, megas, ultraentes, fósiles, iniciales, anime.
   var EX = root.CC_DEX_EXTRA || {};
+  var HAB = root.CC_HABITATS || {};
   var en = function (lista, n) { return (lista || []).indexOf(n) >= 0; };
   DEX.forEach(function (p) {
     var n = String(p.n);
@@ -26,6 +27,8 @@
     p.lineaInicial = en(EX.linea_inicial, p.n) ? 1 : 0;
     p.ash = en(EX.ash, p.n) ? 1 : 0;
     p.rocket = Object.keys(EX.rocket || {}).filter(function (per) { return en(EX.rocket[per], p.n); });
+    // Dónde vive (data/pokemon_habitats.js): puede ser más de un lugar.
+    p.habitats = Object.keys(HAB).filter(function (h) { return en(HAB[h], p.n); });
   });
 
   // ---------- Fama: lo que cualquiera diría primero ----------
@@ -113,7 +116,9 @@
   //   metodo: "intercambio" | "piedra" | "amistad" | "nivel"   (el Pokémon EVOLUCIONA con ese método)
   //   empieza: "m"   termina: "o"   letras: 5   letras_min   letras_max   (sobre el nombre en español)
   //   alt_min alt_max (metros)   peso_min peso_max (kg)   ps_min ataque_min defensa_min ataque_esp_min defensa_esp_min velocidad_min total_min total_max
-  //   color: "Rosa"   habilidad: "Levitación"   habitat: "caverna"   bebe: 1   excluir: ["Pikachu"]
+  //   color: "Rosa"   habilidad: "Levitación"   bebe: 1   excluir: ["Pikachu"]
+  //   habitat: "caverna" | "montaña" | "volcán" | "desierto" | "nieve" | "pantano" | "agua dulce" | "mar" | "bosque" | "ciudad"
+  //            | "pradera" | "campo"   (campo = granjas y ranchos; ver data/pokemon_habitats.js)
   //   forma: "Alola" | "Galar" | "Hisui" | "Paldea" | "cualquiera"   forma_tipo: ["Hielo"]  (tipo de su forma regional)
   //   mega: 1 (puede megaevolucionar, incluye Leyendas Z-A)   mega_tipo: ["Dragón"]  (tipo de su megaevolución)
   //   ultraente: 1   fosil: 1   inicial: "base" (primera etapa, incluye Pikachu y Eevee) | "linea" (los 27 iniciales y sus evoluciones)
@@ -169,7 +174,7 @@
         if (k === "total_max" && bst(p) > v) { return false; }
         if (k === "color" && p.color !== v) { return false; }
         if (k === "habilidad" && !tiene(p, v)) { return false; }
-        if (k === "habitat" && p.habitat !== v) { return false; }
+        if (k === "habitat" && p.habitats.indexOf(v) < 0) { return false; }
         if (k === "bebe" && p.bebe !== v) { return false; }
         if (k === "excluir" && lista(v).some(function (x) { return CC.norm(x) === nom || CC.norm(x) === CC.norm(p.en); })) { return false; }
         if (k === "forma" && !(v === "cualquiera" ? p.formas.length : p.formas.indexOf(v) >= 0)) { return false; }
@@ -333,9 +338,13 @@
     ["Nombra un Pokémon cuyo nombre en español tenga exactamente cinco letras", function (p) { return letras(p) === 5; }],
     ["Nombra un Pokémon cuyo nombre en español tenga once letras o más", function (p) { return letras(p) >= 11; }],
 
-    ["Nombra un Pokémon que habite en cavernas", function (p) { return p.habitat === "caverna"; }],
-    ["Nombra un Pokémon que habite en el mar o en agua salada", function (p) { return p.habitat === "mar" || p.habitat === "agua salada"; }],
-    ["Nombra un Pokémon que habite en montañas", function (p) { return p.habitat === "montaña"; }]
+    ["Nombra un Pokémon que habite en cavernas", { habitat: "caverna" }],
+    ["Nombra un Pokémon que habite en ríos, lagos o estanques", { habitat: "agua dulce" }],
+    ["Nombra un Pokémon que habite en montañas", { habitat: "montaña" }],
+    ["Nombra un Pokémon que habite en volcanes", { habitat: "volcán" }],
+    ["Nombra un Pokémon que habite en el desierto", { habitat: "desierto" }],
+    ["Nombra un Pokémon que habite en lugares nevados o helados", { habitat: "nieve" }],
+    ["Nombra un Pokémon que habite en pantanos", { habitat: "pantano" }]
   ]);
 
   // ---------- Consignas hechas a mano que ahora se completan con la base de datos ----------
