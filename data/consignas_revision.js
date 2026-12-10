@@ -505,6 +505,7 @@
     return null;
   }
 
+  pregunta.prueba = "fronteras";
   pregunta.maxRespuesta = 100;
   pregunta.resolver = function (raw) {
     var tokens = palabras(raw), primero, resultado, i;

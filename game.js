@@ -33,7 +33,8 @@
     contra: { n: "Contrarreloj", en: "Time attack", d: "0:45 en el reloj. Lo raro suma hasta +15 s; pasar resta 5 s.",
       de: "0:45 on the clock. Rare answers add up to +15 s; skipping costs 5 s.", finite: false },
     // solo para el modo Personalizado (Party): ronda de 25 a 300 consignas
-    ronda: { n: "Ronda", en: "Round", d: "", de: "", finite: true, oculto: true }
+    ronda: { n: "Ronda", en: "Round", d: "", de: "", finite: true, oculto: true },
+    practica: { n: "Práctica", en: "Practice", finite: true, oculto: true }
   };
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1241,8 +1242,8 @@
   }
 
   // ---------- partida ----------
-  function start(cat, mode, fecha, P) {
-    var party = !!save.party, t = fecha || fechaDiario(party), clave = claveGuardado(cat);
+  function start(cat, mode, fecha, P, consigna) {
+    var party = !consigna && !!save.party, t = fecha || fechaDiario(party), clave = claveGuardado(cat);
     var diarios = diarioDe(party), d = diarios[clave], deck, resume = null;
     if (mode === "diario") {
       deck = dailyDeck(cat, t);
@@ -1253,6 +1254,8 @@
         diarios[clave] = { date: t, results: [], score: 0, done: false };
         persist();
       }
+    } else if (consigna) {
+      deck = [consigna];
     } else if (P) {
       deck = mazoPersonal(P, P.n || 1e9);
     } else {
@@ -1267,7 +1270,7 @@
     if (G.idx >= deck.length && MODES[mode].finite) return finish();
     renderGame();
     stopTimer();
-    timer = setInterval(tick, 100);
+    if (mode !== "practica") timer = setInterval(tick, 100);
   }
 
   var PXM = 0.5, SUELO = 230, TECHO = 640, FLY_W = 120, FLY_H = 200;
@@ -1433,7 +1436,7 @@
 
   function renderGame() {
     medirFlyer();
-    var c = CC.cats[G.cat], fin = MODES[G.mode].finite;
+    var c = CC.cats[G.cat], fin = MODES[G.mode].finite, practica = G.mode === "practica";
     G.viaje = !!(window.Viajes && Viajes.tiene(G.cat));
     show(
       (G.viaje
@@ -1447,7 +1450,7 @@
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
       '">' + engrane(18) + "</button>" +
-      (juntaRespuestas() ? '<button class="btn small party-listo" data-go="party-listo" hidden>' + L("¡Listo!", "Ready!") + "</button>"
+      (practica ? "" : juntaRespuestas() ? '<button class="btn small party-listo" data-go="party-listo" hidden>' + L("¡Listo!", "Ready!") + "</button>"
         : '<button class="btn ghost small pasar" data-go="skip">' + L("Pasar", "Skip") +
           (G.mode === "contra" ? '<span class="pasar-pen"> (-' + SKIP_PEN + " s)</span>" : "") + "</button>") + "</div>" +
       '<div class="trailbox"><div class="hud-title" style="--c:' + (G.personal ? PERS_COLOR : c.color) + '">' + (G.personal
@@ -1457,7 +1460,7 @@
         ? '<div class="meta-barra" id="metaBarra">' + Corgi.icon("bandera", 14) + '<span class="meta-riel"><i id="metaFill"></i></span><span id="metaTxt"></span></div>' : "") +
       "</div>" +
       '<div class="depth"><b id="dnum">0 m</b><span id="dpts">0 pts</span></div></header>' +
-      '<section class="ask"><div class="timer"><div class="timer-fill" id="tfill"></div><span class="timer-txt" id="ttxt"></span></div>' +
+      '<section class="ask">' + (practica ? "" : '<div class="timer"><div class="timer-fill" id="tfill"></div><span class="timer-txt" id="ttxt"></span></div>') +
       '<div class="q" id="q"></div><div id="zone"></div></section>'
     );
     $("scene").setAttribute("data-categoria", G.cat);
@@ -1482,7 +1485,7 @@
     if (!el) return;
     if (G.personal && G.personal.n && $("hudCont")) $("hudCont").textContent = Math.min(G.idx + 1, G.personal.n) + "/" + G.personal.n;
     if (MODES[G.mode].finite && G.mode !== "ronda") {
-      for (i = 0; i < RUN; i++) {
+      for (i = 0; i < G.deck.length; i++) {
         h += G.results[i] ? dot(G.results[i], G.phase === "dig" && i === G.results.length - 1) : '<i class="dot' + (i === G.idx && G.phase === "ask" ? " now" : "") + '"></i>';
       }
     } else {
@@ -1512,7 +1515,7 @@
     return faltan.concat(shuffle(p.filter(function (x) { return ya[x.id]; })));
   }
   function marcarVista(p) {
-    if (G.mode === "diario") return;
+    if (G.mode === "diario" || G.mode === "practica") return;
     var vistas = vistasDe(G.party), l = vistas[p.cat] || (vistas[p.cat] = []);
     if (l.indexOf(p.id) < 0) { l.push(p.id); persist(); }
   }
@@ -1970,7 +1973,8 @@
     }
     $("zone").innerHTML =
       (r.otras ? head : '<div class="reveal ' + (m ? "t-" + r.tier : "t-x") + '">' + head + "</div>") +
-      '<button class="btn" id="next" data-go="next">' + (last ? L("Ver resultado", "See results") : L("Siguiente", "Next")) + "</button>";
+      '<button class="btn" id="next" data-go="next">' + (G.mode === "practica" ? L("Volver a probar", "Try again")
+        : last ? L("Ver resultado", "See results") : L("Siguiente", "Next")) + "</button>";
     $("next").focus();
     if (m && G.acierto && $("rvDesc")) describir(G.acierto, r.q, $("rvDesc"));
     drawTimer();
@@ -1982,6 +1986,7 @@
 
   function next() {
     if (!G || G.phase !== "reveal") return;
+    if (G.mode === "practica") return start(G.cat, G.mode, null, null, G.deck[0]);
     if (G.mode === "contra" && G.clock <= 0) return finish();
     $("found").className = "found";
     G.idx++;
@@ -2707,5 +2712,10 @@
     requestAnimationFrame(animarCielo);
   }
   window.CorgiCava = { home: home, start: start, state: function () { return G; } };
+  var enlacePractica = (location.search.match(/[?&]prueba=([a-z]+)(?:&|$)/) || [])[1];
+  if (enlacePractica) {
+    var consigna = CC.cats.geografia.prompts.filter(function (p) { return p.prueba === enlacePractica; })[0];
+    if (consigna) return start(consigna.cat, "practica", null, null, consigna);
+  }
   home();
 })();
