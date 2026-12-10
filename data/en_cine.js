@@ -398,5 +398,11 @@ CC.traducciones({
   "Nombra una película en la que actúe Ryan Gosling o Matthew McConaughey": "Name a movie starring Ryan Gosling or Matthew McConaughey",
   "Nombra una película en la que actúe Hugh Jackman, Chris Evans o Robert Downey Jr.": "Name a movie starring Hugh Jackman, Chris Evans or Robert Downey Jr.",
   "Nombra una película en la que actúe Matt Damon o Christian Bale": "Name a movie starring Matt Damon or Christian Bale",
-  "Nombra una película o serie en la que haya participado Eugenio Derbez (actuando o con su voz)": "Name a movie or show Eugenio Derbez took part in (acting or voicing)"
+  "Nombra una película o serie en la que haya participado Eugenio Derbez (actuando o con su voz)": "Name a movie or show Eugenio Derbez took part in (acting or voicing)",
+  "Nombra una película en la que actúe Natalie Portman o Scarlett Johansson": "Name a movie starring Natalie Portman or Scarlett Johansson",
+  "Nombra una película en la que actúe Salma Hayek o Jennifer López": "Name a movie starring Salma Hayek or Jennifer López",
+  "Nombra una película en la que actúe Emma Stone o Jennifer Lawrence": "Name a movie starring Emma Stone or Jennifer Lawrence",
+  "Nombra una película en la que actúe Anne Hathaway o Jennifer Aniston": "Name a movie starring Anne Hathaway or Jennifer Aniston",
+  "Nombra una película en la que actúe Margot Robbie, Ana de Armas o Florence Pugh": "Name a movie starring Margot Robbie, Ana de Armas or Florence Pugh",
+  "Nombra una película en la que actúe Emma Watson o Angelina Jolie": "Name a movie starring Emma Watson or Angelina Jolie"
 });

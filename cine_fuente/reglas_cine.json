@@ -149,12 +149,6 @@
      }
     ],
     [
-     "Nombra una película en la que actúe Natalie Portman",
-     {
-      "reparto": "Q37876"
-     }
-    ],
-    [
      "Nombra una película de Pixar, DreamWorks Animation, Illumination, Disney Animation, Sony Pictures Animation o Blue Sky",
      {
       "productora": [
@@ -435,6 +429,67 @@
       "reparto": "Q3304492",
       "tipo": "todo"
      }
+    ],
+    [
+     "Nombra una película en la que actúe Natalie Portman o Scarlett Johansson",
+     {
+      "reparto": [
+       "Q37876",
+       "Q34436"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Salma Hayek o Jennifer López",
+     {
+      "reparto": [
+       "Q125106",
+       "Q40715"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Emma Stone o Jennifer Lawrence",
+     {
+      "reparto": [
+       "Q147077",
+       "Q189490"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Anne Hathaway o Jennifer Aniston",
+     {
+      "reparto": [
+       "Q36301",
+       "Q32522"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Margot Robbie, Ana de Armas o Florence Pugh",
+     {
+      "reparto": [
+       "Q1924847",
+       "Q698173",
+       "Q22277803"
+      ],
+      "tipo": "pelicula"
+     }
+    ],
+    [
+     "Nombra una película en la que actúe Emma Watson o Angelina Jolie",
+     {
+      "reparto": [
+       "Q39476",
+       "Q13909"
+      ],
+      "tipo": "pelicula"
+     }
     ]
    ]
   },
@@ -539,14 +594,7 @@
   },
   {
    "since": "2026-12-06",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Salma Hayek",
-     {
-      "reparto": "Q125106"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": null,
@@ -630,18 +678,6 @@
      }
     ],
     [
-     "Nombra una película en la que actúe Meryl Streep",
-     {
-      "reparto": "Q873"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Scarlett Johansson",
-     {
-      "reparto": "Q34436"
-     }
-    ],
-    [
      "Nombra una película de los años 70 (1,000+ votos en IMDb)",
      {
       "anio_min": 1970,
@@ -703,12 +739,6 @@
    "since": null,
    "cat": "cine",
    "filas": [
-    [
-     "Nombra una película en la que actúe Julia Roberts",
-     {
-      "reparto": "Q40523"
-     }
-    ],
     [
      "Nombra una serie de Amazon Prime Video",
      {
@@ -809,60 +839,6 @@
    "since": null,
    "cat": "cine",
    "filas": [
-    [
-     "Nombra una película en la que actúe Jennifer Lawrence",
-     {
-      "reparto": "Q189490"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Sandra Bullock",
-     {
-      "reparto": "Q40791"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Nicole Kidman",
-     {
-      "reparto": "Q37459"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Cate Blanchett",
-     {
-      "reparto": "Q80966"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Anne Hathaway",
-     {
-      "reparto": "Q36301"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Margot Robbie",
-     {
-      "reparto": "Q1924847"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Penélope Cruz",
-     {
-      "reparto": "Q39666"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jennifer Aniston",
-     {
-      "reparto": "Q32522"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Cameron Diaz",
-     {
-      "reparto": "Q44380"
-     }
-    ],
     [
      "Nombra una serie estrenada en los años 2010 (1,000+ votos en IMDb)",
      {
@@ -968,24 +944,6 @@
    "since": null,
    "cat": "cine",
    "filas": [
-    [
-     "Nombra una película en la que actúe Audrey Hepburn",
-     {
-      "reparto": "Q42786"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Marilyn Monroe",
-     {
-      "reparto": "Q4616"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Emma Watson",
-     {
-      "reparto": "Q39476"
-     }
-    ],
     [
      "Nombra una película de James Bond (007)",
      {
@@ -1336,74 +1294,7 @@
   {
    "since": null,
    "cat": "cine",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Kate Winslet",
-     {
-      "reparto": "Q202765"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Charlize Theron",
-     {
-      "reparto": "Q80046"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Viola Davis",
-     {
-      "reparto": "Q229181"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Halle Berry",
-     {
-      "reparto": "Q1033016"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Michelle Pfeiffer",
-     {
-      "reparto": "Q159778"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jodie Foster",
-     {
-      "reparto": "Q41351"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Julianne Moore",
-     {
-      "reparto": "Q80405"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Kristen Stewart",
-     {
-      "reparto": "Q126599"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Gwyneth Paltrow",
-     {
-      "reparto": "Q34460"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Reese Witherspoon",
-     {
-      "reparto": "Q44063"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Emma Thompson",
-     {
-      "reparto": "Q168724"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": "2026-12-07",
@@ -1603,32 +1494,7 @@
   {
    "since": null,
    "cat": "cine",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Angelina Jolie",
-     {
-      "reparto": "Q13909"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Amy Adams",
-     {
-      "reparto": "Q481832"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Ana de Armas",
-     {
-      "reparto": "Q698173"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Sigourney Weaver",
-     {
-      "reparto": "Q102124"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": null,
@@ -1836,60 +1702,6 @@
    "cat": "cine",
    "filas": [
     [
-     "Nombra una película en la que actúe Drew Barrymore",
-     {
-      "reparto": "Q676094"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jennifer Lopez",
-     {
-      "reparto": "Q40715"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Florence Pugh",
-     {
-      "reparto": "Q22277803"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Saoirse Ronan",
-     {
-      "reparto": "Q228603"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Jessica Chastain",
-     {
-      "reparto": "Q229313"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Rachel McAdams",
-     {
-      "reparto": "Q190386"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Zoe Saldaña",
-     {
-      "reparto": "Q190162"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Octavia Spencer",
-     {
-      "reparto": "Q229254"
-     }
-    ],
-    [
-     "Nombra una película en la que actúe Kate Hudson",
-     {
-      "reparto": "Q169946"
-     }
-    ],
-    [
      "Nombra a alguien que haya actuado en una película dirigida por Christopher Nolan",
      {
       "persona": "reparto",
@@ -1932,15 +1744,7 @@
   },
   {
    "since": "2026-12-09",
-   "filas": [
-    [
-     "Nombra una película en la que actúe Emma Stone",
-     {
-      "tipo": "pelicula",
-      "reparto": "Q147077"
-     }
-    ]
-   ]
+   "filas": []
   },
   {
    "since": "2026-12-10",
