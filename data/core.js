@@ -213,10 +213,7 @@
 
   // Devuelve {a, fixed, en, clara} o null. "clara" = la corrección no deja dudas (suena igual, plural, número en letra).
   function match(p, raw) {
-    if (p.resolver) {
-      var resuelta = p.resolver(raw);
-      return resuelta ? { a: resuelta, fixed: false } : null;
-    }
+    if (p.resolver) return p.resolver(raw);
     var n = norm(raw), a, i;
     if (!n) return null;
     if ((a = exacta(p, n))) return { a: a, fixed: false };
@@ -384,6 +381,6 @@
     return hits.length === 1 ? { a: hits[0], fixed: true } : null;
   }
 
-  root.CC = { add: add, build: build, cats: cats, order: order, match: match, ayuda: ayuda, matchFinal: matchFinal, norm: norm, english: english, EN: EN,
+  root.CC = { add: add, build: build, cats: cats, order: order, match: match, ayuda: ayuda, matchFinal: matchFinal, norm: norm, dist: dist, english: english, EN: EN,
     nameEN: nameEN, englishAuto: englishAuto, bilingue: bilingue, traducciones: traducciones, traduccionesPatron: traduccionesPatron, qEN: qEN, qES: qES };
 })(typeof window !== "undefined" ? window : globalThis);

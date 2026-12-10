@@ -197,7 +197,7 @@
     });
   });
 
-  // Los pares incluyen fronteras terrestres de territorios de ultramar.
+  // Los pares incluyen territorios de ultramar y los límites del Sáhara Occidental que figuran en los mapas de la ONU.
   var paises = [
     ["AFG", "Afganistán", "Afghanistan"],
     ["AGO", "Angola"],
@@ -221,7 +221,7 @@
     ["BIH", "Bosnia y Herzegovina", "Bosnia", "Bosnia and Herzegovina"],
     ["BLR", "Bielorrusia", "Belarús"],
     ["BLZ", "Belice", "Belize"],
-    ["BOL", "Bolivia"],
+    ["BOL", "Bolivia", "Estado Plurinacional de Bolivia"],
     ["BRA", "Brasil", "Brazil"],
     ["BRB", "Barbados"],
     ["BRN", "Brunéi", "Brunei"],
@@ -252,6 +252,7 @@
     ["ECU", "Ecuador"],
     ["EGY", "Egipto", "Egypt"],
     ["ERI", "Eritrea"],
+    ["ESH", "Sáhara Occidental", "Sahara del Oeste", "Western Sahara", "República Árabe Saharaui Democrática", "RASD"],
     ["ESP", "España", "Spain", "Reino de España"],
     ["EST", "Estonia"],
     ["ETH", "Etiopía", "Ethiopia"],
@@ -311,7 +312,7 @@
     ["MDA", "Moldavia", "Moldova"],
     ["MDG", "Madagascar"],
     ["MDV", "Maldivas", "Maldives"],
-    ["MEX", "México", "Estados Unidos Mexicanos", "República Mexicana"],
+    ["MEX", "México", "Méjico", "Estados Unidos Mexicanos", "República Mexicana"],
     ["MHL", "Islas Marshall", "Marshall Islands"],
     ["MKD", "Macedonia del Norte", "Macedonia", "North Macedonia"],
     ["MLI", "Malí", "Mali"],
@@ -384,7 +385,7 @@
     ["UGA", "Uganda"],
     ["UKR", "Ucrania", "Ukraine"],
     ["URY", "Uruguay"],
-    ["USA", "Estados Unidos", "EUA", "EEUU", "EE. UU.", "USA", "Estados Unidos de América", "United States", "EU", "Estados Unidos de América", "United States of America", "U.S."],
+    ["USA", "Estados Unidos", "EUA", "EEUU", "EE. UU.", "USA", "Estados Unidos de América", "United States", "EU", "United States of America", "U.S."],
     ["UZB", "Uzbekistán"],
     ["VAT", "Vaticano", "Ciudad del Vaticano", "Santa Sede", "Vatican City"],
     ["VCT", "San Vicente y las Granadinas", "San Vicente y Granadinas", "Saint Vincent and the Grenadines"],
@@ -430,7 +431,7 @@
     "NAM:ZMB", "NER:TCD", "NER:NGA", "NGA:TCD", "NOR:SWE", "NOR:RUS", "OMN:SAU", "OMN:YEM", "POL:RUS", "POL:SVK",
     "POL:UKR", "PRK:RUS", "QAT:SAU", "ROU:SRB", "ROU:UKR", "RUS:UKR", "RWA:TZA", "RWA:UGA", "SAU:YEM", "SDN:TCD",
     "SDN:SSD", "SSD:UGA", "SVK:UKR", "SWZ:ZAF", "SYR:TUR", "TJK:UZB", "TKM:UZB", "TZA:UGA", "TZA:ZMB", "ZAF:ZWE",
-    "ZMB:ZWE"
+    "ZMB:ZWE", "DZA:ESH", "ESH:MAR", "ESH:MRT"
   ];
   var territorios = {
     guayanafrancesa: ["FRA", "BRA:FRA", "FRA:SUR"],
@@ -445,13 +446,26 @@
     greenland: ["DNK", "CAN:DNK"],
     akrotiriydhekelia: ["GBR", "CYP:GBR"],
     akrotiriydekelia: ["GBR", "CYP:GBR"],
+    akrotiri: ["GBR", "CYP:GBR"],
+    dhekelia: ["GBR", "CYP:GBR"],
+    dekelia: ["GBR", "CYP:GBR"],
     ceutaymelilla: ["ESP", "ESP:MAR"],
     ceuta: ["ESP", "ESP:MAR"],
-    melilla: ["ESP", "ESP:MAR"]
+    melilla: ["ESP", "ESP:MAR"],
+    gaza: ["PSE", "EGY:PSE", "ISR:PSE"],
+    franjadegaza: ["PSE", "EGY:PSE", "ISR:PSE"],
+    gazastrip: ["PSE", "EGY:PSE", "ISR:PSE"],
+    cisjordania: ["PSE", "ISR:PSE", "JOR:PSE"],
+    westbank: ["PSE", "ISR:PSE", "JOR:PSE"]
   };
 
   var texto = "Nombra dos países que compartan una frontera terrestre.";
   var nombres = Object.create(null), alias = Object.create(null), respuestas = Object.create(null);
+
+  function clavePais(tokens) {
+    if (/^(el|la|los|las|the)$/.test(tokens[0])) tokens = tokens.slice(1);
+    return tokens.join("");
+  }
 
   function palabras(s) {
     return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").match(/[a-z0-9]+/g) || [];
@@ -461,9 +475,7 @@
     var id = pais[0];
     nombres[id] = pais[1];
     pais.slice(1).forEach(function (nombre) {
-      var clave = palabras(nombre).join("");
-      if (!alias[clave]) alias[clave] = [];
-      if (alias[clave].indexOf(id) === -1) alias[clave].push(id);
+      alias[clavePais(palabras(nombre))] = id;
     });
   });
   var comunes = "CAN:USA MEX:USA ESP:PRT AND:ESP AND:FRA FRA:ESP ARG:CHL ARG:BRA BEL:FRA FRA:DEU CHN:IND DEU:POL ECU:PER GRC:TUR".split(" ").map(function (par) { return par.split(":").sort().join(":"); });
@@ -487,37 +499,76 @@
     respuestas[fila.par] = pregunta.answers[i];
   });
 
-  function encontrar(izquierda, derecha) {
-    var territorioA = territorios[izquierda], territorioB = territorios[derecha];
-    var primero = territorioA ? [territorioA[0]] : alias[izquierda] || [];
-    var segundo = territorioB ? [territorioB[0]] : alias[derecha] || [];
-    var par;
-    for (var i = 0; i < primero.length; i++) {
-      for (var j = 0; j < segundo.length; j++) {
-        par = [primero[i], segundo[j]].sort().join(":");
-        if (respuestas[par]
-            && (!territorioA || territorioA.indexOf(par) > 0)
-            && (!territorioB || territorioB.indexOf(par) > 0)) {
-          return respuestas[par];
-        }
+  function lugar(clave) {
+    return territorios[clave] || (alias[clave] ? [alias[clave]] : null);
+  }
+
+  function encontrar(primero, segundo) {
+    var par = [primero[0], segundo[0]].sort().join(":");
+    if (primero.length > 1 && primero.indexOf(par) === -1) return null;
+    if (segundo.length > 1 && segundo.indexOf(par) === -1) return null;
+    return respuestas[par] || null;
+  }
+
+  var claves = Object.keys(alias).concat(Object.keys(territorios).filter(function (clave) {
+    return !alias[clave];
+  }));
+
+  // Corregir cada nombre antes de consultar fronteras evita convertir un país válido en otro.
+  function aproximar(clave) {
+    if (clave.length < 4) return null;
+    var mejor = null, distancia = clave.length === 4 ? 1 : 2, empate = false;
+    claves.forEach(function (candidata) {
+      if (candidata.length < 4 || Math.abs(clave.length - candidata.length) > distancia) return;
+      var d = CC.dist(clave, candidata);
+      if (d > distancia || (d > 1 && clave[0] !== candidata[0])) return;
+      var destino = lugar(candidata);
+      if (!mejor || d < distancia) {
+        mejor = destino; distancia = d; empate = false;
+      } else if (destino.join(":") !== mejor.join(":")) {
+        empate = true;
       }
-    }
-    return null;
+    });
+    return empate ? null : mejor;
   }
 
   pregunta.prueba = "fronteras";
   pregunta.maxRespuesta = 100;
   pregunta.resolver = function (raw) {
-    var tokens = palabras(raw), primero, resultado, i;
-    for (i = 1; i < tokens.length; i++) {
-      primero = tokens.slice(0, i).join("");
-      resultado = encontrar(primero, tokens.slice(i).join(""));
-      if (resultado) return resultado;
-      if (/^(y|e|con|and)$/.test(tokens[i]) && i + 1 < tokens.length) {
-        resultado = encontrar(primero, tokens.slice(i + 1).join(""));
-        if (resultado) return resultado;
-      }
+    var tokens = palabras(raw), cortes = [], reconocidos = false, resultado = null;
+    function agregarCorte(izquierda, derecha) {
+      var a = clavePais(izquierda), b = clavePais(derecha);
+      if (a && b) cortes.push([a, b, lugar(a), lugar(b)]);
     }
-    return null;
+    for (var i = 1; i < tokens.length; i++) {
+      var izquierda = tokens.slice(0, i);
+      agregarCorte(izquierda, tokens.slice(i));
+      if (/^(y|e|con|and|with)$/.test(tokens[i])) agregarCorte(izquierda, tokens.slice(i + 1));
+    }
+
+    for (var j = 0; j < cortes.length; j++) {
+      var corte = cortes[j];
+      if (!corte[2] || !corte[3]) continue;
+      reconocidos = true;
+      var exacta = encontrar(corte[2], corte[3]);
+      if (exacta) return { a: exacta, fixed: false };
+    }
+    if (reconocidos) return null;
+
+    var correcciones = Object.create(null);
+    function corregir(clave, exacta) {
+      if (exacta) return exacta;
+      if (!(clave in correcciones)) correcciones[clave] = aproximar(clave);
+      return correcciones[clave];
+    }
+    for (var k = 0; k < cortes.length; k++) {
+      var candidato = cortes[k], a = corregir(candidato[0], candidato[2]), b = corregir(candidato[1], candidato[3]);
+      if (!a || !b) continue;
+      var par = encontrar(a, b);
+      if (!par) continue;
+      if (resultado && resultado !== par) return null;
+      resultado = par;
+    }
+    return resultado ? { a: resultado, fixed: true, clara: true } : null;
   };
 })();
