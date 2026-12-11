@@ -37,3 +37,13 @@ CC.add("historia", { since: "2026-12-11", anios: true }, [
   ["¿En qué año se inauguró el Cristo Redentor del cerro del Corcovado, en Río de Janeiro?", "1931", "In what year was the Christ the Redeemer statue on Corcovado mountain in Rio de Janeiro inaugurated?"],
   ["¿En qué año se inauguró el Burj Khalifa en Dubái, el edificio más alto del mundo?", "2010", "In what year was the Burj Khalifa in Dubai, the world's tallest building, inaugurated?"]
 ]);
+
+CC.add("historia", { since: "2026-12-12", anios: true }, [
+  ["¿En qué año saquearon Roma los visigodos encabezados por Alarico I?", "410", "In what year did the Visigoths led by Alaric I sack Rome?"],
+  ["¿En qué año fundó Hernán Cortés la Villa Rica de la Vera Cruz, en la costa del golfo de México?", "1519", "In what year did Hernán Cortés found the Villa Rica de la Vera Cruz on the coast of the Gulf of Mexico?"],
+  ["¿En qué año se fundó el Harvard College, en la colonia inglesa de la bahía de Massachusetts?", "1636", "In what year was Harvard College founded in the English colony of Massachusetts Bay?"],
+  ["¿En qué año llegó el comodoro estadounidense Matthew Perry con sus «barcos negros» a la bahía de Edo, en Japón?", "1853", "In what year did U.S. Commodore Matthew Perry arrive with his Black Ships in Edo Bay, Japan?"],
+  ["¿En qué año se inauguró el Palacio de Bellas Artes en la Ciudad de México?", "1934", "In what year was the Palacio de Bellas Artes in Mexico City inaugurated?"],
+  ["¿En qué año publicaron James Watson y Francis Crick en la revista Nature su modelo de la doble hélice del ADN?", "1953", "In what year did James Watson and Francis Crick publish their double-helix model of DNA in the journal Nature?"],
+  ["¿En qué año se lanzó Wikipedia, la enciclopedia libre en internet?", "2001", "In what year was Wikipedia, the free online encyclopedia, launched?"]
+]);

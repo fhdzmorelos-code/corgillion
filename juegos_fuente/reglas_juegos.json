@@ -54,6 +54,9 @@
   ]},
   {"since": "2026-12-10", "filas": [
     ["Nombra un videojuego de Sega Genesis (Mega Drive)", {"plataforma": "Q10676"}]
+  ]},
+  {"since": "2026-12-12", "filas": [
+    ["Nombra un videojuego de PSP (PlayStation Portable) o de PS Vita", {"plataforma": ["Q170325", "Q188808"]}]
   ]}
 ],
  "completar": [

@@ -214,3 +214,12 @@ CC.regla("pokemon", { since: "2026-12-11" }, [
     return p.a.some(function (evolucion) { return evolucion.n !== p.a[0].n; });
   }]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-12" }, [
+  ["Nombra un Pokémon de tipo Fuego que pese 10 kilos o menos", {"tipo": ["Fuego"], "peso_max": 10}],
+  ["Nombra un Pokémon que pueda tener la habilidad Clorofila", {"habilidad": "Clorofila"}],
+  ["Nombra un Pokémon de tipo Veneno con 90 o más de velocidad base", {"tipo": ["Veneno"], "velocidad_min": 90}],
+  ["Nombra un Pokémon de la quinta generación o posterior con 120 o más de ataque base que no sea legendario ni mítico", {"gen_min": 5, "ataque_min": 120, "leg": "no"}],
+  ["Nombra un Pokémon de tipo Eléctrico que mida 50 centímetros o menos", {"tipo": ["Eléctrico"], "alt_max": 0.5}],
+  ["Nombra un Pokémon que sea solamente de tipo Hada", {"tipo": ["Hada"], "num_tipos": 1}]
+]);

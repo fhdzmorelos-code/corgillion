@@ -156,6 +156,14 @@
    ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra D, con la P o con la R", {"tipo": "ciudad", "pais": "USA", "empieza": ["d", "p", "r"]}],
    ["Nombra un lago compartido por dos países o más", {"tipo": "lago", "varios_paises": true, "fama_min": 20, "excluir": ["Lago Agassiz", "Lago Donuzlav"]}],
    ["Nombra un país que tenga frontera terrestre con Venezuela, Chad, Suiza o Mongolia", {"tipo": "pais", "frontera_con": ["VEN", "TCD", "CHE", "MNG"]}]
+  ]},
+  {"since": "2026-12-12", "filas": [
+   ["Nombra un país que tenga frontera terrestre con México, Irán o Austria", {"tipo": "pais", "frontera_con": ["MEX", "IRN", "AUT"]}],
+   ["Nombra una capital nacional cuyo nombre en español tenga exactamente seis letras", {"tipo": "capital", "letras": 6}],
+   ["Nombra un país cuyo nombre en español lleve la letra Y", {"tipo": "pais", "contiene": "y"}],
+   ["Nombra una ciudad de Suecia, Noruega, Dinamarca o Finlandia", {"tipo": "ciudad", "pais": ["SWE", "NOR", "DNK", "FIN"]}],
+   ["Nombra un río que pase por Italia o por Austria", {"tipo": "rio", "pais": ["ITA", "AUT"]}],
+   ["Nombra una isla de Japón", {"tipo": "isla", "pais": "JPN", "excluir": ["Aeropuerto Internacional de Kansai", "Aeropuerto Internacional Chūbu Centrair", "Aeropuerto de Nagasaki", "Kunashir"]}]
   ]}
  ],
  "completar": [
