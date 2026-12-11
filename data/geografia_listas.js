@@ -303,3 +303,46 @@ CC.add("geografia", null, [
     "Canaima;Manu;Tikal;Corcovado;Fiordland;Uluru-Kata Tjuta/Uluru;Ordesa;Lake District/Distrito de los Lagos;Snowdonia;Acadia;Great Smoky Mountains",
     "Virunga;Bwindi;Okavango/Delta del Okavango;Etosha;Chobe;Lençóis Maranhenses;Tayrona;Lauca;Desierto de los Leones;Cinque Terre;Sarek"]
 ]);
+
+// Tanda del 2026-12-11: colonias, metro y capitales junto al mar
+CC.add("geografia", null, [
+  ["Nombra un país que haya sido colonia del Reino Unido (por ejemplo, la India)",
+    "India;Estados Unidos/EE. UU./EUA/USA/United States;Canadá;Australia",
+    "Nueva Zelanda;Sudáfrica;Jamaica;Irlanda;Nigeria;Kenia;Egipto",
+    "Pakistán;Bangladés/Bangladesh;Sri Lanka/Ceilán;Belice;Bahamas;Barbados;Trinidad y Tobago;Ghana;Uganda;Tanzania;Zimbabue/Rodesia;Malasia;Singapur;Chipre;Malta;Birmania/Myanmar",
+    "Guyana;Zambia;Malaui;Botsuana;Lesoto;Esuatini/Suazilandia;Sierra Leona;Gambia;Sudán;Sudán del Sur;Somalia;Fiyi;Kuwait;Baréin;Catar/Qatar;Emiratos Árabes Unidos/Emiratos;Jordania;Irak;Israel;Yemen;Brunéi;Mauricio;Seychelles;Maldivas",
+    "Antigua y Barbuda;San Cristóbal y Nieves;Santa Lucía;San Vicente y las Granadinas;Granada;Dominica;Tonga;Islas Salomón;Kiribati;Tuvalu;Vanuatu;Nauru;Papúa Nueva Guinea;Camerún",
+    ""],
+
+  ["Nombra un país que haya sido colonia de España o de Portugal",
+    "México;Brasil;Argentina;Perú;Colombia;Cuba",
+    "Chile;Venezuela;Ecuador;Bolivia;Uruguay;Paraguay;Filipinas;Guatemala;Puerto Rico;República Dominicana;Angola;Mozambique",
+    "Costa Rica;Honduras;El Salvador;Nicaragua;Panamá;Guinea Ecuatorial;Cabo Verde;Guinea-Bisáu/Guinea Bisáu;Santo Tomé y Príncipe;Timor Oriental;Marruecos",
+    "Jamaica;Trinidad y Tobago;Haití;Sahara Occidental;Guam;Macao",
+    "Micronesia;Palaos;Sri Lanka/Ceilán;Omán;Baréin",
+    "Taiwán"],
+
+  ["Nombra un país que haya sido colonia de Francia (por ejemplo, Haití)",
+    "Haití;Argelia;Marruecos;Vietnam",
+    "Senegal;Túnez;Madagascar;Costa de Marfil;Camerún;Canadá;Laos;Camboya;Líbano;Siria",
+    "Malí;Níger;Chad;Burkina Faso;Guinea;Mauritania;Benín;Togo;Gabón;República del Congo/Congo;República Centroafricana;Yibuti;Comoras",
+    "Guayana Francesa;Martinica;Guadalupe;Nueva Caledonia;Polinesia Francesa/Tahití;Reunión;Vanuatu",
+    "Mauricio;Seychelles;Santa Lucía;Dominica;Granada",
+    ""],
+
+  ["Nombra una ciudad que tenga metro (tren subterráneo)",
+    "Ciudad de México/CDMX;Nueva York;Londres;París;Madrid",
+    "Monterrey;Guadalajara;Barcelona;Tokio;Moscú;Buenos Aires;Santiago de Chile/Santiago;Medellín;Caracas;Lima;São Paulo/Sao Paulo;Río de Janeiro;Chicago;Washington;Los Ángeles;Berlín;Roma;Milán",
+    "Panamá/Ciudad de Panamá;Santo Domingo;Quito;Montreal;Toronto;San Francisco;Boston;Atlanta;Filadelfia;Viena;Praga;Lisboa;Oporto;Bruselas;Ámsterdam;Estocolmo;Atenas;Estambul;Seúl;Pekín/Beijing;Shanghái;Hong Kong;Singapur;Delhi/Nueva Delhi;El Cairo;Dubái;Múnich;Hamburgo;Valencia;Sevilla;Bilbao;Nápoles;Kiev;San Petersburgo;Budapest;Varsovia;Lyon;Marsella",
+    "Oslo;Copenhague;Helsinki;Bucarest;Sofía;Lille;Toulouse;Málaga;Palma de Mallorca;Glasgow;Newcastle;Teherán;Bombay/Mumbai;Calcuta/Kolkata;Bangkok;Taipéi;Osaka;Kioto;Nagoya;Yokohama;Sapporo;Fukuoka;Kobe;Busan;Cantón/Guangzhou;Shenzhen;Wuhan;Chengdu;Nankín;Tianjin;Kuala Lumpur;Yakarta;Fráncfort;Rotterdam;Turín;Riad",
+    "Belo Horizonte;Porto Alegre;Recife;Brasilia;Salvador de Bahía;Fortaleza;Valparaíso;Lausana;Rennes;Catania;Génova;Brescia;Esmirna;Ankara;Ereván;Tiflis;Bakú;Minsk;Taskent;Almaty;Pionyang;Argel;Kazán;Nizhni Nóvgorod;Samara;Novosibirsk;Ekaterimburgo;Járkov;Mashhad;Isfahán;Doha",
+    "Haifa;Serfaus"],
+
+  ["Nombra una capital nacional que esté junto al mar",
+    "Lima;Montevideo;La Habana;Buenos Aires",
+    "Santo Domingo;Panamá/Ciudad de Panamá;Lisboa;Copenhague;Estocolmo;Helsinki;Oslo;Atenas;Dublín;Tokio;Manila;Yakarta;Singapur",
+    "Puerto Príncipe;Kingston;Nasáu;Reikiavik;Tallin;Riga;La Valeta/Valeta;Mónaco;Beirut;Túnez;Argel;Trípoli;Rabat;Dakar;Luanda;Maputo;Wellington;Abu Dabi;Doha;Kuwait/Ciudad de Kuwait;Mascate;Manama;Malé;Acra;Mogadiscio",
+    "Puerto España;Bridgetown;Castries;Roseau;Basseterre;Saint John's;Saint George's;Kingstown;Banjul;Bisáu;Conakri;Freetown;Monrovia;Lomé;Malabo;Libreville;Yibuti;Moroni;Victoria;Port Louis;Dili;Port Moresby;Suva;Apia;Nukualofa;Port Vila;Honiara;Majuro;Funafuti;Tarawa/Tarawa Sur",
+    "Nuakchot;Santo Tomé;Praia;Bakú;Ciudad del Cabo",
+    "Yaren"]
+]);

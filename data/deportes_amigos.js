@@ -149,3 +149,54 @@ CC.completarFilas("deportes", [
   ["Nombra un jugador que haya jugado en el Magic de Orlando (actual o histórico)", "", "Anthony Black;Jett Howard;Tristan da Silva;Goga Bitadze;Moritz Wagner/Moe Wagner;Gary Harris;Caleb Houstan", "Chuma Okeke;Kevon Harris;Trevelin Queen;Mac McClung;Admiral Schofield;R. J. Hampton;Michael Carter-Williams;Ignas Brazdeikis", "Dwayne Bacon;Sindarius Thornwell;James Ennis III;Terrence Ross;Al-Farouq Aminu;Melvin Frazier;Khem Birch;Wes Iwundu;Jonathon Simmons;Shelvin Mack", "Kentavious Caldwell-Pope/KCP;Mario Hezonja;Bismack Biyombo;C. J. Watson;Shabazz Napier;Devyn Marble/Roy Devyn Marble;Ben Gordon;Andrew Nicholson;Kyle O'Quinn;Dewayne Dedmon", "Drew Gooden;Gordan Giriček;Mike Wilks;Keith Bogans;Stacey Augmon;Anthony Johnson;Juwan Howard;Pat Burke;Brandon Hunter"],
   ["Nombra un equipo de las Grandes Ligas de béisbol que juegue en la Liga Nacional", "Dodgers de Los Ángeles/Esquivadores de Los Ángeles;Bravos de Atlanta/Atlanta Bravos", "Gigantes de San Francisco/Gigantes de SF;Cardenales de San Luis/Cardenales de St. Louis;Filis de Filadelfia/Phillies de Filadelfia", "Marlins de Miami/Marlins de Florida/Florida Marlins;Diamondbacks de Arizona/Cascabeles;Rojos de Cincinnati/Rojos de Cincy", "Rockies de Colorado/Rocosos;Nacionales de Washington/Expos de Montreal/Montreal Expos", "", ""]
 ]);
+
+// Tanda del 2026-12-11
+CC.add("deportes", null, [
+  ["Nombra un estadio que haya sido sede de una final de la Copa del Mundo masculina",
+    "Estadio Azteca/Azteca/Estadio Banorte/Estadio Ciudad de México;Maracaná;Wembley",
+    "Estadio Centenario/Centenario;Santiago Bernabéu/Bernabéu;Estadio Monumental/Monumental/Más Monumental;Estadio Lusail/Lusail/Estadio Icónico de Lusail;Estadio Luzhnikí/Luzhnikí/Luzhniki",
+    "Stade de France;Estadio Olímpico de Berlín/Olímpico de Berlín;Rose Bowl;Soccer City/FNB Stadium;MetLife Stadium/MetLife;Estadio Olímpico de Roma/Olímpico de Roma",
+    "Estadio Internacional de Yokohama/Estadio de Yokohama/Nissan Stadium;Estadio Olímpico de Múnich/Olímpico de Múnich;Estadio Nacional de Chile/Estadio Nacional",
+    "Wankdorf/Estadio Wankdorf;Råsunda/Estadio Råsunda/Rasunda;Estadio de Colombes/Colombes/Estadio Yves-du-Manoir",
+    "Stadio Nazionale PNF/Estadio Nacional del PNF"],
+
+  ["Nombra un futbolista que haya jugado en la MLS (por ejemplo, Messi o Beckham)",
+    "Lionel Messi/Messi;David Beckham/Beckham;Javier Hernández/Chicharito;Carlos Vela/Vela",
+    "Zlatan Ibrahimović/Ibrahimovic/Zlatan;Thierry Henry/Henry;Kaká;Wayne Rooney/Rooney;Luis Suárez/Suárez;Cuauhtémoc Blanco;Jorge Campos;Rafael Márquez/Rafa Márquez;Giovani dos Santos;Landon Donovan/Donovan;Steven Gerrard/Gerrard;Frank Lampard/Lampard;Gareth Bale/Bale;Andrea Pirlo/Pirlo;David Villa",
+    "Sergio Busquets/Busquets;Jordi Alba;Lorenzo Insigne/Insigne;Olivier Giroud/Giroud;Hugo Lloris/Lloris;Thomas Müller/Müller;Son Heung-min/Son;Marco Reus/Reus;Didier Drogba/Drogba;Hirving Lozano/Chucky Lozano;Jonathan dos Santos;Clint Dempsey/Dempsey;Robbie Keane;Bastian Schweinsteiger/Schweinsteiger;Alessandro Nesta/Nesta;Gonzalo Higuaín/Higuaín;Ashley Cole;Jermain Defoe/Defoe;Sebastian Giovinco/Giovinco;Tim Howard;Xherdan Shaqiri/Shaqiri;Nani;Alexandre Pato/Pato;Christian Benteke/Benteke;Blaise Matuidi/Matuidi",
+    "Michael Bradley;Jozy Altidore/Altidore;Chris Wondolowski/Wondolowski;Josef Martínez;Miguel Almirón/Almirón;Cucho Hernández;Riqui Puig;Marco Fabián;Omar Bravo;Erick Torres/Cubo Torres;Efraín Juárez;Alan Pulido;Héctor Herrera;Luis Hernández/Matador Hernández;Carlos Ruiz/Pescadito Ruiz;Claudio Reyna;Brian McBride;DaMarcus Beasley;Bradley Wright-Phillips;Diego Valeri;Nicolás Lodeiro;Carlos Bocanegra",
+    "Taylor Twellman;Jaime Moreno;Marco Etcheverry;Freddy Adu;Juan Pablo Ángel;Guillermo Barros Schelotto;Gonzalo Pineda;Pável Pardo;Claudio Suárez;Ramón Ramírez;Francisco Palencia",
+    "Lothar Matthäus/Matthäus;Hristo Stoichkov/Stoichkov;Roberto Donadoni/Donadoni;Youri Djorkaeff/Djorkaeff;Carlos Valderrama/Pibe Valderrama"],
+
+  ["Nombra un futbolista que haya jugado en Boca Juniors o en River Plate",
+    "Diego Maradona/Maradona;Juan Román Riquelme/Riquelme;Carlos Tévez/Tévez;Martín Palermo/Palermo",
+    "Ariel Ortega/Burrito Ortega;Enzo Francescoli/Francescoli;Marcelo Gallardo/Muñeco Gallardo;Gabriel Batistuta/Batistuta;Hernán Crespo/Crespo;Pablo Aimar/Aimar;Javier Saviola/Saviola;Radamel Falcao/Falcao;Edinson Cavani/Cavani;Julián Álvarez;Enzo Fernández;Gonzalo Higuaín/Higuaín",
+    "Andrés D'Alessandro/D'Alessandro;Javier Mascherano/Mascherano;Daniel Passarella/Passarella;Norberto Alonso/Beto Alonso;Ramón Díaz;Óscar Córdoba;Guillermo Barros Schelotto;Hugo Ibarra;Sebastián Battaglia;Mauricio Serna;Jorge Bermúdez;Fernando Gago/Gago;Éver Banega/Banega;Nicolás Burdisso/Burdisso;Walter Samuel;Rodrigo Palacio;Darío Benedetto/Benedetto;Franco Armani/Armani;Lucas Pratto;Pity Martínez/Gonzalo Martínez;Juan Fernando Quintero/Juanfer Quintero;Nacho Fernández/Ignacio Fernández;Leonardo Ponzio/Ponzio;Rafael Santos Borré/Borré;Exequiel Palacios;Marcos Rojo;Sergio Romero/Chiquito Romero",
+    "Amadeo Carrizo;Ángel Labruna/Labruna;Alfredo Di Stéfano/Di Stéfano;Omar Sívori/Sívori;Ubaldo Fillol/Fillol;Hugo Gatti/Loco Gatti;Antonio Rattín/Rattín;Silvio Marzolini;Claudio Caniggia/Caniggia;Juan Pablo Sorín/Sorín;Marcelo Salas/Salas;Matías Almeyda/Almeyda;Leonardo Astrada;Germán Burgos;Roberto Abbondanzieri/Pato Abbondanzieri;Clemente Rodríguez;Rolando Schiavi;Frank Fabra;Sebastián Villa;Cristian Pavón;Agustín Rossi;Daniele De Rossi/De Rossi;Ander Herrera;Leandro Paredes/Paredes;Franco Mastantuono/Mastantuono;Claudio Echeverri;Gonzalo Montiel;Lucas Martínez Quarta;Milton Casco;Marcelo Barovero",
+    "José Manuel Moreno;Adolfo Pedernera;Félix Loustau;Roberto Mouzo;Miguel Ángel Brindisi;Ricardo Gareca;Diego Latorre;Alberto Márcico;Carlos Navarro Montoya;Oscar Ruggeri/Ruggeri;Sergio Goycochea/Goycochea;Nery Pumpido;Américo Gallego/Tolo Gallego;Héctor Enrique;Pedro Troglio",
+    "Francisco Varallo;Roberto Cherro;Ermindo Onega"],
+
+  ["Nombra el apodo de una selección nacional de fútbol (como el Tri o la Albiceleste)",
+    "El Tri;La Albiceleste/Albiceleste;La Canarinha/Canarinha/Verdeamarela;La Roja",
+    "La Furia Roja/Furia Roja/La Furia;La Celeste/Celeste;La Naranja Mecánica/Naranja Mecánica/Oranje;Les Bleus/Los Bleus;La Azzurra/Azzurra/Azzurri/Squadra Azzurra;La Mannschaft/Mannschaft;Los Tres Leones/Three Lions;Los Cafeteros/Cafeteros;La Vinotinto/Vinotinto",
+    "La Blanquirroja/Blanquirroja;La Albirroja/Albirroja;La Tri;La Verde;Los Catrachos/Catrachos/La H;La Sele/Los Ticos;La Selecta;Los Canaleros/Canaleros/La Marea Roja;Los Diablos Rojos/Diablos Rojos;La Selección de las Quinas/Las Quinas;Los Vatreni/Vatreni/Los Ajedrezados;Samurai Blue/Samuráis Azules;Los Socceroos/Socceroos;Los Leones del Atlas/Leones del Atlas;Las Súper Águilas/Super Eagles;Los Leones Indomables/Leones Indomables;Los Faraones/Faraones;Las Estrellas Negras/Black Stars;Los Elefantes/Elefantes",
+    "Los Reggae Boyz/Reggae Boyz;Los Guerreros Taeguk/Guerreros Taeguk;Bafana Bafana;Los Leones de la Teranga/Leones de la Teranga;Los Zorros del Desierto/Fennecs;Las Águilas de Cartago/Águilas de Cartago;Team Melli;Los Halcones Verdes/Halcones Verdes;La Dinamita Roja/Dinamita Danesa;Los Dragones/Dragones;Los Chapines/Chapines;Al Annabi/Los Granates",
+    "All Whites;La Nati/Nati;Los Leones de Mesopotamia/Leones de Mesopotamia;Chollima;Chipolopolo;Las Palancas Negras/Palancas Negras;Los Leopardos;Sbornaya",
+    "Los Cedros;Los Tiburones Azules/Tubarões Azuis"],
+
+  ["Nombra una copa o un torneo que pueda ganar un club de fútbol (por ejemplo, la Champions League)",
+    "Champions League/Liga de Campeones/Champions/Copa de Europa;Copa Libertadores/Libertadores;Liga MX;Mundial de Clubes/Copa Mundial de Clubes",
+    "Europa League/Copa de la UEFA;Copa del Rey;FA Cup/Copa de Inglaterra;Premier League;LaLiga/Liga española;Copa Sudamericana/Sudamericana;Concachampions/Copa de Campeones de la Concacaf/Liga de Campeones de la Concacaf;Leagues Cup;Copa MX",
+    "Supercopa de Europa;Supercopa de España;Copa Italia/Coppa Italia;Serie A;Bundesliga;DFB-Pokal/Copa de Alemania;Ligue 1;Carabao Cup/Copa de la Liga de Inglaterra/EFL Cup;Community Shield;Campeón de Campeones;Recopa Sudamericana;Conference League;Copa Intercontinental;Supercopa de Italia;Supercopa de Alemania;Copa de Francia/Coupe de France;Copa Argentina;Copa do Brasil;Brasileirão;MLS Cup",
+    "Recopa de Europa;Copa de Ferias;Copa Interamericana;Copa Mercosur;Copa Merconorte;SuperLiga Norteamericana/SuperLiga;Liga Concacaf;Trofeo de Campeones;Supercopa Sudamericana;Copa Chile;Copa Colombia;Supercopa MX;Campeones Cup;US Open Cup/Copa Abierta de Estados Unidos;Eredivisie;Primeira Liga/Liga portuguesa;Copa de Portugal/Taça de Portugal;Copa de los Países Bajos/KNVB Beker;Copa de Escocia/Scottish Cup;Liga de Campeones de la AFC/AFC Champions League;Liga de Campeones de la CAF/CAF Champions League",
+    "Copa Intertoto/Intertoto;Copa Latina;Trofeo Joan Gamper/Joan Gamper;Trofeo Santiago Bernabéu;Pequeña Copa del Mundo;Copa Conmebol;Recopa de la Concacaf;Copa Gigantes de Concacaf;InterLiga;Trofeo Teresa Herrera;Trofeo Ramón de Carranza",
+    "Copa Mitropa;Copa Suruga Bank/Suruga Bank;Copa Euroamericana"],
+
+  ["Nombra un equipo de la NFL que nunca haya ganado el Super Bowl",
+    "Bills de Búfalo/Bills/Buffalo Bills;Vikings de Minnesota/Vikings/Vikingos;Lions de Detroit/Lions/Leones de Detroit",
+    "Bengals de Cincinnati/Bengals;Browns de Cleveland/Browns;Falcons de Atlanta/Falcons/Halcones;Panthers de Carolina/Panthers/Panteras",
+    "Chargers de Los Ángeles/Chargers/Chargers de San Diego/Cargadores;Cardinals de Arizona/Cardinals/Cardenales de Arizona;Titans de Tennessee/Titans/Titanes/Oilers de Houston/Oilers",
+    "Jaguars de Jacksonville/Jaguars/Jaguares;Texans de Houston/Texans",
+    "",
+    ""]
+]);

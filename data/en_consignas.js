@@ -623,7 +623,19 @@ CC.traducciones({
   "Nombra un jugador que haya jugado en los San Antonio Spurs (actual o histórico)": "Name a player who has played for the San Antonio Spurs (current or historic)",
   "Nombra un pelotero que haya jugado en los New York Yankees (actual o histórico)": "Name a player who has played for the New York Yankees (current or historic)",
 
+  "Nombra un estadio que haya sido sede de una final de la Copa del Mundo masculina": "Name a stadium that has hosted a men's World Cup final",
+  "Nombra un futbolista que haya jugado en la MLS (por ejemplo, Messi o Beckham)": "Name a soccer player who has played in MLS (for example, Messi or Beckham)",
+  "Nombra un futbolista que haya jugado en Boca Juniors o en River Plate": "Name a soccer player who has played for Boca Juniors or River Plate",
+  "Nombra el apodo de una selección nacional de fútbol (como el Tri o la Albiceleste)": "Name the nickname of a national soccer team (like El Tri or La Albiceleste)",
+  "Nombra una copa o un torneo que pueda ganar un club de fútbol (por ejemplo, la Champions League)": "Name a cup or competition a soccer club can win (for example, the Champions League)",
+  "Nombra un equipo de la NFL que nunca haya ganado el Super Bowl": "Name an NFL team that has never won the Super Bowl",
+
   // ---------- Geografía ----------
+  "Nombra un país que haya sido colonia del Reino Unido (por ejemplo, la India)": "Name a country that was a British colony (for example, India)",
+  "Nombra un país que haya sido colonia de España o de Portugal": "Name a country that was a colony of Spain or Portugal",
+  "Nombra un país que haya sido colonia de Francia (por ejemplo, Haití)": "Name a country that was a French colony (for example, Haiti)",
+  "Nombra una ciudad que tenga metro (tren subterráneo)": "Name a city that has a metro (subway)",
+  "Nombra una capital nacional que esté junto al mar": "Name a national capital on the sea",
   "Nombra un país de África que tenga costa en el océano Atlántico": "Name an African country with an Atlantic coast",
   "Nombra un país cuyo nombre en español lleve la letra G": "Name a country whose Spanish name contains the letter G",
   "Nombra la capital de un país cuyo nombre empiece con la letra B": "Name the capital of a country whose Spanish name starts with B",
