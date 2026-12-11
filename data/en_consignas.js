@@ -408,6 +408,16 @@ CC.traducciones({
   "Nombra una marca de cerveza": "Name a beer brand",
   "Nombra un platillo de comida italiana": "Name an Italian dish",
 
+  "Nombra algo que tenga motor": "Name something that has a motor or an engine",
+  "Nombra algo que se pueda tejer": "Name something that can be knitted or woven",
+  "Nombra algo que brille en la oscuridad": "Name something that glows in the dark",
+  "Nombra algo que se pueda exprimir": "Name something you can squeeze",
+  "Nombra algo que tenga números": "Name something that has numbers on it",
+  "Nombra algo que se pueda abrir con llave": "Name something you can open with a key",
+  "Nombra algo que tenga rayas y no sea un animal (por ejemplo, un código de barras)": "Name something with stripes that isn't an animal (for example, a barcode)",
+  "Nombra algo que sea pegajoso": "Name something sticky",
+  "Nombra algo que se pueda coleccionar": "Name something people collect",
+
   // ---------- Pokémon ----------
   "Nombra un Pokémon inicial de tipo Fuego": "Name a Fire-type starter Pokémon",
   "Nombra un Pokémon inicial de tipo Agua": "Name a Water-type starter Pokémon",

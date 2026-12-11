@@ -254,3 +254,78 @@ CC.add("clasica", null, [
     "Caponata;Ribollita;Porchetta;Bistecca alla fiorentina/Bistec florentino;Piadina;Zabaione/Zabaglione;Cassata;Puttanesca/Pasta puttanesca;Pasta alle vongole/Vongole;Supplì;Panzanella;Frittata;Crostini;Sfogliatella",
     "Vincisgrassi;Bagna cauda;Pizzoccheri;Cacciucco;Pasta alla Norma;Baccalà mantecato"]
 ]);
+
+// Segunda tanda del 2026-12-11
+CC.add("clasica", null, [
+  ["Nombra algo que tenga motor",
+    "Carro/Coche/Auto/Car;Moto/Motocicleta/Motorcycle/Motorbike;Avión;Lancha",
+    "Camión/Truck/Bus;Licuadora;Lavadora;Ventilador;Taladro;Aspiradora;Podadora",
+    "Helicóptero;Elevador/Ascensor;Escalera eléctrica/Escalator;Secadora de pelo;Batidora;Motosierra;Dron;Refrigerador/Refri;Tren;Tractor",
+    "Carrito de control remoto;Cepillo de dientes eléctrico;Rasuradora eléctrica/Electric razor/Electric shaver;Cuatrimoto/ATV/Quad bike;Moto acuática;Submarino;Cohete;Portón eléctrico;Banda transportadora/Conveyor belt;Silla de ruedas eléctrica;Patín eléctrico/Scooter eléctrico/Electric scooter/E-scooter;Bomba de agua",
+    "Celular/Cell phone/Phone/Mobile phone;Disco duro;Impresora;Reproductor de DVD;Microondas;Robot aspiradora/Roomba/Robot vacuum;Cortina eléctrica/Motorized blinds;Molino de café;Tocadiscos",
+    "Reloj de cuarzo/Quartz watch;Juguete de cuerda;Cama de hospital/Hospital bed;Sillón reclinable eléctrico/Power recliner"],
+
+  ["Nombra algo que se pueda tejer",
+    "Suéter/Sweater/Jersey;Bufanda;Gorro;Calcetines/Calcetas",
+    "Cobija/Manta/Cobertor;Guantes;Red;Canasta/Cesta;Tapete/Alfombra;Hamaca/Chinchorro",
+    "Telaraña;Nido;Rebozo/Chal;Sombrero;Petate;Huipil;Bolsa/Bolso;Trenza;Chaleco;Pulsera",
+    "Amigurumi;Morral;Silla de mimbre/Mimbre/Wicker chair;Sarape/Jorongo;Tapiz;Mantel;Chambrita/Baby cardigan;Pasamontañas;Calentadores/Polainas;Escarpines/Booties",
+    "Atrapasueños;Poncho;Sombrero de palma/Palm hat/Straw hat;Ojo de Dios/God's eye;Macramé;Tela;Encaje",
+    "Capullo;Una red de mentiras/Mentiras/Web of lies/Lies"],
+
+  ["Nombra algo que brille en la oscuridad",
+    "Luciérnaga;Estrella;Luna;Linterna;Celular/Cell phone/Phone/Mobile phone",
+    "Vela;Foco/Bombilla/Light bulb/Lightbulb;Pulsera luminosa/Barra luminosa/Glow stick/Glow bracelet;Estrellitas fosforescentes/Estrellas del techo/Glow-in-the-dark stars;Reloj;Televisión/Tele;Fogata/Fuego",
+    "Ojos de gato/Cat's eyes/Cat eyes;Medusa;Faro;Letrero de neón/Neón;Relámpago/Rayo;Aurora boreal;Chaleco reflejante/Reflective vest/Safety vest;Lava;Brasas/Embers;Letrero de salida/Exit sign;Lámpara de noche/Night light;Cocuyo/Click beetle",
+    "Rape/Pez rape;Pez linterna/Lanternfish;Hongos bioluminiscentes/Bioluminescent mushrooms/Glowing mushrooms;Plancton/Plancton bioluminiscente/Plankton;Calamar luciérnaga/Firefly squid;Pintura fosforescente/Glow paint/Glow-in-the-dark paint;Apagador fosforescente/Glow switch;Llavero de tritio/Tritio/Tritium keychain;Gusano de luz/Glowworm;Cometa;Estrella fugaz/Meteoro",
+    "Fuego fatuo/Will-o'-the-wisp;Tiburón linterna/Lanternshark;Kril/Krill;Fósforo blanco/White phosphorus",
+    "Fuego de San Telmo"],
+
+  ["Nombra algo que se pueda exprimir",
+    "Limón;Naranja;Esponja;Pasta de dientes/Toothpaste",
+    "Toronja/Pomelo;Mandarina;Trapo/Jerga;Ropa mojada/Toalla mojada/Wet clothes;Granos/Espinillas/Pimples/Zits",
+    "Uva;Lima;Caña de azúcar/Sugarcane;Aceituna;Cátsup/Ketchup;Mostaza;Mayonesa;Bolsa de té/Tea bag;Jitomate/Tomate;Granada;Pelota antiestrés/Stress ball",
+    "Maracuyá/Fruta de la pasión;Piña;Mango;Manga pastelera/Betún;Pomada/Crema;Pegamento;Jengibre;Ajo;Sábila/Aloe vera/Aloe",
+    "Coco rallado/Coco;Tubo de pintura/Óleo/Paint tube;Tubo de silicón/Silicón;Gotero/Dropper",
+    "Bergamota;Yuzu"],
+
+  ["Nombra algo que tenga números",
+    "Reloj;Calendario;Calculadora;Teléfono/Celular;Billete/Bill/Banknote",
+    "Moneda;Regla;Control remoto;Placa de carro/Placa/License plate;Playera de fútbol/Camiseta de fútbol/Soccer jersey;Termómetro;Casa/Puerta de casa",
+    "Báscula;Velocímetro;Elevador/Ascensor;Teclado;Libro;Tarjeta de crédito;Boleto de lotería/Lottery ticket;Sudoku;Baraja/Cartas;Cinta métrica;Microondas;Dado/Die/Dice",
+    "Caja fuerte;Tabla periódica;Credencial/INE;Sobre de carta/Envelope;Ruleta/Roulette;Bingo;Asiento de avión/Airplane seat;Butaca de cine/Movie theater seat;Cuarto de hotel/Habitación de hotel/Hotel room;Autobús;Cheque;Termostato/Thermostat;Uno",
+    "Metrónomo;Pasaporte/Passport;Bolas de billar/Billar;Diana de dardos/Tablero de dardos/Dartboard;Brújula;Cronómetro;Odómetro/Cuentakilómetros;Medidor de luz/Electric meter;Candado de combinación/Combination lock;Etiqueta de precio/Price tag",
+    "Timbre postal/Estampilla/Postage stamp;Llanta/Neumático;Vela de número/Velas de cumpleaños de número/Number candle"],
+
+  ["Nombra algo que se pueda abrir con llave",
+    "Puerta;Carro/Coche/Car;Candado/Padlock;Caja fuerte",
+    "Cajón;Casillero/Locker/Locker;Maleta;Buzón;Portón/Reja/Gate;Cofre/Chest",
+    "Esposas/Handcuffs;Diario/Diario con candado/Diary;Alcancía/Piggy bank;Archivero;Vitrina;Clóset/Armario;Cuarto de hotel/Habitación de hotel/Hotel room",
+    "Lata de sardinas/Sardine can;Celda/Calabozo/Jail cell/Cell;Bóveda/Vault;Joyero;Cajero automático;Máquina expendedora;Baño;Tapa de gasolina/Gas cap;Cajuela/Maletero;Guantera/Glove box/Glove compartment;Escritorio",
+    "Caja registradora;Grillete/Shackle;Caja de seguridad/Safe deposit box;Botiquín;Caja de fusibles/Fuse box;Urna/Ballot box",
+    "Hidrante/Fire hydrant/Hydrant;Cápsula del tiempo"],
+
+  ["Nombra algo que tenga rayas y no sea un animal (por ejemplo, un código de barras)",
+    "Código de barras/Barcode;Paso de cebra/Paso peatonal/Cebra;Bandera de Estados Unidos/American flag/US flag;Cuaderno de rayas/Cuaderno;Playera de rayas/Camisa de rayas/Striped shirt",
+    "Bastón de caramelo/Candy cane;Sandía;Calcetines de rayas/Calcetines;Pijama;Tenis Adidas/Adidas;Traje de preso/Uniforme de presidiario/Prison uniform;Arcoíris",
+    "Poste de peluquería/Barber's pole/Barber pole;Sombrilla de playa/Sombrilla;Toldo/Awning;Carretera/Calle/Road/Highway;Cancha/Court/Field;Playera de Chivas/Chivas;Juventus;Persiana;Sarape",
+    "Júpiter;Wally/Waldo/Where's Waldo;Charlie Brown;Beetlejuice;Ágata/Agate;Cono de tráfico;Barrera de estacionamiento/Pluma de estacionamiento/Parking barrier/Boom gate;Caramelo de menta/Peppermint candy;Árbitro de fútbol americano/Football referee/Referee;Marinero",
+    "Rocas sedimentarias/Estratos/Sedimentary rock;Malamadre/Cinta (planta)/Spider plant;Pasta de dientes de rayas/Striped toothpaste",
+    ""],
+
+  ["Nombra algo que sea pegajoso",
+    "Miel;Pegamento/Resistol;Chicle;Cinta adhesiva/Diurex",
+    "Caramelo;Jarabe/Miel de maple/Maple;Mocos/Snot/Boogers;Cajeta;Slime;Post-it/Notas adhesivas",
+    "Telaraña;Savia/Resina;Curita/Band-Aid/Bandage;Chamoy;Tamarindo;Lodo/Mud;Mermelada;Algodón de azúcar;Calcomanía/Estampa/Sticker;Leche condensada;Gel para el cabello/Gel",
+    "Chapopote/Alquitrán/Tar;Papel matamoscas/Trampa para moscas/Flypaper;Trampa de pegamento/Glue trap;Nopal/Baba de nopal;Lengua de camaleón/Chameleon's tongue;Lengua de rana/Frog's tongue;Masa de pan/Bread dough/Dough;Cera depilatoria/Waxing wax;Glaseado/Icing/Frosting",
+    "Drosera/Rocío del sol/Sundew;Baba de caracol/Snail slime;Látex/Latex;Okra;Natto",
+    "Muérdago/Mistletoe;Lengua de oso hormiguero/Anteater's tongue;Gusano aterciopelado/Velvet worm;Propóleo/Propolis"],
+
+  ["Nombra algo que se pueda coleccionar",
+    "Estampas/Estampitas/Stickers;Monedas;Timbres/Estampillas/Sellos/Stamps;Cartas Pokémon/Pokémon cards",
+    "Figuras de acción/Muñecos/Action figures;Funko Pop/Funkos;Tazos/Pogs;Canicas;Cómics/Historietas/Comics/Comic books;Discos de vinil/Vinilos/Discos/Vinyl records/Records;Carritos/Hot Wheels/Toy cars",
+    "Billetes;Llaveros/Keychains;Conchas;Piedras/Minerales;Autógrafos/Firmas/Autographs;Postales/Postcards;Lego;Barbies/Muñecas/Dolls;Peluches/Stuffed animals/Plushies;Videojuegos/Video games;Tenis;Relojes/Watches;Imanes/Magnets;Tarjetas de béisbol/Tarjetas deportivas/Baseball cards/Trading cards;Corcholatas/Tapas de botella/Bottle caps;Latas/Cans",
+    "Mariposas/Insectos/Butterflies;Fósiles;Cucharitas/Souvenir spoons;Juguetes de la Cajita Feliz/Happy Meal toys;Boletos/Tickets;Plumas/Pens/Feathers;Vinos/Wines/Wine;Cartas de Magic/Magic/Magic cards;Envolturas/Wrappers;Cartas de Yu-Gi-Oh!/Yu-Gi-Oh;Libros;Gorras/Caps/Hats;Camisetas de fútbol/Jerseys/Soccer jerseys/Football shirts;Pines/Pins/Pins/Enamel pins",
+    "Tamagotchi;Dedales/Thimbles;Encendedores/Lighters;Cajas de cerillos/Matchboxes;Posavasos/Coasters;Juguetes de Kinder Sorpresa/Kinder Surprise toys;Placas de carro/License plates;Lápices/Pencils;Mapas;Matrioskas/Muñecas rusas/Matryoshka dolls/Nesting dolls;Tazas/Mugs;Cámaras antiguas/Vintage cameras",
+    "Pisapapeles/Paperweights;Bolsas de mareo/Airsickness bags/Barf bags;Etiquetas de fruta/Fruit stickers;Meteoritos/Meteorites;Tarjetas telefónicas/Phone cards;Frascos de perfume/Perfume bottles"]
+]);
