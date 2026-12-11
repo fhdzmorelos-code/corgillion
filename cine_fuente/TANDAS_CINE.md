@@ -1,5 +1,7 @@
 # Cómo agregar una tanda de consignas a Cine y series
 
+> Antes de crear consignas, lee también `GUIA_CONSIGNAS.md`: ahí está lo que al dueño le gusta y lo que no, por categoría.
+
 Cada tanda agrega entre 20 y 40 consignas nuevas y se publica sola. Úsalo así cuando se pida "otra tanda de cine".
 
 ## 1. Elegir consignas que todavía no existan
