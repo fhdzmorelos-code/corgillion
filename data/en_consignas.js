@@ -432,6 +432,12 @@ CC.traducciones({
   "Nombra un dulce típico mexicano (por ejemplo, una alegría)": "Name a traditional Mexican sweet (for example, an alegría)",
   "Nombra un juego que se juegue con dados": "Name a game played with dice",
 
+  "Nombra algo que tenga alas y no sea un animal (por ejemplo, un avión)": "Name something with wings that isn't an animal (for example, an airplane)",
+  "Nombra algo que sea de color amarillo": "Name something that is yellow",
+  "Nombra algo que tenga forma de estrella": "Name something shaped like a star",
+  "Nombra algo que tenga escamas": "Name something that has scales",
+  "Nombra algo que se pueda hornear": "Name something you can bake",
+
   // ---------- Pokémon ----------
   "Nombra un Pokémon inicial de tipo Fuego": "Name a Fire-type starter Pokémon",
   "Nombra un Pokémon inicial de tipo Agua": "Name a Water-type starter Pokémon",
@@ -647,7 +653,10 @@ CC.traducciones({
   "Nombra una mascota oficial de un Mundial de fútbol masculino (por ejemplo, Naranjito)": "Name an official mascot of a men's FIFA World Cup (for example, Naranjito)",
   "Nombra el apodo de un futbolista (como el Chicharito o la Pulga)": "Name a soccer player's nickname (like Chicharito or La Pulga)",
 
+  "Nombra una jugada o un término del fútbol soccer (por ejemplo, chilena o penal)": "Name a soccer move or term (for example, bicycle kick or penalty)",
+
   // ---------- Geografía ----------
+  "Nombra un país con costa en el océano Pacífico (también cuentan sus mares, como el mar de China Meridional)": "Name a country with a Pacific Ocean coastline (its seas count too, like the South China Sea)",
   "Nombra un país que tenga pirámides": "Name a country that has pyramids",
   "Nombra un país que tenga selva tropical": "Name a country that has tropical rainforest",
   "Nombra un país que tenga un desierto (por ejemplo, Chile)": "Name a country that has a desert (for example, Chile)",

@@ -373,3 +373,14 @@ CC.add("geografia", null, [
     "España",
     "Polonia"]
 ]);
+
+// Tercera tanda del 2026-12-11
+CC.add("geografia", null, [
+  ["Nombra un país con costa en el océano Pacífico (también cuentan sus mares, como el mar de China Meridional)",
+    "México;Estados Unidos;Chile;Perú;Japón",
+    "Canadá;Colombia;Ecuador;Panamá;Costa Rica;Guatemala;China;Australia;Nueva Zelanda;Filipinas;Rusia",
+    "El Salvador;Nicaragua;Honduras;Corea del Sur;Corea del Norte;Indonesia;Malasia;Vietnam;Papúa Nueva Guinea;Fiyi;Taiwán",
+    "Camboya;Tailandia;Brunéi;Singapur;Samoa;Tonga;Islas Salomón;Vanuatu;Timor Oriental",
+    "Kiribati;Tuvalu;Nauru;Micronesia;Palaos;Islas Marshall",
+    ""]
+]);

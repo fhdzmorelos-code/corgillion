@@ -431,3 +431,46 @@ CC.add("clasica", null, [
     "Juego real de Ur/Real juego de Ur;Mahjong;Shut the Box;Cee-lo",
     "Hazard;Barco, capitán y tripulación/Ship, Captain and Crew"]
 ]);
+
+// Quinta tanda del 2026-12-11
+CC.add("clasica", null, [
+  ["Nombra algo que tenga alas y no sea un animal (por ejemplo, un avión)",
+    "Avión/Airplane;Ángel/Angel;Hada/Fairy;Avioneta",
+    "Dragón/Dragon;Pegaso/Pegasus;Cupido/Cupid;Planeador/Glider;Ala delta/Hang glider;Avión de papel/Paper airplane;Jet/Avión a reacción",
+    "Edificio/Ala de un edificio;Sombrero/Hat;Nariz/Nose;Red Bull;Ángel de la Independencia;Dron/Drone;Avión de combate/Caza/Fighter jet;Hidroavión/Seaplane;Transbordador espacial/Space shuttle;Campanita/Tinker Bell",
+    "Snitch dorada/Snitch/Golden Snitch;Grifo/Griffin;Arpía/Harpy;Esfinge/Sphinx;Gárgola/Gargoyle;Valquiria/Valkyrie;Victoria de Samotracia/Winged Victory;Ícaro/Icarus;Hermes/Mercurio;Niké/Nike (diosa);Harley-Davidson;Aston Martin;Bentley;Chrysler;Mini;Mesa de alas/Mesa plegable",
+    "Querubín/Cherub;Serafín/Seraph;Mothman;Ala-X/X-wing;Caza TIE/TIE fighter",
+    ""],
+
+  ["Nombra algo que sea de color amarillo",
+    "Sol/Sun;Plátano/Banana;Pollito/Chick;Girasol/Sunflower;Bob Esponja/SpongeBob",
+    "Limón amarillo/Limón/Lemon;Taxi;Autobús escolar/School bus;Canario/Canary;Elote/Maíz/Corn;Queso/Cheese;Mantequilla/Butter;Mostaza/Mustard;Yema de huevo/Yema/Yolk;Piña/Pineapple;Mango;Los Simpson/Homero/Bart/The Simpsons;Minions/Minion;Piolín/Tweety;Pac-Man;Pikachu;Patito de hule/Rubber duck;Tarjeta amarilla/Yellow card",
+    "Cempasúchil/Flor de cempasúchil/Marigold;Post-it/Notas adhesivas;Lápiz/Pencil;Semáforo/Luz amarilla/Traffic light;Cinta de precaución/Caution tape;Impermeable/Raincoat;Oro/Gold;Abeja/Bee;Camiseta del América/América;Camiseta de Brasil/Brasil;Tigres;McDonald's;Emoji;Carita feliz/Smiley;Abelardo/Big Bird;Chaleco de seguridad/Safety vest;Casco de construcción/Hard hat;Diente de león/Dandelion",
+    "DHL;Shell;Snapchat;Borussia Dortmund;Curry;Cúrcuma/Turmeric;Azufre/Sulfur;Escudo de Ferrari/Ferrari;Pez cirujano amarillo/Pez cirujano;Rana dorada/Golden frog;Narciso/Daffodil;Flor de calabaza/Squash blossom;Carambola/Starfruit;Guayaba/Guava;Maracuyá/Passion fruit",
+    "Maillot amarillo/Jersey amarillo del Tour de Francia;Submarino amarillo/Yellow Submarine;Camino de ladrillos amarillos/Yellow brick road;Sección Amarilla/Páginas amarillas/Yellow pages;Kodak;National Geographic;IKEA",
+    ""],
+
+  ["Nombra algo que tenga forma de estrella",
+    "Estrella de mar/Starfish;Piñata;Carambola/Starfruit;Patricio Estrella/Patricio",
+    "Anís estrella/Star anise;Estrella del árbol de Navidad/Punta del árbol de Navidad;Placa de sheriff/Sheriff badge;Galleta/Cookie;Varita mágica/Magic wand;Super Estrella/Estrella de Mario/Super Star;Sopa de estrellitas/Pasta de estrellitas;Copo de nieve/Snowflake;Estrella de David/Star of David;Nochebuena/Flor de Nochebuena/Poinsettia",
+    "Bandera de Estados Unidos/American flag;Bandera de Chile;Bandera de Vietnam;Estrella de Hollywood/Paseo de la Fama;Converse;Heineken;Dallas Cowboys/Cowboys;Mercedes-Benz/Mercedes;Estrella ninja/Shuriken;Cortador de galletas/Cookie cutter;Medalla/Condecoración;Estrella de Belén/Star of Bethlehem;Pentagrama/Pentagram;Texaco;Macy's",
+    "Bandera de China;Bandera de Cuba;Estrella roja soviética/Estrella roja;Fuerte abaluartado/Fuerte en forma de estrella/Star fort;Insignia de general/Estrellas de general",
+    "Manzana partida a la mitad/Manzana cortada;Okra cortada/Okra;Fuerte de San Diego",
+    ""],
+
+  ["Nombra algo que tenga escamas",
+    "Pez/Fish;Serpiente/Víbora/Snake;Cocodrilo/Crocodile;Iguana",
+    "Lagartija/Lizard;Dragón/Dragon;Sirena/Mermaid;Camaleón/Chameleon;Tortuga/Turtle;Dinosaurio/Dinosaur;Caimán/Caiman;Salmón/Salmon;Tiburón/Shark",
+    "Pangolín/Pangolin;Mariposa/Ala de mariposa/Butterfly;Piña/Pineapple;Pata de pollo/Patas de las aves/Chicken feet;Dragón de Komodo/Komodo dragon;Godzilla;Armadura de escamas/Scale armor;Botas de piel de víbora/Snakeskin boots;Gecko;Pitón/Python;Anaconda;Cobra;Carpa/Carp;Pez dorado/Goldfish",
+    "Piña de pino/Pine cone;Rata/Cola de rata/Rat;Castor/Cola de castor/Beaver;Polilla/Moth;Caspa/Dandruff;Psoriasis;Armadillo;Gavial;Monstruo de Gila/Gila monster;Aligátor/Alligator;Dragón barbudo/Bearded dragon",
+    "Alcachofa/Artichoke;Avestruz/Ostrich;Celacanto/Coelacanth;Pirarucú/Arapaima;Esturión/Sturgeon;Pejelagarto",
+    "Caracol de pie escamoso/Scaly-foot snail;Bulbo/Bulb"],
+
+  ["Nombra algo que se pueda hornear",
+    "Pan/Bread;Pastel/Cake;Galletas/Cookies;Pizza",
+    "Pollo/Chicken;Papas/Papa/Potatoes;Lasaña/Lasagna;Pay/Tarta/Pie;Empanadas;Pavo/Turkey;Bolillo;Conchas;Brownies;Panqué/Muffin;Pan de muerto;Rosca de Reyes",
+    "Cupcakes/Panquecitos;Croissant/Cuernito;Baguette;Pierna de cerdo/Pierna;Costillas/Ribs;Salmón/Salmon;Calabaza/Pumpkin;Camote/Sweet potato;Manzanas al horno/Baked apples;Plátano macho/Plantain;Flan;Pay de queso/Cheesecake;Pan de elote/Cornbread;Casita de jengibre/Galletas de jengibre/Gingerbread;Bísquets/Biscuits;Quiche;Nachos;Enchiladas;Cochinita pibil;Barbacoa",
+    "Cerámica/Barro/Pottery;Arcilla polimérica/Fimo/Polymer clay;Ladrillos/Bricks;Soufflé/Suflé;Merengue/Meringue;Macarons;Strudel;Berenjena/Eggplant;Pan de ajo/Garlic bread;Coliflor/Cauliflower;Pescado a la sal;Pastel de carne/Meatloaf;Macarrones con queso/Mac and cheese",
+    "Porcelana/Porcelain;Hostias;Totopos horneados;Tejas;Talavera;Panettone/Panetón;Galleta de la fortuna/Fortune cookie",
+    "Stollen;Baklava;Kouign-amann"]
+]);

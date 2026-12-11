@@ -219,3 +219,14 @@ CC.add("deportes", null, [
     "El Pentapichichi;El Ruso",
     ""]
 ]);
+
+// Tercera tanda del 2026-12-11
+CC.add("deportes", null, [
+  ["Nombra una jugada o un término del fútbol soccer (por ejemplo, chilena o penal)",
+    "Gol;Penal/Penalti/Penalty;Tiro de esquina/Córner/Corner;Chilena/Bicycle kick",
+    "Tiro libre/Free kick;Fuera de lugar/Offside;Autogol/Own goal;Tarjeta amarilla/Yellow card;Tarjeta roja/Red card;Saque de banda/Saque de manos/Throw-in;Cabezazo/Remate de cabeza/Header;Volea/Volley;Palomita;Hat-trick/Triplete;Tanda de penales/Penales;Tiempo extra/Prórroga/Extra time",
+    "Tijera/Media tijera;Rabona;Caño/Túnel/Nutmeg;Sombrero;Bicicleta/Step over;Pared/One-two;Globito/Vaselina/Chip;Gol olímpico/Olímpico;Taco/Taconazo/Backheel;Contragolpe/Contraataque/Counterattack;Barrida/Slide tackle;Pase filtrado/Through ball;Centro/Cross;Saque de meta/Goal kick;Mano/Handball;Falta/Foul;VAR;Gol de oro/Muerte súbita/Golden goal;Panenka",
+    "Cuauhtemiña;Ruleta/Marsellesa;Elástica/Flip flap;Tiki-taka;Catenaccio/Cerrojo;Balón parado/Jugada de pizarra/Set piece;Autopase;Lambretta;Gol de vestidor;Doble amarilla;Ley de la ventaja/Ventaja;Presión alta/Pressing;Paradinha;Bote pronto",
+    "Gol fantasma/Ghost goal;Escorpión/Scorpion kick;Cola de vaca;Croqueta;Trivela;Hoja seca/Folha seca",
+    "Zona Cesarini"]
+]);
