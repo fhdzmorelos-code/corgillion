@@ -200,3 +200,22 @@ CC.add("deportes", null, [
     "",
     ""]
 ]);
+
+// Segunda tanda del 2026-12-11
+CC.add("deportes", null, [
+  ["Nombra una mascota oficial de un Mundial de fútbol masculino (por ejemplo, Naranjito)",
+    "Naranjito;Pique;Fuleco",
+    "Footix;Zakumi;Zabivaka;La'eeb/Laeeb;Juanito;Gauchito",
+    "Striker;Ciao;Goleo/Goleo VI;Pille;Willie;Tip y Tap;Zayu",
+    "Ato;Kaz;Nik;Maple;Clutch",
+    "",
+    ""],
+
+  ["Nombra el apodo de un futbolista (como el Chicharito o la Pulga)",
+    "Chicharito/El Chicharito;La Pulga;CR7/El Bicho;El Pibe de Oro/Pelusa",
+    "El Fenómeno;La Saeta Rubia;El Kun;El Pistolero;El Niño;O Rei/El Rey;El Káiser/Kaiser;Zizou;Dibu;Tecatito/El Tecatito;Chucky;El Matador;Hugol",
+    "El Káiser de Michoacán;El Principito;El Burrito;El Pipita/Pipita;El Apache;El Titán;El Fideo;El Tigre;El Pibe;El Loco;Batigol/Bati;El Niño Maravilla;El Toro;La Araña;R10/Dinho;El Emperador;El Divino Codino/Codino;Temo/Cuauh;El Bofo;Brody",
+    "El Mago;La Joya;El Cuti;El Payaso;El Torpedo/Bomber;El Tulipán Negro;El Mágico;El Conejo;El Chiquito;El Arquitecto;El Travieso;La Bruja;El Muñeco",
+    "El Pentapichichi;El Ruso",
+    ""]
+]);

@@ -346,3 +346,30 @@ CC.add("geografia", null, [
     "Nuakchot;Santo Tomé;Praia;Bakú;Ciudad del Cabo",
     "Yaren"]
 ]);
+
+// Segunda tanda del 2026-12-11
+CC.add("geografia", null, [
+  ["Nombra un país que tenga pirámides",
+    "Egipto;México",
+    "Guatemala;Perú;Sudán;Honduras",
+    "Belice;El Salvador;China;Indonesia;Italia",
+    "Estados Unidos;Irak;Irán;Camboya",
+    "Francia;España",
+    ""],
+
+  ["Nombra un país que tenga selva tropical",
+    "Brasil;México;Colombia;Perú;Costa Rica",
+    "Ecuador;Bolivia;Venezuela;Guatemala;Panamá;Honduras;Nicaragua;Belice;Indonesia;Malasia;Filipinas;República Democrática del Congo/RD Congo/Congo Kinshasa",
+    "Guyana;Surinam;Camerún;Gabón;República del Congo/Congo;Nigeria;Ghana;Costa de Marfil;Madagascar;Uganda;Tailandia;Vietnam;Laos;Camboya;Birmania/Myanmar;India;Sri Lanka;Australia;Papúa Nueva Guinea",
+    "Guinea Ecuatorial;República Centroafricana;Liberia;Sierra Leona;Guinea;Brunéi;Bangladés/Bangladesh;Islas Salomón;Fiyi;Samoa;Vanuatu;Trinidad y Tobago;Puerto Rico;Cuba;Jamaica;República Dominicana;Dominica",
+    "Timor Oriental;Ruanda;Burundi;Tanzania;Kenia;Togo;Santo Tomé y Príncipe;Guayana Francesa;China",
+    ""],
+
+  ["Nombra un país que tenga un desierto (por ejemplo, Chile)",
+    "Egipto;México;Chile;Estados Unidos;Arabia Saudita",
+    "Marruecos;Argelia;Libia;Perú;Mongolia;China;Australia;Emiratos Árabes Unidos/Emiratos;Namibia;Israel",
+    "Túnez;Mauritania;Malí;Níger;Chad;Sudán;Botsuana;Sudáfrica;Omán;Yemen;Jordania;Irán;Irak;Kuwait;Catar/Qatar;India;Pakistán;Argentina",
+    "Siria;Afganistán;Kazajistán;Uzbekistán;Turkmenistán;Eritrea;Yibuti;Somalia;Etiopía;Kenia;Angola;Baréin;Bolivia",
+    "España",
+    "Polonia"]
+]);

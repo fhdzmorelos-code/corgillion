@@ -388,3 +388,46 @@ CC.add("clasica", null, [
     "Enterprise;Ranger;Rotor;Tobogán gigante/Resbaladilla gigante/Giant slide;Laberinto/Maze;Teleférico;Gravitrón;Simulador/Simulator",
     ""]
 ]);
+
+// Cuarta tanda del 2026-12-11
+CC.add("clasica", null, [
+  ["Nombra algo que tenga cuello y no sea un animal ni una persona (por ejemplo, una botella)",
+    "Botella;Camisa;Guitarra;Suéter/Sweater/Jersey",
+    "Vestido;Florero/Jarrón/Vase;Playera/Camiseta;Violín;Abrigo;Garrafón/Garrafa/Water jug/Jug",
+    "Chamarra;Blusa;Saco/Blazer;Playera polo/Polo;Sudadera;Bajo/Bajo eléctrico;Contrabajo;Ukulele;Diente;Pie",
+    "Matraz/Flask/Lab flask;Cuello uterino/Útero;Fémur;Mandolina;Charango;Banjo;Cántaro/Pitcher;Ánfora/Amphora;Licorera/Decantador;Bata",
+    "Retorta/Retort;Lámpara de cuello de ganso/Micrófono de cuello de ganso/Gooseneck lamp;Calabaza de cuello/Butternut squash",
+    ""],
+
+  ["Nombra algo que tenga semillas",
+    "Sandía;Manzana;Naranja;Uva",
+    "Fresa;Melón;Papaya;Granada;Kiwi;Pepino;Chile;Jitomate/Tomate;Limón;Aguacate;Girasol",
+    "Calabaza;Pimiento/Pimiento morrón;Maracuyá/Fruta de la pasión;Guayaba;Higo;Pitaya/Pitahaya;Mamey;Chirimoya;Tuna/Prickly pear;Berenjena;Pera;Toronja/Pomelo;Mango;Durazno/Melocotón;Cereza;Frambuesa;Zarzamora/Mora;Elote/Maíz;Ejote;Chícharo/Guisante",
+    "Pan con ajonjolí/Pan de hamburguesa/Sesame bun;Bagel;Pan multigrano/Multigrain bread;Barra de granola/Granola bar;Cacao/Mazorca de cacao;Café/Cereza de café;Vainilla;Chía/Chia;Zapote;Okra;Calabacita/Calabacín;Tamarindo;Ciruela;Chabacano/Albaricoque",
+    "Alpiste/Comedero de pájaros/Birdseed/Bird feeder;Sobre de semillas/Seed packet;Mostaza;Anís/Anise;Cilantro;Amapola;Algodón;Piña de pino/Pine cone/Pinecone;Diente de león",
+    "Maraca;Bóveda de Svalbard/Banco de semillas de Svalbard/Svalbard Global Seed Vault/Seed vault"],
+
+  ["Nombra un alimento o un postre que se haga con leche y no sea una bebida",
+    "Queso;Yogur/Yogurt;Mantequilla;Helado/Nieve",
+    "Flan;Arroz con leche;Cajeta;Crema;Pastel de tres leches/Tres leches;Requesón/Ricotta/Cottage cheese;Leche condensada;Dulce de leche",
+    "Chongos zamoranos;Jericalla;Natilla;Pay de queso/Cheesecake;Panna cotta;Gelatina de leche/Milk jelly;Jamoncillo;Glorias;Puré de papa/Mashed potatoes;Bechamel/Salsa bechamel/Béchamel/White sauce;Paleta de leche/Paleta de crema/Ice pop/Milk popsicle;Natas;Leche quemada",
+    "Ghee/Mantequilla clarificada;Crema pastelera/Pastry cream/Custard;Crema catalana;Crème brûlée;Macarrones de leche;Cuajada;Leche en polvo/Powdered milk/Milk powder;Mantecado;Gratín/Papas gratinadas;Hot cakes/Panqueques/Pancakes;Pan de leche/Milk bread",
+    "Kulfi;Gulab jamun;Ras malai;Paneer;Skyr;Labneh;Brigadeiro;Quesillo;Alfajor",
+    "Burfi;Kheer;Manjar blanco/Blancmange/Blancmange"],
+
+  ["Nombra un dulce típico mexicano (por ejemplo, una alegría)",
+    "Alegría;Cocada;Mazapán;Palanqueta;Cajeta",
+    "Jamoncillo;Ate/Ate con queso;Glorias;Obleas;Dulce de tamarindo/Tamarindo;Calaverita de azúcar/Sugar skull;Camote de Puebla/Camotes;Borrachitos",
+    "Muégano;Charamusca;Pepitoria;Leche quemada/Dulce de leche quemada;Calabaza en tacha;Cacahuate garapiñado/Garapiñados/Candied peanuts;Rollo de guayaba/Guava roll;Tortitas de Santa Clara;Besitos de coco/Coconut kisses;Fruta cristalizada/Frutas cristalizadas/Candied fruit;Trompada;Alfeñique;Macarrones de leche;Acitrón/Biznaga cristalizada;Dulce de chilacayote",
+    "Pulparindo;Duvalín;Picafresa;Pelón Pelo Rico;Rockaleta;Paleta Payaso;Limones rellenos de coco;Dulce de nanche;Huevos reales;Gaznates;Merengues/Meringues",
+    "Queso de tuna/Melcocha;Cabello de ángel/Angel's hair;Tejocotes cristalizados/Tejocotes;Mostachones;Dulce de higo",
+    "Pinole"],
+
+  ["Nombra un juego que se juegue con dados",
+    "Monopoly/Turista;Serpientes y escaleras;Parchís/Ludo/Parcheesi/Ludo;Cubilete",
+    "Yahtzee/Yatzy;Póker de dados/Dice poker;Risk;Catan/Colonos de Catán;Dungeons & Dragons/Calabozos y Dragones/D&D;Backgammon/Tablas;Juego de la oca/La oca/Game of the Goose;Clue/Cluedo;Mario Party",
+    "Generala;Craps;Dudo/Perudo/Liar's Dice/Liar's Dice;Trivial Pursuit;Pictionary;Jumanji;Farkle/Diez mil;Sic Bo;Bunco",
+    "Patolli;Zombie Dice;King of Tokyo;Can't Stop;Warhammer;Chuck-a-luck",
+    "Juego real de Ur/Real juego de Ur;Mahjong;Shut the Box;Cee-lo",
+    "Hazard;Barco, capitán y tripulación/Ship, Captain and Crew"]
+]);

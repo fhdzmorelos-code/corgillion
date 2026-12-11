@@ -426,6 +426,12 @@ CC.traducciones({
   "Nombra un personaje de un cuento de hadas o de un cuento clásico (por ejemplo, Caperucita Roja)": "Name a character from a fairy tale or classic story (for example, Little Red Riding Hood)",
   "Nombra un juego mecánico o un juego de feria": "Name an amusement ride or a fair game",
 
+  "Nombra algo que tenga cuello y no sea un animal ni una persona (por ejemplo, una botella)": "Name something that has a neck and isn't an animal or a person (for example, a bottle)",
+  "Nombra algo que tenga semillas": "Name something that has seeds",
+  "Nombra un alimento o un postre que se haga con leche y no sea una bebida": "Name a food or dessert made with milk that isn't a drink",
+  "Nombra un dulce típico mexicano (por ejemplo, una alegría)": "Name a traditional Mexican sweet (for example, an alegría)",
+  "Nombra un juego que se juegue con dados": "Name a game played with dice",
+
   // ---------- Pokémon ----------
   "Nombra un Pokémon inicial de tipo Fuego": "Name a Fire-type starter Pokémon",
   "Nombra un Pokémon inicial de tipo Agua": "Name a Water-type starter Pokémon",
@@ -638,7 +644,13 @@ CC.traducciones({
   "Nombra una copa o un torneo que pueda ganar un club de fútbol (por ejemplo, la Champions League)": "Name a cup or competition a soccer club can win (for example, the Champions League)",
   "Nombra un equipo de la NFL que nunca haya ganado el Super Bowl": "Name an NFL team that has never won the Super Bowl",
 
+  "Nombra una mascota oficial de un Mundial de fútbol masculino (por ejemplo, Naranjito)": "Name an official mascot of a men's FIFA World Cup (for example, Naranjito)",
+  "Nombra el apodo de un futbolista (como el Chicharito o la Pulga)": "Name a soccer player's nickname (like Chicharito or La Pulga)",
+
   // ---------- Geografía ----------
+  "Nombra un país que tenga pirámides": "Name a country that has pyramids",
+  "Nombra un país que tenga selva tropical": "Name a country that has tropical rainforest",
+  "Nombra un país que tenga un desierto (por ejemplo, Chile)": "Name a country that has a desert (for example, Chile)",
   "Nombra un país que haya sido colonia del Reino Unido (por ejemplo, la India)": "Name a country that was a British colony (for example, India)",
   "Nombra un país que haya sido colonia de España o de Portugal": "Name a country that was a colony of Spain or Portugal",
   "Nombra un país que haya sido colonia de Francia (por ejemplo, Haití)": "Name a country that was a French colony (for example, Haiti)",
