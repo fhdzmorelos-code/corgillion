@@ -418,6 +418,14 @@ CC.traducciones({
   "Nombra algo que sea pegajoso": "Name something sticky",
   "Nombra algo que se pueda coleccionar": "Name something people collect",
 
+  "Nombra algo que tenga espejo": "Name something that has a mirror",
+  "Nombra algo que flote en el agua": "Name something that floats on water",
+  "Nombra algo que tenga reloj (por ejemplo, el microondas)": "Name something that has a clock (for example, a microwave)",
+  "Nombra algo que se pueda soplar": "Name something you can blow (or blow on)",
+  "Nombra algo que tenga hoyos o agujeros": "Name something that has holes",
+  "Nombra un personaje de un cuento de hadas o de un cuento clásico (por ejemplo, Caperucita Roja)": "Name a character from a fairy tale or classic story (for example, Little Red Riding Hood)",
+  "Nombra un juego mecánico o un juego de feria": "Name an amusement ride or a fair game",
+
   // ---------- Pokémon ----------
   "Nombra un Pokémon inicial de tipo Fuego": "Name a Fire-type starter Pokémon",
   "Nombra un Pokémon inicial de tipo Agua": "Name a Water-type starter Pokémon",

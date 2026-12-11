@@ -329,3 +329,62 @@ CC.add("clasica", null, [
     "Tamagotchi;Dedales/Thimbles;Encendedores/Lighters;Cajas de cerillos/Matchboxes;Posavasos/Coasters;Juguetes de Kinder Sorpresa/Kinder Surprise toys;Placas de carro/License plates;Lápices/Pencils;Mapas;Matrioskas/Muñecas rusas/Matryoshka dolls/Nesting dolls;Tazas/Mugs;Cámaras antiguas/Vintage cameras",
     "Pisapapeles/Paperweights;Bolsas de mareo/Airsickness bags/Barf bags;Etiquetas de fruta/Fruit stickers;Meteoritos/Meteorites;Tarjetas telefónicas/Phone cards;Frascos de perfume/Perfume bottles"]
 ]);
+
+// Tercera tanda del 2026-12-11
+CC.add("clasica", null, [
+  ["Nombra algo que tenga espejo",
+    "Baño;Carro/Coche/Car;Tocador/Peinador;Ropero/Clóset",
+    "Retrovisor/Espejo retrovisor/Rearview mirror;Elevador/Ascensor;Polvera/Estuche de maquillaje/Compact mirror/Compact;Peluquería/Estética;Gimnasio;Moto/Motocicleta/Motorcycle",
+    "Telescopio;Cámara réflex/Cámara;Periscopio;Caleidoscopio/Kaleidoscope;Bola de disco/Bola disco/Disco ball;Estudio de danza/Salón de ballet/Dance studio;Casa de los espejos/Laberinto de espejos/House of mirrors/Hall of mirrors;Consultorio del dentista/Espejo dental/Dentista;Bicicleta;Faro",
+    "Microscopio;Láser/Laser;Horno solar/Solar oven;Probador de ropa/Probador/Fitting room/Dressing room;Autobús;Camión/Truck/Bus;Linterna",
+    "Sextante;Oftalmoscopio/Ophthalmoscope;Planta solar de torre/Concentrador solar/Solar power tower;Proyector;Fotocopiadora;Telescopio espacial James Webb/James Webb;Blancanieves",
+    "Luna"],
+
+  ["Nombra algo que flote en el agua",
+    "Barco;Patito de hule/Pato de hule/Rubber duck/Rubber ducky;Corcho;Madera/Tronco",
+    "Hielo;Boya;Salvavidas/Flotador;Pelota;Aceite/Oil;Botella vacía/Botella;Coco",
+    "Iceberg/Iceberg;Lancha;Kayak/Canoa;Tabla de surf;Hoja/Hojas;Pluma;Unicel/Poliestireno;Manzana;Globo;Nenúfar/Lirio acuático;Balsa;Colchón inflable/Air mattress/Pool float",
+    "Piedra pómez/Pómez/Pumice;Huevo podrido/Huevo viejo/Rotten egg;Naranja;Plátano;Vela de parafina/Vela;Jabón Ivory/Ivory soap;Sargazo/Algas;Tapa de botella/Tapón de plástico/Bottle cap;Cáscara de nuez/Nutshell/Walnut shell;Barco de papel",
+    "Hidroavión/Seaplane;Portaaviones;Madera de balsa/Balsa wood;Cera/Wax",
+    "Islas de los uros/Islas flotantes de los uros/Uros islands/Floating islands"],
+
+  ["Nombra algo que tenga reloj (por ejemplo, el microondas)",
+    "Celular/Teléfono;Microondas;Computadora;Horno",
+    "Carro/Tablero del carro/Car;Torre del reloj/Torre;Iglesia/Campanario;Estación de tren/Estación/Train station;Salón de clases/Escuela;Estadio/Marcador;Cafetera",
+    "Big Ben;Aeropuerto;Ajedrez/Reloj de ajedrez;Bomba de tiempo/Bomba/Time bomb;Básquetbol/Reloj de tiro/Basketball/Shot clock;Estufa;Videocasetera/VCR;Banco;Palacio municipal/Ayuntamiento/City hall/Town hall",
+    "El cocodrilo de Peter Pan/Cocodrilo de Peter Pan/Tic-Tac/Tick-Tock the Crocodile/Tick-Tock;El Conejo Blanco/Conejo Blanco/White Rabbit;Grand Central;Quirófano/Hospital;Andén/Metro;Lavadora;Parquímetro/Parking meter",
+    "Flavor Flav;Kremlin/Torre Spásskaya;Reloj Monumental de Pachuca/Pachuca;Reloj astronómico de Praga/Ayuntamiento de Praga/Prague astronomical clock",
+    ""],
+
+  ["Nombra algo que se pueda soplar",
+    "Vela/Velas;Globo;Silbato;Trompeta",
+    "Flauta;Burbujas/Bubbles;Diente de león;Sopa/Sopa caliente/Soup;Café;Polvo;Fuego/Fogata;Pastel de cumpleaños/Birthday cake",
+    "Vidrio;Chicle;Espantasuegras/Matasuegras/Party horn/Party blower;Pestaña/Eyelash;Popote/Pajilla;Beso;Cartucho de videojuego/Cartucho/Game cartridge/Cartridge;Dados/Dado;Saxofón;Armónica",
+    "Gaita;Ocarina;Caracol marino/Caracol;Cuerno;Clarinete;Tuba;Botella;Hoja de pasto/Blade of grass/Grass;Ceniza;Brasas/Embers;Cerbatana/Blowgun/Blowpipe;Manos/Manos frías/Hands/Cold hands;Uñas/Uñas recién pintadas",
+    "Didgeridoo/Didyeridú;Shofar;Vuvuzela/Corneta;Alcoholímetro;Kazoo",
+    "Castillo de naipes/Torre de cartas/House of cards;Casa de paja/Straw house/House of straw"],
+
+  ["Nombra algo que tenga hoyos o agujeros",
+    "Queso suizo/Queso;Colador/Coladera/Colander/Strainer;Esponja;Red",
+    "Botón/Button;Cinturón;Dona;Regadera;Salero;Calcetín roto/Calcetín/Holey sock/Sock;Flauta;Tenis/Zapatos",
+    "Rallador;Mosquitero/Mosquito net/Screen;Bola de boliche/Bowling ball;Campo de golf/Golf;Crocs;Galletas saladas/Galletas Ritz/Crackers;Maceta;Orejas perforadas/Oreja;Cerradura/Keyhole/Lock;Teléfono de disco/Rotary phone;Coral;Pan;Hojas perforadas/Hole-punched paper",
+    "Capa de ozono;Calle/Carretera/Street/Road/Potholes;Pelota de wiffle/Wiffle ball;Ocarina;Armónica;Malla ciclónica/Reja/Chain-link fence;Encaje;Piedra pómez;Hormiguero;Disco de vinil/Vinil/Vinyl record/Record;CD/Disco compacto;Lavadora;Cernidor/Tamiz/Sieve/Sifter;Llanta ponchada/Flat tire",
+    "Saxofón;Tarjeta perforada/Punch card",
+    ""],
+
+  ["Nombra un personaje de un cuento de hadas o de un cuento clásico (por ejemplo, Caperucita Roja)",
+    "Caperucita Roja/Caperucita/Little Red Riding Hood;Blancanieves;Cenicienta;El lobo feroz/Lobo feroz/Lobo;Pinocho",
+    "Rapunzel;Hansel;Gretel;La Bella Durmiente/Bella Durmiente/Aurora;Ricitos de Oro/Goldilocks;Los tres cerditos/Tres cerditos/Three Little Pigs;El Gato con Botas/Gato con Botas;El Patito Feo/Patito Feo/Ugly Duckling;La Sirenita/Sirenita;Peter Pan;Hada madrina/Fairy godmother",
+    "Pulgarcito/Tom Thumb/Hop-o-My-Thumb;Rumpelstiltskin;El Príncipe Rana/Príncipe sapo/Rey Rana/Frog Prince;Jack/Jack and the Beanstalk;Aladino/Aladdin;Alí Babá/Ali Baba;El Flautista de Hamelín/Flautista de Hamelín/Pied Piper;La Reina de las Nieves/Reina de las Nieves/Snow Queen;Pulgarcita/Thumbelina;La Bella/Bella/Beauty/Belle;La Bestia/Bestia/Beast;Los siete enanitos/Siete enanitos/Enanitos/Seven Dwarfs/Dwarfs;Madrastra;Bruja;Ogro/Ogre;Gigante/Giant;Abuelita/Grandma/Grandmother;Leñador/Cazador",
+    "Barba Azul/Bluebeard;El soldadito de plomo/Soldadito de plomo/Steadfast Tin Soldier/Tin soldier;La princesa y el guisante/Princesa y el guisante/Princess and the Pea;Simbad/Simbad el marino/Sinbad;Juan sin Miedo/The boy who went forth to learn fear;La lechera/The milkmaid;Ratoncito Pérez/Tooth fairy;Hermanastras/Stepsisters;Pepito Grillo/Jiminy Cricket;Geppetto;Hada Azul/Blue Fairy;Campanita/Tinker Bell/Tinker Bell;Capitán Garfio/Garfio;Los músicos de Bremen/Músicos de Bremen/Town Musicians of Bremen;El emperador/El traje nuevo del emperador/The Emperor's New Clothes/Emperor;La pequeña cerillera/Niña de los fósforos/Vendedora de cerillos/Little Match Girl",
+    "Baba Yagá/Baba Yaga;Garbancito;Piel de Asno/Donkeyskin;Las doce princesas bailarinas/Doce princesas bailarinas/Twelve Dancing Princesses;El sastrecillo valiente/Sastrecillo valiente/Brave Little Tailor;Mamá Oca/Mother Goose;Sherezade/Scheherazade;Genio de la lámpara/Genio/Genie;Vasilisa;Gerda",
+    "Rosarroja/Rose-Red;Rey Pico de Tordo/Rey Barba de Tordo/King Thrushbeard;Riquete el del Copete/Riquet with the Tuft"],
+
+  ["Nombra un juego mecánico o un juego de feria",
+    "Rueda de la fortuna/Ferris wheel;Carrusel/Caballitos/Calesita;Montaña rusa;Carritos chocones/Carros chocones/Bumper cars",
+    "Tazas locas/Tazas/Teacups/Teacup ride;Casa del terror/Casa embrujada;Sillas voladoras/Swing ride/Wave swinger;Tiro al blanco/Shooting gallery;Barco pirata/Pirate ship;Martillo;Tren fantasma/Ghost train",
+    "Ratón loco/Wild Mouse;Kamikaze;Casa de los espejos/House of mirrors/Hall of mirrors;Pesca de patitos/Patitos/Duck pond/Hook a duck;Aros a las botellas/Aros/Ring toss;Reventar globos/Globos con dardos/Balloon darts;Látigo;Pulpo;Gusanito/Oruga/Caterpillar;Brincolín/Inflables/Bounce house/Bouncy castle;Caída libre/Torre de caída libre;Troncos/Rápidos/Log flume;Toro mecánico/Mechanical bull",
+    "Tagadá;Zipper;Avioncitos;Carrera de caballitos/Derby;Golpea al topo/Whac-A-Mole/Whack-a-mole;Máquina de peluches/Garra/Claw machine/Claw crane;Lotería;Prueba de fuerza/Campana de fuerza/High striker/Strength tester",
+    "Enterprise;Ranger;Rotor;Tobogán gigante/Resbaladilla gigante/Giant slide;Laberinto/Maze;Teleférico;Gravitrón;Simulador/Simulator",
+    ""]
+]);
