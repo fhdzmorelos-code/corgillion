@@ -1750,15 +1750,97 @@
    "since": "2026-12-10",
    "filas": []
   },
-  {"since": "2026-12-11", "filas": [
-   ["Nombra una película de acción de los años 90 (Action en IMDb, 1,000+ votos)", {"genero": "Action", "anio_min": 1990, "anio_max": 1999}]
-  ]},
-  {"since": "2026-12-12", "filas": [
-   ["Nombra una película en la que actúe Harrison Ford o Denzel Washington", {"reparto": ["Q81328", "Q42101"]}]
-  ]},
-  {"since": "2026-12-13", "filas": [
-   ["Nombra una película de Warner Bros.", {"productora": ["Q126399", "Q8016302", "Q7969706", "Q3298971"]}]
-  ]}
+  {
+   "since": "2026-12-11",
+   "filas": [
+    [
+     "Nombra una película de acción de los años 90 (Action en IMDb, 1,000+ votos)",
+     {
+      "genero": "Action",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ]
+   ]
+  },
+  {
+   "since": "2026-12-12",
+   "filas": [
+    [
+     "Nombra una película en la que actúe Harrison Ford o Denzel Washington",
+     {
+      "reparto": [
+       "Q81328",
+       "Q42101"
+      ]
+     }
+    ],
+    [
+     "Nombra una película de ciencia ficción de los años 90 (Sci-Fi en IMDb, 1,000+ votos)",
+     {
+      "genero": "Sci-Fi",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una película romántica de los años 90 (Romance en IMDb, 1,000+ votos)",
+     {
+      "genero": "Romance",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una comedia de los años 2010 (Comedy en IMDb, 1,000+ votos)",
+     {
+      "genero": "Comedy",
+      "anio_min": 2010,
+      "anio_max": 2019
+     }
+    ],
+    [
+     "Nombra una película de acción de los años 2010 (Action en IMDb, 1,000+ votos)",
+     {
+      "genero": "Action",
+      "anio_min": 2010,
+      "anio_max": 2019
+     }
+    ],
+    [
+     "Nombra una película de fantasía de los años 90 (Fantasy en IMDb, 1,000+ votos)",
+     {
+      "genero": "Fantasy",
+      "anio_min": 1990,
+      "anio_max": 1999
+     }
+    ],
+    [
+     "Nombra una película de aventuras de los años 2000 (Adventure en IMDb, 1,000+ votos)",
+     {
+      "genero": "Adventure",
+      "anio_min": 2000,
+      "anio_max": 2009
+     }
+    ]
+   ]
+  },
+  {
+   "since": "2026-12-13",
+   "filas": [
+    [
+     "Nombra una película de Warner Bros.",
+     {
+      "productora": [
+       "Q126399",
+       "Q8016302",
+       "Q7969706",
+       "Q3298971"
+      ]
+     }
+    ]
+   ]
+  }
  ],
  "completar": [
   [

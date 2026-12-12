@@ -404,5 +404,11 @@ CC.traducciones({
   "Nombra una película en la que actúe Emma Stone o Jennifer Lawrence": "Name a movie starring Emma Stone or Jennifer Lawrence",
   "Nombra una película en la que actúe Anne Hathaway o Jennifer Aniston": "Name a movie starring Anne Hathaway or Jennifer Aniston",
   "Nombra una película en la que actúe Margot Robbie, Ana de Armas o Florence Pugh": "Name a movie starring Margot Robbie, Ana de Armas or Florence Pugh",
-  "Nombra una película en la que actúe Emma Watson o Angelina Jolie": "Name a movie starring Emma Watson or Angelina Jolie"
+  "Nombra una película en la que actúe Emma Watson o Angelina Jolie": "Name a movie starring Emma Watson or Angelina Jolie",
+  "Nombra una película de ciencia ficción de los años 90 (Sci-Fi en IMDb, 1,000+ votos)": "Name a 1990s sci-fi movie (Sci-Fi on IMDb, 1,000+ votes)",
+  "Nombra una película romántica de los años 90 (Romance en IMDb, 1,000+ votos)": "Name a 1990s romance movie (Romance on IMDb, 1,000+ votes)",
+  "Nombra una comedia de los años 2010 (Comedy en IMDb, 1,000+ votos)": "Name a 2010s comedy (Comedy on IMDb, 1,000+ votes)",
+  "Nombra una película de acción de los años 2010 (Action en IMDb, 1,000+ votos)": "Name a 2010s action movie (Action on IMDb, 1,000+ votes)",
+  "Nombra una película de fantasía de los años 90 (Fantasy en IMDb, 1,000+ votos)": "Name a 1990s fantasy movie (Fantasy on IMDb, 1,000+ votes)",
+  "Nombra una película de aventuras de los años 2000 (Adventure en IMDb, 1,000+ votos)": "Name a 2000s adventure movie (Adventure on IMDb, 1,000+ votes)"
 });
