@@ -172,8 +172,30 @@
    ["Nombra un país cuyo nombre en español empiece con la letra N o con la letra R", {"tipo": "pais", "empieza": ["n", "r"]}],
    ["Nombra un río que pase por Colombia o por Venezuela", {"tipo": "rio", "pais": ["COL", "VEN"], "fama_min": 10, "excluir": ["Río Esequibo"]}],
    ["Nombra un lago de Canadá", {"tipo": "lago", "pais": "CAN", "fama_min": 15, "excluir": ["Lago Agassiz"]}]
+  ]},
+  {"since": null, "filas": [
+    ["Nombra una ciudad de Tailandia", {"tipo": "ciudad", "pais": "THA"}],
+    ["Nombra un río de Canadá", {"tipo": "rio", "pais": "CAN"}],
+    ["Nombra una montaña de Asia de más de 5,000 metros de altura", {"tipo": "montana", "continente": "Asia", "medida_min": 5000}],
+    ["Nombra un lago de Estados Unidos", {"tipo": "lago", "pais": "USA"}],
+    ["Nombra un país de África cuyo nombre en español termine en la letra A", {"tipo": "pais", "continente": "África", "termina": "a"}],
+    ["Nombra un país que tenga frontera terrestre con la India, Kenia o Polonia", {"tipo": "pais", "frontera_con": ["IND", "KEN", "POL"]}],
+    ["Nombra una ciudad de Israel, Jordania o Líbano", {"tipo": "ciudad", "pais": ["ISR", "JOR", "LBN"]}],
+    ["Nombra la capital de un país de Europa cuyo nombre termine en la letra A", {"tipo": "capital", "continente": "Europa", "termina": "a"}],
+    ["Nombra una montaña de España o de Francia", {"tipo": "montana", "pais": ["ESP", "FRA"]}],
+    ["Nombra una isla de un país de habla hispana de Norteamérica, Centroamérica o el Caribe", {"tipo": "isla", "continente": "Norteamérica", "pais_cond": {"idioma": "Spanish"}}],
+    ["Nombra un país cuyo nombre en español tenga exactamente cinco letras", {"tipo": "pais", "letras": 5}],
+    ["Nombra una capital nacional cuyo nombre en español tenga exactamente cuatro letras", {"tipo": "capital", "letras": 4}],
+    ["Nombra un país de Europa sin salida al mar", {"tipo": "pais", "continente": "Europa", "sin_mar": true}],
+    ["Nombra un país donde el francés sea idioma oficial", {"tipo": "pais", "idioma": "French"}],
+    ["Nombra un país que tenga frontera terrestre con Ecuador, Siria o Bélgica", {"tipo": "pais", "frontera_con": ["ECU", "SYR", "BEL"]}],
+    ["Nombra un país de Asia cuyo nombre en español empiece con la letra I, J o K", {"tipo": "pais", "continente": "Asia", "empieza": ["i", "j", "k"]}],
+    ["Nombra la capital de un país de África cuyo nombre empiece con la letra A, B o D", {"tipo": "capital", "continente": "África", "empieza": ["a", "b", "d"]}],
+    ["Nombra una capital nacional cuyo nombre en español tenga exactamente siete letras", {"tipo": "capital", "letras": 7}],
+    ["Nombra un país de Europa cuyo nombre en español empiece con la letra E, I o L", {"tipo": "pais", "continente": "Europa", "empieza": ["e", "i", "l"]}],
+    ["Nombra la capital de un país de Asia cuyo nombre termine en la letra A o en la letra I", {"tipo": "capital", "continente": "Asia", "termina": ["a", "i"]}]
   ]}
- ],
+],
  "completar": [
   ["Nombra una ciudad de Argentina", {"tipo": "ciudad", "pais": "ARG"}],
   ["Nombra una isla de Asia", {"tipo": "isla", "continente": "Asia", "fama_min": 30}],

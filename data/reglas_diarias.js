@@ -234,3 +234,27 @@ CC.regla("pokemon", { since: "2026-12-13" }, [
   ["Nombra un Pokémon de tipo Normal con 100 o más de PS base", {"tipo": ["Normal"], "ps_min": 100}],
   ["Nombra un Pokémon de tipo Fantasma con 100 o más de ataque base", {"tipo": ["Fantasma"], "ataque_min": 100}]
 ]);
+
+// Repuesto de las consignas que faltaron el 3 y el 5 de diciembre de 2026 (fecha ya pasada: van directo a los modos libres).
+CC.regla("pokemon", { since: "2026-12-03" }, [
+  ["Nombra un Pokémon de tipo Eléctrico que pueda evolucionar", {"tipo": ["Eléctrico"], "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Lucha con 100 o más de ataque base", {"tipo": ["Lucha"], "ataque_min": 100}],
+  ["Nombra un Pokémon de tipo Bicho de la primera o la segunda generación", {"tipo": ["Bicho"], "gen": [1, 2]}],
+  ["Nombra un Pokémon de tipo Roca de Kanto o Johto", {"tipo": ["Roca"], "gen": [1, 2]}],
+  ["Nombra un Pokémon legendario o mítico de tipo Psíquico", {"tipo": ["Psíquico"], "leg": "cualquiera"}],
+  ["Nombra un Pokémon de tipo Volador que pese 50 kg o más", {"tipo": ["Volador"], "peso_min": 50}],
+  ["Nombra un Pokémon de tipo Dragón de la quinta generación o anteriores", {"tipo": ["Dragón"], "gen_max": 5}],
+  ["Nombra un Pokémon de color rojo que no sea de tipo Fuego", {"color": "Rojo", "sin_tipo": ["Fuego"]}],
+  ["Nombra un Pokémon de tipo Tierra de la primera o la segunda generación", {"tipo": ["Tierra"], "gen": [1, 2]}],
+  ["Nombra un Pokémon de tipo Hada que pueda evolucionar", {"tipo": ["Hada"], "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Hielo de la primera a la cuarta generación", {"tipo": ["Hielo"], "gen_max": 4}],
+  ["Nombra un Pokémon de tipo Fantasma o Siniestro que no sea legendario ni mítico", {"tipo": ["Fantasma", "Siniestro"], "leg": "no"}],
+  ["Nombra un Pokémon que viva en las montañas y sea de tipo Roca o Tierra", {"habitat": "montaña", "tipo": ["Roca", "Tierra"]}],
+  ["Nombra un Pokémon de tipo Agua que viva en el mar", {"habitat": "mar", "tipo": ["Agua"]}],
+  ["Nombra un Pokémon que viva en el bosque y no sea de tipo Bicho ni Planta", {"habitat": "bosque", "sin_tipo": ["Bicho", "Planta"]}],
+  ["Nombra un Pokémon de tipo Acero de la tercera generación o anteriores", {"tipo": ["Acero"], "gen_max": 3}],
+  ["Nombra un Pokémon de tipo Fuego de la primera o la segunda generación", {"tipo": ["Fuego"], "gen": [1, 2]}],
+  ["Nombra un Pokémon de tipo Psíquico de la primera generación", {"tipo": ["Psíquico"], "gen": [1]}],
+  ["Nombra un Pokémon de tipo Volador de la primera generación", {"tipo": ["Volador"], "gen": [1]}],
+  ["Nombra un Pokémon de tipo Normal de la segunda o la tercera generación", {"tipo": ["Normal"], "gen": [2, 3]}]
+]);
