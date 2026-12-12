@@ -474,3 +474,46 @@ CC.add("clasica", null, [
     "Porcelana/Porcelain;Hostias;Totopos horneados;Tejas;Talavera;Panettone/Panetón;Galleta de la fortuna/Fortune cookie",
     "Stollen;Baklava;Kouign-amann"]
 ]);
+
+// Sexta tanda del 2026-12-11
+CC.add("clasica", null, [
+  ["Nombra algo que tenga ojos y no sea un animal ni una persona (por ejemplo, una papa)",
+    "Papa/Potato;Peluche/Oso de peluche/Teddy bear;Muñeca/Doll;Aguja/Needle",
+    "Huracán/Ciclón/Hurricane/Cyclone;Muñeco de nieve/Snowman;Títere/Marioneta/Puppet;Robot;Máscara/Mask;Emoji;Carita feliz/Smiley;Monstruo/Monster;Extraterrestre/Alien;Fantasma/Ghost;Queso suizo/Queso gruyer/Swiss cheese;Caricatura/Cartoon",
+    "Coco/Coconut;Señor Cara de Papa/Mr. Cara de Papa/Mr. Potato Head;Pinocho/Pinocchio;Furby;Minion;Mike Wazowski;Ojo turco/Nazar/Evil eye;Billete de un dólar/Dollar bill;Cerradura/Ojo de la cerradura/Keyhole;Ojo de Sauron/Eye of Sauron;London Eye/Ojo de Londres;Figura de acción/Action figure;Calabaza de Halloween/Jack-o'-lantern",
+    "Ojo de Dios/God's eye;Reflejante/Reflector/Cat's eye",
+    "Puente/Arcos de un puente/Bridge;Lente ojo de pez/Ojo de pez/Fisheye lens;Ojo de Horus/Eye of Horus;Ojo de la Providencia/Eye of Providence",
+    ""],
+
+  ["Nombra algo que se pueda inflar",
+    "Globo/Balloon;Pelota/Balón/Ball;Llanta/Neumático/Tire;Colchón inflable/Air mattress",
+    "Flotador/Salvavidas/Pool float;Alberca inflable/Inflatable pool;Brincolín/Castillo inflable/Bouncy castle;Bolsa de aire/Airbag;Chaleco salvavidas/Life jacket;Lancha inflable/Bote inflable/Inflatable boat;Cachetes/Mejillas/Cheeks;Pulmones/Lungs;Pez globo/Pufferfish;Chicle/Bomba de chicle/Bubble gum;Alitas/Manguitos/Floaties;Pelota de yoga/Pelota de pilates/Yoga ball",
+    "Globo aerostático/Hot air balloon;Dirigible/Blimp;Almohada de viaje/Travel pillow;Bolsa de papel/Paper bag;Guante de látex/Latex glove;Muñeco inflable de publicidad/Tubo bailarín/Inflatable tube man;Disfraz inflable/Inflatable costume;Adorno navideño inflable/Christmas inflatable",
+    "Sofá inflable/Inflatable couch;Tabla de paddle inflable/Paddle board/SUP;Precios/Inflación/Prices;Ego;Currículum/Curriculum/Resume;Gaita/Bagpipes;Sapo/Toad;Baumanómetro/Brazalete de presión/Blood pressure cuff;Arco inflable/Inflatable arch",
+    "Cifras/Números/Numbers;Balón gástrico/Gastric balloon;Fragata/Frigatebird",
+    "Domo inflable/Techo inflable/Air dome"],
+
+  ["Nombra algo que tenga cuerdas (por ejemplo, una guitarra)",
+    "Guitarra/Guitar;Violín/Violin;Piano;Arpa/Harp",
+    "Raqueta/Racket;Arco/Bow;Bajo/Bass;Ukulele;Violonchelo/Chelo/Cello;Contrabajo/Double bass;Ring de box/Ring/Boxing ring;Columpio/Swing;Papalote/Cometa/Kite;Títere/Marioneta/Puppet;Mandolina/Mandolin;Banjo;Requinto;Jarana;Guitarrón",
+    "Ballesta/Crossbow;Hamaca/Hammock;Tendedero/Clothesline;Trompo/Spinning top;Yoyo/Yo-yo;Paracaídas/Parachute;Velero/Barco de vela/Sailboat;Pozo/Well;Puente colgante/Suspension bridge;Piñata;Red/Net;Garganta/Cuerdas vocales/Vocal cords;Vihuela;Tirolesa/Zipline",
+    "Sitar;Laúd/Lute;Lira/Lyre;Charango;Balalaika;Clavecín/Clavicordio/Harpsichord;Reloj de cuerda/Juguete de cuerda/Wind-up toy;Campana/Bell;Caña de pescar/Fishing rod;Mochila de cuerdas/Bolsa de cordón/Drawstring bag;Sudadera/Hoodie;Persiana/Blinds",
+    "Salterio/Psaltery;Cavaquinho;Koto;Shamisen",
+    "Zanfona/Hurdy-gurdy;Erhu;Teoría de cuerdas/String theory"],
+
+  ["Nombra algo que tenga cola y no sea un animal (por ejemplo, un cometa)",
+    "Cometa/Comet;Avión/Airplane;Papalote/Kite;Vestido de novia/Wedding dress",
+    "Piano de cola/Grand piano;Sirena/Mermaid;Dragón/Dragon;Frac/Tailcoat;Coleta/Ponytail;Fila/Line/Queue;Diablo/Devil;Helicóptero/Helicopter;Estrella fugaz/Shooting star;Coca-Cola/Refresco de cola/Cola soda",
+    "Unicornio/Unicorn;Vestido de gala/Gown;Stitch;Goku/Saiyajin/Saiyan;Disfraz/Costume;Planeador/Glider;Peinado/Trenza/Braid",
+    "Centauro/Centaur;Minotauro/Minotaur;Cola blanca/Pegamento/Glue;Trenza de cola de pez/Cola de pez/Fishtail braid;Ratón de computadora/Mouse;Fauno/Faun;Cohete/Rocket",
+    "Cola de impresión/Print queue;Cola de una moneda/Moneda/Coin",
+    "Curva de campana/Bell curve"],
+
+  ["Nombra algo que se pueda pelar (por ejemplo, un plátano)",
+    "Plátano/Banana;Naranja/Orange;Mandarina/Tangerine;Papa/Potato",
+    "Manzana/Apple;Zanahoria/Carrot;Huevo cocido/Huevo/Boiled egg;Cebolla/Onion;Ajo/Garlic;Mango;Aguacate/Avocado;Pepino/Cucumber;Camarón/Camarones/Shrimp;Kiwi;Piña/Pineapple;Toronja/Grapefruit;Cacahuate/Cacahuates/Peanut;Pistache/Pistachio;Elote/Mazorca/Corn;Pera/Pear",
+    "Lichi/Lychee;Tuna/Prickly pear;Durazno/Peach;Jitomate/Tomate/Tomato;Betabel/Beet;Camote/Sweet potato;Calabaza/Pumpkin;Jícama;Pepitas/Semillas de girasol/Sunflower seeds;Langosta/Lobster;Cangrejo/Crab;Calcomanía/Etiqueta/Sticker;Cable/Wire;Crayola/Crayon;Tamal/Tamales;Granada/Pomegranate;Coco/Coconut;Castaña/Chestnut;Nuez/Nueces/Walnut;Plátano macho/Plantain;Jengibre/Ginger;Chile poblano/Poblano;Papaya;Melón/Melon;Mica/Protector de pantalla/Screen protector",
+    "Uva/Grape;Rambután/Rambutan;Yuca/Cassava;Espárrago/Asparagus;Mascarilla/Mascarilla facial/Peel-off mask;Pintura/Paint;Corteza/Árbol/Bark;Piel quemada/Piel/Sunburn;Esmalte de uñas/Nail polish;Huevo de codorniz/Quail egg;Habas/Fava beans;Edamame;Chícharos/Peas;Pimiento/Pimiento asado/Bell pepper",
+    "Pulpo/Octopus;Mangostán/Mangosteen;Rábano/Radish;Apio/Celery;Cúrcuma/Turmeric;Cinta adhesiva/Tape",
+    ""]
+]);

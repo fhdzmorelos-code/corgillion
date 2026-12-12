@@ -438,6 +438,12 @@ CC.traducciones({
   "Nombra algo que tenga escamas": "Name something that has scales",
   "Nombra algo que se pueda hornear": "Name something you can bake",
 
+  "Nombra algo que tenga ojos y no sea un animal ni una persona (por ejemplo, una papa)": "Name something that has eyes and isn't an animal or a person (for example, a potato)",
+  "Nombra algo que se pueda inflar": "Name something you can inflate",
+  "Nombra algo que tenga cuerdas (por ejemplo, una guitarra)": "Name something that has strings (for example, a guitar)",
+  "Nombra algo que tenga cola y no sea un animal (por ejemplo, un cometa)": "Name something that has a tail and isn't an animal (for example, a comet)",
+  "Nombra algo que se pueda pelar (por ejemplo, un plátano)": "Name something you can peel (for example, a banana)",
+
   // ---------- Pokémon ----------
   "Nombra un Pokémon inicial de tipo Fuego": "Name a Fire-type starter Pokémon",
   "Nombra un Pokémon inicial de tipo Agua": "Name a Water-type starter Pokémon",
@@ -655,7 +661,11 @@ CC.traducciones({
 
   "Nombra una jugada o un término del fútbol soccer (por ejemplo, chilena o penal)": "Name a soccer move or term (for example, bicycle kick or penalty)",
 
+  "Nombra una jugada o un término del básquetbol (por ejemplo, triple o clavada)": "Name a basketball play or term (for example, three-pointer or dunk)",
+  "Nombra una jugada o un término del voleibol (por ejemplo, remate)": "Name a volleyball play or term (for example, spike)",
+
   // ---------- Geografía ----------
+  "Nombra un país que sea una monarquía (también cuentan los que tienen como rey al de Reino Unido, como Canadá)": "Name a country that is a monarchy (countries whose king is the British monarch, like Canada, count too)",
   "Nombra un país con costa en el océano Pacífico (también cuentan sus mares, como el mar de China Meridional)": "Name a country with a Pacific Ocean coastline (its seas count too, like the South China Sea)",
   "Nombra un país que tenga pirámides": "Name a country that has pyramids",
   "Nombra un país que tenga selva tropical": "Name a country that has tropical rainforest",

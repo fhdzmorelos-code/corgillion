@@ -384,3 +384,14 @@ CC.add("geografia", null, [
     "Kiribati;Tuvalu;Nauru;Micronesia;Palaos;Islas Marshall",
     ""]
 ]);
+
+// Cuarta tanda del 2026-12-11
+CC.add("geografia", null, [
+  ["Nombra un país que sea una monarquía (también cuentan los que tienen como rey al de Reino Unido, como Canadá)",
+    "Reino Unido;España;Japón",
+    "Arabia Saudita;Marruecos;Suecia;Noruega;Dinamarca;Países Bajos;Bélgica;Canadá;Australia;Tailandia;Mónaco;Ciudad del Vaticano/Vaticano",
+    "Nueva Zelanda;Jamaica;Luxemburgo;Liechtenstein;Jordania;Qatar;Emiratos Árabes Unidos;Kuwait;Andorra;Bahamas;Belice",
+    "Omán;Baréin/Bahréin;Brunéi;Malasia;Camboya;Bután;Tonga;Papúa Nueva Guinea;Antigua y Barbuda;Granada;Santa Lucía",
+    "Esuatini;Lesoto;Islas Salomón;Tuvalu;San Cristóbal y Nieves;San Vicente y las Granadinas",
+    ""]
+]);

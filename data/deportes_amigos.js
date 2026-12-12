@@ -230,3 +230,22 @@ CC.add("deportes", null, [
     "Gol fantasma/Ghost goal;Escorpión/Scorpion kick;Cola de vaca;Croqueta;Trivela;Hoja seca/Folha seca",
     "Zona Cesarini"]
 ]);
+
+// Cuarta tanda del 2026-12-11
+CC.add("deportes", null, [
+  ["Nombra una jugada o un término del básquetbol (por ejemplo, triple o clavada)",
+    "Canasta/Enceste/Basket;Triple/Three-pointer;Clavada/Mate/Dunk;Tiro libre/Free throw",
+    "Rebote/Rebound;Asistencia/Assist;Bloqueo/Tapón/Tapa/Block;Robo/Steal;Falta/Foul;Pase/Pass;Bote/Driblar/Dribble;Pasos/Caminar/Traveling;Dobles/Doble regate/Double dribble;Tiempo fuera/Timeout;Bandeja/Entrada/Layup;Alley-oop/Alley oop;Tiro en suspensión/Jump shot;Pívot/Centro/Center;Base/Point guard",
+    "Pick and roll/Bloqueo y continuación;Triple-doble/Triple double;Doble-doble/Double double;Defensa en zona/Zona/Zone defense;Hombre a hombre/Man-to-man;Gancho/Hook shot;Tiro de tablero/Tablazo/Bank shot;Fadeaway/Tiro en retroceso;Falta técnica/Técnica/Technical foul;Falta antideportiva/Falta flagrante/Flagrant foul;Tres segundos/Three seconds;Reloj de tiro/24 segundos/Shot clock;Contraataque/Fast break;Tiro sobre la bocina/Buzzer beater;Salto entre dos/Jump ball;Escolta/Shooting guard;Alero/Small forward;Ala-pívot/Power forward",
+    "Eurostep/Euro step;Gancho del cielo/Skyhook;Crossover/Cruce;Bombita/Floater;Pantalla/Cortina/Screen;Corte por la puerta trasera/Backdoor cut;And one/And-one/2+1;Interferencia/Goaltending;Posterizar/Poster dunk;Romper tobillos/Ankle breaker;Flopping/Fingir falta;Sexto hombre/Sixth man;Draft;Triángulo ofensivo/Triangle offense;Hack-a-Shaq;Finta/Pump fake",
+    "Caja y uno/Box and one;Run and gun;Tiempo basura/Garbage time;Tiro desde el logo/Logo shot",
+    "Dream Shake"],
+
+  ["Nombra una jugada o un término del voleibol (por ejemplo, remate)",
+    "Remate/Ataque/Spike;Saque/Servicio/Serve;Red/Net",
+    "Bloqueo/Block;Colocación/Colocar/Setting;Recepción/Pase/Bump;Ace;Líbero/Libero;Rotación/Rotation;Set/Parcial",
+    "Voleo de antebrazo/Antebrazo/Forearm pass;Toque de dedos/Voleo alto/Overhead pass;Finta/Toque suave/Tip;Saque flotante/Float serve;Saque en salto/Jump serve;Antena/Antenna;Tie-break/Quinto set;Doble toque/Double contact;Colocador/Setter;Opuesto/Opposite;Central/Middle blocker;Punta/Receptor/Outside hitter",
+    "Cuatro toques/Four hits;Invasión/Foot fault;Línea de tres metros/Línea de ataque/Attack line;Remate en primer tiempo/Primer tiempo/Quick attack;Ataque de zaguero/Back row attack;Rescate/Dig;Toque de red/Net violation",
+    "Plancha/Pancake;Pipe",
+    "Kong"]
+]);
