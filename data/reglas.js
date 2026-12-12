@@ -113,8 +113,9 @@
   //   tipo: ["Fuego","Agua"]  alguno de esos tipos        tipos: [...]  todos esos tipos      sin_tipo: [...]  ninguno
   //   num_tipos: 1 | 2        gen: [1,2]  gen_min  gen_max       leg: "no" | "legendario" | "mitico" | "cualquiera"
   //   evo: "ninguna" | "evoluciona" | "no_evoluciona" | "es_evolucion" | "etapa0" | "etapa1" | "etapa2" | "final3"
+  //        | "ramifica" (puede evolucionar en dos o más especies distintas)
   //   metodo: "intercambio" | "piedra" | "amistad" | "nivel"   (el Pokémon EVOLUCIONA con ese método)
-  //   empieza: "m"   termina: "o"   letras: 5   letras_min   letras_max   (sobre el nombre en español)
+  //   empieza: "m"   termina: "o"   letras: 5   letras_min   letras_max   misma_letra: 1 (empieza y termina con la misma letra)   (sobre el nombre en español)
   //   alt_min alt_max (metros)   peso_min peso_max (kg)   ps_min ataque_min defensa_min ataque_esp_min defensa_esp_min velocidad_min total_min total_max
   //   color: "Rosa"   habilidad: "Levitación"   bebe: 1   excluir: ["Pikachu"]
   //   habitat: "caverna" | "montaña" | "volcán" | "desierto" | "nieve" | "pantano" | "agua dulce" | "mar" | "bosque" | "ciudad"
@@ -126,7 +127,7 @@
   var CLAVES = ["tipo", "tipos", "sin_tipo", "num_tipos", "gen", "gen_min", "gen_max", "leg", "evo", "metodo", "empieza", "termina",
     "letras", "letras_min", "letras_max", "alt_min", "alt_max", "peso_min", "peso_max", "ps_min", "ataque_min", "defensa_min",
     "ataque_esp_min", "defensa_esp_min", "velocidad_min", "total_min", "total_max", "color", "habilidad", "habitat", "bebe", "excluir",
-    "forma", "forma_tipo", "mega", "mega_tipo", "ultraente", "fosil", "inicial", "ash", "rocket"];
+    "forma", "forma_tipo", "mega", "mega_tipo", "ultraente", "fosil", "inicial", "ash", "rocket", "misma_letra"];
   var STATS = { ps_min: 0, ataque_min: 1, defensa_min: 2, ataque_esp_min: 3, defensa_esp_min: 4, velocidad_min: 5 };
 
   function desde(spec) {
@@ -158,11 +159,13 @@
           if (v === "es_evolucion" && p.de.length === 0) { return false; }
           if (/^etapa\d$/.test(v) && p.etapa !== +v.charAt(5)) { return false; }
           if (v === "final3" && !(p.etapa === 2 && p.a.length === 0)) { return false; }
+          if (v === "ramifica" && !p.a.some(function (e) { return e.n !== p.a[0].n; })) { return false; }
         }
         if (k === "metodo" && !metodo(p, v)) { return false; }
         if (k === "empieza" && !lista(v).some(function (x) { return nom.indexOf(CC.norm(x)) === 0; })) { return false; }
         if (k === "termina" && !lista(v).some(function (x) { var t = CC.norm(x); return nom.slice(nom.length - t.length) === t; })) { return false; }
         if (k === "letras" && nom.length !== v) { return false; }
+        if (k === "misma_letra") { var sl = nom.replace(/[^a-z]/g, ""); if (sl.charAt(0) !== sl.charAt(sl.length - 1)) { return false; } }
         if (k === "letras_min" && nom.length < v) { return false; }
         if (k === "letras_max" && nom.length > v) { return false; }
         if (k === "alt_min" && p.alt < v) { return false; }

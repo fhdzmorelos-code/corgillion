@@ -206,13 +206,8 @@ CC.regla("pokemon", { since: "2026-12-11" }, [
 ]);
 
 CC.regla("pokemon", { since: "2026-12-11" }, [
-  ["Nombra un Pokémon cuyo nombre en español empiece y termine con la misma letra", function (p) {
-    var letras = p.es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
-    return letras.charAt(0) === letras.charAt(letras.length - 1);
-  }],
-  ["Nombra un Pokémon que pueda evolucionar en dos especies distintas, contando las formas regionales de origen", function (p) {
-    return p.a.some(function (evolucion) { return evolucion.n !== p.a[0].n; });
-  }]
+  ["Nombra un Pokémon cuyo nombre en español empiece y termine con la misma letra", {"misma_letra": 1}],
+  ["Nombra un Pokémon que pueda evolucionar en dos especies distintas, contando las formas regionales de origen", {"evo": "ramifica"}]
 ]);
 
 CC.regla("pokemon", { since: "2026-12-12" }, [
