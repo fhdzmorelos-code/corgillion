@@ -35,6 +35,9 @@
   ]},
   {"since": "2026-12-11", "filas": [
    ["Nombra un anime de los años 2010", {"anio_min": 2010, "anio_max": 2019}]
+  ]},
+  {"since": "2026-12-13", "filas": [
+   ["Nombra un anime de drama (Drama en AniList)", {"genero": "Drama"}]
   ]}
  ],
  "completar": [

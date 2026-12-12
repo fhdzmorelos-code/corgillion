@@ -164,6 +164,14 @@
    ["Nombra una ciudad de Suecia, Noruega, Dinamarca o Finlandia", {"tipo": "ciudad", "pais": ["SWE", "NOR", "DNK", "FIN"]}],
    ["Nombra un río que pase por Italia o por Austria", {"tipo": "rio", "pais": ["ITA", "AUT"]}],
    ["Nombra una isla de Japón", {"tipo": "isla", "pais": "JPN", "excluir": ["Aeropuerto Internacional de Kansai", "Aeropuerto Internacional Chūbu Centrair", "Aeropuerto de Nagasaki", "Kunashir"]}]
+  ]},
+  {"since": "2026-12-13", "filas": [
+   ["Nombra un país que tenga frontera terrestre con Chile, Rumania, Malí o Kazajistán", {"tipo": "pais", "frontera_con": ["CHL", "ROU", "MLI", "KAZ"]}],
+   ["Nombra un país de África con menos de 10 millones de habitantes", {"tipo": "pais", "continente": "África", "pob_max": 10000000}],
+   ["Nombra un volcán de Centroamérica", {"tipo": "volcan", "pais": ["GTM", "SLV", "NIC", "CRI", "PAN", "HND"]}],
+   ["Nombra un país cuyo nombre en español empiece con la letra N o con la letra R", {"tipo": "pais", "empieza": ["n", "r"]}],
+   ["Nombra un río que pase por Colombia o por Venezuela", {"tipo": "rio", "pais": ["COL", "VEN"], "fama_min": 10, "excluir": ["Río Esequibo"]}],
+   ["Nombra un lago de Canadá", {"tipo": "lago", "pais": "CAN", "fama_min": 15, "excluir": ["Lago Agassiz"]}]
   ]}
  ],
  "completar": [

@@ -47,3 +47,13 @@ CC.add("historia", { since: "2026-12-12", anios: true }, [
   ["¿En qué año publicaron James Watson y Francis Crick en la revista Nature su modelo de la doble hélice del ADN?", "1953", "In what year did James Watson and Francis Crick publish their double-helix model of DNA in the journal Nature?"],
   ["¿En qué año se lanzó Wikipedia, la enciclopedia libre en internet?", "2001", "In what year was Wikipedia, the free online encyclopedia, launched?"]
 ]);
+
+CC.add("historia", { since: "2026-12-13", anios: true }, [
+  ["¿En qué año tomaron y saquearon Bagdad los mongoles de Hulagu Kan, poniendo fin al califato abasí?", "1258", "In what year did Hulagu Khan's Mongols take and sack Baghdad, ending the Abbasid Caliphate?"],
+  ["¿En qué año ocurrieron, según la tradición, las apariciones de la Virgen de Guadalupe a Juan Diego en el cerro del Tepeyac?", "1531", "In what year, according to tradition, did the Virgin of Guadalupe appear to Juan Diego on Tepeyac Hill?"],
+  ["¿En qué año obtuvo James Watt la patente de su máquina de vapor mejorada, con condensador separado?", "1769", "In what year did James Watt obtain the patent for his improved steam engine with a separate condenser?"],
+  ["¿En qué año se cantó por primera vez en público el Himno Nacional Mexicano, con letra de Francisco González Bocanegra y música de Jaime Nunó?", "1854", "In what year was the Mexican National Anthem, with lyrics by Francisco González Bocanegra and music by Jaime Nunó, first sung in public?"],
+  ["¿En qué año se separó Panamá de Colombia y proclamó su independencia?", "1903", "In what year did Panama separate from Colombia and declare its independence?"],
+  ["¿En qué año se inauguró la Ópera de Sídney, diseñada por el arquitecto danés Jørn Utzon?", "1973", "In what year was the Sydney Opera House, designed by Danish architect Jørn Utzon, opened?"],
+  ["¿En qué año ganó México por primera vez el Mundial Sub-17 de fútbol, jugado en Perú?", "2005", "In what year did Mexico win the U-17 Football World Cup for the first time, played in Peru?"]
+]);

@@ -223,3 +223,14 @@ CC.regla("pokemon", { since: "2026-12-12" }, [
   ["Nombra un Pokémon de tipo Eléctrico que mida 50 centímetros o menos", {"tipo": ["Eléctrico"], "alt_max": 0.5}],
   ["Nombra un Pokémon que sea solamente de tipo Hada", {"tipo": ["Hada"], "num_tipos": 1}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-13" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Presión", {"habilidad": "Presión"}],
+  ["Nombra un Pokémon de la primera generación con 100 o más de velocidad base", {"gen": [1], "velocidad_min": 100}],
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra U", {"termina": "u"}],
+  ["Nombra un Pokémon de color morado que sea de tipo Veneno", {"color": "Morado", "tipo": ["Veneno"]}],
+  ["Nombra un Pokémon de tipo Bicho que habite en el bosque", {"tipo": ["Bicho"], "habitat": "bosque"}],
+  ["Nombra un Pokémon de tipo Planta que pese 50 kilos o más", {"tipo": ["Planta"], "peso_min": 50}],
+  ["Nombra un Pokémon de tipo Normal con 100 o más de PS base", {"tipo": ["Normal"], "ps_min": 100}],
+  ["Nombra un Pokémon de tipo Fantasma con 100 o más de ataque base", {"tipo": ["Fantasma"], "ataque_min": 100}]
+]);
