@@ -249,3 +249,22 @@ CC.add("deportes", null, [
     "Plancha/Pancake;Pipe",
     "Kong"]
 ]);
+
+// Quinta tanda del 2026-12-11
+CC.add("deportes", null, [
+  ["Nombra un término del golf (por ejemplo, birdie)",
+    "Birdie;Hoyo en uno/Hole in one;Par;Green",
+    "Eagle/Águila;Bogey;Hoyo/Hole;Caddie/Cadi;Palo/Club;Tee;Swing;Putt/Putter;Driver;Hierro/Iron;Bunker/Trampa de arena/Sand trap;Fairway/Calle;Hándicap/Handicap;Bandera/Flag",
+    "Albatros/Albatross/Double eagle;Doble bogey/Double bogey;Rough;Madera/Wood;Chip;Approach/Aproximación;Slice;Hook/Gancho;Mulligan;Fore;Wedge/Cuña;Sand wedge;Hoyo 19/19th hole;Corte/Cut;Saco verde/Chaqueta verde/Green jacket;Fuera de límites/Out of bounds;Match play;Desempate/Playoff",
+    "Divot/Chuza;Pitching wedge;Stroke play;Bajo par/Under par;Dogleg;Links;Back nine;Front nine;Lie;Gimme",
+    "Cóndor/Condor;Yips;Shank;Bogey triple/Triple bogey",
+    ""],
+
+  ["Nombra un término de la Fórmula 1 (por ejemplo, pole position)",
+    "Pole position/Pole;Pit stop/Parada en pits;Podio/Podium;Bandera a cuadros/Checkered flag",
+    "Vuelta rápida/Fastest lap;DRS;Safety car/Auto de seguridad/Coche de seguridad;Bandera amarilla/Yellow flag;Bandera roja/Red flag;Rebase/Adelantamiento/Overtake;Paddock;Pits/Boxes;Escudería/Equipo/Team;Monoplaza/Single-seater;Parrilla de salida/Parrilla/Grid;Clasificación/Qualy/Qualifying;Neumáticos/Llantas/Tires;Alerón/Wing;Campeonato de constructores/Constructores/Constructors' championship;Gran Premio/Grand Prix",
+    "Undercut;Rebufo/Slipstream;Halo;Chicane;Horquilla/Hairpin;Vuelta de formación/Formation lap;Q1/Q2/Q3;Sprint;Penalización/Penalty;Bandera azul/Blue flag;Virtual safety car/VSC;Límites de pista/Track limits;Box box;Telemetría/Telemetry;Carga aerodinámica/Downforce;Neumáticos blandos/Blandos/Soft tires;Neumáticos de lluvia/Intermedios/Wet tires;Doblete/1-2;Volante/Steering wheel",
+    "Overcut;Drive-through;Stop and go;ERS/KERS;Porpoising/Rebote;Parc fermé;Subviraje/Understeer;Sobreviraje/Oversteer;Hat-trick;Bandera blanca y negra/Black and white flag;Difusor/Diffuser;Pontones/Sidepods",
+    "Graining;Blistering;Grand Chelem/Grand slam;Bandera negra/Black flag",
+    ""]
+]);

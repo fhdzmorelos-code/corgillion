@@ -517,3 +517,46 @@ CC.add("clasica", null, [
     "Pulpo/Octopus;Mangostán/Mangosteen;Rábano/Radish;Apio/Celery;Cúrcuma/Turmeric;Cinta adhesiva/Tape",
     ""]
 ]);
+
+// Séptima tanda del 2026-12-11
+CC.add("clasica", null, [
+  ["Nombra algo que tenga tapa (por ejemplo, un frasco)",
+    "Frasco/Jar;Botella/Bottle;Olla/Pot;Bote de basura/Basurero/Trash can",
+    "Lata/Lata de refresco/Can;Tupper/Tupperware/Recipiente/Container;Caja/Box;Pluma/Bolígrafo/Pen;Plumón/Marcador/Marker;Escusado/Taza del baño/Inodoro/Toilet;Laptop/Computadora portátil;Piano;Sartén/Pan;Licuadora/Blender;Termo/Thermos;Labial/Lápiz labial/Lipstick;Pasta de dientes/Toothpaste;Shampoo/Champú;Cofre/Baúl/Chest;Ataúd/Féretro/Coffin;Libro/Book;Maruchan/Sopa instantánea/Cup noodles",
+    "Coladera/Alcantarilla/Manhole;Lavadora/Washing machine;Caja de pizza/Pizza box;Pozo/Well;Tinaco/Cisterna/Water tank;Hielera/Cooler;Joyero/Jewelry box;Reloj de bolsillo/Pocket watch;Celular/Phone;Control remoto/Remote;Tanque de gasolina/Gas tank;Yogur/Yogurt;Papilla/Gerber/Baby food;Salero/Salt shaker;Mamila/Biberón/Baby bottle;Vaso de café/Coffee cup;Pastillero/Pill box;Bote de pintura/Paint can;Cámara/Camera;Olla exprés/Pressure cooker",
+    "Guitarra/Guitar;Tapas españolas/Tapas;Polvera/Compact;Revista/Magazine;Tumba/Lápida/Tomb;Sarcófago/Sarcophagus;Batería de coche/Car battery",
+    "Tacón/High heel;Rodilla/Rótula/Knee;Cráneo/Skull",
+    ""],
+
+  ["Nombra algo que esté hecho de hielo o que tenga hielo (por ejemplo, un iglú)",
+    "Iglú/Igloo;Raspado/Raspa/Snow cone;Paleta helada/Paleta/Ice pop;Congelador/Refrigerador/Freezer",
+    "Glaciar/Glacier;Iceberg;Pista de hielo/Ice rink;Hielera/Cooler;Refresco/Soda;Frappé/Frappuccino;Antártida/Polo Sur/Antarctica;Polo Norte/North Pole;Hielitos/Cubitos de hielo/Ice cubes;Escultura de hielo/Ice sculpture;Granizo/Hail;Bolsa de hielo/Ice pack;Elsa/Frozen/Castillo de Elsa;Hockey/Hockey sobre hielo;Helado/Ice cream;Agua fresca;Nieve/Snow;Muñeco de nieve/Snowman",
+    "Carámbano/Icicle;Cometa/Comet;Groenlandia/Greenland;Lago congelado/Frozen lake;Curling;Margarita;Michelada;Whisky en las rocas/On the rocks;Nieve de garrafa;Patinaje sobre hielo/Ice skating",
+    "Hotel de hielo/Ice hotel;Anillos de Saturno/Saturno/Saturn;Sub-Zero;Mr. Freeze;Hombre de Hielo/Iceman;Permafrost;Islandia/Iceland",
+    "Europa (luna de Júpiter)/Europa/Europa moon;Plutón/Pluto;Marte/Mars;Fortaleza de la Soledad/Fortress of Solitude;El Muro de Juego de Tronos/The Wall",
+    "Encélado/Encelado/Enceladus;Hoth"],
+
+  ["Nombra algo que haya en una boda (por ejemplo, un pastel)",
+    "Pastel/Cake;Novia/Bride;Novio/Groom;Anillos/Argollas/Rings",
+    "Vestido de novia/Wedding dress;Velo/Veil;Ramo/Ramo de novia/Bouquet;Padrinos/Godparents;Damas de honor/Bridesmaids;Sacerdote/Padre/Cura/Priest;Juez/Judge;Iglesia/Church;Banquete/Comida/Food;Brindis/Toast;Champaña/Champagne;Vals/Waltz;Baile/Dance;DJ;Mariachi;Fotógrafo/Photographer;Invitados/Guests;Flores/Flowers;Arroz/Rice;Regalos/Mesa de regalos/Gifts;Música/Music;Smoking/Traje/Tuxedo;Liga/Garter;Lazo/Lasso;Arras;Pista de baile/Dance floor;Salón de fiestas/Salón/Venue;Beso/Kiss;Votos/Vows",
+    "Víbora de la mar;Pajecitos/Pajes/Page boys;Lanzar el ramo/Aventar el ramo/Bouquet toss;Hora loca;Centro de mesa/Centerpiece;Mesa de dulces/Candy bar;Barra libre/Open bar;Coche de los novios/Wedding car;Recuerdos/Souvenirs;Cabina de fotos/Photo booth;Discurso/Speech;Testigos/Witnesses;Acta de matrimonio/Marriage certificate;Biblia/Bible;Cojín de anillos/Ring pillow;Pasillo/Aisle;Copa/Wine glass;Organizador de bodas/Wedding planner;Banda/Banda sinaloense;Velas/Candles;Mole;Damita de las flores/Flower girl",
+    "Baile del billete/Dollar dance;Colados/Wedding crashers;Tío borracho/Drunk uncle;Mantel/Tablecloth;Cubiertos/Silverware;Cotillón/Party favors;Fuegos artificiales/Fireworks;Palomas/Doves;Birria",
+    "Romper la copa/Breaking the glass;Saltar la escoba/Escoba/Broom;Jupá/Chuppah;Tornaboda",
+    ""],
+
+  ["Nombra algo que sea transparente (por ejemplo, el vidrio)",
+    "Vidrio/Cristal/Glass;Agua/Water;Ventana/Window;Vaso/Cup",
+    "Aire/Air;Lentes/Anteojos/Gafas/Glasses;Diamante/Diamond;Hielo/Ice;Celofán/Cellophane;Diurex/Cinta adhesiva/Tape;Pecera/Acuario/Fish tank;Parabrisas/Windshield;Botella de agua/Water bottle;Medusa/Jellyfish;Burbuja/Burbuja de jabón/Bubble;Fantasma/Ghost;Lentes de contacto/Contact lenses;Mica/Screen protector;Foco/Bombilla/Light bulb;Lupa/Magnifying glass;Bolsa de plástico/Plastic bag",
+    "Vodka;Tequila blanco;Alcohol;Sprite/7Up;Acrílico/Acrylic;Cuarzo/Quartz;Lente/Lens;Lágrimas/Tears;Hombre invisible/Mujer invisible/Invisible man;Agua mineral/Mineral water",
+    "Papel albanene/Albanene/Tracing paper;Paraguas transparente/Clear umbrella;Velo/Veil;Alas de libélula/Dragonfly wings;Rana de cristal/Glass frog;Córnea/Cornea;Sudor/Sweat;Zapatillas de cristal/Zapatilla de Cenicienta/Glass slipper;Pirámide del Louvre/Louvre pyramid;Probeta/Test tube",
+    "Cristalino/Lens of the eye;Portaobjetos/Microscope slide;Avión invisible de la Mujer Maravilla/Invisible jet;Mirador de vidrio/Glass skywalk",
+    ""],
+
+  ["Nombra algo que pique, de picante o de comezón (por ejemplo, el chile o un mosquito)",
+    "Chile/Chili;Mosquito/Zancudo;Salsa picante/Salsa/Hot sauce;Jalapeño",
+    "Habanero;Wasabi;Mostaza/Mustard;Pimienta/Pepper;Takis;Hot Cheetos/Cheetos Flamin' Hot;Valentina;Tabasco;Tajín;Abeja/Bee;Avispa/Wasp;Alacrán/Escorpión/Scorpion;Hormiga/Ant;Pulga/Flea;Piojo/Piojos/Lice;Ortiga/Nettle;Suéter de lana/Lana/Wool sweater;Barba/Beard;Chinche/Bed bug;Rábano/Radish;Jengibre/Ginger",
+    "Chile piquín/Piquín;Chile de árbol;Chile serrano/Serrano;Chipotle;Miguelito;Rockaleta;Pulparindo;Curry;Kimchi;Sriracha;Alitas búfalo/Buffalo wings;Buldak/Ramen picante/Spicy ramen;Varicela/Chickenpox;Hiedra venenosa/Poison ivy;Medusa/Jellyfish;Garrapata/Tick;Etiqueta de la ropa/Etiqueta/Clothing tag;Cebolla/Onion;Ajo/Garlic;Chile poblano/Poblano",
+    "Arena/Sand;Pasto/Grass;Sarna/Scabies;Pie de atleta/Athlete's foot;Quemadura de sol/Sunburn;Herida/Cicatriz/Healing wound;Gallina/Hen;Refresco/Soda;Chile guajillo/Guajillo;Chile fantasma/Ghost pepper;Carolina Reaper;Tábano/Horsefly;Jején/Chaquiste/Gnat;Nopal/Cactus",
+    "Picahielo/Ice pick;Pájaro carpintero/Woodpecker;Pez/Fish;Mezcal",
+    ""]
+]);

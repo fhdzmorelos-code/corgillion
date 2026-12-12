@@ -444,6 +444,12 @@ CC.traducciones({
   "Nombra algo que tenga cola y no sea un animal (por ejemplo, un cometa)": "Name something that has a tail and isn't an animal (for example, a comet)",
   "Nombra algo que se pueda pelar (por ejemplo, un plátano)": "Name something you can peel (for example, a banana)",
 
+  "Nombra algo que tenga tapa (por ejemplo, un frasco)": "Name something that has a lid (for example, a jar)",
+  "Nombra algo que esté hecho de hielo o que tenga hielo (por ejemplo, un iglú)": "Name something made of ice or that has ice (for example, an igloo)",
+  "Nombra algo que haya en una boda (por ejemplo, un pastel)": "Name something you find at a wedding (for example, a cake)",
+  "Nombra algo que sea transparente (por ejemplo, el vidrio)": "Name something that is transparent (for example, glass)",
+  "Nombra algo que pique, de picante o de comezón (por ejemplo, el chile o un mosquito)": "Name something that stings, bites or is spicy (for example, chili or a mosquito)",
+
   // ---------- Pokémon ----------
   "Nombra un Pokémon inicial de tipo Fuego": "Name a Fire-type starter Pokémon",
   "Nombra un Pokémon inicial de tipo Agua": "Name a Water-type starter Pokémon",
@@ -664,7 +670,12 @@ CC.traducciones({
   "Nombra una jugada o un término del básquetbol (por ejemplo, triple o clavada)": "Name a basketball play or term (for example, three-pointer or dunk)",
   "Nombra una jugada o un término del voleibol (por ejemplo, remate)": "Name a volleyball play or term (for example, spike)",
 
+  "Nombra un término del golf (por ejemplo, birdie)": "Name a golf term (for example, birdie)",
+  "Nombra un término de la Fórmula 1 (por ejemplo, pole position)": "Name a Formula 1 term (for example, pole position)",
+
   // ---------- Geografía ----------
+  "Nombra un país (o territorio, como Puerto Rico) que haya ganado Miss Universo": "Name a country (or territory, like Puerto Rico) that has won Miss Universe",
+  "Nombra un país que haya ganado el Festival de Eurovisión": "Name a country that has won the Eurovision Song Contest",
   "Nombra un país que sea una monarquía (también cuentan los que tienen como rey al de Reino Unido, como Canadá)": "Name a country that is a monarchy (countries whose king is the British monarch, like Canada, count too)",
   "Nombra un país con costa en el océano Pacífico (también cuentan sus mares, como el mar de China Meridional)": "Name a country with a Pacific Ocean coastline (its seas count too, like the South China Sea)",
   "Nombra un país que tenga pirámides": "Name a country that has pyramids",

@@ -395,3 +395,22 @@ CC.add("geografia", null, [
     "Esuatini;Lesoto;Islas Salomón;Tuvalu;San Cristóbal y Nieves;San Vicente y las Granadinas",
     ""]
 ]);
+
+// Quinta tanda del 2026-12-11
+CC.add("geografia", null, [
+  ["Nombra un país (o territorio, como Puerto Rico) que haya ganado Miss Universo",
+    "Venezuela;México;Estados Unidos;Puerto Rico",
+    "Colombia;Filipinas;India;Sudáfrica;Brasil;Japón",
+    "Perú;Chile;Canadá;España;Tailandia;Suecia;Francia;Nicaragua;República Dominicana;Panamá;Australia",
+    "Finlandia;Dinamarca;Israel;Líbano;Angola;Rusia;Alemania;Grecia;Trinidad y Tobago;Países Bajos;Noruega;Nueva Zelanda",
+    "Namibia;Botsuana/Botswana",
+    ""],
+
+  ["Nombra un país que haya ganado el Festival de Eurovisión",
+    "Suecia;Irlanda;Reino Unido;Italia",
+    "Francia;España;Países Bajos;Noruega;Ucrania;Israel;Suiza;Portugal;Finlandia;Alemania",
+    "Dinamarca;Luxemburgo;Austria;Grecia;Rusia;Turquía;Bélgica;Mónaco;Serbia",
+    "Estonia;Letonia;Azerbaiyán;Yugoslavia",
+    "",
+    ""]
+]);
