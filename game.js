@@ -48,6 +48,9 @@
   if (!(save.montura >= 0 && save.montura < Corgi.monturas.length)) save.montura = 0;
   if (!save.montCat || typeof save.montCat !== "object") save.montCat = {};   // montura elegida en Geografía, Cine y Deportes
   Corgi.setShiny(!!save.shiny);
+  save.dorados = Math.max(0, Math.floor(+save.dorados || 0));   // puntos dorados del pase (ver Clóset)
+  if (!save.atuendos || typeof save.atuendos !== "object") save.atuendos = {};
+  Corgi.setAtuendos(save.atuendos);
   SFX.setOn(save.sound !== false);
   function corgiDisponible(cat, variante) { return cat !== "pokemon" || variante.name !== "Nube"; }
   function corgiDe(cat) {
@@ -434,6 +437,8 @@
       '<div class="bubble">' + L("¡Guau! Soy ", "Woof! I'm ") + esc(v.name) + L(". ¿Volamos?", ". Shall we fly?") + "</div>" +
       escenario(cat, corgi) +
       '<p class="vdesc">' + esc(vd(corgi)) + '</p><div class="picks">' + picks + "</div>" +
+      '<button class="btn small cl-abrir" type="button" data-go="closet">' + Corgi.icon("gancho", 18) + L("Clóset", "Closet") +
+      '<span class="cl-cuenta">' + Corgi.item(5, 16) + save.dorados + "</span></button>" +
       panelMonturas(cat, corgi) + "</section>";
   }
 
@@ -1795,6 +1800,7 @@
     var from = G.score;
     G.phase = "dig";
     G.results.push(r); G.score += r.pts; G.acierto = m ? m.a : null;
+    if (r.pts >= 100) ganarDorado();
     if (G.personal && G.personal.meta && !G.metaOk && G.score >= G.personal.meta) {
       G.metaOk = true;
       setTimeout(function () { if (G === g) festejarMeta(); }, 1100);
@@ -2508,6 +2514,7 @@
       case "again": return shown.personal ? otraPersonal(shown.personal, shown.mode) : start(shown.cat, shown.mode);
       case "share": return copy(shareText(shown), el);
       case "ajustes": return ajustes();
+      case "closet": return closet();
     }
   });
   app.addEventListener("submit", function (e) {
@@ -2624,6 +2631,122 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && $("ajustesCapa")) { cerrarAjustes(); var a = $("ans"); if (a) a.focus(); }
+  });
+  // ---------- Clóset: puntos dorados, pase de 25 accesorios y monturas ----------
+  // Cada respuesta de 100 pts (Hueso de Oro) da 1 punto dorado; las demás no dan nada. Los accesorios del pase
+  // se abren en orden con los puntos juntados (no se gastan): del 1 al 10 cuestan 1, del 11 al 20 cuestan 2 y del 21 al 25, 3.
+  var SLOTS = [["cabeza", "Cabeza", "Head"], ["cara", "Cara", "Face"], ["cuello", "Cuello", "Neck"], ["cuerpo", "Cuerpo", "Body"]];
+  var closetTab = "pase", closetCorgi = null;
+  function costoPase(i) { return i < 10 ? 1 : i < 20 ? 2 : 3; }
+  function metaPase(i) { var t = 0; for (var k = 0; k <= i; k++) t += costoPase(k); return t; }
+  function abiertos() { var n = 0; while (n < Corgi.accesorios.length && metaPase(n) <= save.dorados) n++; return n; }
+  function accAbierto(id) {
+    var n = abiertos();
+    return Corgi.accesorios.some(function (a, i) { return a.id === id && i < n; });
+  }
+  function ganarDorado() {
+    var antes = abiertos();
+    save.dorados++; persist();
+    var nuevo = abiertos() > antes ? Corgi.accesorios[antes] : null;
+    var el = document.createElement("div");
+    el.className = "dorado-aviso"; el.setAttribute("role", "status");
+    el.innerHTML = Corgi.item(5, 22) + "<span>" + L("+1 punto dorado", "+1 golden point") +
+      (nuevo ? "</span>" + Corgi.accSvg(nuevo.id, 24) + "<span>" + L("¡Nuevo en el clóset: ", "New in the closet: ") + esc(L(nuevo.n, nuevo.en)) + "!" : "") + "</span>";
+    document.body.appendChild(el);
+    quitar(el, nuevo ? 4200 : 2800);
+    if (nuevo) el.style.animationDuration = "4.2s";
+  }
+  function clPase() {
+    var n = abiertos(), total = Corgi.accesorios.length;
+    var nota = n < total ? L("Te faltan " + (metaPase(n) - save.dorados) + " para el siguiente.", "You need " + (metaPase(n) - save.dorados) + " more for the next one.")
+      : L("¡Completaste el pase!", "You finished the pass!");
+    return '<p class="cl-nota">' + L("Cada respuesta de 100 pts (Hueso de Oro) te da 1 punto dorado. ", "Every 100-pt answer (Golden Bone) gives you 1 golden point. ") + nota + "</p>" +
+      '<div class="cl-barra"><i style="width:' + Math.round(100 * n / total) + '%"></i><span>' + n + " / " + total + "</span></div>" +
+      '<ol class="cl-pase">' + Corgi.accesorios.map(function (a, i) {
+        var ok = i < n;
+        return '<li class="' + (ok ? "ok" : i === n ? "sig" : "") + '"><span class="cl-num">' + (i + 1) + "</span>" + Corgi.accSvg(a.id, 40) +
+          "<b>" + esc(L(a.n, a.en)) + "</b><small>" + (ok ? L("Abierto", "Unlocked") : Corgi.item(5, 14) + metaPase(i)) + "</small></li>";
+      }).join("") + "</ol>";
+  }
+  function clCorgis() {
+    var v = closetCorgi, at = save.atuendos[v] || {}, n = abiertos();
+    var picks = Corgi.variants.map(function (x, i) {
+      return '<button class="pick' + (i === v ? " on" : "") + '" type="button" data-cl="corgi" data-v="' + i + '">' + Corgi.svg(i, 40) + "<span>" + esc(x.name) + "</span></button>";
+    }).join("");
+    var op = function (k, s, val, on, dentro, titulo) {
+      return '<button class="cl-op' + (on ? " on" : "") + '" type="button" data-cl="' + k + '" data-s="' + s + '" data-v="' + val + '" aria-pressed="' + on + '"' +
+        (titulo ? ' title="' + esc(titulo) + '" aria-label="' + esc(titulo) + '"' : "") + ">" + dentro + "</button>";
+    };
+    var filas = SLOTS.map(function (s) {
+      var ops = Corgi.accesorios.filter(function (a, i) { return a.slot === s[0] && i < n; });
+      return '<div class="cl-slot"><span>' + L(s[1], s[2]) + '</span><div class="cl-ops">' + op("poner", s[0], "", !at[s[0]], L("Nada", "None")) +
+        ops.map(function (a) { return op("poner", s[0], a.id, at[s[0]] === a.id, Corgi.accSvg(a.id, 30), L(a.n, a.en)); }).join("") +
+        (ops.length ? "" : "<em>" + L("Aún no tienes", "None yet") + "</em>") + "</div></div>";
+    }).join("");
+    filas += '<div class="cl-slot"><span>' + L("Lo que ya trae", "Signature item") + '</span><div class="cl-ops">' +
+      op("propio", "", "1", at.propio !== false, L("Ponérselo", "Wear it")) + op("propio", "", "0", at.propio === false, L("Quitárselo", "Take it off")) +
+      (at[Corgi.slotPropio[v]] ? "<em>" + L("Se quita mientras traiga algo en " + SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0][1].toLowerCase() + ".",
+        "Hidden while wearing something on the " + SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0][2].toLowerCase() + ".") + "</em>" : "") + "</div></div>";
+    return '<div class="picks cl-picks">' + picks + '</div><div class="cl-vestidor"><div class="cl-retrato">' + Corgi.svg(v, 144) + "</div><div>" + filas + "</div></div>";
+  }
+  function clMonturas() {
+    return CC.order.filter(monturasDe).map(function (cat) {
+      return '<h3 class="picks-t">' + esc(cn(cat)) + '</h3><div class="picks mons">' + monturasDe(cat).map(function (id, i) {
+        var nom = Corgi.nombresMontura[id] || [id, id];
+        return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" type="button" data-cl="montura" data-s="' + cat + '" data-v="' + i + '">' +
+          Corgi.viajero(corgiDe(cat), id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
+      }).join("") + "</div>";
+    }).join("");
+  }
+  function closet(quieta) {
+    var viejo = $("closetCapa");
+    if (viejo) viejo.remove();
+    if (closetCorgi === null) closetCorgi = +save.corgi || 0;
+    var capa = document.createElement("div");
+    capa.id = "closetCapa"; capa.className = "capa";
+    var tabs = [["pase", L("Pase", "Pass")], ["corgis", L("Mis corgis", "My corgis")], ["monturas", L("Monturas", "Mounts")]];
+    capa.innerHTML = '<section class="panel closet' + (quieta ? " quieta" : "") + '" role="dialog" aria-modal="true" aria-labelledby="clTit">' +
+      '<h2 id="clTit">' + Corgi.icon("gancho", 22) + L("Clóset", "Closet") + "</h2>" +
+      '<p class="cl-dorados">' + Corgi.item(5, 26) + "<b>" + save.dorados + "</b> " + L("puntos dorados", "golden points") + "</p>" +
+      '<div class="cl-tabs">' + tabs.map(function (t) {
+        return '<button class="tab' + (closetTab === t[0] ? " on" : "") + '" type="button" data-cl="tab" data-v="' + t[0] + '" aria-pressed="' + (closetTab === t[0]) + '">' + t[1] + "</button>";
+      }).join("") + "</div>" +
+      '<div class="cl-cuerpo">' + (closetTab === "corgis" ? clCorgis() : closetTab === "monturas" ? clMonturas() : clPase()) + "</div>" +
+      '<div class="acts"><button class="btn" type="button" data-cl="cerrar">' + L("Listo", "Done") + "</button></div></section>";
+    document.body.appendChild(capa);
+    var on = capa.querySelector(".tab.on");
+    if (on && !quieta) on.focus();
+  }
+  function cerrarCloset() {
+    var c = $("closetCapa");
+    if (!c) return;
+    c.remove();
+    if (!G && vista) vista();
+  }
+  document.addEventListener("click", function (e) {
+    var capa = $("closetCapa");
+    if (!capa) return;
+    var b = e.target.closest("[data-cl]");
+    if (!b) { if (e.target === capa) cerrarCloset(); return; }
+    SFX.click();
+    var k = b.dataset.cl, v = b.dataset.v, s = b.dataset.s;
+    if (k === "cerrar") return cerrarCloset();
+    if (k === "tab") closetTab = v;
+    if (k === "corgi") closetCorgi = +v;
+    if (k === "poner" || k === "propio") {
+      var at = save.atuendos[closetCorgi] || (save.atuendos[closetCorgi] = {});
+      if (k === "propio") at.propio = v === "1";
+      else if (v && accAbierto(v)) at[s] = v;
+      else delete at[s];
+      Corgi.setAtuendos(save.atuendos); persist();
+    }
+    if (k === "montura") { if (s === "pokemon") save.montura = +v; else save.montCat[s] = +v; persist(); }
+    closet(true);
+    var foco = document.querySelector('#closetCapa [data-cl="' + k + '"][data-v="' + v + '"]' + (s ? '[data-s="' + s + '"]' : ""));
+    if (foco) foco.focus();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && $("closetCapa")) cerrarCloset();
   });
   gear.addEventListener("click", function () { SFX.click(); ajustes(); });
   paintGear();

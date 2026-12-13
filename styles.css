@@ -1166,3 +1166,47 @@ body.party .pers-op.on { background: var(--c); color: #fff; }
 .disco-ic i:nth-of-type(2), .gcat-icono .disco-ic i:nth-of-type(2) { left: 74%; top: 55%; }
 .disco-ic i:nth-of-type(3), .gcat-icono .disco-ic i:nth-of-type(3) { left: 68%; top: 90%; }
 .gcat-icono .disco-ic { filter: drop-shadow(5px 5px 0 rgba(27, 31, 59, .4)); animation: flota 2.4s ease-in-out infinite; }
+
+/* ---------- Clóset: pase de accesorios y puntos dorados ---------- */
+.cl-abrir { display: flex; align-items: center; gap: 8px; margin: 12px auto 0; }
+.cl-cuenta { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; }
+.closet { width: min(720px, 100%); max-height: calc(100vh - 32px); overflow: auto; animation: pop .25s var(--spring) both; }
+.closet.quieta { animation: none; }
+.closet h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.cl-dorados { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 18px; }
+.cl-dorados b { font-family: var(--head); font-weight: 400; font-size: 16px; }
+.cl-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.cl-tabs .tab { margin: 0; }
+.cl-nota { margin: 0 0 8px; font-size: 16px; }
+.cl-barra { position: relative; height: 22px; border: var(--px) solid var(--ink); background: var(--paper2); margin-bottom: 12px; }
+.cl-barra i { position: absolute; top: 0; bottom: 0; left: 0; background: #ffcf3f; }
+.cl-barra span { position: relative; display: block; text-align: center; font-family: var(--head); font-size: 10px; line-height: 16px; }
+.cl-pase { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.cl-pase li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px 6px; border: var(--px) solid var(--ink); background: var(--paper2); text-align: center; }
+.cl-pase li b { font-weight: 400; font-size: 15px; line-height: 1.05; }
+.cl-pase li small { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; }
+.cl-pase li:not(.ok) .acc-svg { filter: grayscale(1) brightness(.6); opacity: .65; }
+.cl-pase li.ok { background: #fff3bf; }
+.cl-pase li.sig { box-shadow: 4px 4px 0 var(--ink); }
+.cl-num { position: absolute; top: 2px; left: 5px; font-family: var(--head); font-size: 9px; }
+.cl-picks { margin-bottom: 12px; }
+.cl-vestidor { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.cl-retrato { padding: 8px; background: var(--paper2); border: var(--px) solid var(--ink); }
+.cl-retrato svg { display: block; }
+.cl-slot { margin-bottom: 10px; }
+.cl-slot > span { display: block; font-family: var(--head); font-size: 10px; text-transform: uppercase; margin-bottom: 4px; }
+.cl-ops { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cl-op { min-width: 42px; height: 42px; display: grid; place-items: center; padding: 2px 6px; font-family: var(--body); font-size: 15px; color: var(--ink);
+  background: var(--paper2); border: var(--px) solid var(--ink); cursor: pointer; }
+.cl-op.on { background: var(--accent); box-shadow: 3px 3px 0 var(--ink); }
+.cl-ops em { font-size: 14px; opacity: .7; }
+.closet .picks.mons { margin-bottom: 4px; }
+@media (max-width: 560px) {
+  .cl-vestidor { grid-template-columns: 1fr; justify-items: center; }
+  .cl-vestidor > div:last-child { justify-self: stretch; }
+  .cl-retrato svg { width: 112px; height: 112px; }
+}
+.dorado-aviso { position: fixed; left: 50%; top: 18px; z-index: 60; display: flex; align-items: center; gap: 8px; padding: 8px 14px; white-space: nowrap;
+  background: #fff3bf; border: var(--px) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-family: var(--head); font-size: 11px; color: var(--ink);
+  transform: translateX(-50%); animation: dorado 2.8s var(--ease) both; pointer-events: none; }
+@keyframes dorado { 0% { opacity: 0; transform: translate(-50%, -20px); } 12%, 82% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -12px); } }

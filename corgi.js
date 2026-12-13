@@ -153,11 +153,86 @@
       pal: {"O": "#1b1f3b", "W": "#ffffff", "B": "#3f8fd6", "L": "#8fd3ff", "K": "#1b1f3b"},
       rows: ["............", "............", "....OOOO....", "..OOWWWWOO..", ".OWWBBBBWWO.", "OWWBLKKBBWWO", "OWWBKKKBBWWO", ".OWWBBBBWWO.", "..OOWWWWOO..", "....OOOO....", "............", "............"]
     },
+    gancho: {
+      pal: {"O": "#1b1f3b", "M": "#e3a35f", "D": "#b06a2c", "P": "#cfd6de"},
+      rows: ["....OOO.....", "...OP..O....", "......OP....", ".....OP.....", ".....OO.....", "....OMMO....", "...OMMMMO...", "..OMMMMMMO..", ".OMMMMMMMMO.", "OMMDDDDDDMMO", "OOOOOOOOOOOO", "............"]
+    },
     mano: {
       pal: {"O": "#1b1f3b", "S": "#ffd6a8", "D": "#e0a774"},
       rows: ["...OO.......", "..OSSO......", "..OSSO......", "..OSSOOOO...", "..OSSOSSOOO.", "OOOSSOSSOSSO", "OSOSSSSSSSSO", "OSSSSSSSSSSO", ".OSSSSSSSSDO", ".OSSSSSSSDO.", "..OSSSSSDDO.", "...OOOOOOO.."]
     }
   };
+
+  // Accesorios del pase (clóset). Los genera accesorios.py; slot: cabeza, cara, cuello o cuerpo; k = contorno.
+  var ACCESORIOS = [
+    {"id": "mono", "n": "Moño rojo", "en": "Red bow", "slot": "cuello", "pal": {"r": "#d8343a", "l": "#ff7b7b", "d": "#8f1d28"}, "px": [[16, 0, "........kkk..kkk........"], [17, 0, "........klrddrlk........"], [18, 0, "........krrddrrk........"], [19, 0, "........kkk..kkk........"]]},
+    {"id": "gorra", "n": "Gorra de béisbol", "en": "Baseball cap", "slot": "cabeza", "pal": {"b": "#3f8fd6", "l": "#8fd3ff", "d": "#245a9c", "w": "#ffffff"}, "px": [[1, 0, "........kkkkkkkk........"], [2, 0, ".......kblbbbblbk......."], [3, 0, "......kblbbwwbblbk......"], [4, 0, "......kbbbbbbbbbbk......"], [5, 0, ".....kddddddddddddk....."], [6, 0, "......kkkkkkkkkkkk......"]]},
+    {"id": "lentes", "n": "Lentes redondos", "en": "Round glasses", "slot": "cara", "pal": {"g": "#6b4a2b"}, "px": [[7, 0, ".....ggg........ggg....."], [8, 0, "..ggg...gggggggg...ggg.."], [9, 0, "....g...g......g...g...."], [10, 0, ".....ggg........ggg....."]]},
+    {"id": "bufanda", "n": "Bufanda a rayas", "en": "Striped scarf", "slot": "cuello", "pal": {"r": "#e03131", "w": "#fff6e6", "d": "#a61e1e", "s": "#d9cbb0"}, "px": [[14, 0, "....kkkkkkkkkkkkkkkk...."], [15, 0, "...krrwwrrwwwwrrwwrrk..."], [16, 0, "...kddssddssssddssddk..."], [17, 0, "...kkkkkkkkkkkkkkkkkk..."], [17, 5, "krwk"], [18, 5, "kwrk"], [19, 5, "krwk"], [20, 5, "kwrk"], [21, 5, "kkkk"]]},
+    {"id": "paja", "n": "Sombrero de paja", "en": "Straw hat", "slot": "cabeza", "pal": {"y": "#e9c46a", "l": "#fbe6a2", "d": "#b98a2e", "r": "#d8343a"}, "px": [[1, 0, "........kkkkkkkk........"], [2, 0, ".......kylyyyylyk......."], [3, 0, ".......krrrrrrrrk......."], [4, 0, "kyydyydyyyyyyyyyydyydyyk"], [5, 0, ".kkkkkkkkkkkkkkkkkkkkkk."]]},
+    {"id": "bigote", "n": "Bigote de manubrio", "en": "Handlebar mustache", "slot": "cara", "pal": {"m": "#5b3a22", "l": "#8a5a36"}, "px": [[11, 0, "....k..............k...."], [12, 0, "....km.kkkk..kkkk.mk...."], [13, 0, ".....kmlmmmmmmmmlmk....."], [14, 0, "......kkkkkkkkkkkk......"]]},
+    {"id": "paliacate", "n": "Paliacate de vaquero", "en": "Cowboy bandana", "slot": "cuello", "pal": {"b": "#2b6cb0", "w": "#e7f1ff"}, "px": [[14, 0, ".....kkkkkkkkkkkkkk....."], [15, 0, ".....kbbbwbbbbwbbbk....."], [16, 0, ".......kbwbbbbwbk......."], [17, 0, "........kbbwwbbk........"], [18, 0, ".........kbbbbk........."], [19, 0, "..........kbbk.........."], [20, 0, "...........kk..........."]]},
+    {"id": "lana", "n": "Gorro de lana", "en": "Bobble beanie", "slot": "cabeza", "pal": {"g": "#2f9e44", "l": "#69db7c", "d": "#1f6f2f", "c": "#a9e3b5", "w": "#ffffff"}, "px": [[0, 0, "..........kwwk.........."], [1, 0, "........kkkwwkkk........"], [2, 0, ".......kggggggggk......."], [3, 0, "......kglgggggglgk......"], [4, 0, ".....kgdgdgddgdgdgk....."], [5, 0, ".....kcccccccccccck....."], [6, 0, ".....kkkkkkkkkkkkkk....."]]},
+    {"id": "sol", "n": "Lentes de sol", "en": "Sunglasses", "slot": "cara", "pal": {"n": "#2b2f4a", "l": "#8fa3c7"}, "px": [[7, 0, "...kkkkkk......kkkkkk..."], [8, 0, "..knlnnnkkkkkkkknnnlnk.."], [9, 0, "...knnnnk......knnnnk..."], [10, 0, "....kkkk........kkkk...."]]},
+    {"id": "collar", "n": "Collar con placa", "en": "Collar with tag", "slot": "cuello", "pal": {"r": "#c92a2a", "y": "#ffd43b", "d": "#d99a12"}, "px": [[14, 0, ".....kkkkkkkkkkkkkk....."], [15, 0, ".....krrrrrrrrrrrrk....."], [16, 0, ".....kkkkkkyykkkkkk....."], [17, 0, "..........kyyk.........."], [18, 0, "..........kddk.........."], [19, 0, "...........kk..........."]]},
+    {"id": "pipa", "n": "Pipa", "en": "Pipe", "slot": "cara", "pal": {"p": "#8a5a36", "d": "#5b3a22", "h": "#dfe5ee"}, "px": [[8, 19, ".h"], [9, 18, "h.h"], [10, 19, "h"], [11, 18, "kkkk"], [12, 18, "kppk"], [13, 13, "kkkkkppk"], [14, 18, "kddk"], [15, 19, "kk"]]},
+    {"id": "detective", "n": "Sombrero de detective", "en": "Detective hat", "slot": "cabeza", "pal": {"c": "#8a6238", "b": "#b08452", "d": "#6b4a2b"}, "px": [[0, 0, "..........kkkk.........."], [1, 0, ".........kcbbck........."], [2, 0, "........kcbccbck........"], [3, 0, ".......kcbcbbcbck......."], [4, 0, "......kcbcbccbcbck......"], [5, 0, "....kddddddddddddddk...."], [6, 0, ".....kkkkkkkkkkkkkk....."]]},
+    {"id": "gabardina", "n": "Gabardina de detective", "en": "Detective trench coat", "slot": "cuerpo", "pal": {"t": "#c9a46a", "d": "#a07f45", "l": "#e3c995", "b": "#5b3a22", "e": "#7a5a2c"}, "px": [[14, 0, "...kllk..........kllk..."], [15, 0, "..kttllk........kllttk.."], [16, 0, "..kttttlk......klttttk.."], [17, 0, "..kdttttlk....klttttdk.."], [18, 0, "..kdtttttlkkkkltttttdk.."], [19, 0, "..kdttttbtdkkdtbttttdk.."], [20, 0, "..keeeeeeeekkeeeeeeeek.."], [21, 0, "..kkkkkkkkkkkkkkkkkkkk.."]]},
+    {"id": "corbata", "n": "Corbata", "en": "Necktie", "slot": "cuello", "pal": {"r": "#c92a2a", "d": "#8a1c1c"}, "px": [[14, 0, ".........kkkkkk........."], [15, 0, "..........kddk.........."], [16, 0, "...........kk..........."], [17, 0, "..........krrk.........."], [18, 0, "..........krrk.........."], [19, 0, ".........krrrrk........."], [20, 0, ".........kdrrdk........."], [21, 0, "..........kkkk.........."]]},
+    {"id": "copa", "n": "Sombrero de copa", "en": "Top hat", "slot": "cabeza", "pal": {"n": "#2b2f4a", "l": "#4a5070", "r": "#c92a2a"}, "px": [[0, 0, "........kkkkkkkk........"], [1, 0, "........klnnnnlk........"], [2, 0, "........klnnnnlk........"], [3, 0, "........krrrrrrk........"], [4, 0, "....knnnnnnnnnnnnnnk...."], [5, 0, "....kkkkkkkkkkkkkkkk...."]]},
+    {"id": "monoculo", "n": "Monóculo", "en": "Monocle", "slot": "cara", "pal": {"g": "#e0a820", "c": "#dff6ff"}, "px": [[7, 16, "ggg"], [8, 15, "g...g"], [9, 15, "g...g"], [10, 16, "ggg"], [11, 19, "g"], [12, 20, "g"], [13, 20, "g"], [14, 19, "g"]]},
+    {"id": "smoking", "n": "Smoking", "en": "Tuxedo", "slot": "cuerpo", "pal": {"j": "#23262f", "l": "#3a3f5c", "n": "#2b2f4a"}, "px": [[15, 0, "...kjjk..nnkknn..kjjk..."], [16, 0, "..kjjjjl.nn..nn.ljjjjk.."], [17, 0, "..kjjjjjl......ljjjjjk.."], [18, 0, "..kjjjjjjl....ljjjjjjk.."], [19, 0, "..kjjjjjjjlkkljjjjjjjk.."], [20, 0, "..kjjjjjjjjkkjjjjjjjjk.."], [21, 0, "..kkkkkkkkkkkkkkkkkkkk.."]]},
+    {"id": "mago", "n": "Sombrero de mago", "en": "Wizard hat", "slot": "cabeza", "pal": {"p": "#7048e8", "l": "#9775fa", "d": "#4c2fb0", "y": "#ffd43b"}, "px": [[0, 0, "..........kppk.........."], [1, 0, ".........kpllpk........."], [2, 0, "........kpyppypk........"], [3, 0, ".......kpppllpppk......."], [4, 0, "...kddddddddddddddddk..."], [5, 0, "....kkkkkkkkkkkkkkkk...."]]},
+    {"id": "capa", "n": "Capa de superhéroe", "en": "Superhero cape", "slot": "cuerpo", "pal": {"r": "#e03131", "d": "#a61e1e", "y": "#ffd43b"}, "px": [[15, 0, "..krrk....kyyk....krrk.."], [16, 0, ".krrk..............krrk."], [17, 0, ".krrk..............krrk."], [18, 0, "krrrk..............krrrk"], [19, 0, "krrdk..............kdrrk"], [20, 0, "krddk..............kddrk"], [21, 0, "kkkk................kkkk"]]},
+    {"id": "chef", "n": "Gorro de chef", "en": "Chef hat", "slot": "cabeza", "pal": {"w": "#ffffff", "s": "#dfe5ee"}, "px": [[0, 0, ".......kkk.kk.kkk......."], [1, 0, "......kwwwkwwkwwwk......"], [2, 0, "......kwwwwwwwwwwk......"], [3, 0, "......kwswwwwwwswk......"], [4, 0, ".......kssssssssk......."], [5, 0, ".......kkkkkkkkkk......."]]},
+    {"id": "pirata", "n": "Sombrero pirata", "en": "Pirate hat", "slot": "cabeza", "pal": {"n": "#23262f", "y": "#ffd43b", "w": "#ffffff"}, "px": [[1, 0, "...kk...kkkkkkkk...kk..."], [2, 0, "...knk.knnnnnnnnk.knk..."], [3, 0, "...knnknnnnwwnnnnknnk..."], [4, 0, "...knnnnnnnnnnnnnnnnk..."], [5, 0, "...kyyyyyyyyyyyyyyyyk..."], [6, 0, "....kkkkkkkkkkkkkkkk...."], [7, 4, "kkkkk"], [8, 4, "kkkkk"], [9, 4, "kkkkk"], [10, 5, "kkk"]]},
+    {"id": "astronauta", "n": "Traje de astronauta", "en": "Astronaut suit", "slot": "cuerpo", "pal": {"w": "#f4f7fb", "s": "#b8c2d0", "b": "#3f8fd6", "r": "#e03131", "y": "#ffd43b"}, "px": [[14, 0, "....kkkkkkkkkkkkkkkk...."], [15, 0, "...kssssssssssssssssk..."], [16, 0, "..kwwwwwwwwwwwwwwwwwwk.."], [17, 0, "..kwwwkkkkkkkkkkkkwwwk.."], [18, 0, "..kwwwkbrbybbybrbkwwwk.."], [19, 0, "..kwwwkbbbbbbbbbbkwwwk.."], [20, 0, "..kswwkkkkkkkkkkkkwwsk.."], [21, 0, "..kkkkkkkkkkkkkkkkkkkk.."]]},
+    {"id": "laureles", "n": "Corona de laureles", "en": "Laurel wreath", "slot": "cabeza", "pal": {"g": "#e0a820", "l": "#ffe066"}, "px": [[3, 0, "..kk.kk.kk....kk.kk.kk.."], [4, 0, ".kglkglkglkkkklgklgklgk."], [5, 0, ".kgllgllgllggllgllgllgk."], [6, 0, "..kkkkkkkkkkkkkkkkkkkk.."]]},
+    {"id": "armadura", "n": "Armadura de caballero", "en": "Knight armor", "slot": "cuerpo", "pal": {"s": "#c4cbd2", "l": "#f1f3f5", "m": "#a5afba", "d": "#6b7685"}, "px": [[14, 0, "..kkkk............kkkk.."], [15, 0, ".kslssk.kkkkkkkk.ksslsk."], [16, 0, ".ksssskkmmlmmlmmkkssssk."], [17, 0, "..kkkkkmmmmllmmmmkkkkk.."], [18, 0, "..kmmmkmmmmllmmmmkmmmk.."], [19, 0, "..kmmmkmmmmmmmmmmkmmmk.."], [20, 0, "..kdddkkkkkkkkkkkkdddk.."], [21, 0, "..kkkkkkkkkkkkkkkkkkkk.."]]},
+    {"id": "aureola", "n": "Aureola con alas", "en": "Halo and wings", "slot": "cabeza", "pal": {"y": "#ffd43b", "l": "#fff3bf", "w": "#ffffff", "s": "#dfe5ee"}, "px": [[0, 0, "........llyyyyll........"], [1, 0, ".......y........y......."], [14, 0, "kk....................kk"], [15, 0, "kwk..................kwk"], [16, 0, "kwwk................kwwk"], [17, 0, "kswk................kwsk"], [18, 0, "kwk..................kwk"], [19, 0, "kk....................kk"]]}
+  ];
+  var ACC_ID = {};
+  ACCESORIOS.forEach(function (a) { ACC_ID[a.id] = a; });
+  // Lugar del accesorio propio de cada corgi (Donna, Jaquavius, Brady, Niebla, Nube); se quita si le pones otro ahí.
+  var PROPIO = ["cuello", "cabeza", "cabeza", "cara", "cabeza"];
+  var ORDEN_SLOT = ["cuerpo", "cuello", "cara", "cabeza"];
+  // Atuendo de cada corgi: { "3": { cabeza: "copa", cara: "pipa", propio: false } }. Lo pone game.js.
+  var ATUENDOS = {};
+  function setAtuendos(o) { ATUENDOS = o || {}; }
+  function pinta(g, a) {
+    a.px.forEach(function (f) {
+      for (var i = 0; i < f[2].length; i++) {
+        var ch = f[2][i];
+        if (ch !== ".") g[f[0]][f[1] + i] = ch === "k" ? INK : a.pal[ch];
+      }
+    });
+  }
+  // La cuadrícula del corgi con su accesorio propio y su atuendo (las celdas pueden ser letras o colores "#rrggbb").
+  function grilla(v, at) {
+    var g = BASE.map(function (r) { return r.split(""); });
+    at = at === undefined ? ATUENDOS[v] || {} : at || {};
+    var tapa = at.propio === false || !!at[PROPIO[v]] || (v === 2 && !!at.cara);   // el casco de Brady también tapa la cara
+    if (!tapa) VARIANTS[v].acc.forEach(function (a) {
+      for (var i = 0; i < a[2].length; i++) if (a[2][i] !== ".") g[a[0]][a[1] + i] = a[2][i];
+    });
+    ORDEN_SLOT.forEach(function (sl) { if (ACC_ID[at[sl]]) pinta(g, ACC_ID[at[sl]]); });
+    return g;
+  }
+  // El accesorio solo, recortado a su tamaño (para el clóset y el pase).
+  function accSvg(id, size, cls) {
+    var a = ACC_ID[id];
+    if (!a) return "";
+    var g = [], x0 = 24, x1 = 0, y0 = 24, y1 = 0;
+    for (var y = 0; y < 24; y++) g.push(new Array(25).join(".").split(""));
+    pinta(g, a);
+    g.forEach(function (row, y) {
+      row.forEach(function (c, x) { if (c !== ".") { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } });
+    });
+    var w = x1 - x0 + 1, h = y1 - y0 + 1, lado = Math.max(w, h);
+    var vx = x0 - (lado - w) / 2, vy = y0 - (lado - h) / 2;
+    return '<svg class="acc-svg ' + (cls || "") + '" width="' + size + '" height="' + size + '" viewBox="' + vx + " " + vy + " " + lado + " " + lado +
+      '" shape-rendering="crispEdges" aria-hidden="true">' + rects(g, {}) + "</svg>";
+  }
 
   function rects(g, pal) {
     var out = "";
@@ -165,22 +240,21 @@
       var x = 0, row = g[y];
       while (x < row.length) {
         var ch = row[x];
-        if (ch === "." || !pal[ch]) { x++; continue; }
+        var col = ch.charAt(0) === "#" ? ch : pal[ch];
+        if (ch === "." || !col) { x++; continue; }
         var w = 1;
         while (x + w < row.length && row[x + w] === ch) w++;
-        out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="1" fill="' + pal[ch] + '"/>';
+        out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="1" fill="' + col + '"/>';
         x += w;
       }
     }
     return out;
   }
 
-  function svg(v, size, cls) {
+  // at: atuendo a mostrar (si no se da, el que tiene guardado ese corgi; null = sin nada puesto)
+  function svg(v, size, cls, at) {
     v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var g = BASE.map(function (r) { return r.split(""); });
-    VARIANTS[v].acc.forEach(function (a) {
-      for (var i = 0; i < a[2].length; i++) if (a[2][i] !== ".") g[a[0]][a[1] + i] = a[2][i];
-    });
+    var g = grilla(v, at);
     return '<svg class="corgi ' + (cls || "") + '" width="' + size + '" height="' + size +
       '" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Corgi ' +
       VARIANTS[v].name + '">' + rects(g, Object.assign({}, COMMON, VARIANTS[v].pal)) + "</svg>";
@@ -274,11 +348,7 @@
   function palDe(v) { v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length; return Object.assign({}, COMMON, VARIANTS[v].pal); }
   function corgiRects(v) {
     v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var g = BASE.map(function (r) { return r.split(""); });
-    VARIANTS[v].acc.forEach(function (a) {
-      for (var i = 0; i < a[2].length; i++) if (a[2][i] !== ".") g[a[0]][a[1] + i] = a[2][i];
-    });
-    return rects(g, Object.assign({}, COMMON, VARIANTS[v].pal, { O: INK, E: INK, N: INK }));
+    return rects(grilla(v), Object.assign({}, COMMON, VARIANTS[v].pal, { O: INK, E: INK, N: INK }));
   }
   // El corgi en su vehículo: ancho en píxeles; el alto sale de la proporción 48 x 80.
   function flyer(v, veh, ancho, cls) {
@@ -559,5 +629,6 @@
 
   root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla, globo: globo,
     viajero: viajero, viajeros: VIAJEROS, monturas: MONTURAS, monturasCat: MONTURAS_CAT, nombresMontura: NOMBRES_MON, setShiny: setShiny,
+    accesorios: ACCESORIOS, accSvg: accSvg, setAtuendos: setAtuendos, slotPropio: PROPIO,
     pixel: { lienzo: lienzo, terminar: terminar } };
 })(typeof window !== "undefined" ? window : globalThis);
