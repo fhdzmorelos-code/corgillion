@@ -163,7 +163,9 @@
     }
   };
 
-  // Accesorios del pase (clóset). Los genera accesorios.py; slot: cabeza, cara, cuello o cuerpo; k = contorno.
+  // ===== ACCESORIOS-INICIO ===== Accesorios del pase (clóset), en orden del 1 al 25. Este bloque se puede generar con un script;
+  // cada uno: id, n (nombre), en (inglés), slot (cabeza, cara, cuello o cuerpo), pal (letra → color) y px: [fila, columna, "píxeles"]
+  // sobre la cuadrícula de 24 × 24 del corgi ("." = transparente, "k" = contorno #1b1f3b).
   var ACCESORIOS = [
     {"id": "mono", "n": "Moño rojo", "en": "Red bow", "slot": "cuello", "pal": {"r": "#d8343a", "l": "#ff7b7b", "d": "#8f1d28"}, "px": [[16, 0, "........kkk..kkk........"], [17, 0, "........klrddrlk........"], [18, 0, "........krrddrrk........"], [19, 0, "........kkk..kkk........"]]},
     {"id": "gorra", "n": "Gorra de béisbol", "en": "Baseball cap", "slot": "cabeza", "pal": {"b": "#3f8fd6", "l": "#8fd3ff", "d": "#245a9c", "w": "#ffffff"}, "px": [[1, 0, "........kkkkkkkk........"], [2, 0, ".......kblbbbblbk......."], [3, 0, "......kblbbwwbblbk......"], [4, 0, "......kbbbbbbbbbbk......"], [5, 0, ".....kddddddddddddk....."], [6, 0, "......kkkkkkkkkkkk......"]]},
@@ -191,6 +193,7 @@
     {"id": "armadura", "n": "Armadura de caballero", "en": "Knight armor", "slot": "cuerpo", "pal": {"s": "#c4cbd2", "l": "#f1f3f5", "m": "#a5afba", "d": "#6b7685"}, "px": [[14, 0, "..kkkk............kkkk.."], [15, 0, ".kslssk.kkkkkkkk.ksslsk."], [16, 0, ".ksssskkmmlmmlmmkkssssk."], [17, 0, "..kkkkkmmmmllmmmmkkkkk.."], [18, 0, "..kmmmkmmmmllmmmmkmmmk.."], [19, 0, "..kmmmkmmmmmmmmmmkmmmk.."], [20, 0, "..kdddkkkkkkkkkkkkdddk.."], [21, 0, "..kkkkkkkkkkkkkkkkkkkk.."]]},
     {"id": "aureola", "n": "Aureola con alas", "en": "Halo and wings", "slot": "cabeza", "pal": {"y": "#ffd43b", "l": "#fff3bf", "w": "#ffffff", "s": "#dfe5ee"}, "px": [[0, 0, "........llyyyyll........"], [1, 0, ".......y........y......."], [14, 0, "kk....................kk"], [15, 0, "kwk..................kwk"], [16, 0, "kwwk................kwwk"], [17, 0, "kswk................kwsk"], [18, 0, "kwk..................kwk"], [19, 0, "kk....................kk"]]}
   ];
+  // ===== ACCESORIOS-FIN =====
   var ACC_ID = {};
   ACCESORIOS.forEach(function (a) { ACC_ID[a.id] = a; });
   // Lugar del accesorio propio de cada corgi (Donna, Jaquavius, Brady, Niebla, Nube); se quita si le pones otro ahí.

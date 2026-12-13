@@ -179,7 +179,7 @@
       : '<span class="chip t-' + t + '">' + Corgi.item(t, 18) + tn(t) + "</span>";
   }
   function show(html) {
-    document.body.classList.remove("jugando", "party-menu");
+    document.body.classList.remove("jugando", "party-menu", "en-closet");
     app.innerHTML = html;
     if (reduce) dibujarFondoCat(0);
     app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
@@ -2740,6 +2740,8 @@
       '<section class="panel closet' + (closetTab === "pase" ? " con-pase" : "") + '">' +
       (closetTab === "corgis" ? clCorgis() : closetTab === "monturas" ? clMonturas() : clPase()) + "</section></main>";
     if (quieta) app.innerHTML = html; else show(html);
+    document.body.classList.add("en-closet");
+    document.body.setAttribute("data-cltab", closetTab);
     var pista = app.querySelector(".fg-pista"), carta = app.querySelector(".fg-carta.sel");
     if (pista && carta) pista.scrollLeft = carta.parentNode.offsetLeft - (pista.clientWidth - carta.parentNode.offsetWidth) / 2;
   }
