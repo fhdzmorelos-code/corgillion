@@ -51,6 +51,22 @@
   save.dorados = Math.max(0, Math.floor(+save.dorados || 0));   // puntos dorados del pase (ver Clóset)
   if (!save.atuendos || typeof save.atuendos !== "object") save.atuendos = {};
   Corgi.setAtuendos(save.atuendos);
+  // Historial del Diario: lo de cada día y el mejor de siempre, por categoría. No va en save.best,
+  // porque lo de save.best se sube a la tabla en línea como récord.
+  if (!save.histDiario || typeof save.histDiario !== "object") save.histDiario = {};
+  ["normal", "party"].forEach(function (k) {
+    var ds = k === "party" ? save.dailyParty : save.daily;
+    save.histDiario[k] = save.histDiario[k] || {};
+    Object.keys(ds || {}).forEach(function (c) { if (ds[c] && ds[c].done) anotarDiario(k === "party", c, ds[c].date, ds[c].score); });
+  });
+  function histDe(party) { return save.histDiario[party ? "party" : "normal"]; }
+  function anotarDiario(party, clave, fecha, pts) {
+    var h = histDe(party), e = h[clave] || (h[clave] = { dias: {}, mejor: 0, fecha: "" });
+    e.dias[fecha] = Math.max(e.dias[fecha] || 0, pts);
+    if (!e.fecha || pts > e.mejor) { e.mejor = pts; e.fecha = fecha; }
+    var f = Object.keys(e.dias).sort();
+    while (f.length > 120) delete e.dias[f.shift()];
+  }
   SFX.setOn(save.sound !== false);
   function corgiDisponible(cat, variante) { return cat !== "pokemon" || variante.name !== "Nube"; }
   function corgiDe(cat) {
@@ -179,10 +195,12 @@
       : '<span class="chip t-' + t + '">' + Corgi.item(t, 18) + tn(t) + "</span>";
   }
   function show(html) {
-    document.body.classList.remove("jugando", "party-menu", "en-closet");
+    document.body.classList.remove("jugando", "party-menu", "en-closet", "con-paginas");
     app.innerHTML = html;
     if (reduce) dibujarFondoCat(0);
-    app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
+    app.classList.remove("enter", "desde-der", "desde-izq"); void app.offsetWidth; app.classList.add("enter");
+    if (dirPagina) app.classList.add(dirPagina > 0 ? "desde-der" : "desde-izq");
+    dirPagina = 0;
     window.scrollTo(0, 0);
   }
 
@@ -359,6 +377,8 @@
     if (b) b.outerHTML = boletos(id);
     var corgi = $("panelCorgi");
     if (corgi) { corgi.outerHTML = panelCorgi(id); stickSide(); }
+    var icono = navPag && navPag.querySelector('[data-pag="juego"] .pag-ic');
+    if (icono) icono.innerHTML = iconoPagina("juego", 34);
   }
   function girar(dir) {
     var o = ordenMenu(), n = o.length, k = o.indexOf(catSel());
@@ -510,7 +530,7 @@
 
   function home() {
     stopTimer(); G = null; vista = home;
-    var cats = menuGlobos(), sel = catSel();
+    var cats = menuGlobos();
 
     show(
       '<button class="btn ghost small party-switch" data-go="party" type="button">' +
@@ -519,10 +539,9 @@
       (save.party ? tituloParty() : "") +
       "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
       L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p></header>" +
-      '<main class="home"><div class="col side">' +
-      panelCorgi(sel) + whoPanel() +
-      '</div><div class="col">' + cats + '<div class="info-fila">' + comoSeJuega() + recordsPanel() + "</div></div></main>"
+      '<main class="home sin-lado"><div class="col">' + cats + '<div class="info-fila' + (Online.enabled ? "" : " sola") + '">' + comoSeJuega() + whoPanel() + "</div></div></main>"
     );
+    ponerPagina("juego");
     temaParty();
     stickSide();
     montarMenu();
@@ -545,36 +564,6 @@
       '</ol><h3 class="picks-t">' + L("Lo que atrapas en el aire", "What you catch in the air") + '</h3><ul class="niveles">' + niveles + "</ul>" +
       '<p class="how-nota">' + L("Si escribes con erratas, el corgi corrige la respuesta; si duda, te pregunta cuál querías. También entiende respuestas en inglés.",
         "If you make a typo, the corgi fixes it; if it isn't sure, it asks which one you meant. Common words and most names also work in English.") + "</p></section>";
-  }
-
-  // Tus récords: lo más alto que has volado en cada categoría y modo.
-  function recordsPanel() {
-    var t = fechaDiario(save.party);
-    var modos = Object.keys(MODES).filter(modoVisible);
-    var celdas = '<span></span>' + modos.map(function (m) { return '<span class="rec-cab">' + mn(m) + "</span>"; }).join("");
-    CC.order.forEach(function (id) {
-      var d = diarioDe(save.party)[claveGuardado(id)];
-      celdas += '<span class="rec-cat" title="' + esc(cn(id)) + '">' + catIcon(id, 24) + "</span>";
-      modos.forEach(function (m) {
-        var v = m === "diario" ? (d && d.date === t && d.done ? d.score : 0) : bestOf(id, m, save.party);
-        var tope = MODES[m].finite ? 700 : Math.max(700, v);
-        celdas += '<span class="rec-celda' + (v ? "" : " vacia") + '" style="--m:' + COLOR_MODO[m] + ";--p:" + Math.round(100 * v / tope) + '%">' +
-          (v ? meters(v) : "—") + "<i></i></span>";
-      });
-    });
-    // Personalizado: solo Sin final guarda récord (la Ronda se mide con su meta)
-    if (save.party) {
-      celdas += '<span class="rec-cat" title="' + esc(cn("personal")) + '">' + catIcon("personal", 24) + "</span>";
-      modos.forEach(function (m) {
-        var v = m === "sinfinal" ? ((save.bestParty.personal || {}).sinfinal || 0) : 0;
-        celdas += '<span class="rec-celda' + (v ? "" : " vacia") + '" style="--m:' + COLOR_MODO[m] + ";--p:" + Math.round(100 * v / Math.max(700, v)) + '%">' +
-          (v ? meters(v) : "—") + "<i></i></span>";
-      });
-    }
-    return '<section class="panel recs"><h2>' + (save.party ? L("Récords Party", "Party records") : L("Tus récords", "Your records")) +
-      '</h2><div class="rec-tabla">' + celdas + "</div>" +
-      '<p class="recs-note">' + L("El diario muestra lo de hoy; los demás, tu mejor altura. La barra llega al tope en 7,000 m.",
-        "The daily shows today's score; the rest show your best height. The bar fills at 7,000 m.") + "</p></section>";
   }
 
   // La columna del corgi acompaña al bajar por la página: se queda fija y, si es más alta que la ventana, se fija por su parte de abajo.
@@ -2033,8 +2022,10 @@
     var prev = g.personal ? ((recordsDe(true).personal || {})[g.mode] || 0) : bestOf(g.cat, g.mode, g.party);
     var diarios = diarioDe(g.party), records = recordsDe(g.party);
     if (g.mode === "diario") {
-      var d = diarios[clave];
+      var d = diarios[clave], antes = (histDe(g.party)[clave] || {}).mejor || 0;
       d.results = g.results; d.score = g.score; d.done = true;
+      anotarDiario(g.party, clave, d.date, g.score);
+      record = g.score > antes;
     } else if (g.mode !== "ronda" && g.score > prev) {
       (records[clave] = records[clave] || {})[g.mode] = g.score; record = true;
     }
@@ -2514,7 +2505,8 @@
       case "again": return shown.personal ? otraPersonal(shown.personal, shown.mode) : start(shown.cat, shown.mode);
       case "share": return copy(shareText(shown), el);
       case "ajustes": return ajustes();
-      case "closet": return closet();
+      case "closet": return irAPagina("closet");
+      case "records": return irAPagina("records");
     }
   });
   app.addEventListener("submit", function (e) {
@@ -2560,7 +2552,10 @@
 
   // ---------- Ajustes: idioma y sonido ----------
   var vista = null, gear = $("ajustes");
-  function paintGear() { gear.innerHTML = engrane(16) + "<span>" + L("Ajustes", "Settings") + "</span>"; }
+  function paintGear() {
+    gear.innerHTML = engrane(20);
+    gear.title = L("Ajustes", "Settings"); gear.setAttribute("aria-label", gear.title);
+  }
   function opcion(k, v, txt, on) {
     return '<button class="tab' + (on ? " on" : "") + '" type="button" data-aj="' + k + '" data-v="' + v + '" aria-pressed="' + on + '">' + txt + "</button>";
   }
@@ -2688,7 +2683,7 @@
       '<p class="fg-falta">' + (n < total ? L("Te faltan " + (metaPase(n) - save.dorados) + " para el " + (n + 1), (metaPase(n) - save.dorados) + " more for #" + (n + 1))
         : L("¡Pase completo!", "Pass complete!")) + "</p>" +
       '<p class="fg-ayuda">' + L("1 punto dorado por cada respuesta de 100 pts.", "1 golden point per 100-pt answer.") + "</p></div>" +
-      '<div class="fg-centro"><div class="fg-corgi">' + Corgi.svg(v, 150, "", at) + '</div><div class="fg-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div></div>" +
+      '<div class="fg-centro"><div class="fg-corgi">' + Corgi.svg(v, 220, "", at) + '</div><div class="fg-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div></div>" +
       '<div class="fg-der"><span class="fg-rareza r-' + rz[2] + '">' + L(rz[0], rz[1]) + "</span>" +
       '<h3 class="fg-nombre">' + esc(L(sel.n, sel.en)) + "</h3>" +
       '<p class="fg-tipo">' + L(slot[1], slot[2]) + " · " + L("Nivel ", "Level ") + (paseSel + 1) + "</p>" + boton + "</div>" +
@@ -2699,7 +2694,7 @@
   function clCorgis() {
     var v = closetCorgi, at = save.atuendos[v] || {}, n = abiertos();
     var picks = Corgi.variants.map(function (x, i) {
-      return '<button class="pick' + (i === v ? " on" : "") + '" type="button" data-cl="corgi" data-v="' + i + '">' + Corgi.svg(i, 40) + "<span>" + esc(x.name) + "</span></button>";
+      return '<button class="pick' + (i === v ? " on" : "") + '" type="button" data-cl="corgi" data-v="' + i + '" aria-pressed="' + (i === v) + '">' + Corgi.svg(i, 40) + "<span>" + esc(x.name) + "</span></button>";
     }).join("");
     var op = function (k, s, val, on, dentro, titulo) {
       return '<button class="cl-op' + (on ? " on" : "") + '" type="button" data-cl="' + k + '" data-s="' + s + '" data-v="' + val + '" aria-pressed="' + on + '"' +
@@ -2711,39 +2706,128 @@
         ops.map(function (a) { return op("poner", s[0], a.id, at[s[0]] === a.id, Corgi.accSvg(a.id, 30), L(a.n, a.en)); }).join("") +
         (ops.length ? "" : "<em>" + L("Aún no tienes", "None yet") + "</em>") + "</div></div>";
     }).join("");
+    var lugar = SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0];
     filas += '<div class="cl-slot"><span>' + L("Lo que ya trae", "Signature item") + '</span><div class="cl-ops">' +
       op("propio", "", "1", at.propio !== false, L("Ponérselo", "Wear it")) + op("propio", "", "0", at.propio === false, L("Quitárselo", "Take it off")) +
-      (at[Corgi.slotPropio[v]] ? "<em>" + L("Se quita mientras traiga algo en " + SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0][1].toLowerCase() + ".",
-        "Hidden while wearing something on the " + SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0][2].toLowerCase() + ".") + "</em>" : "") + "</div></div>";
-    return '<div class="picks cl-picks">' + picks + '</div><div class="cl-vestidor"><div class="cl-retrato">' + Corgi.svg(v, 144) + "</div><div>" + filas + "</div></div>";
+      (at[lugar[0]] ? "<em>" + L("Se quita mientras traiga algo en " + lugar[1].toLowerCase() + ".", "Hidden while wearing something on the " + lugar[2].toLowerCase() + ".") + "</em>" : "") + "</div></div>";
+    return '<h3 class="picks-t">' + L("Tu corgi", "Your corgi") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
+      '<div class="cl-vestidor"><div class="cl-retrato">' + Corgi.svg(v, 144) + '<p class="vdesc">' + esc(vd(v)) + "</p></div><div>" + filas + "</div></div>";
   }
+  // Monturas de todas las categorías: los globos de Clásica y las de las categorías con viaje propio
   function clMonturas() {
-    return CC.order.filter(monturasDe).map(function (cat) {
-      return '<h3 class="picks-t">' + esc(cn(cat)) + '</h3><div class="picks mons">' + monturasDe(cat).map(function (id, i) {
-        var nom = Corgi.nombresMontura[id] || [id, id];
-        return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" type="button" data-cl="montura" data-s="' + cat + '" data-v="' + i + '">' +
-          Corgi.viajero(corgiDe(cat), id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
-      }).join("") + "</div>";
+    var globos = Corgi.vehiculos.map(function (veh, i) {
+      return '<button class="pick mon' + (i === (save.vehiculo || 0) ? " on" : "") +
+        '" type="button" data-cl="montura" data-s="clasica" data-v="' + i + '">' +
+        Corgi.flyer(closetCorgi, i, 36) + "<span>" + esc(L(veh.name, veh.en)) + "</span></button>";
     }).join("");
+    return '<h3 class="picks-t">' + esc(cn("clasica")) + '</h3><div class="picks mons">' + globos + "</div>" +
+      CC.order.filter(monturasDe).map(function (cat) {
+        var piloto = corgiDisponible(cat, Corgi.variants[closetCorgi]) ? closetCorgi : 0;
+        return '<h3 class="picks-t">' + esc(cn(cat)) + '</h3><div class="picks mons">' + monturasDe(cat).map(function (id, i) {
+          var nom = Corgi.nombresMontura[id] || [id, id];
+          return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" type="button" data-cl="montura" data-s="' + cat + '" data-v="' + i + '">' +
+            Corgi.viajero(piloto, id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
+        }).join("") + "</div>";
+      }).join("");
   }
-  // El clóset es su propia pantalla (como los menús de Fall Guys): barra con Inicio, pestañas grandes y el contenido.
+
+  // ---------- Páginas del menú: Clóset · Corgillion · Récords ----------
+  // Un carrusel grande arriba (como las pestañas de Fall Guys): la del centro es la página abierta y se gira
+  // con las flechas, tocando la de un lado o con Q y E. Cada página cambia el fondo.
+  var PAGINAS = ["closet", "juego", "records"], navPag = null, paginaVista = null, dirPagina = 0;
+  function nombrePagina(id) { return id === "closet" ? L("Clóset", "Closet") : id === "records" ? L("Récords", "Records") : "Corgillion"; }
+  function iconoPagina(id, s) {
+    return id === "closet" ? Corgi.icon("gancho", s) : id === "records" ? Corgi.icon("trofeo", s) : Corgi.svg(corgiDe(), s);
+  }
+  function ponerPagina(id) {
+    if (!navPag) {
+      navPag = document.createElement("nav");
+      navPag.id = "paginas"; navPag.className = "paginas";
+      document.body.insertBefore(navPag, app);
+      navPag.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        SFX.click();
+        if (b.dataset.pgiro) girarPagina(+b.dataset.pgiro);
+        else if (b.dataset.pag) irAPagina(b.dataset.pag);
+      });
+    }
+    if (navPag.dataset.lang !== LANG) {
+      navPag.dataset.lang = LANG;
+      navPag.setAttribute("aria-label", L("Secciones", "Sections"));
+      navPag.innerHTML = '<button class="pag-flecha izq" type="button" data-pgiro="-1" aria-label="' + L("Anterior", "Previous") + '"><kbd>Q</kbd></button>' +
+        '<div class="pag-pista">' + PAGINAS.map(function (p) {
+          return '<button class="pag" type="button" data-pag="' + p + '"><span class="pag-ic">' + iconoPagina(p, 34) + "</span><b>" + nombrePagina(p) + "</b>" +
+            (p === "closet" ? '<span class="pag-badge">' + Corgi.item(5, 14) + "<i></i></span>" : "") + "</button>";
+        }).join("") + '</div><button class="pag-flecha der" type="button" data-pgiro="1" aria-label="' + L("Siguiente", "Next") + '"><kbd>E</kbd></button>';
+    }
+    var k = PAGINAS.indexOf(id);
+    navPag.querySelectorAll(".pag").forEach(function (b, i) {
+      var previo = b.getAttribute("data-off"), nuevo = desfase(i, k, PAGINAS.length);
+      b.classList.toggle("pag-salto", previo !== null && Math.abs(+previo - nuevo) > 1);
+      b.setAttribute("data-off", nuevo);
+      b.setAttribute("aria-current", nuevo === 0 ? "page" : "false");
+      b.tabIndex = nuevo === 0 ? -1 : 0;
+    });
+    navPag.querySelector('[data-pag="juego"] .pag-ic').innerHTML = iconoPagina("juego", 34);
+    navPag.querySelector(".pag-badge i").textContent = save.dorados;
+    document.body.classList.add("con-paginas");
+    document.body.setAttribute("data-pagina", id);
+    paginaVista = id;
+  }
+  function irAPagina(id) {
+    if (id === paginaVista && document.body.classList.contains("con-paginas")) return;
+    var a = PAGINAS.indexOf(paginaVista);
+    dirPagina = a < 0 ? 0 : desfase(PAGINAS.indexOf(id), a, PAGINAS.length) > 0 ? 1 : -1;
+    if (id === "closet") closet(); else if (id === "records") recordsPage(); else home();
+  }
+  function girarPagina(d) {
+    var n = PAGINAS.length, k = Math.max(0, PAGINAS.indexOf(paginaVista));
+    irAPagina(PAGINAS[(k + d + n) % n]);
+  }
+  // Vuelve a pintar la página sin rehacerla: cambia solo lo que es distinto, así las animaciones,
+  // el foco y el desplazamiento siguen donde iban.
+  function morph(a, b) {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) { a.parentNode.replaceChild(b, a); return; }
+    if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    if (a.nodeType !== 1) return;
+    var i, at;
+    for (i = a.attributes.length - 1; i >= 0; i--) { at = a.attributes[i].name; if (!b.hasAttribute(at)) a.removeAttribute(at); }
+    for (i = 0; i < b.attributes.length; i++) { at = b.attributes[i]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
+    morphHijos(a, b);
+  }
+  function morphHijos(a, b) {
+    var nuevos = Array.prototype.slice.call(b.childNodes);
+    while (a.childNodes.length > nuevos.length) a.removeChild(a.lastChild);
+    for (var i = 0; i < nuevos.length; i++) {
+      if (i < a.childNodes.length) morph(a.childNodes[i], nuevos[i]); else a.appendChild(nuevos[i]);
+    }
+  }
+  function repintar(html) {
+    var t = document.createElement("div");
+    t.innerHTML = html;
+    morphHijos(app, t);
+  }
+
+  // El clóset: el pase dorado, tus corgis con su ropa y las monturas, cada pestaña con su color de fondo.
   function closet(quieta) {
     stopTimer(); G = null; vista = closet;
-    if (closetCorgi === null) closetCorgi = +save.corgi || 0;
-    var tabs = [["pase", L("Pase", "Pass")], ["corgis", L("Mis corgis", "My corgis")], ["monturas", L("Monturas", "Mounts")]];
-    var html = '<header class="bar"><button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button>" +
-      '<h1 class="cl-titulo" style="--c:#ffcf3f">' + Corgi.icon("gancho", 26) + L("Clóset", "Closet") + "</h1>" +
-      '<span class="cl-dorados" title="' + L("Puntos dorados", "Golden points") + '">' + Corgi.item(5, 26) + "<b>" + save.dorados + "</b></span></header>" +
-      '<main class="closet-pant" id="closetPantalla"><nav class="cl-tabs">' + tabs.map(function (t) {
+    if (!quieta) closetCorgi = corgiDe();
+    var tabs = [["pase", L("Pase dorado", "Golden pass")], ["corgis", L("Mis corgis", "My corgis")], ["monturas", L("Monturas", "Mounts")]];
+    var html = '<main class="closet-pant pagina" id="closetPantalla"><nav class="cl-tabs">' + tabs.map(function (t) {
         return '<button class="tab' + (closetTab === t[0] ? " on" : "") + '" type="button" data-cl="tab" data-v="' + t[0] + '" aria-pressed="' + (closetTab === t[0]) + '">' + t[1] + "</button>";
       }).join("") + "</nav>" +
-      '<section class="panel closet' + (closetTab === "pase" ? " con-pase" : "") + '">' +
+      '<section class="panel closet' + (closetTab === "pase" ? " con-pase" : "") + '" data-tab="' + closetTab + '">' +
       (closetTab === "corgis" ? clCorgis() : closetTab === "monturas" ? clMonturas() : clPase()) + "</section></main>";
-    if (quieta) app.innerHTML = html; else show(html);
+    if (quieta && $("closetPantalla")) repintar(html); else show(html);
+    ponerPagina("closet");
     document.body.classList.add("en-closet");
     document.body.setAttribute("data-cltab", closetTab);
     var pista = app.querySelector(".fg-pista"), carta = app.querySelector(".fg-carta.sel");
-    if (pista && carta) pista.scrollLeft = carta.parentNode.offsetLeft - (pista.clientWidth - carta.parentNode.offsetWidth) / 2;
+    if (pista && carta) {
+      var x = carta.parentNode.offsetLeft - (pista.clientWidth - carta.parentNode.offsetWidth) / 2;
+      if (quieta && pista.scrollTo) pista.scrollTo({ left: x, behavior: reduce ? "auto" : "smooth" }); else pista.scrollLeft = x;
+    }
   }
   app.addEventListener("click", function (e) {
     if (!$("closetPantalla")) return;
@@ -2751,7 +2835,8 @@
     if (!b) return;
     var k = b.dataset.cl, v = b.dataset.v, s = b.dataset.s;
     if (k === "tab") closetTab = v;
-    if (k === "corgi") closetCorgi = +v;
+    // el corgi que eliges aquí es con el que juegas
+    if (k === "corgi") { closetCorgi = +v; save.corgi = +v; persist(); }
     if (k === "poner" || k === "propio") {
       var at = save.atuendos[closetCorgi] || (save.atuendos[closetCorgi] = {});
       if (k === "propio") at.propio = v === "1";
@@ -2767,14 +2852,137 @@
       if (ap[pa.slot] === v) delete ap[pa.slot]; else ap[pa.slot] = v;
       Corgi.setAtuendos(save.atuendos); persist();
     }
-    if (k === "montura") { if (s === "pokemon") save.montura = +v; else save.montCat[s] = +v; persist(); }
+    if (k === "montura") {
+      if (s === "clasica") save.vehiculo = +v;
+      else if (s === "pokemon") save.montura = +v;
+      else save.montCat[s] = +v;
+      persist();
+    }
     closet(true);
-    var foco = document.querySelector('#closetPantalla [data-cl="' + k + '"][data-v="' + v + '"]' + (s ? '[data-s="' + s + '"]' : ""));
-    if (foco) foco.focus();
+  });
+
+  // ---------- Récords: su propia página ----------
+  // Arriba lo más alto que has volado; luego una categoría en grande (torres por modo y el Diario de cada día)
+  // y abajo la tabla de todas. El Diario guarda lo de hoy y tu mejor día.
+  var recVista = { party: null, cat: null, dia: null };
+  var MESES = [["ene", "Jan"], ["feb", "Feb"], ["mar", "Mar"], ["abr", "Apr"], ["may", "May"], ["jun", "Jun"],
+    ["jul", "Jul"], ["ago", "Aug"], ["sep", "Sep"], ["oct", "Oct"], ["nov", "Nov"], ["dic", "Dec"]];
+  function diaCorto(f) {
+    var p = String(f).split("-"), m = MESES[+p[1] - 1];
+    return m ? +p[2] + " " + L(m[0], m[1]) : f;
+  }
+  function diasAntes(t, n) {
+    var d = new Date(t + "T12:00:00");
+    d.setDate(d.getDate() - n);
+    return d.toISOString().slice(0, 10);
+  }
+  // Lo guardado de una categoría (o de Personalizado) en Normal o en Party
+  function datosRecord(id, party) {
+    if (id === "personal") return { hoy: null, mejor: 0, fecha: "", dias: {}, modos: { sinfinal: (save.bestParty.personal || {}).sinfinal || 0 } };
+    var clave = claveGuardado(id), d = diarioDe(party)[clave], t = fechaDiario(party), h = histDe(party)[clave] || {};
+    var o = { hoy: d && d.date === t ? (d.done ? d.score : -1) : null, mejor: h.mejor || 0, fecha: h.fecha || "", dias: h.dias || {}, modos: {} };
+    Object.keys(MODES).filter(modoVisible).forEach(function (m) { if (m !== "diario") o.modos[m] = bestOf(id, m, party); });
+    return o;
+  }
+  function recordsPage(quieta) {
+    stopTimer(); G = null; vista = recordsPage;
+    if (recVista.party === null) recVista.party = !!save.party;
+    var party = recVista.party, cats = CC.order.concat(party ? ["personal"] : []);
+    if (cats.indexOf(recVista.cat) < 0) recVista.cat = CC.cats[catSel()] ? catSel() : CC.order[0];
+    var datos = {}, alto = 0, altoDe = "", diasJugados = 0;
+    cats.forEach(function (id) {
+      var o = datos[id] = datosRecord(id, party);
+      diasJugados += Object.keys(o.dias).length;
+      var todos = [["diario", o.mejor]].concat(Object.keys(o.modos).map(function (m) { return [m, o.modos[m]]; }));
+      todos.forEach(function (x) { if (x[1] > alto) { alto = x[1]; altoDe = cn(id) + " · " + mn(x[0]); } });
+    });
+    var sel = recVista.cat, o = datos[sel], color = colorCat(sel);
+    // Torres: una por modo, con tu corgi en globo a la altura que llegó
+    var torres = (sel === "personal" ? [["sinfinal", o.modos.sinfinal]] :
+      [["diario", o.mejor]].concat(Object.keys(o.modos).map(function (m) { return [m, o.modos[m]]; })));
+    var tope = 700;
+    torres.forEach(function (x) { tope = Math.max(tope, x[1]); });
+    var htmlTorres = torres.map(function (x, i) {
+      var nombre = x[0] === "diario" ? L("Mejor diario", "Best daily") : mn(x[0]);
+      return '<div class="rp-torre' + (x[1] ? "" : " vacia") + '" style="--m:' + COLOR_MODO[x[0]] + ";--h:" + Math.round(100 * x[1] / tope) + "%;--i:" + i + '">' +
+        '<div class="rp-col"><div class="rp-llena"><span class="rp-globo">' + (x[1] ? Corgi.flyer(corgiDe(sel === "personal" ? "" : sel), save.vehiculo || 0, 34) : "") + "</span>" +
+        '<span class="rp-valor">' + (x[1] ? meters(x[1]) : "—") + "</span></div></div><b>" + nombre + "</b></div>";
+    }).join("");
+    // El Diario: hoy, tu mejor día y los últimos 14 días
+    var t = fechaDiario(party), maxDia = 1, dias = [], j;
+    for (j = 13; j >= 0; j--) dias.push(diasAntes(t, j));
+    var diaSel = dias.indexOf(recVista.dia) < 0 ? t : recVista.dia;
+    dias.forEach(function (f) { maxDia = Math.max(maxDia, o.dias[f] || 0); });
+    var htmlDiario = sel === "personal"
+      ? '<p class="rp-nota">' + L("Personalizado no tiene Diario. La Ronda se mide con su meta; Sin final guarda tu récord.",
+        "Custom has no daily. Rounds are measured by their goal; Endless keeps your record.") + "</p>"
+      : '<div class="rp-datos"><div class="rp-dato"><span>' + L("Hoy", "Today") + "</span><b>" +
+        (o.hoy === null ? L("Sin jugar", "Not played") : o.hoy < 0 ? L("En curso", "In progress") : meters(o.hoy)) + "</b></div>" +
+        '<div class="rp-dato oro"><span>' + L("Tu mejor día", "Your best day") + "</span><b>" + (o.fecha ? meters(o.mejor) : "—") + "</b>" +
+        (o.fecha ? "<small>" + diaCorto(o.fecha) + "</small>" : "") + "</div>" +
+        '<div class="rp-dato"><span>' + L("Días jugados", "Days played") + "</span><b>" + Object.keys(o.dias).length + "</b></div></div>" +
+        '<div class="rp-dias">' + dias.map(function (f, i) {
+          var v = o.dias[f];
+          return '<button class="rp-dia' + (v === undefined ? " vacio" : "") + (f === t ? " hoy" : "") + (o.fecha === f ? " mejor" : "") + (f === diaSel ? " sel" : "") +
+            '" type="button" data-rp="dia" data-v="' + f + '" style="--p:' + Math.round(100 * (v || 0) / maxDia) + "%;--i:" + i + '" aria-label="' + diaCorto(f) + '">' +
+            "<i></i><small>" + +f.slice(8) + "</small></button>";
+        }).join("") + '</div><p class="rp-dia-nota">' + Corgi.icon("relojArena", 18) + "<span>" + diaCorto(diaSel) + (diaSel === t ? L(" (hoy)", " (today)") : "") + ": <b>" +
+          (o.dias[diaSel] === undefined ? L("no jugaste", "not played") : meters(o.dias[diaSel])) + "</b>" + (o.fecha === diaSel ? L(" · tu mejor día", " · your best day") : "") + "</span></p>";
+    // La tabla de todas las categorías; tocar una fila la abre arriba
+    var cols = [["hoy", L("Hoy", "Today"), COLOR_MODO.diario], ["mejor", L("Mejor diario", "Best daily"), COLOR_MODO.diario]]
+      .concat(Object.keys(MODES).filter(modoVisible).filter(function (m) { return m !== "diario"; }).map(function (m) { return [m, mn(m), COLOR_MODO[m]]; }));
+    var tabla = '<div class="rp-tabla" style="--cols:' + cols.length + '"><div class="rp-cabeza"><span></span>' + cols.map(function (c) { return '<span class="rp-th">' + c[1] + "</span>"; }).join("") + "</div>" +
+      cats.map(function (id) {
+        var d = datos[id];
+        return '<button class="rp-fila' + (id === sel ? " on" : "") + '" type="button" data-rp="cat" data-v="' + id + '" style="--c:' + colorCat(id) + '">' +
+          '<span class="rp-cat">' + catIcon(id, 26) + "<b>" + esc(cn(id)) + "</b></span>" + cols.map(function (c) {
+            var v = c[0] === "hoy" ? (d.hoy > 0 ? d.hoy : 0) : c[0] === "mejor" ? d.mejor : d.modos[c[0]] || 0;
+            var tp = MODES[c[0]] && !MODES[c[0]].finite ? Math.max(700, v) : 700;
+            return '<span class="rp-celda' + (v ? "" : " vacia") + '" style="--m:' + c[2] + ";--p:" + Math.min(100, Math.round(100 * v / tp)) + '%"><i></i><em>' + (v ? meters(v) : "—") + "</em></span>";
+          }).join("") + "</button>";
+      }).join("") + "</div>";
+    var html = '<main class="records-pant pagina" id="recordsPantalla">' +
+      '<div class="rp-arriba"><div class="rp-modo" role="group">' +
+      '<button class="tab' + (party ? "" : " on") + '" type="button" data-rp="modo" data-v="0" aria-pressed="' + !party + '">' + L("Normal", "Normal") + "</button>" +
+      '<button class="tab' + (party ? " on" : "") + '" type="button" data-rp="modo" data-v="1" aria-pressed="' + party + '">Party</button></div>' +
+      '<div class="rp-stats"><div class="rp-stat"><span>' + L("Tu vuelo más alto", "Your highest flight") + "</span><b>" + (alto ? meters(alto) : "—") + "</b><small>" + esc(altoDe) + "</small></div>" +
+      '<div class="rp-stat"><span>' + L("Diarios jugados", "Dailies played") + "</span><b>" + diasJugados + "</b></div>" +
+      '<div class="rp-stat"><span>' + L("Puntos dorados", "Golden points") + "</span><b>" + Corgi.item(5, 22) + save.dorados + "</b></div></div></div>" +
+      '<div class="rp-cats">' + cats.map(function (id) {
+        return '<button class="rp-catb' + (id === sel ? " on" : "") + '" type="button" data-rp="cat" data-v="' + id + '" style="--c:' + colorCat(id) + '" aria-pressed="' + (id === sel) + '">' +
+          catIcon(id, 30) + "<span>" + esc(cn(id)) + "</span></button>";
+      }).join("") + "</div>" +
+      '<section class="rp-ficha" style="--c:' + color + '"><h2 class="rp-tit">' + catIcon(sel, 40) + "<span>" + esc(cn(sel)) + "</span></h2>" +
+      '<div class="rp-torres" style="--n:' + torres.length + '">' + htmlTorres + "</div>" +
+      '<div class="rp-diario"><h3>' + L("Diario", "Daily") + "</h3>" + htmlDiario + "</div></section>" +
+      tabla + '<p class="rp-nota">' + L("Cada punto son 10 m. El Diario guarda lo de hoy y tu mejor día; los demás modos, tu mejor vuelo.",
+        "Each point is 10 m. The daily keeps today's score and your best day; the other modes keep your best flight.") + "</p></main>";
+    if (quieta && $("recordsPantalla")) repintar(html); else show(html);
+    ponerPagina("records");
+    document.body.classList.add("en-closet");
+    document.body.setAttribute("data-cltab", "records");
+  }
+  app.addEventListener("click", function (e) {
+    if (!$("recordsPantalla")) return;
+    var b = e.target.closest("[data-rp]");
+    if (!b) return;
+    if (b.dataset.rp === "modo") recVista.party = b.dataset.v === "1";
+    if (b.dataset.rp === "cat") recVista.cat = b.dataset.v;
+    if (b.dataset.rp === "dia") recVista.dia = b.dataset.v;
+    recordsPage(true);
+    if (b.dataset.rp === "cat" && b.classList.contains("rp-fila")) {
+      var ficha = document.querySelector(".rp-ficha");
+      if (ficha && ficha.getBoundingClientRect().top < 0) ficha.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && $("closetPantalla")) home();
-  });
+    if (!document.body.classList.contains("con-paginas") || $("ajustesCapa")) return;
+    var t = e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "q" || e.key === "Q") { e.preventDefault(); girarPagina(-1); }
+    if (e.key === "e" || e.key === "E") { e.preventDefault(); girarPagina(1); }
+    if (e.key === "Escape" && paginaVista !== "juego") irAPagina("juego");
+  }, true);
   gear.addEventListener("click", function () { SFX.click(); ajustes(); });
   paintGear();
 
