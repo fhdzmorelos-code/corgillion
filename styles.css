@@ -1577,3 +1577,22 @@ body.en-closet[data-cltab="records"] { --cl1: #91a7ff; --cl2: #7048e8; --cl3: #5
   .closet-pant .cl-slot.propio .cl-ops { grid-template-columns: 1fr 1fr; }
   .closet-pant .cl-slot.propio .cl-op { aspect-ratio: auto; height: 48px; font-size: 17px; }
 }
+
+/* Mis corgis: cada accesorio con un fondo suave del color de su rareza */
+.closet-pant .cl-op[class*=" r-"] { background: linear-gradient(160deg, #fff 15%, color-mix(in srgb, var(--rz) 38%, #fff)); }
+.closet-pant .cl-op[class*=" r-"].on { background: linear-gradient(160deg, var(--rz), var(--rz2)); outline: 3px solid #fff; outline-offset: -6px; box-shadow: 3px 3px 0 var(--ink); }
+/* Monturas: la que tocaste, en grande y con tu corgi, se queda a la vista mientras eliges */
+.cl-vista { position: sticky; top: 10px; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 36px; min-height: 230px; margin-bottom: 20px; padding: 16px 20px;
+  background: rgba(27, 31, 59, .45); border: var(--px) solid var(--ink); box-shadow: 6px 6px 0 rgba(27, 31, 59, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cl-vista-esc { animation: fg-flota 2.6s ease-in-out infinite; }
+.cl-vista-esc svg { display: block; max-width: 100%; height: auto; filter: drop-shadow(4px 4px 0 rgba(27, 31, 59, .35)); }
+.cl-vista-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: #fff; }
+.cl-vista-info .fg-rareza { background: #fff; }
+.cl-vista-info h3, .cl-vista-info p { margin: 0; }
+@media (max-width: 700px) {
+  .cl-vista { flex-direction: column; gap: 6px; min-height: 0; padding: 10px; }
+  .cl-vista-esc svg { max-height: 150px; width: auto; }
+  .cl-vista-info { align-items: center; text-align: center; }
+  .cl-vista-info .fg-nombre { font-size: 15px; }
+  .cl-vista-info .fg-tipo { font-size: 16px; }
+}

@@ -2631,7 +2631,7 @@
   // Cada respuesta de 100 pts (Hueso de Oro) da 1 punto dorado; las demás no dan nada. Los accesorios del pase
   // se abren en orden con los puntos juntados (no se gastan): del 1 al 10 cuestan 1, del 11 al 20 cuestan 2 y del 21 al 25, 3.
   var SLOTS = [["cabeza", "Cabeza", "Head"], ["cara", "Cara", "Face"], ["cuello", "Cuello", "Neck"], ["cuerpo", "Cuerpo", "Body"]];
-  var closetTab = "pase", closetCorgi = null;
+  var closetTab = "pase", closetCorgi = null, monturaVista = null;
   function costoPase(i) { return i < 10 ? 1 : i < 20 ? 2 : 3; }
   function metaPase(i) { var t = 0; for (var k = 0; k <= i; k++) t += costoPase(k); return t; }
   function abiertos() { var n = 0; while (n < Corgi.accesorios.length && metaPase(n) <= save.dorados) n++; return n; }
@@ -2696,14 +2696,16 @@
     var picks = Corgi.variants.map(function (x, i) {
       return '<button class="pick' + (i === v ? " on" : "") + '" type="button" data-cl="corgi" data-v="' + i + '" aria-pressed="' + (i === v) + '">' + Corgi.svg(i, 40) + "<span>" + esc(x.name) + "</span></button>";
     }).join("");
-    var op = function (k, s, val, on, dentro, titulo) {
-      return '<button class="cl-op' + (on ? " on" : "") + '" type="button" data-cl="' + k + '" data-s="' + s + '" data-v="' + val + '" aria-pressed="' + on + '"' +
+    var op = function (k, s, val, on, dentro, titulo, cls) {
+      return '<button class="cl-op' + (on ? " on" : "") + (cls ? " " + cls : "") + '" type="button" data-cl="' + k + '" data-s="' + s + '" data-v="' + val + '" aria-pressed="' + on + '"' +
         (titulo ? ' title="' + esc(titulo) + '" aria-label="' + esc(titulo) + '"' : "") + ">" + dentro + "</button>";
     };
     var filas = SLOTS.map(function (s) {
       var ops = Corgi.accesorios.filter(function (a, i) { return a.slot === s[0] && i < n; });
       return '<div class="cl-slot"><span>' + L(s[1], s[2]) + '</span><div class="cl-ops">' + op("poner", s[0], "", !at[s[0]], L("Nada", "None")) +
-        ops.map(function (a) { return op("poner", s[0], a.id, at[s[0]] === a.id, Corgi.accSvg(a.id, 30), L(a.n, a.en)); }).join("") +
+        ops.map(function (a) {
+          return op("poner", s[0], a.id, at[s[0]] === a.id, Corgi.accSvg(a.id, 30), L(a.n, a.en), "r-" + rarezaDe(Corgi.accesorios.indexOf(a))[2]);
+        }).join("") +
         (ops.length ? "" : "<em>" + L("Aún no tienes", "None yet") + "</em>") + "</div></div>";
     }).join("");
     var lugar = SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0];
@@ -2714,13 +2716,29 @@
       '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota">' + Corgi.svg(v, 144) + '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div>" + '<p class="vdesc">' + esc(vd(v)) + "</p></div><div>" + filas + "</div></div>";
   }
   // Monturas de todas las categorías: los globos de Clásica y las de las categorías con viaje propio
+  // Arriba, en grande, la última montura que tocaste con tu corgi encima
+  function vistaMontura() {
+    var mv = monturaVista && (monturaVista.s === "clasica" || monturasDe(monturaVista.s)) ? monturaVista : { s: "clasica", v: save.vehiculo || 0 };
+    var grande, nombre;
+    if (mv.s === "clasica") {
+      var veh = Corgi.vehiculos[mv.v] || Corgi.vehiculos[0];
+      grande = Corgi.flyer(closetCorgi, mv.v, 120, "idle");
+      nombre = L(veh.name, veh.en);
+    } else {
+      var id = monturasDe(mv.s)[mv.v] || monturasDe(mv.s)[0], w = Corgi.viajeros[id].w, nom = Corgi.nombresMontura[id] || [id, id];
+      grande = Corgi.viajero(closetCorgi, id, w > 100 ? 330 : w > 80 ? 270 : 210);
+      nombre = L(nom[0], nom[1]);
+    }
+    return '<div class="cl-vista"><div class="cl-vista-esc">' + grande + '</div><div class="cl-vista-info"><span class="fg-rareza">' + esc(cn(mv.s)) + "</span>" +
+      '<h3 class="fg-nombre">' + esc(nombre) + '</h3><p class="fg-tipo">' + esc(Corgi.variants[closetCorgi].name) + " · " + L("Puesta ✓", "Selected ✓") + "</p></div></div>";
+  }
   function clMonturas() {
     var globos = Corgi.vehiculos.map(function (veh, i) {
       return '<button class="pick mon' + (i === (save.vehiculo || 0) ? " on" : "") +
         '" type="button" data-cl="montura" data-s="clasica" data-v="' + i + '">' +
         Corgi.flyer(closetCorgi, i, 36) + "<span>" + esc(L(veh.name, veh.en)) + "</span></button>";
     }).join("");
-    return '<h3 class="picks-t">' + esc(cn("clasica")) + '</h3><div class="picks mons">' + globos + "</div>" +
+    return vistaMontura() + '<h3 class="picks-t">' + esc(cn("clasica")) + '</h3><div class="picks mons">' + globos + "</div>" +
       CC.order.filter(monturasDe).map(function (cat) {
         var piloto = corgiDisponible(cat, Corgi.variants[closetCorgi]) ? closetCorgi : 0;
         return '<h3 class="picks-t">' + esc(cn(cat)) + '</h3><div class="picks mons">' + monturasDe(cat).map(function (id, i) {
@@ -2853,6 +2871,7 @@
       Corgi.setAtuendos(save.atuendos); persist();
     }
     if (k === "montura") {
+      monturaVista = { s: s, v: +v };
       if (s === "clasica") save.vehiculo = +v;
       else if (s === "pokemon") save.montura = +v;
       else save.montCat[s] = +v;
