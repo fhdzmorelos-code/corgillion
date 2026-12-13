@@ -253,3 +253,13 @@ CC.regla("pokemon", { since: "2026-12-03" }, [
   ["Nombra un Pokémon de tipo Volador de la primera generación", {"tipo": ["Volador"], "gen": [1]}],
   ["Nombra un Pokémon de tipo Normal de la segunda o la tercera generación", {"tipo": ["Normal"], "gen": [2, 3]}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-14" }, [
+  ["Nombra un Pokémon de tipo Planta de la primera o la segunda generación", {"tipo": ["Planta"], "gen": [1, 2]}],
+  ["Nombra un Pokémon de tipo Tierra con 100 o más de defensa base", {"tipo": ["Tierra"], "defensa_min": 100}],
+  ["Nombra un Pokémon de color verde", {"color": "Verde"}],
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra L", {"termina": "l"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Absorbe Agua", {"habilidad": "Absorbe Agua"}],
+  ["Nombra un Pokémon que mida un metro o menos y pese 50 kilos o más", {"alt_max": 1, "peso_min": 50}],
+  ["Nombra un Pokémon de tipo Dragón de la sexta generación o posterior", {"tipo": ["Dragón"], "gen_min": 6}]
+]);

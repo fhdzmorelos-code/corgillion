@@ -1840,7 +1840,10 @@
      }
     ]
    ]
-  }
+  },
+  {"since": "2026-12-14", "filas": [
+    ["Nombra una película de terror estrenada en 2020 o después (Horror en IMDb, 1,000+ votos)", {"genero": "Horror", "anio_min": 2020}]
+  ]}
  ],
  "completar": [
   [

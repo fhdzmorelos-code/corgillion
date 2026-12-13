@@ -57,3 +57,13 @@ CC.add("historia", { since: "2026-12-13", anios: true }, [
   ["¿En qué año se inauguró la Ópera de Sídney, diseñada por el arquitecto danés Jørn Utzon?", "1973", "In what year was the Sydney Opera House, designed by Danish architect Jørn Utzon, opened?"],
   ["¿En qué año ganó México por primera vez el Mundial Sub-17 de fútbol, jugado en Perú?", "2005", "In what year did Mexico win the U-17 Football World Cup for the first time, played in Peru?"]
 ]);
+
+CC.add("historia", { since: "2026-12-14", anios: true }, [
+  ["¿En qué año inauguró el emperador Tito el Coliseo (anfiteatro Flavio) de Roma con cien días de juegos?", "80", "In what year did Emperor Titus inaugurate the Colosseum (Flavian Amphitheatre) in Rome with one hundred days of games?"],
+  ["¿En qué año fundó Juan de Garay por segunda vez la ciudad de Buenos Aires?", "1580", "In what year did Juan de Garay found the city of Buenos Aires for the second time?"],
+  ["¿En qué año descubrió el astrónomo William Herschel el planeta Urano?", "1781", "In what year did astronomer William Herschel discover the planet Uranus?"],
+  ["¿En qué año fue fusilado Agustín de Iturbide en Padilla, Tamaulipas?", "1824", "In what year was Agustín de Iturbide executed by firing squad in Padilla, Tamaulipas?"],
+  ["¿En qué año reprimió el ejército chino las protestas estudiantiles de la plaza de Tiananmén, en Pekín?", "1989", "In what year did the Chinese army crack down on the student protests in Tiananmen Square, Beijing?"],
+  ["¿En qué año recibió la guatemalteca Rigoberta Menchú el Premio Nobel de la Paz?", "1992", "In what year did Guatemalan activist Rigoberta Menchú receive the Nobel Peace Prize?"],
+  ["¿En qué año ganó Argentina el Mundial de Catar, con Lionel Messi como capitán?", "2022", "In what year did Argentina win the Qatar World Cup, with Lionel Messi as captain?"]
+]);

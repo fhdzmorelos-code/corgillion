@@ -194,6 +194,13 @@
     ["Nombra una capital nacional cuyo nombre en español tenga exactamente siete letras", {"tipo": "capital", "letras": 7}],
     ["Nombra un país de Europa cuyo nombre en español empiece con la letra E, I o L", {"tipo": "pais", "continente": "Europa", "empieza": ["e", "i", "l"]}],
     ["Nombra la capital de un país de Asia cuyo nombre termine en la letra A o en la letra I", {"tipo": "capital", "continente": "Asia", "termina": ["a", "i"]}]
+  ]},
+  {"since": "2026-12-14", "filas": [
+    ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra N, con la O o con la T", {"tipo": "ciudad", "pais": "USA", "empieza": ["n", "o", "t"]}],
+    ["Nombra un país que tenga frontera terrestre con Paraguay, Grecia, Mozambique o Birmania (Myanmar)", {"tipo": "pais", "frontera_con": ["PRY", "GRC", "MOZ", "MMR"]}],
+    ["Nombra un país de América cuyo nombre en español termine en la letra A", {"tipo": "pais", "continente": "América", "termina": "a"}],
+    ["Nombra una capital nacional cuyo nombre en español termine en la letra E o en la letra I", {"tipo": "capital", "termina": ["e", "i"]}],
+    ["Nombra un río que pase por Perú, Bolivia o Ecuador", {"tipo": "rio", "pais": ["PER", "BOL", "ECU"]}]
   ]}
 ],
  "completar": [

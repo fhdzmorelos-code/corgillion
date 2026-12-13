@@ -57,6 +57,9 @@
   ]},
   {"since": "2026-12-12", "filas": [
     ["Nombra un videojuego de PSP (PlayStation Portable) o de PS Vita", {"plataforma": ["Q170325", "Q188808"]}]
+  ]},
+  {"since": "2026-12-14", "filas": [
+    ["Nombra un videojuego de la primera Xbox (la consola original de 2001)", {"plataforma": "Q132020"}]
   ]}
 ],
  "completar": [
