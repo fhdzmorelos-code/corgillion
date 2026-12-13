@@ -1538,3 +1538,22 @@ body.en-closet[data-cltab="records"] { --cl1: #91a7ff; --cl2: #7048e8; --cl3: #5
   .closet-pant .fg-pista { padding-left: 54px; padding-right: 54px; }
   .fg-flecha.izq { left: 4px; } .fg-flecha.der { right: 4px; }
 }
+
+/* Pase dorado en celular: título y regla arriba, rareza y nombre encima del corgi grande, y lo que falta debajo del pedestal */
+@media (max-width: 700px) {
+  .closet-pant .fg { grid-template-columns: 1fr; grid-template-areas: "izq" "rz" "nom" "tipo" "centro" "boton" "pista"; justify-items: center; gap: 6px 0; text-align: center; }
+  .closet-pant .fg-izq { justify-self: stretch; text-align: left; }
+  .closet-pant .fg-ayuda { order: 1; width: 100%; margin-top: -4px; font-size: 17px; opacity: 1; color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+  .closet-pant .fg-insignia { order: 2; }
+  .closet-pant .fg-falta { order: 3; }
+  .closet-pant .fg-der { display: contents; }
+  .closet-pant .fg-rareza { grid-area: rz; margin-top: 16px; }
+  .closet-pant .fg-nombre { grid-area: nom; font-size: 20px; }
+  .closet-pant .fg-tipo { grid-area: tipo; }
+  .closet-pant .fg-centro { margin-top: 10px; }
+  .closet-pant .fg-corgi svg { width: 220px; height: 220px; }
+  .closet-pant .fg-pedestal { width: 196px; height: 58px; padding-bottom: 8px; }
+  .closet-pant .fg-pedestal span { font-size: 13px; }
+  .closet-pant .fg-pista { justify-self: stretch; min-width: 0; max-width: 100%; }
+  .closet-pant .fg-boton { grid-area: boton; margin-top: 14px; padding: 12px 30px; font-size: 14px; }
+}
