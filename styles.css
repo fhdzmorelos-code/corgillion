@@ -1596,3 +1596,61 @@ body.en-closet[data-cltab="records"] { --cl1: #91a7ff; --cl2: #7048e8; --cl3: #5
   .cl-vista-info .fg-nombre { font-size: 15px; }
   .cl-vista-info .fg-tipo { font-size: 16px; }
 }
+
+/* ---------- Misiones y logros, y pase de monturas ---------- */
+body.en-closet[data-cltab="misiones"] { --cl1: #ffa8a8; --cl2: #f03e3e; --cl3: #a61e4d; }
+body.en-closet[data-cltab="pasemon"] { --cl1: #99e9f2; --cl2: #15aabf; --cl3: #1864ab; }
+/* el carrusel de arriba tiene cuatro páginas: la de enfrente se esconde detrás de la del centro */
+.pag[data-off="2"], .pag[data-off="-2"] { --s: .5; opacity: 0; pointer-events: none; z-index: 0; }
+.pag-puntos { position: absolute; left: 50%; bottom: -16px; display: flex; gap: 6px; transform: translateX(-50%); }
+.pag-puntos i { width: 8px; height: 8px; background: rgba(255, 255, 255, .55); border: 2px solid var(--ink); }
+.pag-puntos i.on { background: #ffcf3f; }
+#paginas.ms-listas .pag-puntos i:first-child:not(.on) { background: #ff8fb8; animation: ms-late 1.2s ease-in-out infinite; }
+@keyframes ms-late { 50% { transform: scale(1.4); } }
+.ms-badge { color: #fff; background: #e64980; padding: 2px 7px; }
+.ms-badge[hidden] { display: none; }
+.huella-ic { display: inline-block; vertical-align: middle; }
+.ms-cab { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; padding: 12px 18px; color: #fff;
+  background: rgba(27, 31, 59, .4); border: var(--px) solid var(--ink); box-shadow: 6px 6px 0 rgba(27, 31, 59, .35); }
+.ms-cab p { margin: 0; font-size: 19px; text-shadow: 1px 1px 0 var(--ink); }
+.ms-total { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.ms-total b { font-family: var(--head); font-weight: 400; font-size: 26px; text-shadow: 3px 3px 0 var(--ink); }
+.ms-total small { font-size: 18px; }
+.closet-pant .picks-t small { margin-left: 10px; font-family: var(--body); font-size: 17px; text-transform: none; }
+.ms-lista { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.ms-item { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 14px; padding: 10px 14px; color: var(--ink);
+  background: #fff; border: var(--px) solid var(--ink); box-shadow: 4px 4px 0 rgba(27, 31, 59, .35); }
+.ms-item.lista { background: #fff3bf; box-shadow: 4px 4px 0 var(--ink); }
+.ms-item.hecha { opacity: .72; background: #e9ecef; }
+.ms-ic { display: grid; place-items: center; }
+.ms-cuerpo { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ms-cuerpo b { font-weight: 400; font-size: 20px; line-height: 1.05; }
+.ms-barra { position: relative; height: 22px; background: #dee2e6; border: 3px solid var(--ink); overflow: hidden; }
+.ms-barra i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p); background: linear-gradient(#ffa8c5, #f06595); transition: width .5s var(--spring); }
+.ms-item.lista .ms-barra i { background: linear-gradient(#ffe066, #f59f00); }
+.ms-barra span { position: relative; display: block; text-align: center; font-family: var(--head); font-size: 9px; line-height: 16px; }
+.ms-pago { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-family: var(--head); font-size: 12px; }
+button.ms-pago { padding: 10px 14px; background: #ff8fb8; color: var(--ink); border: var(--px) solid var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+  animation: ms-late 1.4s ease-in-out infinite; }
+button.ms-pago:hover { animation: none; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.ms-pago.hecho { font-size: 10px; color: #2f9e44; }
+.mision-aviso { top: auto; bottom: 22px; background: #ffdeeb; }
+/* pase de monturas: la montura de muestra en el centro y su insignia rosa */
+.pm-escudo b { background: linear-gradient(#ffc9de, #f06595); text-shadow: 3px 3px 0 #a61e4d; }
+.closet-pant .pm-vista svg { width: auto; height: auto; max-width: 100%; max-height: 230px; }
+.fg-carta .icon { filter: drop-shadow(2px 2px 0 rgba(27, 31, 59, .35)); }
+@media (max-width: 700px) {
+  .ms-cab { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; }
+  .ms-cab p { font-size: 17px; }
+  .ms-item { grid-template-columns: 34px 1fr; gap: 6px 10px; padding: 8px 10px; }
+  .ms-ic svg { width: 28px; height: 28px; }
+  .ms-cuerpo b { font-size: 18px; }
+  .ms-pago { grid-column: 2; justify-self: start; }
+  button.ms-pago { padding: 8px 12px; font-size: 11px; }
+  .closet-pant .pm-vista svg { max-height: 190px; }
+}
+body.con-paginas #app { padding-top: 128px; }
+@media (max-width: 900px) {
+  body.con-paginas #app { padding-top: calc(max(10px, env(safe-area-inset-top)) + 134px); }
+  .pag-puntos { bottom: -13px; }
+}

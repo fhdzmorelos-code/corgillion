@@ -1790,6 +1790,7 @@
     G.phase = "dig";
     G.results.push(r); G.score += r.pts; G.acierto = m ? m.a : null;
     if (r.pts >= 100) ganarDorado();
+    contarConsigna(p, r);
     if (G.personal && G.personal.meta && !G.metaOk && G.score >= G.personal.meta) {
       G.metaOk = true;
       setTimeout(function () { if (G === g) festejarMeta(); }, 1100);
@@ -2030,6 +2031,7 @@
       (records[clave] = records[clave] || {})[g.mode] = g.score; record = true;
     }
     persist();
+    contarPartida(g);
     var pl = player();
     if (!g.party && pl && enLinea(g.cat)) {
       if (g.mode === "diario") {
@@ -2700,7 +2702,11 @@
       return '<button class="cl-op' + (on ? " on" : "") + (cls ? " " + cls : "") + '" type="button" data-cl="' + k + '" data-s="' + s + '" data-v="' + val + '" aria-pressed="' + on + '"' +
         (titulo ? ' title="' + esc(titulo) + '" aria-label="' + esc(titulo) + '"' : "") + ">" + dentro + "</button>";
     };
-    var filas = SLOTS.map(function (s) {
+    var lugar = SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0];
+    var filas = '<div class="cl-slot propio"><span>' + L("Lo que ya trae", "Signature item") + '</span><div class="cl-ops">' +
+      op("propio", "", at.propio === false ? "1" : "0", at.propio !== false, at.propio !== false ? L("Puesto ✓", "On ✓") : L("Quitado", "Off")) +
+      (at[lugar[0]] ? "<em>" + L("Se quita mientras traiga algo en " + lugar[1].toLowerCase() + ".", "Hidden while wearing something on the " + lugar[2].toLowerCase() + ".") + "</em>" : "") + "</div></div>";
+    filas += SLOTS.map(function (s) {
       var ops = Corgi.accesorios.filter(function (a, i) { return a.slot === s[0] && i < n; });
       return '<div class="cl-slot"><span>' + L(s[1], s[2]) + '</span><div class="cl-ops">' + op("poner", s[0], "", !at[s[0]], L("Nada", "None")) +
         ops.map(function (a) {
@@ -2708,12 +2714,8 @@
         }).join("") +
         (ops.length ? "" : "<em>" + L("Aún no tienes", "None yet") + "</em>") + "</div></div>";
     }).join("");
-    var lugar = SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0];
-    filas += '<div class="cl-slot propio"><span>' + L("Lo que ya trae", "Signature item") + '</span><div class="cl-ops">' +
-      op("propio", "", "1", at.propio !== false, L("Ponérselo", "Wear it")) + op("propio", "", "0", at.propio === false, L("Quitárselo", "Take it off")) +
-      (at[lugar[0]] ? "<em>" + L("Se quita mientras traiga algo en " + lugar[1].toLowerCase() + ".", "Hidden while wearing something on the " + lugar[2].toLowerCase() + ".") + "</em>" : "") + "</div></div>";
     return '<h3 class="picks-t">' + L("Tu corgi", "Your corgi") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
-      '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota">' + Corgi.svg(v, 144) + '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div>" + '<p class="vdesc">' + esc(vd(v)) + "</p></div><div>" + filas + "</div></div>";
+      '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota">' + Corgi.svg(v, 144) + '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div></div><div>" + filas + "</div></div>";
   }
   // Monturas de todas las categorías: los globos de Clásica y las de las categorías con viaje propio
   // Arriba, en grande, la última montura que tocaste con tu corgi encima
@@ -2752,10 +2754,10 @@
   // ---------- Páginas del menú: Clóset · Corgillion · Récords ----------
   // Un carrusel grande arriba (como las pestañas de Fall Guys): la del centro es la página abierta y se gira
   // con las flechas, tocando la de un lado o con Q y E. Cada página cambia el fondo.
-  var PAGINAS = ["closet", "juego", "records"], navPag = null, paginaVista = null, dirPagina = 0;
-  function nombrePagina(id) { return id === "closet" ? L("Clóset", "Closet") : id === "records" ? L("Récords", "Records") : "Corgillion"; }
+  var PAGINAS = ["misiones", "closet", "juego", "records"], navPag = null, paginaVista = null, dirPagina = 0;
+  function nombrePagina(id) { return id === "closet" ? L("Clóset", "Closet") : id === "records" ? L("Récords", "Records") : id === "misiones" ? L("Misiones", "Missions") : "Corgillion"; }
   function iconoPagina(id, s) {
-    return id === "closet" ? Corgi.icon("gancho", s) : id === "records" ? Corgi.icon("trofeo", s) : Corgi.svg(corgiDe(), s);
+    return id === "closet" ? Corgi.icon("gancho", s) : id === "records" ? Corgi.icon("trofeo", s) : id === "misiones" ? huella(s) : Corgi.svg(corgiDe(), s);
   }
   function ponerPagina(id) {
     if (!navPag) {
@@ -2776,8 +2778,9 @@
       navPag.innerHTML = '<button class="pag-flecha izq" type="button" data-pgiro="-1" aria-label="' + L("Anterior", "Previous") + '"><kbd>Q</kbd></button>' +
         '<div class="pag-pista">' + PAGINAS.map(function (p) {
           return '<button class="pag" type="button" data-pag="' + p + '"><span class="pag-ic">' + iconoPagina(p, 34) + "</span><b>" + nombrePagina(p) + "</b>" +
-            (p === "closet" ? '<span class="pag-badge">' + Corgi.item(5, 14) + "<i></i></span>" : "") + "</button>";
-        }).join("") + '</div><button class="pag-flecha der" type="button" data-pgiro="1" aria-label="' + L("Siguiente", "Next") + '"><kbd>E</kbd></button>';
+            (p === "closet" ? '<span class="pag-badge">' + Corgi.item(5, 14) + "<i></i></span>" : "") +
+            (p === "misiones" ? '<span class="pag-badge ms-badge"><i></i></span>' : "") + "</button>";
+        }).join("") + '<span class="pag-puntos" aria-hidden="true">' + PAGINAS.map(function () { return "<i></i>"; }).join("") + "</span>" + '</div><button class="pag-flecha der" type="button" data-pgiro="1" aria-label="' + L("Siguiente", "Next") + '"><kbd>E</kbd></button>';
     }
     var k = PAGINAS.indexOf(id);
     navPag.querySelectorAll(".pag").forEach(function (b, i) {
@@ -2789,6 +2792,10 @@
     });
     navPag.querySelector('[data-pag="juego"] .pag-ic').innerHTML = iconoPagina("juego", 34);
     navPag.querySelector(".pag-badge i").textContent = save.dorados;
+    var listas = porCobrar(), mb = navPag.querySelector(".ms-badge");
+    mb.hidden = !listas; mb.firstChild.textContent = listas;
+    navPag.classList.toggle("ms-listas", listas > 0);
+    navPag.querySelectorAll(".pag-puntos i").forEach(function (p, i) { p.className = i === k ? "on" : ""; });
     document.body.classList.add("con-paginas");
     document.body.setAttribute("data-pagina", id);
     paginaVista = id;
@@ -2797,7 +2804,7 @@
     if (id === paginaVista && document.body.classList.contains("con-paginas")) return;
     var a = PAGINAS.indexOf(paginaVista);
     dirPagina = a < 0 ? 0 : desfase(PAGINAS.indexOf(id), a, PAGINAS.length) > 0 ? 1 : -1;
-    if (id === "closet") closet(); else if (id === "records") recordsPage(); else home();
+    if (id === "closet") closet(); else if (id === "records") recordsPage(); else if (id === "misiones") misionesPage(); else home();
   }
   function girarPagina(d) {
     var n = PAGINAS.length, k = Math.max(0, PAGINAS.indexOf(paginaVista));
@@ -2858,7 +2865,7 @@
     if (k === "poner" || k === "propio") {
       var at = save.atuendos[closetCorgi] || (save.atuendos[closetCorgi] = {});
       if (k === "propio") at.propio = v === "1";
-      else if (v && accAbierto(v)) at[s] = v;
+      else if (v && accAbierto(v) && at[s] !== v) at[s] = v;
       else delete at[s];
       Corgi.setAtuendos(save.atuendos); persist();
     }
@@ -2993,6 +3000,244 @@
       var ficha = document.querySelector(".rp-ficha");
       if (ficha && ficha.getBoundingClientRect().top < 0) ficha.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
+  });
+  // ---------- Misiones y logros ----------
+  // Las misiones dan huellas. Una misión del día (cambia a medianoche) que da poco y logros permanentes,
+  // más pesados, que dan más. Con las huellas juntadas (no se gastan) se abre el pase de monturas.
+  function statsVacias() { return { partidas: 0, completasTot: 0, completas: {}, resp: {}, p20: {}, p50: {}, oro: 0, party: 0, diarios: 0, mejorPartida: 0 }; }
+  if (!save.misiones || typeof save.misiones !== "object") save.misiones = {};
+  save.misiones.stats = Object.assign(statsVacias(), save.misiones.stats || {});
+  save.misiones.cobradas = save.misiones.cobradas || {};
+  save.misiones.avisadas = save.misiones.avisadas || {};
+  save.huellas = Math.max(0, Math.floor(+save.huellas || 0));
+  function diaMis() {
+    var t = today(), d = save.misiones.dia;
+    if (!d || d.fecha !== t) {
+      d = save.misiones.dia = { fecha: t, stats: statsVacias(), cobrada: false };
+      Object.keys(save.misiones.avisadas).forEach(function (k) { if (k.indexOf("d:") === 0) delete save.misiones.avisadas[k]; });
+    }
+    d.stats = Object.assign(statsVacias(), d.stats);
+    return d;
+  }
+  function suma(o) { var t = 0; for (var k in o) t += o[k]; return t; }
+  // Días con Diario: fecha → categorías jugadas ese día
+  function diasConDiario() {
+    var f = {};
+    ["normal", "party"].forEach(function (k) {
+      var h = save.histDiario[k] || {};
+      Object.keys(h).forEach(function (c) {
+        Object.keys(h[c].dias || {}).forEach(function (d) { (f[d] = f[d] || {})[c] = 1; });
+      });
+    });
+    return f;
+  }
+  function mejorModo(m) {
+    var b = 0;
+    CC.order.forEach(function (id) { b = Math.max(b, bestOf(id, m, false), bestOf(id, m, true)); });
+    return b;
+  }
+  // [id, texto, texto en inglés, meta, huellas, cuánto llevas, ícono, "m" si se mide en metros]
+  function logros() {
+    var s = save.misiones.stats, dias = diasConDiario();
+    function cat(id, n, pts) {
+      return ["cat-" + id, "Termina " + n + " partidas de " + cn(id), "Finish " + n + " " + cn(id) + " games", n, pts, s.completas[id] || 0, catIcon(id, 30)];
+    }
+    var l = [
+      cat("historia", 10, 40),
+      ["hist-20", "Saca 20 puntos o más en 70 consignas de Historia", "Score 20+ points on 70 History prompts", 70, 60, s.p20.historia || 0, catIcon("historia", 30)],
+      cat("pokemon", 10, 30),
+      ["poke-50", "Saca 50 puntos o más en 50 consignas de Pokémon", "Score 50+ points on 50 Pokémon prompts", 50, 50, s.p50.pokemon || 0, catIcon("pokemon", 30)],
+      cat("clasica", 10, 30), cat("geografia", 10, 30), cat("cine", 10, 30), cat("deportes", 10, 30),
+      ["oro-10", "Atrapa 10 Huesos de Oro", "Catch 10 Golden Bones", 10, 40, s.oro, Corgi.item(5, 30)],
+      ["resp-500", "Responde bien 500 consignas", "Answer 500 prompts right", 500, 60, suma(s.resp), Corgi.item(3, 30)],
+      ["dias-7", "Juega el Diario en 7 días distintos", "Play the daily on 7 different days", 7, 40, Object.keys(dias).length, Corgi.icon("relojArena", 30)],
+      ["dias-todas", "Juega el Diario de todas las categorías el mismo día", "Play every category's daily on the same day", CC.order.length, 50,
+        Math.max.apply(null, [0].concat(Object.keys(dias).map(function (d) { return Object.keys(dias[d]).length; }))), Corgi.icon("relojArena", 30)],
+      ["sf-300", "Llega a 3,000 m en Sin final", "Reach 3,000 m in Endless", 300, 40, mejorModo("sinfinal"), Corgi.item(4, 30), "m"],
+      ["sf-700", "Llega a 7,000 m en Sin final", "Reach 7,000 m in Endless", 700, 80, mejorModo("sinfinal"), Corgi.item(4, 30), "m"],
+      ["contra-150", "Llega a 1,500 m en Contrarreloj", "Reach 1,500 m in Time attack", 150, 40, mejorModo("contra"), Corgi.item(4, 30), "m"],
+      ["party-5", "Juega 5 partidas en modo Party", "Play 5 Party games", 5, 30, s.party, Corgi.item(1, 30)]
+    ];
+    return l.map(function (x) { return armarMision(x, "p:" + x[0], !!save.misiones.cobradas[x[0]]); });
+  }
+  function delDia() {
+    var d = diaMis(), s = d.stats, r = seeded("mision|" + d.fecha), c = CC.order[Math.floor(r() * CC.order.length)];
+    var l = [
+      ["d-partida", "Termina una partida completa", "Finish a full game", 1, 5, s.completasTot, Corgi.item(2, 30)],
+      ["d-50", "Consigue 3 respuestas de 50 puntos o más", "Get 3 answers worth 50+ points", 3, 5, suma(s.p50), Corgi.item(3, 30)],
+      ["d-diario", "Juega un Diario", "Play a daily", 1, 5, s.diarios, Corgi.icon("relojArena", 30)],
+      ["d-oro", "Atrapa un Hueso de Oro", "Catch a Golden Bone", 1, 8, s.oro, Corgi.item(5, 30)],
+      ["d-300", "Llega a 3,000 m en una sola partida", "Reach 3,000 m in a single game", 300, 8, s.mejorPartida, Corgi.item(4, 30), "m"],
+      ["d-resp", "Responde bien 15 consignas", "Answer 15 prompts right", 15, 5, suma(s.resp), Corgi.item(1, 30)],
+      ["d-cat", "Termina una partida de " + cn(c), "Finish a " + cn(c) + " game", 1, 6, s.completas[c] || 0, catIcon(c, 30)]
+    ];
+    var x = l[Math.floor(r() * l.length)];
+    return armarMision(x, "d:" + d.fecha + ":" + x[0], d.cobrada);
+  }
+  function armarMision(x, clave, cobrada) {
+    return { id: x[0], clave: clave, n: L(x[1], x[2]), meta: x[3], pts: x[4], val: Math.min(x[3], x[5]), ic: x[6], fmt: x[7], cobrada: cobrada, lista: x[5] >= x[3] };
+  }
+  function porCobrar() { return [delDia()].concat(logros()).filter(function (m) { return m.lista && !m.cobrada; }).length; }
+  function contarConsigna(p, r) {
+    if (!G || G.mode === "practica") return;
+    var c = p.cat || G.cat;
+    [save.misiones.stats, diaMis().stats].forEach(function (s) {
+      if (r.pts > 0) s.resp[c] = (s.resp[c] || 0) + 1;
+      if (r.pts >= 20) s.p20[c] = (s.p20[c] || 0) + 1;
+      if (r.pts >= 50) s.p50[c] = (s.p50[c] || 0) + 1;
+      if (r.tier === 5) s.oro++;
+    });
+    revisarMisiones();
+  }
+  function contarPartida(g) {
+    if (g.mode === "practica") return;
+    var c = g.personal ? "personal" : g.cat, completa = MODES[g.mode].finite;
+    [save.misiones.stats, diaMis().stats].forEach(function (s) {
+      s.partidas++;
+      if (completa) { s.completas[c] = (s.completas[c] || 0) + 1; s.completasTot++; }
+      if (g.party) s.party++;
+      if (g.mode === "diario") s.diarios++;
+      s.mejorPartida = Math.max(s.mejorPartida, g.score);
+    });
+    revisarMisiones();
+  }
+  // Avisa una vez cuando una misión queda lista para cobrar
+  function revisarMisiones() {
+    var av = save.misiones.avisadas, nuevas = [delDia()].concat(logros()).filter(function (m) { return m.lista && !m.cobrada && !av[m.clave]; });
+    nuevas.forEach(function (m) { av[m.clave] = 1; });
+    persist();
+    if (!nuevas.length) return;
+    var el = document.createElement("div");
+    el.className = "dorado-aviso mision-aviso"; el.setAttribute("role", "status");
+    el.innerHTML = huella(20) + "<span>" + L("¡Misión cumplida! ", "Mission complete! ") + esc(nuevas[0].n) +
+      (nuevas.length > 1 ? L(" y " + (nuevas.length - 1) + " más", " and " + (nuevas.length - 1) + " more") : "") + "</span>";
+    document.body.appendChild(el);
+    el.style.animationDuration = "3.6s";
+    quitar(el, 3600);
+  }
+  // Huella pixelada: la moneda de las misiones
+  var HUELLA = ["...##..##...", "..###..###..", "..###..###..", "##........##", "##..####..##", "##.######.##",
+    "...######...", "..########..", "..########..", "...######...", "....####...."];
+  function huella(size) {
+    var r = "";
+    HUELLA.forEach(function (f, y) { for (var x = 0; x < f.length; x++) if (f[x] === "#") r += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>'; });
+    return '<svg class="icon huella-ic" width="' + size + '" height="' + size + '" viewBox="-1 -1 14 14" shape-rendering="crispEdges" aria-hidden="true">' +
+      '<g fill="#1b1f3b" transform="translate(.6 .6)">' + r + '</g><g fill="#ff8fb8">' + r + "</g></svg>";
+  }
+
+  // Pase de monturas: muestras por ahora (los dibujos vienen después). [nombre, inglés, categoría, montura base]
+  var PASE_MON = [
+    ["Globo de sandía", "Watermelon balloon", "clasica", 0], ["Avioneta azul cielo", "Sky-blue plane", "geografia", 0],
+    ["Descapotable rosa", "Pink convertible", "cine", 0], ["Tenis con luces", "Light-up sneakers", "deportes", 1],
+    ["Estela de arcoíris", "Rainbow trail", "clasica", 1], ["Pidgeot de otoño", "Autumn Pidgeot", "pokemon", 0],
+    ["Todoterreno camuflaje", "Camo off-roader", "cine", 2], ["Caza nocturno", "Night fighter", "geografia", 1],
+    ["Auto antiguo dorado", "Golden vintage car", "historia", 0], ["Globo de corgi", "Corgi balloon", "clasica", 2],
+    ["Charizard de hielo", "Ice Charizard", "pokemon", 1], ["Gyarados de jade", "Jade Gyarados", "pokemon", 2],
+    ["Auto del General plateado", "Silver General's car", "historia", 2], ["Estela de estrellas", "Star trail", "clasica", 0],
+    ["Globo dorado de campeón", "Champion's golden balloon", "clasica", 2]
+  ];
+  function costoMon(i) { return i < 5 ? 20 : i < 10 ? 30 : 50; }
+  function metaMon(i) { var t = 0; for (var k = 0; k <= i; k++) t += costoMon(k); return t; }
+  function abiertosMon() { var n = 0; while (n < PASE_MON.length && metaMon(n) <= save.huellas) n++; return n; }
+  function rarezaMon(i) { return RAREZA[i < 5 ? 0 : i < 10 ? 1 : 2]; }
+  function vistaBase(cat, idx, corgi) {
+    if (cat === "clasica") return Corgi.flyer(corgi, idx % Corgi.vehiculos.length, 110, "idle");
+    var l = monturasDe(cat), T = Viajes.tema(cat), id = l ? l[idx % l.length] : T && T.veh;
+    if (!id || !Corgi.viajeros[id]) return Corgi.flyer(corgi, 0, 110, "idle");
+    var w = Corgi.viajeros[id].w;
+    return Corgi.viajero(corgi, id, w > 100 ? 300 : w > 80 ? 250 : 200);
+  }
+  var misTab = "misiones", paseMonSel = null;
+  function msLista(l) {
+    return '<ul class="ms-lista">' + l.map(function (m) {
+      var pct = Math.round(100 * m.val / m.meta), num = m.fmt === "m" ? meters(m.val) + " / " + meters(m.meta) : m.val + " / " + m.meta;
+      return '<li class="ms-item' + (m.cobrada ? " hecha" : m.lista ? " lista" : "") + '"><span class="ms-ic">' + m.ic + "</span>" +
+        '<div class="ms-cuerpo"><b>' + esc(m.n) + '</b><div class="ms-barra" style="--p:' + pct + '%"><i></i><span>' + num + "</span></div></div>" +
+        (m.cobrada ? '<span class="ms-pago hecho">' + L("Cobrada ✓", "Claimed ✓") + "</span>"
+          : m.lista ? '<button class="ms-pago" type="button" data-ms="cobrar" data-v="' + m.clave + '">' + L("Cobrar", "Claim") + " +" + m.pts + huella(18) + "</button>"
+          : '<span class="ms-pago">+' + m.pts + huella(18) + "</span>") + "</li>";
+    }).join("") + "</ul>";
+  }
+  function msMisiones() {
+    var dia = delDia(), l = logros();
+    // primero las que ya puedes cobrar, luego las más avanzadas y al final las cobradas
+    l.sort(function (a, b) { return (b.lista && !b.cobrada) - (a.lista && !a.cobrada) || a.cobrada - b.cobrada || b.val / b.meta - a.val / a.meta; });
+    var hechas = l.filter(function (m) { return m.cobrada; }).length;
+    return '<div class="ms-cab"><span class="ms-total">' + huella(34) + "<b>" + save.huellas + "</b><small>" + L("huellas", "paw prints") + "</small></span>" +
+      "<p>" + L("Las misiones dan huellas. Con ellas abres el pase de monturas; no se gastan.", "Missions give paw prints. They open the mount pass and are never spent.") + "</p></div>" +
+      '<h3 class="picks-t">' + L("Misión del día", "Daily mission") + '<small class="ms-reloj">' + L("Cambia a medianoche", "Changes at midnight") + "</small></h3>" + msLista([dia]) +
+      '<h3 class="picks-t">' + L("Logros", "Achievements") + "<small>" + hechas + " / " + l.length + "</small></h3>" + msLista(l);
+  }
+  // Mismo estilo que el pase dorado: insignia, la montura en grande, su ficha y la pista de recompensas
+  function msPase() {
+    var n = abiertosMon(), total = PASE_MON.length;
+    if (paseMonSel === null) paseMonSel = Math.min(n, total - 1);
+    var sel = PASE_MON[paseMonSel], ok = paseMonSel < n, rz = rarezaMon(paseMonSel), falta = metaMon(paseMonSel) - save.huellas;
+    var pista = PASE_MON.map(function (a, i) {
+      return '<li><button class="fg-carta r-' + rarezaMon(i)[2] + (i < n ? " ok" : "") + (i === paseMonSel ? " sel" : "") + '" type="button" data-ms="psel" data-v="' + i +
+        '" aria-label="' + (i + 1) + ". " + esc(L(a[0], a[1])) + '" aria-pressed="' + (i === paseMonSel) + '">' + catIcon(a[2], i === paseMonSel ? 52 : 42) +
+        (i < n ? '<i class="fg-check" aria-hidden="true"></i>' : "<small>" + huella(12) + metaMon(i) + "</small>") + "</button>" +
+        '<div class="fg-nivel"><span class="fg-num' + (i < n ? " ok" : "") + '">' + (i + 1) + "</span>" +
+        (i < total - 1 ? '<span class="fg-chevs' + (i < n - 1 ? " on" : i === n - 1 ? " medio" : "") + '"><i></i><i></i><i></i></span>' : "") + "</div></li>";
+    }).join("");
+    return '<div class="fg">' +
+      '<div class="fg-izq"><h3 class="fg-tit">' + L("Pase de monturas", "Mount pass") + "</h3>" +
+      '<p class="fg-ayuda">' + L("Las huellas salen de las misiones.", "Paw prints come from missions.") + "</p>" +
+      '<div class="fg-insignia"><div class="fg-escudo pm-escudo"><b>' + n + "</b></div>" +
+      '<div><span class="fg-pill">' + huella(18) + save.huellas + "</span>" + '<span class="fg-pill">' + n + " / " + total + "</span></div></div>" +
+      '<p class="fg-falta">' + (n < total ? L("Te faltan " + (metaMon(n) - save.huellas) + " para el " + (n + 1), (metaMon(n) - save.huellas) + " more for #" + (n + 1))
+        : L("¡Pase completo!", "Pass complete!")) + "</p></div>" +
+      '<div class="fg-centro"><div class="fg-corgi pm-vista">' + vistaBase(sel[2], sel[3], corgiDe()) + '</div><div class="fg-pedestal"><span>' + esc(cn(sel[2])) + "</span></div></div>" +
+      '<div class="fg-der"><span class="fg-rareza r-' + rz[2] + '">' + L(rz[0], rz[1]) + "</span>" +
+      '<h3 class="fg-nombre">' + esc(L(sel[0], sel[1])) + "</h3>" +
+      '<p class="fg-tipo">' + L("Muestra: el dibujo llega pronto", "Preview: artwork coming soon") + "</p>" +
+      (ok ? '<button class="fg-boton" type="button" disabled>' + L("Desbloqueada ✓", "Unlocked ✓") + "</button>"
+        : '<button class="fg-boton" type="button" disabled>' + huella(18) + L("Faltan " + falta, falta + " to go") + "</button>") + "</div>" +
+      '<button class="fg-flecha izq" type="button" data-ms="pmov" data-v="-1" aria-label="' + L("Anterior", "Previous") + '"' + (paseMonSel ? "" : " disabled") + "></button>" +
+      '<button class="fg-flecha der" type="button" data-ms="pmov" data-v="1" aria-label="' + L("Siguiente", "Next") + '"' + (paseMonSel < total - 1 ? "" : " disabled") + "></button>" +
+      '<ol class="fg-pista">' + pista + "</ol></div>";
+  }
+  function misionesPage(quieta) {
+    stopTimer(); G = null; vista = misionesPage;
+    var tabs = [["misiones", L("Misiones", "Missions")], ["pase", L("Pase de monturas", "Mount pass")]];
+    var html = '<main class="closet-pant pagina" id="misionesPantalla"><nav class="cl-tabs">' + tabs.map(function (t) {
+        return '<button class="tab' + (misTab === t[0] ? " on" : "") + '" type="button" data-ms="tab" data-v="' + t[0] + '" aria-pressed="' + (misTab === t[0]) + '">' + t[1] + "</button>";
+      }).join("") + "</nav>" +
+      '<section class="panel closet' + (misTab === "pase" ? " con-pase" : "") + '" data-tab="' + misTab + '">' + (misTab === "pase" ? msPase() : msMisiones()) + "</section></main>";
+    if (quieta && $("misionesPantalla")) repintar(html); else show(html);
+    ponerPagina("misiones");
+    document.body.classList.add("en-closet");
+    document.body.setAttribute("data-cltab", misTab === "pase" ? "pasemon" : "misiones");
+    var pista = app.querySelector(".fg-pista"), carta = app.querySelector(".fg-carta.sel");
+    if (pista && carta) {
+      var x = carta.parentNode.offsetLeft - (pista.clientWidth - carta.parentNode.offsetWidth) / 2;
+      if (quieta && pista.scrollTo) pista.scrollTo({ left: x, behavior: reduce ? "auto" : "smooth" }); else pista.scrollLeft = x;
+    }
+  }
+  app.addEventListener("click", function (e) {
+    if (!$("misionesPantalla")) return;
+    var b = e.target.closest("[data-ms]");
+    if (!b) return;
+    var k = b.dataset.ms, v = b.dataset.v;
+    if (k === "tab") misTab = v;
+    if (k === "psel") paseMonSel = +v;
+    if (k === "pmov") paseMonSel = Math.max(0, Math.min(PASE_MON.length - 1, paseMonSel + +v));
+    if (k === "cobrar") {
+      var m = [delDia()].concat(logros()).filter(function (x) { return x.clave === v; })[0];
+      if (m && m.lista && !m.cobrada) {
+        var antes = abiertosMon();
+        if (v.indexOf("d:") === 0) diaMis().cobrada = true; else save.misiones.cobradas[m.id] = 1;
+        save.huellas += m.pts; persist();
+        SFX.done(true, false);
+        var el = document.createElement("div");
+        el.className = "dorado-aviso mision-aviso"; el.setAttribute("role", "status");
+        el.innerHTML = huella(20) + "<span>+" + m.pts + " " + L("huellas", "paw prints") +
+          (abiertosMon() > antes ? " · " + L("¡Nueva en el pase de monturas!", "New in the mount pass!") : "") + "</span>";
+        document.body.appendChild(el);
+        quitar(el, 2800);
+      }
+    }
+    misionesPage(true);
   });
   document.addEventListener("keydown", function (e) {
     if (!document.body.classList.contains("con-paginas") || $("ajustesCapa")) return;
