@@ -2726,40 +2726,28 @@
       }).join("") + "</div>";
     }).join("");
   }
+  // El clóset es su propia pantalla (como los menús de Fall Guys): barra con Inicio, pestañas grandes y el contenido.
   function closet(quieta) {
-    var viejo = $("closetCapa");
-    if (viejo) viejo.remove();
+    stopTimer(); G = null; vista = closet;
     if (closetCorgi === null) closetCorgi = +save.corgi || 0;
-    var capa = document.createElement("div");
-    capa.id = "closetCapa"; capa.className = "capa";
     var tabs = [["pase", L("Pase", "Pass")], ["corgis", L("Mis corgis", "My corgis")], ["monturas", L("Monturas", "Mounts")]];
-    capa.innerHTML = '<section class="panel closet' + (closetTab === "pase" ? " con-pase" : "") + (quieta ? " quieta" : "") + '" role="dialog" aria-modal="true" aria-labelledby="clTit">' +
-      '<h2 id="clTit">' + Corgi.icon("gancho", 22) + L("Clóset", "Closet") + "</h2>" +
-      '<p class="cl-dorados">' + Corgi.item(5, 26) + "<b>" + save.dorados + "</b> " + L("puntos dorados", "golden points") + "</p>" +
-      '<div class="cl-tabs">' + tabs.map(function (t) {
+    var html = '<header class="bar"><button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button>" +
+      '<h1 class="cl-titulo" style="--c:#ffcf3f">' + Corgi.icon("gancho", 26) + L("Clóset", "Closet") + "</h1>" +
+      '<span class="cl-dorados" title="' + L("Puntos dorados", "Golden points") + '">' + Corgi.item(5, 26) + "<b>" + save.dorados + "</b></span></header>" +
+      '<main class="closet-pant" id="closetPantalla"><nav class="cl-tabs">' + tabs.map(function (t) {
         return '<button class="tab' + (closetTab === t[0] ? " on" : "") + '" type="button" data-cl="tab" data-v="' + t[0] + '" aria-pressed="' + (closetTab === t[0]) + '">' + t[1] + "</button>";
-      }).join("") + "</div>" +
-      '<div class="cl-cuerpo">' + (closetTab === "corgis" ? clCorgis() : closetTab === "monturas" ? clMonturas() : clPase()) + "</div>" +
-      '<div class="acts"><button class="btn" type="button" data-cl="cerrar">' + L("Listo", "Done") + "</button></div></section>";
-    document.body.appendChild(capa);
-    var on = capa.querySelector(".tab.on"), pista = capa.querySelector(".fg-pista"), carta = capa.querySelector(".fg-carta.sel");
-    if (on && !quieta) on.focus();
+      }).join("") + "</nav>" +
+      '<section class="panel closet' + (closetTab === "pase" ? " con-pase" : "") + '">' +
+      (closetTab === "corgis" ? clCorgis() : closetTab === "monturas" ? clMonturas() : clPase()) + "</section></main>";
+    if (quieta) app.innerHTML = html; else show(html);
+    var pista = app.querySelector(".fg-pista"), carta = app.querySelector(".fg-carta.sel");
     if (pista && carta) pista.scrollLeft = carta.parentNode.offsetLeft - (pista.clientWidth - carta.parentNode.offsetWidth) / 2;
   }
-  function cerrarCloset() {
-    var c = $("closetCapa");
-    if (!c) return;
-    c.remove();
-    if (!G && vista) vista();
-  }
-  document.addEventListener("click", function (e) {
-    var capa = $("closetCapa");
-    if (!capa) return;
+  app.addEventListener("click", function (e) {
+    if (!$("closetPantalla")) return;
     var b = e.target.closest("[data-cl]");
-    if (!b) { if (e.target === capa) cerrarCloset(); return; }
-    SFX.click();
+    if (!b) return;
     var k = b.dataset.cl, v = b.dataset.v, s = b.dataset.s;
-    if (k === "cerrar") return cerrarCloset();
     if (k === "tab") closetTab = v;
     if (k === "corgi") closetCorgi = +v;
     if (k === "poner" || k === "propio") {
@@ -2779,11 +2767,11 @@
     }
     if (k === "montura") { if (s === "pokemon") save.montura = +v; else save.montCat[s] = +v; persist(); }
     closet(true);
-    var foco = document.querySelector('#closetCapa [data-cl="' + k + '"][data-v="' + v + '"]' + (s ? '[data-s="' + s + '"]' : ""));
+    var foco = document.querySelector('#closetPantalla [data-cl="' + k + '"][data-v="' + v + '"]' + (s ? '[data-s="' + s + '"]' : ""));
     if (foco) foco.focus();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && $("closetCapa")) cerrarCloset();
+    if (e.key === "Escape" && $("closetPantalla")) home();
   });
   gear.addEventListener("click", function () { SFX.click(); ajustes(); });
   paintGear();
