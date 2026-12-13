@@ -1557,3 +1557,23 @@ body.en-closet[data-cltab="records"] { --cl1: #91a7ff; --cl2: #7048e8; --cl3: #5
   .closet-pant .fg-pista { justify-self: stretch; min-width: 0; max-width: 100%; }
   .closet-pant .fg-boton { grid-area: boton; margin-top: 14px; padding: 12px 30px; font-size: 14px; }
 }
+
+/* Mis corgis en celular: el corgi grande en su pedestal, como en el pase, y botones de accesorios más grandes */
+.cl-pedestal { display: none; }
+@media (max-width: 700px) {
+  .closet-pant .cl-vestidor { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  .closet-pant .cl-retrato { align-self: center; display: flex; flex-direction: column; align-items: center; padding: 0; background: none; border: 0; box-shadow: none; }
+  .closet-pant .cl-flota { position: relative; z-index: 1; margin-bottom: -6px; animation: fg-flota 2.6s ease-in-out infinite; }
+  .closet-pant .cl-retrato svg { width: 220px; height: 220px; filter: drop-shadow(4px 4px 0 rgba(27, 31, 59, .35)); }
+  .closet-pant .cl-pedestal { display: grid; width: 196px; height: 58px; padding-bottom: 8px; }
+  .closet-pant .cl-pedestal span { font-size: 13px; }
+  .closet-pant .cl-retrato .vdesc { max-width: none; margin: 10px 0 0; color: #fff; font-size: 19px; text-shadow: 2px 2px 0 var(--ink); }
+  .closet-pant .cl-slot { margin-bottom: 14px; }
+  .closet-pant .cl-slot > span { font-size: 12px; margin-bottom: 6px; }
+  .closet-pant .cl-ops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .closet-pant .cl-op { min-width: 0; height: auto; aspect-ratio: 1; padding: 2px; }
+  .closet-pant .cl-op .acc-svg { width: 40px; height: 40px; }
+  .closet-pant .cl-ops em { grid-column: 1 / -1; }
+  .closet-pant .cl-slot.propio .cl-ops { grid-template-columns: 1fr 1fr; }
+  .closet-pant .cl-slot.propio .cl-op { aspect-ratio: auto; height: 48px; font-size: 17px; }
+}

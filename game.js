@@ -2707,11 +2707,11 @@
         (ops.length ? "" : "<em>" + L("Aún no tienes", "None yet") + "</em>") + "</div></div>";
     }).join("");
     var lugar = SLOTS.filter(function (s) { return s[0] === Corgi.slotPropio[v]; })[0];
-    filas += '<div class="cl-slot"><span>' + L("Lo que ya trae", "Signature item") + '</span><div class="cl-ops">' +
+    filas += '<div class="cl-slot propio"><span>' + L("Lo que ya trae", "Signature item") + '</span><div class="cl-ops">' +
       op("propio", "", "1", at.propio !== false, L("Ponérselo", "Wear it")) + op("propio", "", "0", at.propio === false, L("Quitárselo", "Take it off")) +
       (at[lugar[0]] ? "<em>" + L("Se quita mientras traiga algo en " + lugar[1].toLowerCase() + ".", "Hidden while wearing something on the " + lugar[2].toLowerCase() + ".") + "</em>" : "") + "</div></div>";
     return '<h3 class="picks-t">' + L("Tu corgi", "Your corgi") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
-      '<div class="cl-vestidor"><div class="cl-retrato">' + Corgi.svg(v, 144) + '<p class="vdesc">' + esc(vd(v)) + "</p></div><div>" + filas + "</div></div>";
+      '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota">' + Corgi.svg(v, 144) + '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div>" + '<p class="vdesc">' + esc(vd(v)) + "</p></div><div>" + filas + "</div></div>";
   }
   // Monturas de todas las categorías: los globos de Clásica y las de las categorías con viaje propio
   function clMonturas() {
