@@ -2854,7 +2854,7 @@
   function closet(quieta) {
     stopTimer(); G = null; vista = closet;
     if (!quieta) closetCorgi = corgiDe();
-    var tabs = [["pase", L("Pase dorado", "Golden pass")], ["pasemon", L("Pase de monturas", "Mount pass")], ["corgis", L("Mis corgis", "My corgis")], ["monturas", L("Monturas", "Mounts")]];
+    var tabs = [["pase", L("Pase dorado", "Golden pass")], ["pasemon", L("Pase mensual", "Monthly pass")], ["corgis", L("Mis corgis", "My corgis")], ["monturas", L("Monturas", "Mounts")]];
     var html = '<main class="closet-pant pagina" id="closetPantalla"><nav class="cl-tabs">' + tabs.map(function (t) {
         return '<button class="tab' + (closetTab === t[0] ? " on" : "") + '" type="button" data-cl="tab" data-v="' + t[0] + '" aria-pressed="' + (closetTab === t[0]) + '">' + t[1] + "</button>";
       }).join("") + "</nav>" +
@@ -3026,7 +3026,7 @@
   });
   // ---------- Misiones y logros ----------
   // Las misiones dan huellas: una del día que da poco, tres de la semana y logros permanentes que dan más.
-  // Las huellas del mes (no se gastan) abren la temporada del pase de monturas, que cambia cada mes.
+  // Las huellas del mes (no se gastan) abren el pase mensual, que cambia cada mes.
   function statsVacias() { return { partidas: 0, completasTot: 0, completas: {}, resp: {}, p20: {}, p50: {}, oro: 0, party: 0, diarios: 0, mejorPartida: 0 }; }
   if (!save.misiones || typeof save.misiones !== "object") save.misiones = {};
   save.misiones.stats = Object.assign(statsVacias(), save.misiones.stats || {});
@@ -3061,7 +3061,7 @@
     s.stats = Object.assign(statsVacias(), s.stats);
     return s;
   }
-  // Temporada: el pase de monturas cambia cada mes y solo cuentan las huellas ganadas ese mes.
+  // Temporada: el pase mensual cambia cada mes y solo cuentan las huellas ganadas ese mes.
   // Lo que se desbloquea queda para siempre en save.premiosTemp ({ id: "2026-12" }).
   function temp() {
     var m = mesActual(), t = save.temporada;
@@ -3225,46 +3225,26 @@
       '<g fill="#1b1f3b" transform="translate(.6 .6)">' + r + '</g><g fill="#ff8fb8">' + r + "</g></svg>";
   }
 
-  // Premios de temporada: muestras por ahora (los dibujos vienen después). Cada mes salen 9 de POOL_MON al azar
-  // (con la semilla del mes) y al final un perro nuevo de PERROS. [id, nombre, inglés, categoría, montura base]
-  var POOL_MON = [
-    ["globo-sandia", "Globo de sandía", "Watermelon balloon", "clasica", 0], ["avioneta-cielo", "Avioneta azul cielo", "Sky-blue plane", "geografia", 0],
-    ["descapotable-rosa", "Descapotable rosa", "Pink convertible", "cine", 0], ["tenis-luces", "Tenis con luces", "Light-up sneakers", "deportes", 1],
-    ["estela-arcoiris", "Estela de arcoíris", "Rainbow trail", "clasica", 1], ["pidgeot-otono", "Pidgeot de otoño", "Autumn Pidgeot", "pokemon", 0],
-    ["todoterreno-camuflaje", "Todoterreno camuflaje", "Camo off-roader", "cine", 2], ["caza-nocturno", "Caza nocturno", "Night fighter", "geografia", 1],
-    ["auto-dorado", "Auto antiguo dorado", "Golden vintage car", "historia", 0], ["globo-corgi", "Globo de corgi", "Corgi balloon", "clasica", 2],
-    ["charizard-hielo", "Charizard de hielo", "Ice Charizard", "pokemon", 1], ["gyarados-jade", "Gyarados de jade", "Jade Gyarados", "pokemon", 2],
-    ["general-plateado", "Auto del General plateado", "Silver General's car", "historia", 2], ["estela-estrellas", "Estela de estrellas", "Star trail", "clasica", 0],
-    ["globo-campeon", "Globo dorado de campeón", "Champion's golden balloon", "clasica", 2], ["tenis-neon", "Tenis neón", "Neon sneakers", "deportes", 0],
-    ["avioneta-nubes", "Avioneta de nubes", "Cloud plane", "geografia", 0], ["clasico-negro", "Clásico negro", "Black classic car", "cine", 1],
-    ["mamut-nevado", "Mamut nevado", "Snowy mammoth", "historia", 1], ["pidgeot-noche", "Pidgeot de noche", "Night Pidgeot", "pokemon", 0]
-  ];
-  var PERROS = [
-    ["shiba", "Shiba Inu", "Shiba Inu"], ["dalmata", "Dálmata", "Dalmatian"], ["xolo", "Xoloitzcuintle", "Xoloitzcuintle"],
-    ["husky", "Husky siberiano", "Siberian Husky"], ["pug", "Pug", "Pug"], ["salchicha", "Salchicha", "Dachshund"],
-    ["chihuahua", "Chihuahua", "Chihuahua"], ["golden", "Golden retriever", "Golden retriever"], ["border", "Border collie", "Border collie"],
-    ["beagle", "Beagle", "Beagle"], ["samoyedo", "Samoyedo", "Samoyed"], ["bulldog", "Bulldog francés", "French bulldog"]
-  ];
+  // Pase mensual: 30 lugares que cambian cada mes. Todavía no tienen premio (llegan después).
+  // Cada lugar es { id: "AAAA-MM-N", n: [es, en] }; cuando tenga premio puede llevar cat y base (una montura) en lugar de vacio.
+  var LUGARES_PASE = 30;
   function premiosDe(mes) {
-    var r = seeded("temporada|" + mes), pool = POOL_MON.slice(), n = +mes.slice(0, 4) * 12 + +mes.slice(5, 7) - 1;
-    for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
-    var l = pool.slice(0, 9).map(function (x) { return { id: x[0], n: [x[1], x[2]], cat: x[3], base: x[4] }; });
-    var p = PERROS[n % PERROS.length];
-    l.push({ id: "perro-" + p[0], n: [p[1], p[2]], perro: true });
+    var l = [];
+    for (var i = 1; i <= LUGARES_PASE; i++) l.push({ id: mes + "-" + i, n: ["Premio " + i, "Reward " + i], vacio: true });
     return l;
   }
-  // 10 premios: 25 huellas los primeros cuatro, 45 los siguientes cuatro, 50 el noveno y 70 el perro (400 en total)
-  function costoMon(i) { return i < 4 ? 25 : i < 8 ? 45 : i < 9 ? 50 : 70; }
+  // 100 huellas cada uno del 1 al 10, 150 del 11 al 20 y 200 del 21 al 30 (4,500 en total)
+  function costoMon(i) { return i < 10 ? 100 : i < 20 ? 150 : 200; }
   function metaMon(i) { var t = 0; for (var k = 0; k <= i; k++) t += costoMon(k); return t; }
   function abiertosMon() { var l = premiosDe(mesActual()), n = 0; while (n < l.length && metaMon(n) <= temp().huellas) n++; return n; }
-  function rarezaMon(i) { return RAREZA[i < 4 ? 0 : i < 9 ? 1 : 2]; }
+  function rarezaMon(i) { return RAREZA[i < 10 ? 0 : i < 20 ? 1 : 2]; }
   // Guarda para siempre los premios de este mes que ya se abrieron
   function guardarPremios() {
     var l = premiosDe(mesActual()), n = abiertosMon(), nuevo = false;
     for (var i = 0; i < n; i++) if (!save.premiosTemp[l[i].id]) { save.premiosTemp[l[i].id] = mesActual(); nuevo = true; }
     if (nuevo) persist();
   }
-  function sombraPerro(size) { return '<span class="pm-sombra">' + Corgi.svg(corgiDe(), size) + "</span>"; }
+  function iconoPremio(a, size) { return a.vacio ? '<span class="pm-vacio" style="--s:' + size + 'px">?</span>' : catIcon(a.cat, size); }
   function vistaBase(cat, idx, corgi) {
     if (cat === "clasica") return Corgi.flyer(corgi, idx % Corgi.vehiculos.length, 110, "idle");
     var l = monturasDe(cat), T = Viajes.tema(cat), id = l ? l[idx % l.length] : T && T.veh;
@@ -3293,8 +3273,8 @@
     });
     var hechas = l.filter(function (m) { return m.cobrada; }).length;
     return '<div class="ms-cab"><span class="ms-total">' + huella(34) + "<b>" + temp().huellas + "</b><small>" + L("huellas en " + nombreMes(mesActual()), "paw prints in " + nombreMes(mesActual())) + "</small></span>" +
-      "<p>" + L("Las misiones dan huellas. Las que juntas en el mes abren la temporada del pase de monturas, en el Clóset.", "Missions give paw prints. The ones you earn this month open the mount pass season in the Closet.") + "</p>" +
-      '<button class="btn small" type="button" data-ms="irpase">' + L("Ver temporada", "See season") + "</button></div>" +
+      "<p>" + L("Las misiones dan huellas. Las que juntas en el mes abren el pase mensual, en el Clóset.", "Missions give paw prints. The ones you earn this month open the monthly pass in the Closet.") + "</p>" +
+      '<button class="btn small" type="button" data-ms="irpase">' + L("Ver pase mensual", "See monthly pass") + "</button></div>" +
       '<h3 class="picks-t">' + L("Misión del día", "Daily mission") + "</h3>" + msLista([dia]) +
       '<h3 class="picks-t">' + L("Misiones de la semana", "Weekly missions") + "</h3>" + msLista(deSemana()) +
       '<h3 class="picks-t">' + L("Logros", "Achievements") + "<small>" + hechas + " / " + l.length + "</small></h3>" +
@@ -3310,24 +3290,24 @@
       var ok = i < n || !!save.premiosTemp[a.id];
       return '<li><button class="fg-carta r-' + rarezaMon(i)[2] + (ok ? " ok" : "") + (i === paseMonSel ? " sel" : "") + '" type="button" data-ms="psel" data-v="' + i +
         '" aria-label="' + (i + 1) + ". " + esc(L(a.n[0], a.n[1])) + '" aria-pressed="' + (i === paseMonSel) + '">' +
-        (a.perro ? sombraPerro(i === paseMonSel ? 52 : 42) : catIcon(a.cat, i === paseMonSel ? 52 : 42)) +
+        iconoPremio(a, i === paseMonSel ? 52 : 42) +
         (ok ? '<i class="fg-check" aria-hidden="true"></i>' : "<small>" + huella(12) + metaMon(i) + "</small>") + "</button>" +
         '<div class="fg-nivel"><span class="fg-num' + (i < n ? " ok" : "") + '">' + (i + 1) + "</span>" +
         (i < total - 1 ? '<span class="fg-chevs' + (i < n - 1 ? " on" : i === n - 1 ? " medio" : "") + '"><i></i><i></i><i></i></span>' : "") + "</div></li>";
     }).join("");
     return '<div class="fg">' +
-      '<div class="fg-izq"><h3 class="fg-tit">' + L("Temporada de " + nombreMes(mes), nombreMes(mes) + " season") + "</h3>" +
+      '<div class="fg-izq"><h3 class="fg-tit">' + L("Pase mensual de " + nombreMes(mes), nombreMes(mes) + " pass") + "</h3>" +
       '<p class="fg-ayuda">' + L("Cambia cada mes. Solo cuentan las huellas de este mes, y lo que abres es tuyo para siempre.",
         "Changes every month. Only this month's paw prints count, and what you unlock is yours forever.") + "</p>" +
       '<div class="fg-insignia"><div class="fg-escudo pm-escudo"><b>' + n + "</b></div>" +
       '<div><span class="fg-pill">' + huella(18) + hs + "</span>" + '<span class="fg-pill">' + n + " / " + total + "</span></div></div>" +
       '<p class="fg-falta">' + (n < total ? L("Te faltan " + (metaMon(n) - hs) + " para el " + (n + 1), (metaMon(n) - hs) + " more for #" + (n + 1))
-        : L("¡Temporada completa!", "Season complete!")) + "<br>" + L(dias === 1 ? "Termina mañana" : "Termina en " + dias + " días", dias === 1 ? "Ends tomorrow" : "Ends in " + dias + " days") + "</p></div>" +
-      '<div class="fg-centro"><div class="fg-corgi pm-vista' + (sel.perro ? " pm-perro" : "") + '">' + (sel.perro ? sombraPerro(220) : vistaBase(sel.cat, sel.base, corgiDe())) +
-      '</div><div class="fg-pedestal"><span>' + (sel.perro ? L("Perro nuevo", "New dog") : esc(cn(sel.cat))) + "</span></div></div>" +
+        : L("¡Pase completo!", "Pass complete!")) + "<br>" + L(dias === 1 ? "Termina mañana" : "Termina en " + dias + " días", dias === 1 ? "Ends tomorrow" : "Ends in " + dias + " days") + "</p></div>" +
+      '<div class="fg-centro"><div class="fg-corgi pm-vista">' + (sel.vacio ? iconoPremio(sel, 200) : vistaBase(sel.cat, sel.base, corgiDe())) +
+      '</div><div class="fg-pedestal"><span>' + (sel.vacio ? L("Por anunciar", "Coming soon") : esc(cn(sel.cat))) + "</span></div></div>" +
       '<div class="fg-der"><span class="fg-rareza r-' + rz[2] + '">' + L(rz[0], rz[1]) + "</span>" +
       '<h3 class="fg-nombre">' + esc(L(sel.n[0], sel.n[1])) + "</h3>" +
-      '<p class="fg-tipo">' + (sel.perro ? L("Un nuevo amigo del corgi · dibujo en camino", "A new corgi friend · artwork coming soon") : L("Muestra: el dibujo llega pronto", "Preview: artwork coming soon")) + "</p>" +
+      '<p class="fg-tipo">' + (sel.vacio ? L("Premio por anunciar", "Reward to be announced") : L("Muestra: el dibujo llega pronto", "Preview: artwork coming soon")) + "</p>" +
       (tuyo ? '<button class="fg-boton" type="button" disabled>' + L("Desbloqueado ✓", "Unlocked ✓") + "</button>"
         : '<button class="fg-boton" type="button" disabled>' + huella(18) + L("Faltan " + falta, falta + " to go") + "</button>") + "</div>" +
       '<button class="fg-flecha izq" type="button" data-ms="pmov" data-v="-1" aria-label="' + L("Anterior", "Previous") + '"' + (paseMonSel ? "" : " disabled") + "></button>" +
@@ -3342,7 +3322,7 @@
     document.body.classList.add("en-closet");
     document.body.setAttribute("data-cltab", "misiones");
   }
-  // Clics de las misiones y del pase de monturas (que vive en el Clóset)
+  // Clics de las misiones y del pase mensual (que vive en el Clóset)
   app.addEventListener("click", function (e) {
     var enCloset = $("closetPantalla");
     if (!$("misionesPantalla") && !enCloset) return;
@@ -3362,7 +3342,7 @@
         var el = document.createElement("div");
         el.className = "dorado-aviso mision-aviso"; el.setAttribute("role", "status");
         el.innerHTML = huella(20) + "<span>+" + m.pts + " " + L("huellas", "paw prints") +
-          (abiertosMon() > antes ? " · " + L("¡Nuevo premio en la temporada!", "New season reward!") : "") + "</span>";
+          (abiertosMon() > antes ? " · " + L("¡Nuevo premio en el pase mensual!", "New monthly pass reward!") : "") + "</span>";
         document.body.appendChild(el);
         quitar(el, 2800);
       }

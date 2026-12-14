@@ -1635,7 +1635,7 @@ button.ms-pago { padding: 10px 14px; background: #ff8fb8; color: var(--ink); bor
 button.ms-pago:hover { animation: none; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .ms-pago.hecho { font-size: 10px; color: #2f9e44; }
 .mision-aviso { top: auto; bottom: 22px; background: #ffdeeb; }
-/* pase de monturas: la montura de muestra en el centro y su insignia rosa */
+/* pase mensual: la montura de muestra en el centro y su insignia rosa */
 .pm-escudo b { background: linear-gradient(#ffc9de, #f06595); text-shadow: 3px 3px 0 #a61e4d; }
 .closet-pant .pm-vista svg { width: auto; height: auto; max-width: 100%; max-height: 230px; }
 .fg-carta .icon { filter: drop-shadow(2px 2px 0 rgba(27, 31, 59, .35)); }
@@ -1689,9 +1689,8 @@ body.con-paginas #app { padding-top: 128px; }
 .closet-pant .cl-flota[data-cl] { cursor: pointer; }
 .cl-ropa-ayuda { margin: 8px 0 0; font-size: 16px; color: #fff; text-shadow: 2px 2px 0 var(--ink); text-align: center; }
 
-/* Temporada: el perro nuevo se ve como silueta hasta que llegue su dibujo */
-.pm-sombra { display: inline-grid; place-items: center; }
-.pm-sombra svg { filter: brightness(0) invert(.12); opacity: .85; }
-.closet-pant .pm-perro .pm-sombra svg { width: 220px; height: 220px; filter: brightness(0) invert(.12) drop-shadow(5px 5px 0 rgba(255, 255, 255, .35)); }
-.fg-carta.ok .pm-sombra svg { filter: brightness(0) invert(.25); }
-@media (max-width: 700px) { .closet-pant .pm-perro .pm-sombra svg { width: 180px; height: 180px; } }
+/* Pase mensual: lugar que todavía no tiene premio */
+.pm-vacio { display: inline-grid; place-items: center; width: var(--s); height: var(--s); font-family: var(--head); font-size: calc(var(--s) * .5);
+  color: #fff; background: rgba(27, 31, 59, .22); border: calc(var(--s) / 16) dashed rgba(255, 255, 255, .8); text-shadow: 3px 3px 0 var(--ink); box-sizing: border-box; }
+.fg-carta .pm-vacio { border-width: 2px; text-shadow: 2px 2px 0 var(--ink); }
+@media (max-width: 700px) { .closet-pant .pm-vista .pm-vacio { --s: 150px !important; } }
