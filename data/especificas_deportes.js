@@ -1,0 +1,52 @@
+// Deportes: estilos, pruebas, variantes y técnicas concretas como respuestas aparte (ver data/especificas.js).
+(function () {
+  var MARCIALES2 = "Karate Shotokan/Shotokan;Karate Kyokushin/Kyokushin;Taekwondo WT/Taekwondo olímpico;Taekwondo ITF;Jiu-jitsu brasileño/Brazilian jiu-jitsu/BJJ;Muay thai;Kickboxing;Boxeo olímpico/Boxeo amateur;Lucha grecorromana;Lucha libre olímpica;Kung fu Shaolin/Shaolin;Wing chun";
+  var MARCIALES3 = "Karate Goju-ryu/Goju-ryu;Karate Shito-ryu/Shito-ryu;Karate Wado-ryu/Wado-ryu;Karate Kenpo/Kenpo;Jiu-jitsu japonés;Judo Kodokan;Sambo deportivo;Sambo de combate;Krav maga;Systema;Hapkido;Tang soo do;Kung fu Hung Gar/Hung Gar;Kung fu mantis religiosa/Mantis;Kung fu de la grulla blanca;Jeet kune do;Tai chi estilo Yang;Tai chi estilo Chen;Baguazhang;Xingyiquan;Sanda/Sanshou;Wushu;Eskrima/Arnis/Kali;Silat;Pencak silat;Savate;Capoeira Angola;Capoeira Regional;Lethwei;Bokator;Kalaripayattu;Kendo;Iaido;Kyudo;Naginatajutsu;Ninjutsu;Aikido Aikikai;Shorinji kempo;Sumo;Lucha leonesa;Lucha canaria;Lucha libre mexicana;Lucha libre profesional;Kickboxing japonés/K-1;MMA/Artes marciales mixtas;Vale tudo;Pankration";
+  var MARCIALES4 = "Kudo;Shoot boxing;Glima;Yağlı güreş/Lucha turca en aceite;Schwingen/Lucha suiza;Bökh/Lucha mongola;Kushti;Pehlwani;Kurash;Zipota;Juego del palo canario;Bartitsu;Defendu;Hwa rang do;Taekkyon;Ssireum;Gatka;Mardani khel;Varma kalai;Silambam;Tahtib;Dambe;Laamb/Lucha senegalesa;Musangwe;Kajukenbo;Chito-ryu;Uechi-ryu;Isshin-ryu;Shorin-ryu;Kobudo;Jukendo;Bojutsu;Tessenjutsu;Kusarigamajutsu";
+
+  CC.aparte(["clasica", "deportes", "geografia"], [
+    ["Nombra un arte marcial o deporte de combate", "", "", MARCIALES2, MARCIALES3, MARCIALES4],
+    ["Nombra un deporte de combate o un arte marcial (por ejemplo, el judo)", "", "", MARCIALES2, MARCIALES3, MARCIALES4],
+  ]);
+
+  var ATLETISMO2 = "100 metros planos/100 metros lisos/100 m;200 metros planos/200 m;400 metros planos/400 m;800 metros/800 m;1500 metros/1500 m;Maratón olímpico;Relevo 4x100/4x100;Relevo 4x400/4x400;110 metros con vallas/110 m vallas;100 metros con vallas/100 m vallas;400 metros con vallas/400 m vallas";
+  var ATLETISMO3 = "5000 metros/5000 m;10 000 metros/10000 metros/10000 m;3000 metros con obstáculos/3000 m obstáculos/Steeplechase;Medio maratón;Ultramaratón;60 metros planos/60 m;60 metros con vallas/60 m vallas;Milla;3000 metros/3000 m;Relevo mixto 4x400;Marcha 20 km/20 km marcha;Marcha 35 km;Marcha 50 km;Relevo mixto de marcha;Heptatlón;Decatlón;Pentatlón de pista cubierta;Heptatlón de pista cubierta;Campo traviesa/Cross country;Carrera de montaña/Trail running;Carrera de 10 km;Carrera de 5 km;Salto con garrocha/Salto con pértiga;Triple salto;Lanzamiento de martillo;Lanzamiento de jabalina;Lanzamiento de disco;Lanzamiento de bala/Lanzamiento de peso";
+  var ATLETISMO4 = "300 metros con vallas;2000 metros con obstáculos;Relevo sueco;Relevo de distancia/Distance medley relay;Relevo 4x200;Relevo 4x800;Relevo 4x1500;Ekiden;Milla de ruta;Carrera de 24 horas;Carrera de 100 km;Carrera vertical;Skyrunning;Lanzamiento de peso pesado/Weight throw;Salto de longitud sin impulso/Standing long jump;Salto de altura sin impulso;Salto triple sin impulso;Tira y afloja olímpico/Tug of war";
+
+  CC.aparte(["clasica", "deportes", "geografia"], [
+    ["Nombra una prueba de atletismo", "", "", ATLETISMO2, ATLETISMO3, ATLETISMO4],
+    ["Nombra una prueba del atletismo (por ejemplo, el salto de longitud)", "", "", ATLETISMO2, ATLETISMO3, ATLETISMO4],
+  ]);
+})();
+
+CC.aparte(["clasica", "deportes", "geografia"], [
+["Nombra un estilo o una prueba de la natación (por ejemplo, mariposa)", "", "",
+  "50 metros libres/50 m libre;100 metros libres/100 m libre;200 metros libres/200 m libre;400 metros libres/400 m libre;100 metros mariposa/100 m mariposa;100 metros dorso/100 m dorso;100 metros pecho/100 m pecho;Relevo 4x100 libre;Relevo 4x100 combinado",
+  "200 metros mariposa;200 metros dorso;200 metros pecho;200 metros combinado individual/200 m combinado;400 metros combinado individual/400 m combinado;800 metros libres/800 m libre;1500 metros libres/1500 m libre;50 metros mariposa;50 metros dorso;50 metros pecho;Relevo 4x200 libre;Relevo mixto 4x100 combinado;Relevo mixto 4x100 libre;100 metros combinado individual;Maratón de aguas abiertas/10 km aguas abiertas;5 km aguas abiertas;25 km aguas abiertas;Natación artística/Nado sincronizado;Natación en aguas abiertas;Nado de costado/Sidestroke;Braza de espalda;Brazada australiana/Crol australiano;Patada de delfín;Patada de rana;Patada de tijera",
+  "Crol de tracción/Trudgen;Nado indio/Dog paddle/Estilo perrito;Overarm;Natación de invierno/Ice swimming;Milla de hielo/Ice mile;Cruce del canal de la Mancha;Triple corona de aguas abiertas;Natación paralímpica;Natación con aletas/Finswimming"],
+
+["Nombra un aparato o una prueba de la gimnasia (por ejemplo, la viga de equilibrio)", "", "",
+  "Barras asimétricas;Barras paralelas;Barra fija;Caballo con arzones;Anillas/Argollas;Salto de potro/Mesa de salto;Suelo/Ejercicio de piso;Concurso completo individual;Concurso por equipos",
+  "Gimnasia rítmica con aro;Gimnasia rítmica con pelota;Gimnasia rítmica con cinta;Gimnasia rítmica con mazas;Gimnasia rítmica con cuerda;Gimnasia rítmica de conjuntos;Trampolín/Cama elástica;Trampolín sincronizado;Doble mini tramp/Doble minitrampolín;Tumbling;Gimnasia acrobática;Gimnasia aeróbica;Rueda alemana;Salto Yurchenko;Salto Tsukahara;Salto Produnova;Mortal hacia atrás/Back flip;Rondada;Flic-flac;Paloma;Media luna/Rueda lateral;Parada de manos/Pino;Spagat/Split;Salto en tijera",
+  "Gimnasia estética de grupo;Teamgym;Gimnasia para todos;Mástil chino;Rueda Cyr;Salto Amanar;Salto Cheng;Salto Biles;Salto Dragulescu;Shaposhnikova;Kovacs;Tkatchev;Thomas flair;Magyar;Cruz de hierro;Plancha maltesa;Manna"],
+
+["Nombra un truco de la patineta o skateboarding (por ejemplo, el ollie)", "", "",
+  "Kickflip;Heelflip;Pop shove-it;Frontside 180;Backside 180;Manual;Nollie;Drop in",
+  "Varial kickflip;Varial heelflip;360 flip/Tre flip/Tre bomb;Hardflip;Inward heelflip;Double kickflip;Laser flip;Impossible;Casper flip;Bigspin;Frontside shove-it;360 shove-it;Nose manual;Nose grind;5-0 grind;50-50 grind;Boardslide;Lipslide;Tailslide;Noseslide;Smith grind;Feeble grind;Crooked grind/Crooks;Salad grind;Suski grind;Overcrook;Willy grind;Bluntslide;Noseblunt slide;Rock to fakie;Axle stall;Rock 'n' roll;Fakie;Switch;Kickturn;Tic-tac;Powerslide;Boneless;No comply;Wallride;Pivot;Indy grab;Melon grab;Method;Stalefish;Mute grab;Benihana;Christ air;Madonna;McTwist;900;Frontside air;Backside air;Invert;Handplant;Ollie north;Ollie al revés/Fakie ollie",
+  "Darkslide;Primo slide;Casper slide;Hippie jump;Ghetto bird;Gazelle flip;Dolphin flip/Forward flip;Bigflip;Nollie 360 flip;Switch heelflip;Fakie bigspin;Nollie bigspin;Bennett grind;Hurricane grind;Sugar cane;Pressure flip;Primo;Rail stand;Anti-casper;Helipop;Pogo;Daffy;Spacewalk;Walk the dog;Fingerflip;Airwalk;Japan air;Lien air;Judo air;Rocket air;Egg plant;Elguerial;Andrecht;Layback;Sex change;Kickflip McTwist;Ollie 540;1080"],
+
+["Nombra un golpe o tipo de saque que se use en el tenis", "", "",
+  "Drive/Derecha;Revés a dos manos;Revés a una mano;Saque plano;Saque con efecto/Saque cortado;Volea de derecha;Volea de revés",
+  "Saque liftado/Kick serve;Saque y volea/Serve and volley;Saque por abajo/Underarm serve;Segundo saque;Derecha invertida/Inside-out forehand;Derecha cruzada;Revés cruzado;Revés paralelo;Derecha paralela;Golpe liftado/Topspin;Golpe cortado/Slice;Revés cortado;Dejada/Drop shot;Globo/Lob;Globo liftado;Contragolpe;Resto/Devolución de saque;Remate/Smash;Remate de revés;Media volea;Volea de dejada;Passing shot/Golpe pasante;Tweener/Golpe entre las piernas;Golpe de aproximación/Approach shot;Bote pronto",
+  "Saque australiano/Formación australiana;Revés con salto;Derecha de látigo/Buggy whip;Golpe alrededor del poste/Around-the-post shot;Golpe plano;Chip and charge;SABR/Sneak attack by Roger;Moonball;Hot dog;Squash shot;Dejada de volea"],
+
+["Nombra un golpe, una técnica o un movimiento defensivo del boxeo", "", "",
+  "Jab de izquierda;Recto de derecha/Cross/Directo;Gancho de izquierda;Gancho de derecha;Uppercut de izquierda;Uppercut de derecha",
+  "Gancho al hígado;Gancho al cuerpo;Recto al cuerpo;Jab doble;Uno-dos/One-two;Uno-dos-tres;Overhand/Volado;Bolo punch;Golpe de contra/Contragolpe;Cross counter/Contra cruzado;Jab de poder;Jab al cuerpo;Esquiva lateral;Rotación de hombro/Shoulder roll/Philly shell;Peek-a-boo/Peekaboo;Bloqueo con guardia alta;Parada/Parry;Rodar con el golpe/Roll;Agacharse/Bob and weave/Péndulo;Clinch/Amarre;Trabajo de pies/Footwork;Pivote;Guardia ortodoxa;Guardia zurda/Southpaw;Guardia cruzada/Cross-arm guard;Cuerdas/Rope-a-dope",
+  "Golpe de Dempsey/Dempsey roll;Gazelle punch;Check hook;Shovel hook/Gancho de pala;Corkscrew punch/Golpe sacacorchos;Haymaker;Pivot blow;Rabbit punch;Superman punch;Ali shuffle;Golpe fantasma de Ali/Phantom punch;Crab guard/Guardia del cangrejo;Slip and rip;Long guard;L-step"],
+
+["Nombra un deporte extremo o de aventura (por ejemplo, el paracaidismo)", "", "",
+  "Paracaidismo en caída libre/Skydiving;Salto tándem;Puenting/Bungee jumping;Escalada en roca;Rafting en aguas bravas;Tirolesa;Surf de olas grandes/Big wave surfing",
+  "Salto BASE/BASE jumping;Traje de alas/Wingsuit;Parapente;Ala delta;Paramotor;Escalada en hielo;Escalada libre en solitario/Free solo;Escalada deportiva;Boulder;Vía ferrata;Alpinismo de gran altura/Himalayismo;Barranquismo/Cañonismo;Espeleología;Buceo en cuevas;Buceo libre/Apnea;Buceo con tiburones;Kitesurf;Windsurf;Wakeboard;Esquí acuático;Kayak de aguas bravas;Surf de remo/Paddle surf de olas;Snowboard de fondo/Backcountry;Esquí extremo/Freeride;Heliesquí;Motocross freestyle/FMX;Enduro extremo;BMX freestyle;Descenso en bicicleta/Downhill;Skateboarding de rampa;Patinaje agresivo;Parkour;Slackline;Highline;Zorbing;Sandboarding;Mountainboard;Rapel/Rápel",
+  "Salto de esquí;Skeleton;Bobsleigh;Luge;Speed flying/Speed riding;Proximity flying;Skysurf;Paracaidismo en túnel de viento;Paracaidismo de altitud HALO;Buceo en hielo;Apnea en hielo;Kayak de cascada;Hidrospeed/Riverboarding;Bodyboard de olas grandes;Tow-in surf;Hidroala/Foil surf;Escalada en psicobloc/Deep water solo;Dry tooling;Escalada mixta;Skyrunning;Ultra trail;Carrera de aventura/Raid de aventura;Volcano boarding;Street luge;Downhill longboarding;Ice cross downhill;Snowkite;Buggy kite;Rally Dakar"],
+]);
