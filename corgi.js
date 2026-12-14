@@ -992,7 +992,9 @@
   MONTURAS.forEach(function (n) { var t = tamMontura(n); VIAJEROS[n] = { w: t.w, h: t.h, clase: "vj-ave", draw: function (v) { return montura(v, n); } }; });
   // Monturas para elegir en cada categoría (data/monturas_viaje.js: aviones, autos y corredores de la lámina del dueño).
   // Se dibujan del mismo ancho que el viajero de siempre de su categoría, para que el viaje no cambie de medidas.
-  var MONTURAS_CAT = { pokemon: MONTURAS.slice() }, NOMBRES_MON = {};
+  // Pidgeot, Charizard y Gyarados están archivados por ahora: se siguen cargando (MONTURAS), pero no se ofrecen.
+  // En Pokémon se viaja en la Bicicleta de ruta, que la agrega pase-mensual.js.
+  var MONTURAS_CAT = { pokemon: [] }, NOMBRES_MON = {};
   // (los corredores van a su tamaño de la lámina, que ya se parece al de siempre)
   var BASE_CAT = { geografia: ["avion", 128], cine: ["auto", 128], deportes: ["corre", 0] };
   Object.keys(BASE_CAT).forEach(function (cat) {

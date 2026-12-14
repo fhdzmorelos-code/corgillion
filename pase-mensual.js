@@ -23,7 +23,7 @@
     ["tono","Miel","Honey","#dd8b12"],
     ["tono","Turquesa","Turquoise","#00b4ad"],
     ["tono","Rosa frambuesa","Raspberry","#e83585"],
-    ["deportes","Bicicleta de ruta","Road bike",14],
+    ["tono","Salmón","Salmon","#ff9a7a"],
     ["tono","Bosque","Forest","#116047"],
     ["tono","Marfil","Ivory","#fff1cb"],
     ["tono","Violeta eléctrico","Electric violet","#6d30fa"],
@@ -211,6 +211,8 @@
     return '<svg class="dm-sprite' + (mini ? ' dm-mini' : '') + '" width="' + size + '" height="' + Math.round(size*76/96) +
       '" viewBox="0 0 96 76" shape-rendering="crispEdges" aria-hidden="true">' + s + '</svg>';
   }
+  // La Bicicleta de ruta es la montura de Pokémon para todos (ya no es premio del pase)
+  registrar({ cat:"pokemon", n:["Bicicleta de ruta","Road bike"], modelo:14 });
   var monturas = [];
   C.vehiculos.forEach(function (a,i) { monturas.push({ nombre:a.name, globo:i }); });
   Object.keys(C.monturasCat).forEach(function(cat) {
