@@ -33,7 +33,7 @@
     ["tono","Lima neón","Neon lime","#c4f526"],
     ["tono","Obsidiana","Obsidian","#272537"],
     ["tono","Oro solar","Solar gold","#ffb622"],
-    ["raza","Píxel, el dálmata","Pixel the Dalmatian",30]
+    ["raza","Pecas, el dálmata","Pecas the Dalmatian",30]
   ];
   var K = "#1b1f3b", W = "#fff9e9", S = "#bed4e9", M = "#6175a0", N = "#383859",
       Y = "#ffca44", O = "#e98434", R = "#eb4855", D = "#a12749", P = "#ff86a8", F = "#ffdbab",
@@ -293,9 +293,9 @@
   // El inventario es permanente. En este primer catálogo el contenido de cada
   // nivel se repite entre meses, pero la selección se guarda por ID de montura.
   var obtenidos = {}, tonos = [], equipo = {};
-  // Píxel usa la misma cuadrícula 24x24 que los corgis (ojos, hocico, cuerpo y patas), con orejas caídas y manchas.
+  // Pecas usa la misma cuadrícula 24x24 que los corgis (ojos, hocico, cuerpo y patas), con orejas caídas y manchas.
   var pixel = {
-    name:"Píxel", desc:"Dálmata con collar rojo",
+    name:"Pecas", desc:"Dálmata con collar rojo",
     pal:{F:"#efedf3", D:"#cdd1de", L:"#ffffff", W:"#ffffff", C:"#30303f", S:"#dde1ec", K:"#30303f", M:"#4f5068",
       a:"#d8343a", b:"#9c1f2b", y:"#f6c12d", manchas:true},
     base:[
@@ -306,10 +306,10 @@
       ".OKKKKKOFFFCFFCFOFFFFFO.",
       "OKKMKKKOFFFLLFFFOFFFCCFO",
       "OKMKKKOFCFLWWLFCFOFCFFFO",
-      "OKMKKKOFFFLWWLFFFOFFFFCO",
-      "OKKKKOFEEHWWWWHEEFOFFCFO",
-      "OKKKKOFEEEWWWWEEEFOFCCFO",
-      ".OKKOFBBFWWWWWWFBBFOFFO.",
+      "OKMKOFFFFFLWWLFFFFFOFFCO",
+      "OKKOFEEHFFWWWWFFHEEFOCFO",
+      "OKKOFEEEFWWWWWWFEEEFOCFO",
+      ".OKOBBFFWWWWWWWWFCBBOFO.",
       "..OODFFWWWNNNNWWWFFDOO..",
       "..OODWWWWWWNNWWWWCWDOO..",
       "...OWWCWWOWOOWOWWWWWO...",
@@ -326,7 +326,7 @@
     ],
     acc:[[15,6,"bbaaaaaaaabb"],[16,11,"yy"],[17,11,"yy"]]
   };
-  // Píxel como los corgis, aunque todavía no esté desbloqueado
+  // Pecas como los corgis, aunque todavía no esté desbloqueado
   function perroSvg(size) {
     var i = C.variants.indexOf(pixel), prestado = i < 0;
     if (prestado) { C.variants.push(pixel); i = C.variants.length - 1; }
