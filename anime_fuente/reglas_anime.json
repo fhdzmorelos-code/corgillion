@@ -38,7 +38,8 @@
   ]},
   {"since": "2026-12-13", "filas": [
    ["Nombra un anime de drama (Drama en AniList)", {"genero": "Drama"}]
-  ]}
+  ]},
+  {"since": "2026-12-15", "filas": [["Nombra un personaje de un anime estrenado antes del año 2000 (por ejemplo, de Dragon Ball o Sailor Moon)", {"persona": "cualquiera", "anio_max": 1999}]]}
  ],
  "completar": [
   ["Nombra un anime de deportes", {"genero": "Sports"}],

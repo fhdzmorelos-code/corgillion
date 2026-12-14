@@ -201,7 +201,15 @@
     ["Nombra un país de América cuyo nombre en español termine en la letra A", {"tipo": "pais", "continente": "América", "termina": "a"}],
     ["Nombra una capital nacional cuyo nombre en español termine en la letra E o en la letra I", {"tipo": "capital", "termina": ["e", "i"]}],
     ["Nombra un río que pase por Perú, Bolivia o Ecuador", {"tipo": "rio", "pais": ["PER", "BOL", "ECU"]}]
-  ]}
+  ]},
+  {"since": "2026-12-15", "filas": [
+    ["Nombra la capital de un país donde el francés sea idioma oficial", {"tipo": "capital", "idioma": "French", "excluir": ["Beirut", "Port Louis"]}],
+    ["Nombra la capital de un país que sea una monarquía (también cuentan los que tienen como rey al de Reino Unido, como Canadá)", {"tipo": "capital", "monarquia": true}],
+    ["Nombra un país cuyo nombre en español lleve la letra U", {"tipo": "pais", "contiene": "u"}],
+    ["Nombra un país que tenga frontera terrestre con exactamente cinco países", {"tipo": "pais", "fronteras_min": 5, "fronteras_max": 5}],
+    ["Nombra un país que tenga frontera terrestre con Croacia, Pakistán, Angola o Vietnam", {"tipo": "pais", "frontera_con": ["HRV", "PAK", "AGO", "VNM"]}],
+    ["Nombra un lago de más de 10,000 kilómetros cuadrados", {"tipo": "lago", "medida_min": 10000, "excluir": ["Lago Bogoria", "Lago Černé", "Lago Fitri", "Lago Hoàn Kiếm", "Lago Indawgyi", "Sapanca Gölü", "Lago Skadar", "Lake Michigan–Huron"]}]
+   ]}
 ],
  "completar": [
   ["Nombra una ciudad de Argentina", {"tipo": "ciudad", "pais": "ARG"}],

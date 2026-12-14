@@ -4677,3 +4677,187 @@ CC.add("geografia", { since: "2026-12-14" }, [
     "",
     ""]
 ]);
+
+CC.add("clasica", { since: "2026-12-15" }, [
+  ["Nombra una comida o una bebida que lleve arroz (por ejemplo, la paella)",
+    "Paella;Sushi;Arroz con leche/Rice pudding;Arroz a la mexicana/Arroz rojo/Mexican rice;Horchata",
+    "Arroz frito/Arroz chino/Fried rice;Risotto/Rissoto;Arroz con pollo/Chicken and rice;Burrito;Onigiri;Mochi",
+    "Gallo pinto;Moros y cristianos/Moros;Arroz chaufa/Chaufa;Arroz verde/Green rice;Arroz tres delicias;Sake;Bibimbap;Arroz con frijoles/Rice and beans;Choco Krispis",
+    "Jambalaya;Biryani/Biriani;Arroz negro;Arancini;Kimbap/Gimbap;Arroz con mariscos;Nasi goreng;Pilaf/Pilaw;Tortitas de arroz/Galletas de arroz/Rice cakes;Rice Krispies",
+    "Dolmas/Hojas de parra rellenas;Congee;Casamiento;Arroz con pato;Tacu tacu;Sopa de arroz;Poke/Poke bowl;Arroz caldoso;Atole de arroz",
+    "Arroz al horno;Kheer;Risi e bisi;Sarmale;Amazake"],
+
+  ["Nombra un animal que hiberne o pase el invierno aletargado (por ejemplo, el oso)",
+    "Oso/Bear;Ardilla/Squirrel;Murciélago/Bat;Marmota/Groundhog/Marmot",
+    "Erizo/Hedgehog;Tortuga/Turtle/Tortoise;Rana/Frog;Serpiente/Víbora/Snake;Lirón/Dormouse",
+    "Sapo/Toad;Lagartija/Lagarto/Lizard;Ardilla listada/Chipmunk;Caracol/Snail;Hámster/Hamster;Zorrillo/Mofeta/Skunk",
+    "Tejón/Badger;Mapache/Raccoon;Perrito de las praderas/Prairie dog;Salamandra/Salamander;Mariquita/Catarina/Ladybug;Abejorro/Bumblebee",
+    "Tritón/Newt;Equidna/Echidna;Salamandra tigre/Tiger salamander",
+    "Lémur enano de cola gruesa/Fat-tailed dwarf lemur;Chotacabras pachacua/Pachacua norteña/Common poorwill"],
+
+  ["Nombra un objeto de la casa cuyo nombre en español empiece con la letra M (por ejemplo, la mesa)",
+    "Mesa/Table;Microondas/Horno de microondas/Microwave;Maceta/Flowerpot;Mueble/Furniture",
+    "Mantel/Tablecloth;Manta/Blanket;Martillo/Hammer;Maleta/Suitcase;Mecedora/Rocking chair;Muñeca/Doll;Monitor;Mochila/Backpack;Molcajete",
+    "Mesita de noche/Nightstand;Mantequera/Butter dish;Matamoscas/Flyswatter;Manguera/Hose;Mosquitero/Mosquitera/Mosquito net;Marco de fotos/Marco/Picture frame;Molinillo/Molino/Grinder;Mandil/Apron",
+    "Mortero/Mortar;Mampara;Mopa/Mop;Módem/Modem;Mouse;Máquina de coser/Sewing machine;Mecate;Molde/Mold",
+    "Metate;Mancuerna/Mancuernas/Dumbbell;Minibar;Metrónomo/Metronome;Mapa/Map;Maletín/Briefcase;Monedero/Coin purse",
+    "Mazo/Mallet;Macramé/Macrame;Maniquí/Mannequin;Mechero/Lighter"],
+
+  ["Nombra algo que sea un gas a temperatura ambiente (por ejemplo, el oxígeno)",
+    "Oxígeno/Oxygen;Hidrógeno/Hydrogen;Helio/Helium;Dióxido de carbono/Bióxido de carbono/CO2/Carbon dioxide;Aire/Air",
+    "Nitrógeno/Nitrogen;Metano/Methane;Vapor de agua/Vapor/Water vapor;Gas natural/Natural gas;Ozono/Ozone;Butano/Butane;Propano/Propane",
+    "Neón/Neon;Cloro/Chlorine;Argón/Argon;Monóxido de carbono/CO/Carbon monoxide;Amoníaco/Amoniaco/Ammonia;Gas LP/Gas licuado",
+    "Flúor/Fluorine;Kriptón/Criptón/Krypton;Xenón/Xenon;Radón/Radon;Óxido nitroso/Gas de la risa/Nitrous oxide;Acetileno/Acetylene;Etano/Ethane",
+    "Sulfuro de hidrógeno/Ácido sulfhídrico/Hydrogen sulfide;Dióxido de azufre/Sulfur dioxide;Etileno/Eteno/Ethylene;Freón/CFC/Freon;Dióxido de nitrógeno/Nitrogen dioxide;Cloruro de hidrógeno/Hydrogen chloride",
+    "Hexafluoruro de azufre/Sulfur hexafluoride;Fosgeno/Phosgene;Arsina/Arsine;Silano/Silane;Deuterio/Deuterium;Diborano/Diborane"],
+
+  ["Nombra una canción que tenga un nombre de persona en el título (por ejemplo, Billie Jean o Macarena)",
+    "Billie Jean;Macarena;Hey Jude;Jolene;Roxanne",
+    "Layla;Michelle;Fernando;Alejandro;Dirty Diana;Johnny B. Goode;Sweet Caroline;Pedro Navaja;María Isabel;Gloria",
+    "Eleanor Rigby;Lucy in the Sky with Diamonds;Mrs. Robinson;Angie;Valerie;Stan;Ben;Cecilia;La Adelita/Adelita;Juana la Cubana;Laura no está;Rosanna;Delilah;Hey There Delilah",
+    "Peggy Sue;Lola;Diana;Proud Mary;Barbara Ann;Julia;Daniel;Rhiannon;Jessie's Girl;La Valentina/Valentina;Rosita Alvírez;Juan Charrasqueado;Ruby Tuesday;Penélope",
+    "Help Me, Rhonda/Help Me Rhonda;Martha My Dear;Suzanne;Beth;Sara;Jenny from the Block;Paquito el chocolatero;Lucía;Jumpin' Jack Flash;Oh, Carol/Oh Carol",
+    "Carrie;Ziggy Stardust;Josie;Mustang Sally;Bennie and the Jets"],
+
+  ["Nombra un deporte en el que se usen guantes (por ejemplo, el boxeo)",
+    "Boxeo/Box/Boxing;Béisbol/Beisbol/Baseball;Hockey sobre hielo/Hockey/Ice hockey",
+    "Fútbol/Futbol/Fútbol soccer/Soccer;Golf;Kickboxing;Artes marciales mixtas/MMA;Ciclismo/Cycling;Esquí/Ski;Automovilismo/Fórmula 1/F1/Carreras de autos/Motor racing",
+    "Softbol/Sóftbol/Softball;Motociclismo/Motocross;Muay thai/Boxeo tailandés;Fútbol americano/American football;Snowboard;Esgrima/Fencing",
+    "Lacrosse;Críquet/Cricket;Equitación/Horse riding;Escalada/Climbing;Hockey sobre pasto/Hockey sobre césped/Field hockey;Bobsleigh/Bobsled",
+    "Tiro con arco/Arquería/Archery;Luge;Patinaje de velocidad/Short track/Speed skating;Vela/Sailing",
+    "Kendo;Savate"],
+
+  ["Nombra una prenda o un accesorio de vestir cuyo nombre en español termine en la letra O (por ejemplo, el sombrero)",
+    "Sombrero/Hat;Vestido/Dress;Abrigo/Coat;Gorro/Beanie;Zapato/Shoe",
+    "Chaleco/Vest;Saco/Blazer;Anillo/Ring;Pañuelo/Handkerchief;Calzoncillo/Underwear;Moño/Bow;Traje de baño/Swimsuit;Casco/Helmet;Poncho;Kimono",
+    "Rebozo;Jorongo;Mameluco/Romper;Leotardo/Leotard;Babero/Bib;Bolso/Handbag;Abanico/Fan;Monedero/Coin purse;Velo/Veil;Tocado/Headpiece",
+    "Corpiño;Liguero/Garter belt;Zueco/Clog;Taparrabo/Loincloth;Guardapolvo;Peto;Cinto",
+    "Pareo/Sarong;Calzado/Footwear",
+    "Escapulario/Scapular"],
+
+  ["Nombra un aparato que se pueda conectar por Bluetooth (por ejemplo, unos audífonos)",
+    "Audífonos/Auriculares/Headphones/Earbuds;Celular/Teléfono/Smartphone/Cell phone;Bocina/Altavoz/Speaker",
+    "Reloj inteligente/Smartwatch;Laptop/Computadora portátil;Computadora/PC/Computer;Tableta/Tablet/iPad;Teclado/Keyboard;Mouse/Ratón;Control de videojuegos/Control/Controller;Estéreo del coche/Autoestéreo/Coche/Carro/Car stereo",
+    "Pulsera de actividad/Smartband/Fitbit;Televisión/Tele/Smart TV/TV;Impresora/Printer;Consola de videojuegos/Consola/Console;Barra de sonido/Soundbar;Manos libres/Hands-free",
+    "Bocina inteligente/Altavoz inteligente/Smart speaker;Lápiz digital/Stylus/Apple Pencil;Cámara digital/Cámara/Camera;Proyector/Projector;Lentes inteligentes/Gafas inteligentes/Smart glasses;Aparato auditivo/Hearing aid",
+    "Rastreador/Localizador/AirTag/Tracker;Báscula inteligente/Smart scale;Cepillo de dientes eléctrico/Electric toothbrush;Cerradura inteligente/Smart lock;Foco inteligente/Bombilla inteligente/Smart bulb;Glucómetro/Glucose meter",
+    "Anillo inteligente/Smart ring;Banda de pecho/Monitor de ritmo cardiaco/Heart rate monitor;Bicicleta estática/Exercise bike;Baumanómetro/Tensiómetro/Blood pressure monitor"]
+]);
+
+CC.add("pokemon", { since: "2026-12-15" }, [
+  ["Nombra un movimiento exclusivo de un Pokémon legendario o mítico (por ejemplo, Distorsión de Dialga)",
+    "Distorsión/Roar of Time;Corte Vacío/Spacial Rend;Aerochorro/Aeroblast;Fuego Sagrado/Sacred Fire;Onda Mental/Psystrike",
+    "Pulso Primigenio/Origin Pulse;Filo del Abismo/Precipice Blades;Ascenso Draco/Dragon Ascent;Golpe Umbrío/Shadow Force;Llama Azul/Blue Flare;Ataque Fulgor/Bolt Strike;Psicoataque/Psycho Boost",
+    "Sentencia/Judgment;Deseo Oculto/Doom Desire;Lluvia Ígnea/Magma Storm;Agarrón/Crush Grip;Brecha Negra/Dark Void;Fulgor Semilla/Seed Flare;V de Fuego/V-create;Mundo Gélido/Glaciate;Geocontrol/Geomancy;Ala Mortífera/Oblivion Wing;Mil Flechas/Thousand Arrows;Bola Neblina/Mist Ball;Resplandor/Luster Purge",
+    "Llama Fusión/Fusion Flare;Rayo Fusión/Fusion Bolt;Rayo Gélido/Freeze Shock;Llama Gélida/Ice Burn;Tecno Shock/Techno Blast;Sable Místico/Secret Sword;Canto Arcaico/Relic Song;Mil Temblores/Thousand Waves;Meteoimpacto/Sunsteel Strike;Rayo Umbrío/Moongeist Beam;Géiser Fotónico/Photon Geyser;Tajo Supremo/Behemoth Blade;Embate Supremo/Behemoth Bash;Cañón Dinamax/Dynamax Cannon;Rayo Infinito/Eternabeam",
+    "Tormenta de Diamantes/Diamond Storm;Paso Dimensional/Hyperspace Hole;Cerco Dimensión/Hyperspace Fury;Chorro de Vapor/Steam Eruption;Robasombra/Spectral Thief;Puños Plasma/Plasma Fists;Ferropuño Doble/Double Iron Bash;Láser Prisma/Prismatic Laser;Núcleo Castigo/Core Enforcer;Golpe Oscuro/Wicked Blow;Azote Torrencial/Surging Strikes;Orbes Espectro/Astral Barrage;Lanza Glacial/Glacial Lance",
+    "Electrojaula/Thunder Cage;Dracoenergía/Dragon Energy;Furia Candente/Fiery Wrath;Patada Relámpago/Thunderous Kick;Mirada Heladora/Freezing Glare;Calamidad/Ruination;Nitrochoque/Collision Course;Electroderrape/Electro Drift;Simún de Arena/Sandsear Storm;Electormenta/Wildbolt Storm;Vendaval Gélido/Bleakwind Storm;Ciclón Primavera/Springtide Storm;Teraclúster/Tera Starstorm"],
+
+  ["Nombra un movimiento que necesite un turno de carga antes de atacar o un turno de descanso después (como Rayo Solar o Hiperrayo)",
+    "Hiperrayo/Hyper Beam;Rayo Solar/Solar Beam;Vuelo/Fly;Excavar/Dig",
+    "Gigaimpacto/Giga Impact;Buceo/Dive;Bote/Bounce;Ataque Aéreo/Sky Attack;Cabezazo/Skull Bash",
+    "Anillo Ígneo/Blast Burn;Hidrocañón/Hydro Cannon;Planta Feroz/Frenzy Plant;Golpe Fantasma/Phantom Force;Viento Cortante/Razor Wind;Cuchilla Solar/Solar Blade;Distorsión/Roar of Time",
+    "Golpe Umbrío/Shadow Force;Caída Libre/Sky Drop;Romperrocas/Rock Wrecker;Geocontrol/Geomancy;Rayo Meteórico/Meteor Beam",
+    "Láser Prisma/Prismatic Laser;Rayo Infinito/Eternabeam;Rayo Gélido/Freeze Shock;Llama Gélida/Ice Burn",
+    "Asalto Estelar/Meteor Assault;Electrorrayo/Electro Shot"],
+
+  ["Nombra un movimiento que se pudiera enseñar con una MT (no MO) en Pokémon Rojo, Azul o Amarillo",
+    "Rayo/Thunderbolt;Hiperrayo/Hyper Beam;Terremoto/Earthquake;Rayo Hielo/Ice Beam;Psíquico/Psychic;Trueno/Thunder",
+    "Llamarada/Fire Blast;Ventisca/Blizzard;Rayo Solar/Solar Beam;Excavar/Dig;Doble Equipo/Double Team;Descanso/Rest;Onda Trueno/Thunder Wave;Golpe Cuerpo/Body Slam;Tóxico/Toxic",
+    "Megapuño/Mega Punch;Megapatada/Mega Kick;Pistola Agua/Water Gun;Rayo Burbuja/Bubble Beam;Danza Espada/Swords Dance;Avalancha/Rock Slide;Explosión/Explosion;Autodestrucción/Self-Destruct;Reflejo/Reflect;Sustituto/Substitute;Meteoros/Swift;Doble Filo/Double-Edge;Derribo/Take Down;Triataque/Tri Attack;Metrónomo/Metronome",
+    "Teletransporte/Teleport;Comesueños/Dream Eater;Fisura/Fissure;Perforador/Horn Drill;Sísmico/Seismic Toss;Contraataque/Counter;Sumisión/Submission;Día de Pago/Pay Day;Furia Dragón/Dragon Rage;Remolino/Whirlwind;Megaagotar/Mega Drain;Cabezazo/Skull Bash;Ataque Aéreo/Sky Attack",
+    "Mimético/Mimic;Venganza/Bide;Furia/Rage;Bomba Huevo/Egg Bomb;Viento Cortante/Razor Wind",
+    "Psicoonda/Psywave;Ovocuración/Soft-Boiled"]
+]);
+
+CC.add("deportes", { since: "2026-12-15" }, [
+  ["Nombra una selección nacional de fútbol de Europa (miembro de la UEFA)",
+    "España/Spain;Alemania/Germany;Francia/France;Italia/Italy;Inglaterra/England;Portugal",
+    "Países Bajos/Holanda/Netherlands;Bélgica/Belgium;Croacia/Croatia;Suiza/Switzerland;Dinamarca/Denmark;Polonia/Poland;Suecia/Sweden;Escocia/Scotland",
+    "Gales/Wales;Austria;Turquía/Türkiye/Turkey;Serbia;Noruega/Norway;Ucrania/Ukraine;Rusia/Russia;Irlanda/República de Irlanda/Ireland;Chequia/República Checa/Czechia/Czech Republic;Grecia/Greece;Rumania/Rumanía/Romania;Hungría/Hungary",
+    "Islandia/Iceland;Irlanda del Norte/Northern Ireland;Eslovaquia/Slovakia;Eslovenia/Slovenia;Bosnia y Herzegovina/Bosnia/Bosnia and Herzegovina;Bulgaria;Finlandia/Finland;Albania;Georgia;Israel",
+    "Macedonia del Norte/Macedonia/North Macedonia;Montenegro;Islas Feroe/Feroe/Faroe Islands;Chipre/Cyprus;Luxemburgo/Luxembourg;Malta;Andorra;San Marino;Kazajistán/Kazakhstan;Armenia;Azerbaiyán/Azerbaijan;Bielorrusia/Belarús/Belarus",
+    "Estonia;Letonia/Latvia;Lituania/Lithuania;Moldavia/Moldova;Kosovo;Gibraltar;Liechtenstein"],
+
+  ["Nombra un estadio o una ciudad sede del Mundial de fútbol 2026 (por ejemplo, el Estadio Azteca)",
+    "Estadio Azteca/Estadio Banorte/Estadio Ciudad de México/Ciudad de México/CDMX/Mexico City;Estadio Akron/Estadio Guadalajara/Guadalajara;Estadio BBVA/Estadio Monterrey/Monterrey",
+    "Estadio MetLife/MetLife Stadium/Nueva York/Nueva Jersey/New York/New Jersey;Estadio SoFi/SoFi Stadium/Los Ángeles/Los Angeles;Estadio AT&T/AT&T Stadium/Dallas/Arlington;Estadio Hard Rock/Hard Rock Stadium/Miami",
+    "Estadio Mercedes-Benz/Mercedes-Benz Stadium/Atlanta;Estadio NRG/NRG Stadium/Houston;Estadio Arrowhead/Arrowhead Stadium/GEHA Field/Kansas City;Lincoln Financial Field/Filadelfia/Philadelphia",
+    "Estadio Gillette/Gillette Stadium/Boston/Foxborough;Lumen Field/Seattle;Estadio Levi's/Levi's Stadium/San Francisco/Santa Clara;BMO Field/Toronto;BC Place/Vancouver",
+    "",
+    ""],
+
+  ["Nombra un club de fútbol cuyo nombre oficial lleve la palabra Real o la palabra Atlético (por ejemplo, el Real Madrid o el Club Atlético River Plate)",
+    "Real Madrid;Atlético de Madrid/Atleti/Atlético Madrid;Real Betis/Betis;Real Sociedad",
+    "Real Valladolid/Valladolid;Real Zaragoza/Zaragoza;Real Oviedo/Oviedo;Atlético Nacional/Nacional de Medellín;Atlético Mineiro;Atlético de San Luis/Atlético San Luis;River Plate/Club Atlético River Plate;Boca Juniors/Club Atlético Boca Juniors",
+    "Real Salt Lake;Celta de Vigo/Celta/Real Club Celta de Vigo;Deportivo de La Coruña/Deportivo La Coruña/Dépor;Mallorca/RCD Mallorca/Real Mallorca;Sporting de Gijón/Real Sporting de Gijón;Racing de Santander/Real Racing Club;Atlético Morelia/Morelia;Independiente/Club Atlético Independiente;San Lorenzo/San Lorenzo de Almagro;Peñarol;Vélez Sarsfield/Vélez",
+    "Atlético Tucumán;Rosario Central;Newell's Old Boys/Newell's;Lanús;Huracán;Banfield;Atlético Goianiense;Atlético Bucaramanga;Real España;Real Murcia",
+    "Tigre/Club Atlético Tigre;Real Unión de Irún/Real Unión;Atlético Ottawa;Real Estelí;Atlético Baleares;Atlético Huila",
+    ""],
+
+  ["Nombra el apodo de un jugador de la NFL (por ejemplo, Megatron o Beast Mode)",
+    "Megatron/Calvin Johnson;Beast Mode/Marshawn Lynch;Gronk/Rob Gronkowski;Prime Time/Neon Deion/Deion Sanders",
+    "Big Ben/Ben Roethlisberger;Sweetness/Walter Payton;The Bus/El Autobús/Jerome Bettis;Broadway Joe/Joe Namath;Joe Cool/Joe Montana;The Fridge/Refrigerator/William Perry",
+    "Ochocinco/Chad Johnson;Matty Ice/Matt Ryan;Johnny Football/Johnny Manziel;Honey Badger/Tyrann Mathieu;Mean Joe/Mean Joe Greene/Joe Greene;LT/Lawrence Taylor;The Sheriff/Peyton Manning;Cheetah/Tyreek Hill;Minister of Defense/Ministro de Defensa/Reggie White",
+    "Night Train/Dick Lane;Crazy Legs/Elroy Hirsch;The Snake/Ken Stabler;Too Tall/Ed Jones;The Galloping Ghost/Galloping Ghost/Red Grange;Revis Island/Darrelle Revis;Ironhead/Craig Heyward;Bambi/Lance Alworth",
+    "Hollywood/Thomas Henderson;Hacksaw/Jack Reynolds;Bullet Bob/Bob Hayes;Slingin' Sammy/Sammy Baugh;The Assassin/Jack Tatum",
+    "The Golden Arm/Golden Arm/Johnny Unitas;Iron Mike/Mike Ditka;Dr. Death/Skip Thomas"],
+
+  ["Nombra un mariscal de campo (quarterback) que haya perdido un Super Bowl como titular",
+    "Tom Brady/Brady;Peyton Manning;Patrick Mahomes/Mahomes;Dan Marino/Marino",
+    "John Elway/Elway;Jim Kelly;Brett Favre/Favre;Cam Newton;Russell Wilson;Ben Roethlisberger/Big Ben;Kurt Warner;Joe Burrow/Burrow;Jalen Hurts/Hurts",
+    "Colin Kaepernick/Kaepernick;Matt Ryan;Jared Goff/Goff;Brock Purdy/Purdy;Jimmy Garoppolo/Garoppolo;Donovan McNabb/McNabb;Drew Bledsoe/Bledsoe;Roger Staubach/Staubach;Fran Tarkenton/Tarkenton",
+    "Steve McNair/McNair;Kerry Collins;Rich Gannon/Gannon;Jake Delhomme/Delhomme;Matt Hasselbeck/Hasselbeck;Rex Grossman/Grossman;Boomer Esiason/Esiason;Joe Theismann/Theismann;Len Dawson",
+    "Neil O'Donnell;Stan Humphries;Chris Chandler;Ken Anderson;Ron Jaworski/Jaworski;Bob Griese/Griese;Craig Morton;Daryle Lamonica/Lamonica",
+    "Earl Morrall;Joe Kapp;Billy Kilmer;Vince Ferragamo/Ferragamo;David Woodley;Tony Eason"],
+
+  ["Nombra un base (armador o point guard) de la NBA, actual o histórico",
+    "Stephen Curry/Steph Curry/Curry;Magic Johnson/Magic;Chris Paul/CP3;Russell Westbrook/Westbrook;Allen Iverson/Iverson",
+    "Steve Nash/Nash;Jason Kidd/Kidd;John Stockton/Stockton;Isiah Thomas;Tony Parker;Kyrie Irving/Kyrie;Damian Lillard/Lillard/Dame;Derrick Rose;Luka Dončić/Luka Doncic/Luka;Ja Morant/Morant",
+    "Gary Payton;Rajon Rondo/Rondo;Trae Young;Shai Gilgeous-Alexander/SGA/Shai;Jalen Brunson/Brunson;Kyle Lowry/Lowry;Tim Hardaway;Penny Hardaway/Anfernee Hardaway;Chauncey Billups/Billups;Jrue Holiday;Ricky Rubio/Rubio;LaMelo Ball/LaMelo;Lonzo Ball/Lonzo;John Wall",
+    "Oscar Robertson;Bob Cousy/Cousy;Walt Frazier/Clyde Frazier;Mark Jackson;Kevin Johnson;Deron Williams;Mike Conley/Conley;De'Aaron Fox;Tyrese Haliburton/Haliburton;Baron Davis;Kemba Walker/Kemba;Gilbert Arenas/Arenas;Stephon Marbury/Marbury;Muggsy Bogues/Bogues;Derek Fisher",
+    "Nate Archibald/Tiny Archibald;Lenny Wilkens;Mark Price;Terry Porter;Mookie Blaylock;Sam Cassell;Steve Francis;Jason Williams/White Chocolate;Mike Bibby;Andre Miller;Dennis Johnson;Spud Webb;Avery Johnson",
+    "Rod Strickland;Kenny Anderson;Nick Van Exel;Fat Lever/Lafayette Lever;Norm Nixon;Maurice Cheeks/Mo Cheeks"],
+
+  ["Nombra un tenista o una tenista que haya ganado el US Open (Abierto de Estados Unidos) en individuales",
+    "Roger Federer/Federer;Rafael Nadal/Rafa Nadal/Nadal;Novak Djokovic/Djokovic;Serena Williams/Serena;Carlos Alcaraz/Alcaraz",
+    "Pete Sampras/Sampras;Andre Agassi/Agassi;Venus Williams/Venus;Steffi Graf/Graf;Jannik Sinner/Sinner;Andy Murray/Murray;Juan Martín del Potro/Del Potro;Naomi Osaka/Osaka;Coco Gauff/Gauff;Aryna Sabalenka/Sabalenka;Iga Swiatek/Iga Świątek/Swiatek",
+    "Jimmy Connors/Connors;John McEnroe/McEnroe;Ivan Lendl/Lendl;Martina Navratilova/Navratilova;Chris Evert/Evert;Monica Seles/Seles;Maria Sharapova/Sharapova;Andy Roddick/Roddick;Lleyton Hewitt/Hewitt;Kim Clijsters/Clijsters;Daniil Medvedev/Medvedev;Gabriela Sabatini/Sabatini;Arantxa Sánchez Vicario/Sánchez Vicario",
+    "Boris Becker/Becker;Stefan Edberg/Edberg;Marat Safin/Safin;Patrick Rafter/Rafter;Martina Hingis/Hingis;Lindsay Davenport/Davenport;Justine Henin/Henin;Marin Čilić/Marin Cilic/Cilic;Stan Wawrinka/Wawrinka;Dominic Thiem/Thiem;Emma Raducanu/Raducanu;Bianca Andreescu/Andreescu;Sloane Stephens;Angelique Kerber/Kerber",
+    "Mats Wilander/Wilander;Guillermo Vilas/Vilas;Manuel Orantes/Orantes;Arthur Ashe/Ashe;Rod Laver/Laver;Ken Rosewall/Rosewall;Tracy Austin;Hana Mandlíková/Mandlikova;Svetlana Kuznetsova/Kuznetsova;Samantha Stosur/Stosur;Flavia Pennetta/Pennetta",
+    "Ilie Năstase/Ilie Nastase/Nastase;John Newcombe/Newcombe;Margaret Court;Billie Jean King;Virginia Wade"]
+]);
+
+CC.add("geografia", { since: "2026-12-15" }, [
+  ["Nombra un lugar o un monumento famoso de Madrid",
+    "Puerta del Sol/Sol;Museo del Prado/El Prado/Prado;Estadio Santiago Bernabéu/Santiago Bernabéu/Bernabéu;Palacio Real/Royal Palace;Parque del Retiro/El Retiro/Retiro",
+    "Plaza Mayor;Gran Vía;Puerta de Alcalá;Fuente de Cibeles/Cibeles/Plaza de Cibeles;Templo de Debod;Museo Reina Sofía/Reina Sofía;Estadio Metropolitano/Metropolitano/Wanda Metropolitano",
+    "Catedral de la Almudena/Almudena;Plaza de España;El Rastro/Rastro;Museo Thyssen-Bornemisza/Museo Thyssen/Thyssen;Mercado de San Miguel;Kilómetro Cero;Estatua del Oso y el Madroño/Oso y el Madroño;Plaza de toros de Las Ventas/Las Ventas;Estación de Atocha/Atocha;Paseo de la Castellana/La Castellana",
+    "Palacio de Cristal;Fuente de Neptuno/Neptuno;Teatro Real;Congreso de los Diputados/Congreso;Cuatro Torres;Puerta de Europa/Torres KIO;Casa de Campo;Malasaña;Chueca;Aeropuerto de Barajas/Barajas;Lavapiés",
+    "Chocolatería San Ginés/San Ginés;Restaurante Botín/Sobrino de Botín;Real Jardín Botánico/Jardín Botánico;Faro de Moncloa;Torre Picasso;Puerta de Toledo;Matadero Madrid/Matadero;Monasterio de las Descalzas Reales/Descalzas Reales",
+    "Palacio de Liria;Museo Sorolla;CaixaForum Madrid/CaixaForum;Ermita de San Antonio de la Florida/San Antonio de la Florida;Plaza de la Villa;Círculo de Bellas Artes"],
+
+  ["Nombra un parque de diversiones o un parque temático famoso (por ejemplo, Disneylandia)",
+    "Disneylandia/Disneyland;Six Flags/Six Flags México;Universal Studios;Walt Disney World/Disney World",
+    "Magic Kingdom;Epcot;Disneyland París/Disneyland Paris;Feria de Chapultepec/La Feria/Aztlán Parque Urbano/Aztlán;Xcaret;SeaWorld;Islands of Adventure",
+    "Tokyo Disneyland/Disneyland Tokio;Disney's Hollywood Studios/Hollywood Studios;Disney's Animal Kingdom/Animal Kingdom;Legoland;PortAventura/Port Aventura;Busch Gardens;Kidzania;Parque Warner Madrid/Parque Warner/Warner Bros. Park",
+    "Europa-Park/Europa Park;Efteling;Jardines de Tivoli/Tivoli/Tivoli Gardens;Cedar Point;Disneyland Hong Kong/Hong Kong Disneyland;Disneyland Shanghái/Shanghai Disneyland;Knott's Berry Farm;Parque Astérix/Parc Astérix;Gardaland;Ferrari World;Xel-Há/Xel-Ha",
+    "Beto Carrero World;Dollywood;Alton Towers;Blackpool Pleasure Beach;Liseberg;Prater/Wurstelprater;Fantasilandia;Parque de la Costa;Mundo Aventura;Puy du Fou;Terra Mítica/Terra Mitica;Parque de Atracciones de Madrid",
+    "Kings Island;Holiday World;Energylandia;Phantasialand;Isla Mágica;Dreamworld;Lotte World;Everland"],
+
+  ["Nombra un lugar o un monumento famoso de África que no esté en Egipto (por ejemplo, el Kilimanjaro)",
+    "Kilimanjaro/Monte Kilimanjaro;Cataratas Victoria/Cataratas Victoria del Zambeze/Victoria Falls;Sahara/Desierto del Sahara;Serengeti/Parque Nacional del Serengeti",
+    "Montaña de la Mesa/Table Mountain;Cabo de Buena Esperanza/Cape of Good Hope;Masái Mara/Masai Mara;Plaza Yamaa el Fna/Jemaa el-Fna/Jamaa el Fna;Lago Victoria/Lake Victoria;Parque Nacional Kruger/Kruger;Isla Robben/Robben Island",
+    "Mezquita Hassan II/Hassan II;Chefchaouen;Cráter del Ngorongoro/Ngorongoro;Delta del Okavango/Okavango;Zanzíbar/Zanzibar;Monte Kenia/Mount Kenya;Montes Atlas/Cordillera del Atlas/Atlas;Cartago/Carthage;Desierto del Namib/Namib",
+    "Iglesias de Lalibela/Lalibela;Gran Zimbabue/Great Zimbabwe;Tombuctú/Timbuktu;Gran Mezquita de Djenné/Djenné;Isla de Gorea/Gorea/Gorée;Medina de Fez/Fez;Aït Ben Haddou/Ait Ben Haddou;Leptis Magna;Sossusvlei;Avenida de los Baobabs/Avenue of the Baobabs",
+    "Tsingy de Bemaraha/Tsingy;Lago Rosa/Lago Retba/Lake Retba;Volubilis;Timgad;Cañón del río Fish/Fish River Canyon;Nyiragongo/Volcán Nyiragongo;Cataratas Murchison/Murchison Falls;Jardín Botánico Kirstenbosch/Kirstenbosch;Bo-Kaap",
+    "Anfiteatro de El Djem/El Djem;Costa de los Esqueletos/Skeleton Coast;Montes Drakensberg/Drakensberg;Gran Mezquita de Kairuán/Kairuán;Castillo de Gondar/Gondar/Fasil Ghebbi;Obeliscos de Axum/Axum/Aksum"],
+
+  ["Nombra un sitio arqueológico famoso que no esté en México (por ejemplo, Machu Picchu)",
+    "Machu Picchu;Pirámides de Guiza/Pirámides de Egipto/Giza;Coliseo/Coliseo romano/Colosseum;Pompeya/Pompeii;Stonehenge",
+    "Petra;Acrópolis/Acrópolis de Atenas/Partenón/Parthenon;Angkor Wat/Angkor;Isla de Pascua/Moáis/Rapa Nui/Easter Island;Tikal;Guerreros de terracota/Terracotta Army;Foro Romano/Roman Forum;Valle de los Reyes/Valley of the Kings",
+    "Líneas de Nazca/Nazca;Troya/Troy;Abu Simbel;Templo de Karnak/Karnak;Templo de Luxor/Luxor;Copán;Éfeso/Ephesus;Sacsayhuamán;Delfos/Delphi;Olimpia/Olympia;Cnosos/Knossos;Babilonia/Babylon;Herculano/Herculaneum",
+    "Persépolis;Chan Chan;Caral;Tiwanaku/Tiahuanaco;Ollantaytambo;Palmira/Palmyra;Göbekli Tepe;Mohenjo-Daro;Borobudur;Bagan;Cartago/Carthage;Leptis Magna;Ciudad Perdida/Teyuna;Kuélap;Joya de Cerén;Mesa Verde",
+    "Ur;Baalbek;Sigiriya;Gran Zimbabue/Great Zimbabwe;Choquequirao;San Agustín/Parque Arqueológico de San Agustín;Chavín de Huántar;Caracol;Xunantunich;Cahokia;Cañón del Chaco/Chaco Canyon;Newgrange;Micenas/Mycenae;Volubilis",
+    "Çatalhöyük/Catalhoyuk;Hattusa;Nínive/Nineveh;Cuevas de Ajanta/Ajanta;Cuevas de Altamira/Altamira;Cuevas de Lascaux/Lascaux;Carnac;Itálica"]
+]);

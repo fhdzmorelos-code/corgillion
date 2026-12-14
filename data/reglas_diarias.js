@@ -263,3 +263,13 @@ CC.regla("pokemon", { since: "2026-12-14" }, [
   ["Nombra un Pokémon que mida un metro o menos y pese 50 kilos o más", {"alt_max": 1, "peso_min": 50}],
   ["Nombra un Pokémon de tipo Dragón de la sexta generación o posterior", {"tipo": ["Dragón"], "gen_min": 6}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-15" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Agallas", {"habilidad": "Agallas"}],
+  ["Nombra un Pokémon de tipo Fuego con 100 o más de ataque especial base", {"tipo": ["Fuego"], "ataque_esp_min": 100}],
+  ["Nombra un Pokémon de la primera generación que pese 100 kilos o más", {"gen": [1], "peso_min": 100}],
+  ["Nombra un Pokémon de la primera a la tercera generación cuyo nombre en español tenga exactamente siete letras", {"letras": 7, "gen_max": 3}],
+  ["Nombra un Pokémon de color azul de la primera o la segunda generación", {"color": "Azul", "gen_max": 2}],
+  ["Nombra un Pokémon de tipo Normal de la cuarta generación o posterior que no sea legendario ni mítico", {"tipo": ["Normal"], "gen_min": 4, "leg": "no"}],
+  ["Nombra un Pokémon de tipo Acero con 100 o más de defensa base", {"tipo": ["Acero"], "defensa_min": 100}]
+]);

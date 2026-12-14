@@ -67,3 +67,13 @@ CC.add("historia", { since: "2026-12-14", anios: true }, [
   ["¿En qué año recibió la guatemalteca Rigoberta Menchú el Premio Nobel de la Paz?", "1992", "In what year did Guatemalan activist Rigoberta Menchú receive the Nobel Peace Prize?"],
   ["¿En qué año ganó Argentina el Mundial de Catar, con Lionel Messi como capitán?", "2022", "In what year did Argentina win the Qatar World Cup, with Lionel Messi as captain?"]
 ]);
+
+CC.add("historia", { since: "2026-12-15", anios: true }, [
+  ["¿En qué año fundó el califa abasí al-Mansur la ciudad de Bagdad?", "762", "In what year did the Abbasid caliph al-Mansur found the city of Baghdad?"],
+  ["¿En qué año fundó Pedro de Valdivia la ciudad de Santiago de Chile?", "1541", "In what year did Pedro de Valdivia found the city of Santiago de Chile?"],
+  ["¿En qué año volaron por primera vez personas en un globo aerostático de los hermanos Montgolfier, sobre París?", "1783", "In what year did people first fly in a Montgolfier brothers' hot-air balloon, over Paris?"],
+  ["¿En qué año nació Benito Juárez en San Pablo Guelatao, Oaxaca?", "1806", "In what year was Benito Juárez born in San Pablo Guelatao, Oaxaca?"],
+  ["¿En qué año recibió Marie Curie su segundo Premio Nobel, el de Química?", "1911", "In what year did Marie Curie receive her second Nobel Prize, the one in Chemistry?"],
+  ["¿En qué año se inauguró Brasilia como la nueva capital de Brasil?", "1960", "In what year was Brasília inaugurated as the new capital of Brazil?"],
+  ["¿En qué año se jugó en Sudáfrica el primer Mundial de fútbol celebrado en África?", "2010", "In what year was the first football World Cup in Africa played in South Africa?"]
+]);
