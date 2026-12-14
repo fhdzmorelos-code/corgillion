@@ -56,6 +56,22 @@
   // Historial del Diario: lo de cada día y el mejor de siempre, por categoría. No va en save.best,
   // porque lo de save.best se sube a la tabla en línea como récord.
   if (!save.histDiario || typeof save.histDiario !== "object") save.histDiario = {};
+  // 14 de diciembre de 2026: el Diario de Clásica cambió de consignas a media tarde. Si ese día se jugó con las de antes
+  // (las que llevan diarioDesde), se borra ese intento para jugarlo otra vez; lo jugado con las nuevas se conserva.
+  (function () {
+    var DIA = "2026-12-14", viejas = {};
+    CC.cats.clasica.prompts.forEach(function (p) { if (p.since === DIA && p.diarioDesde) viejas[p.q] = 1; });
+    ["normal", "party"].forEach(function (k) {
+      var ds = k === "party" ? save.dailyParty : save.daily, d = ds && ds.clasica, h = (save.histDiario[k] || {}).clasica;
+      if (!d || d.date !== DIA || !(d.results || []).some(function (r) { return viejas[r.q]; })) return;
+      delete ds.clasica;
+      if (h && h.dias) {
+        delete h.dias[DIA];
+        if (h.fecha === DIA) { h.mejor = 0; h.fecha = ""; Object.keys(h.dias).forEach(function (f) { if (!h.fecha || h.dias[f] > h.mejor) { h.mejor = h.dias[f]; h.fecha = f; } }); }
+      }
+      persist();
+    });
+  })();
   ["normal", "party"].forEach(function (k) {
     var ds = k === "party" ? save.dailyParty : save.daily;
     save.histDiario[k] = save.histDiario[k] || {};
