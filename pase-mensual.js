@@ -258,12 +258,13 @@
   }
   function panel(mes, hs, piloto, meta) {
     listaActual=premios(mes);
+    listaActual.forEach(function(a,i){ a.faltan=obtenidos[a.nivel]?0:Math.max(0,meta(i)-hs); });
     v=piloto;
     metas=listaActual.map(function(a,i){return meta(i);});
     return '<div id="dm-pase"><header><h2>Desfile de medianoche</h2><span>Vista local · '+hs+' / 4500 huellas</span></header>'+
       '<div class="dm-columnas"><section class="dm-ficha"><div id="dm-vista" class="kennel"></div>'+
       '<div class="dm-pasos"><button data-dm="menos" aria-label="Anterior">‹</button><strong id="dm-nombre" aria-live="polite"></strong><button data-dm="mas" aria-label="Siguiente">›</button></div>'+
-      '<p id="dm-info"></p><div class="dm-form"><label>Montura<select id="dm-veh">'+monturas.map(opcion).join("")+'</select></label>'+
+      '<p id="dm-info"></p><p id="dm-estado" aria-live="polite"></p><div class="dm-form"><label>Montura<select id="dm-veh">'+monturas.map(opcion).join("")+'</select></label>'+
       '<label>Corgi<select id="dm-v">'+C.variants.map(opcion).join("")+'</select></label></div>'+
       '<button class="dm-original" data-dm="original">Ver original</button></section>'+
       '<section class="dm-premios"><h3>24 colores · 5 monturas · 1 raza</h3>'+
@@ -288,6 +289,9 @@
     document.getElementById("dm-nombre").textContent=a.n[0];
     var tipo=a.tono?(original?"Original":"Color "+a.tono.toUpperCase()):a.cat==="raza"?"Raza nueva":categorias[a.cat];
     document.getElementById("dm-info").textContent=(obtenidos[a.nivel]?"✓ ":"")+tipo+" · "+metas[sel]+" huellas · "+(sel<10?"Común":sel<20?"Épico":"Legendario");
+    document.getElementById("dm-estado").textContent="Nivel "+a.nivel+" · "+(a.faltan ?
+      (a.faltan===1?"Falta 1 huella":"Faltan "+a.faltan+" huellas") :
+      "Disponible en "+(a.cat==="raza"?"Mis corgis":"Monturas"));
     Array.prototype.forEach.call(caja.querySelectorAll(".dm-rejilla button"),function(b,i){ b.setAttribute("aria-pressed",i===sel?"true":"false"); });
   }
   function iniciar() {
@@ -408,8 +412,10 @@
     }
     var html=boton("",nombre);
     tonos.forEach(function(a){ html+=boton(a.tono,L(a.n[0],a.n[1])); });
+    var proximo=premios("").filter(function(a){return a.tono && !obtenidos[a.nivel];})[0];
+    var aviso=proximo ? L("Próximo color · Nivel ","Next color · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L("24 de 24 colores","24 of 24 colors");
     return '<div class="dm-paleta"><strong>'+L("Color de esta montura · ","Mount color · ")+nombre+'</strong>'+
-      (tonos.length?'<div>'+html+'</div>':'<p>'+L("Consigue tu primer color en el Pase mensual.","Earn your first color in the monthly pass.")+'</p>')+'</div>';
+      (tonos.length?'<div>'+html+'</div>':'')+'<small>'+aviso+'</small></div>';
   }
   root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas,
     sincronizar:sincronizar, selector:selector, pintar:pintar };
