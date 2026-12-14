@@ -112,18 +112,27 @@
     }));
   }
   // 02 · Carpa de papel, cola articulada y cesta suspendida.
-  modelos[2] = function () {
+  modelos[2] = function (tono) {
+    var base = tono || R, sombra = tono ? C.mezcla(base,K,.46) : D;
+    var luz = C.mezcla(base,W,.38);
     return mover("cola",arte(function () {
-      p(R,[24,16,4,7,9,17,4,26,25,21]); l(Y,2,[7,11,20,17,7,23]);
+      p(base,[24,16,4,7,9,17,4,26,25,21]);
+      if (tono) p(sombra,[5,25,20,17,24,21]);
+      l(Y,2,[7,11,20,17,7,23]);
     }),24,18) + arte(function () {
       l(U,1,[25,23,33,60]); l(U,1,[71,23,63,60]);
-      e(51,17,33,12,R); o(51,22,25,6,F); o(70,17,12,10,W); ojo(73,15,3);
-      for (var x=28;x<60;x+=9) { o(x,16,5,6,D); o(x+2,14,5,6,x%2?Y:W); }
+      e(51,17,33,12,base); o(51,22,25,6,tono ? C.mezcla(base,W,.68) : F);
+      o(70,17,12,10,W); ojo(73,15,3);
+      for (var x=28;x<60;x+=9) {
+        o(x,16,5,6,sombra);
+        o(x+2,14,5,6,tono ? (x%2 ? luz : base) : (x%2 ? Y : W));
+        if (tono) { r(x,10,4,1,W); r(x-1,11,1,2,W); }
+      }
       r(79,13,4,10,O); r(80,15,2,6,K);
     }) + piloto(48,64,1.42) + arte(function () {
       p(U,[30,58,66,58,62,70,34,70]); r(31,58,34,4,Y); r(35,63,26,5,Z);
       for(var i=36;i<63;i+=5) r(i,63,2,5,F);
-      e(48,64,4,4,R);
+      e(48,64,4,4,base);
     }) + manos(48,59);
   };
   // 04
@@ -138,16 +147,24 @@
     }),80,41),50,44) + mover("racha",arte(function(){r(6,49,14,1,W);r(9,44,8,1,H);}));
   };
   // 17
-  modelos[17] = function () {
+  modelos[17] = function (tono) {
+    // La cabina y la caldera comparten color. Las piezas de latón quedan libres.
+    var base = tono || J, sombra = tono ? C.mezcla(base,K,.46) : T;
+    var borde = tono ? C.mezcla(base,K,.28) : R, luz = C.mezcla(base,W,.44);
     return humo(73,23) + arte(function(){
-      r(11,14,43,43,J);r(15,17,35,27,T);r(8,11,49,5,D);r(11,10,43,3,R);
-      r(13,13,40,2,Y);r(49,36,33,21,T);e(72,43,11,12,J);
-      r(68,24,10,14,N);r(65,21,16,6,K);r(66,22,14,2,R);
+      r(11,14,43,43,base);r(15,17,35,27,sombra);
+      r(8,11,49,5,tono ? sombra : D);r(11,10,43,3,tono ? base : R);
+      r(13,13,40,2,Y);r(49,36,33,21,tono ? base : T);e(72,43,11,12,base);
+      if (tono) {
+        r(12,17,1,25,luz);r(12,10,41,1,luz);
+        r(52,38,26,2,luz);r(52,49,28,5,borde);r(52,52,27,2,sombra);
+      }
+      r(68,24,10,14,N);r(65,21,16,6,K);r(66,22,14,2,tono ? base : R);
       r(55,31,7,24,Y);e(82,42,6,6,Y);o(83,41,3,3,W);
-      p(R,[75,53,82,53,91,65,74,64]);
+      p(tono || R,[75,53,82,53,91,65,74,64]);
     })+piloto(32,46,1.24)+arte(function(){
-      r(8,43,45,15,J);r(9,43,45,3,Y);r(6,54,76,4,R);estrella(32,50,Y,3);
-    })+manos(32,44)+rueda(22,59,11,R)+rueda(46,59,11,R)+rueda(69,60,9,Y)+
+      r(8,43,45,15,base);r(9,43,45,3,Y);r(6,54,76,4,borde);estrella(32,50,Y,3);
+    })+manos(32,44)+rueda(22,59,11,tono || R)+rueda(46,59,11,tono || R)+rueda(69,60,9,Y)+
       mover("biela",arte(function(){r(21,58,48,3,S);[22,46,69].forEach(function(x){e(x,59,3,3,W);});}));
   };
   // 14
@@ -183,14 +200,25 @@
       piloto(35,41,1.42);
   };
   // 25
-  modelos[25] = function () {
+  modelos[25] = function (tono) {
     return mover("ola",arte(function(){
       p(B,[5,58,9,34,19,21,35,23,38,30,26,28,21,37,27,47,50,57,84,60,67,67,23,67]);
       p(T,[8,58,12,33,22,26,17,38,23,50,53,63,17,62]);l(A,3,[9,42,14,29,22,23,33,25,36,30]);
       [13,19,26,33].forEach(function(x){o(x,23+Math.abs(23-x)/2,5,4,W);});
     }))+mover("surf",piloto(51,53,1.88)+arte(function(){
-      p(V,[16,53,73,47,91,40,86,49,63,57,24,60]);l(P,3,[18,54,71,48,88,43]);
-      l(A,2,[29,57,66,53,82,48]);estrella(65,51,Y,3);
+      // La pintura cubre la tabla completa. La ola y la espuma conservan su paleta.
+      var base = tono || V, canto = [16,53,73,47,91,40,86,49,63,57,24,60];
+      p(base,canto);
+      if (tono) {
+        p(C.mezcla(base,K,.48),[21,57,62,54,87,46,86,49,63,57,24,60]);
+        l(C.mezcla(base,W,.42),2,[18,54,71,48,88,43]);
+        l(C.mezcla(base,W,.8),1,[30,52,48,50]);
+        l(C.mezcla(base,W,.8),1,[74,47,85,43]);
+      } else {
+        l(P,3,[18,54,71,48,88,43]);
+        l(A,2,[29,57,66,53,82,48]);
+      }
+      estrella(65,51,Y,3);
     }),50,51)+agua(61)+brillos([[11,22],[28,40],[73,22],[86,37],[42,62]],W);
   };
   function premios(mes) {
@@ -201,11 +229,11 @@
     });
   }
   // La pintura se aplica antes de insertar al piloto, nunca sobre el pelaje.
-  var detalles = { 2:R, 4:B, 17:J, 25:V };
+  var detalles = { 4:B };
   function dibujo(n, v, size, mini, tono) {
     if (n === 30) return perroSvg(size);
-    // La bici calcula luces y sombras por tono. Las demás comparten una plantilla.
-    var clave = n === 14 && tono ? n + "-" + tono : n;
+    // Los modelos con luces y sombras propias guardan una versión por tono.
+    var clave = tono && !detalles[n] ? n + "-" + tono : n;
     if (!cache[clave]) cache[clave] = modelos[n](tono);
     var s = cache[clave];
     if (tono && detalles[n]) s = s.split(detalles[n]).join(tono);

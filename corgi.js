@@ -1072,8 +1072,11 @@
   VIAJEROS.veterano = VIAJEROS["veterano-0"];
   // Monturas archivadas (pedido del dueño, 2026-12-14): se guardan para meterlas en pases futuros. Se siguen cargando
   // (los números guardados no cambian), pero no se ofrecen. Quedan el globo Clásico, la Bicicleta de ruta, el
-  // Excursionista, el Caza verde, el Descapotable, los autos de Historia y lo que da el pase.
-  var ARCHIVADAS = { "avion-0": 1, "auto-1": 1, "auto-2": 1, "corre-1": 1, "corre-2": 1 };
+  // Excursionista, el Caza verde, el Descapotable, el Chofer y lo que da el pase.
+  var ARCHIVADAS = {
+    "avion-0": 1, "auto-1": 1, "auto-2": 1, "corre-1": 1, "corre-2": 1,
+    "veterano-1": 1, "veterano-2": 1 // Caballero y General
+  };
   Object.keys(ARCHIVADAS).forEach(function (id) { if (VIAJEROS[id]) VIAJEROS[id].archivada = true; });
   VEHICULOS[1].archivada = VEHICULOS[2].archivada = true;   // globos Arcoíris y Globitos
   function viajero(v, tipo, ancho, tono) {
