@@ -2597,7 +2597,8 @@
     var on = verCodigo ? $("ajCodigoTxt") : capa.querySelector(".tab.on");
     if (on) on.focus();
   }
-  // Códigos secretos (Ajustes → Código). Por ahora solo "shiny": las monturas de Pokémon salen variocolor (se quita igual).
+  // Códigos secretos (Ajustes → Código). "shiny": las monturas de Pokémon salen variocolor (se quita igual).
+  // "corgitodo": da 100 huesos de oro y las huellas del pase mensual completo, para probarlo todo.
   var verCodigo = false;
   function usarCodigo(txt) {
     var c = String(txt || "").trim().toLowerCase(), msg = $("ajCodigoMsg");
@@ -2607,6 +2608,13 @@
       if (msg) msg.textContent = "";
       // el inicio se vuelve a pintar para que se vean las monturas nuevas
       if (!G && vista) { vista(); ajustes(true); }
+    } else if (c === "corgitodo") {
+      save.dorados = Math.max(+save.dorados || 0, metaPase(Corgi.accesorios.length - 1));
+      var falta = metaMon(premiosDe(mesActual()).length - 1) - temp().huellas;
+      if (falta > 0) { temp().huellas += falta; save.huellas += falta; }
+      guardarPremios(); persist();
+      if (msg) msg.textContent = L("¡Listo! Tienes todo el pase dorado y el pase mensual.", "Done! You have both passes unlocked.");
+      if (!G && vista) vista();
     } else if (msg) msg.textContent = L("Ese código no hace nada.", "That code does nothing.");
     var t = $("ajCodigoTxt");
     if (t) { t.value = ""; t.focus(); }
@@ -2763,8 +2771,8 @@
       mios.map(function (a) { return op("emote", "", a.modelo, em === a.modelo, Emotes.html(a.modelo, v, 30), L(a.n[0], a.n[1])); }).join("") +
       (mios.length ? "" : "<em>" + L("Gánalos en el pase mensual", "Earn them in the monthly pass") + "</em>") + "</div></div>";
     return '<h3 class="picks-t">' + L("Tu mascota", "Your pet") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
-      '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota" data-cl="ropa" title="' + L("Toca su ropa para quitársela", "Tap an item to take it off") + '">' + Corgi.svg(v, 144) +
-      '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + '</span></div><p class="cl-ropa-ayuda">' + L("Toca su ropa para quitársela", "Tap an item to take it off") + "</p></div><div>" + filas + "</div></div>";
+      '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota" data-cl="ropa">' + (em ? Emotes.html(em, v, 144) : Corgi.svg(v, 144)) +
+      '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div></div><div>" + filas + "</div></div>";
   }
   // Monturas de todas las categorías: los globos de Clásica y las de las categorías con viaje propio
   // Arriba, en grande, la última montura que tocaste con tu corgi encima
