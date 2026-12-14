@@ -161,13 +161,24 @@
   }
   // Mazo del diario de la fecha t: primero las consignas que se estrenan ese día, luego las anteriores.
   // Con una fecha sin estrenos el resultado es el mismo mazo de siempre, así que el avance guardado no se rompe.
+  // Hay consignas que viven en dos categorías (las de cine de Clásica también están en Cine y series): en el diario
+  // de un día cada una sale solo en la primera categoría del orden que la elige, para que no se repitan entre diarios.
+  var mazosDia = {};
   function dailyDeck(catId, t) {
-    var all = CC.cats[catId].prompts.filter(function (p) { return !p.diarioDesde || p.diarioDesde <= t; });
+    var k = t + "|" + catId;
+    if (mazosDia[k]) return mazosDia[k].slice();
+    var usadas = {}, orden = CC.order || Object.keys(CC.cats);
+    for (var i = 0; i < orden.length && orden[i] !== catId; i++) {
+      if (CC.cats[orden[i]]) dailyDeck(orden[i], t).forEach(function (p) { usadas[p.q] = 1; });
+    }
+    var all = CC.cats[catId].prompts.filter(function (p) { return (!p.diarioDesde || p.diarioDesde <= t) && !usadas[p.q]; });
     var rnd = seeded(t + "|" + catId);
     var fresh = all.filter(function (p) { return p.since === t; });
     var older = all.filter(function (p) { return !p.since || p.since < t; });
     var deck = shuffle(fresh, rnd).slice(0, RUN);
-    return deck.length < RUN ? deck.concat(shuffle(older, rnd).slice(0, RUN - deck.length)) : deck;
+    if (deck.length < RUN) deck = deck.concat(shuffle(older, rnd).slice(0, RUN - deck.length));
+    mazosDia[k] = deck;
+    return deck.slice();
   }
   function fmtClock(s) {
     s = Math.max(0, Math.ceil(s));
