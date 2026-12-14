@@ -3113,7 +3113,7 @@
     return b;
   }
   // Dificultad de cada logro: el color de su recuadro y cuántas huellas da
-  var NIVEL_MIS = { f: ["Fácil", "Easy", 20], m: ["Media", "Medium", 40], d: ["Difícil", "Hard", 80], x: ["Muy difícil", "Very hard", 200] };
+  var NIVEL_MIS = { f: ["Fácil", "Easy", 30], m: ["Media", "Medium", 60], d: ["Difícil", "Hard", 200], x: ["Muy difícil", "Very hard", 500] };
   // [nivel, id, texto, texto en inglés, meta, cuánto llevas, ícono, "m" si se mide en metros, huellas si no son las del nivel]
   function logros() {
     var s = save.misiones.stats, dias = diasConDiario(), nDias = Object.keys(dias).length;
@@ -3138,9 +3138,9 @@
       ["d", "contra-300", "Llega a 3,000 m en Contrarreloj", "Reach 3,000 m in Time attack", 300, contra, reloj, "m"],
       ["d", "dias-todas", "Juega el Diario de todas las categorías el mismo día", "Play every category's daily on the same day", CC.order.length, masDia, reloj],
       ["d", "oro-50", "Atrapa 50 Huesos de Oro", "Catch 50 Golden Bones", 50, s.oro, Corgi.item(5, 30)],
-      ["x", "sf-2000", "Llega a 20,000 m en Sin final", "Reach 20,000 m in Endless", 2000, sf, Corgi.item(4, 30), "m", 300],
+      ["x", "sf-2000", "Llega a 20,000 m en Sin final", "Reach 20,000 m in Endless", 2000, sf, Corgi.item(4, 30), "m", 700],
       ["x", "contra-500", "Llega a 5,000 m en Contrarreloj", "Reach 5,000 m in Time attack", 500, contra, reloj, "m"],
-      ["x", "cada-25", "Termina 25 partidas de cada categoría", "Finish 25 games of every category", 25, cadaCat, Corgi.item(2, 30), "", 300],
+      ["x", "cada-25", "Termina 25 partidas de cada categoría", "Finish 25 games of every category", 25, cadaCat, Corgi.item(2, 30), "", 700],
       ["x", "hist-300", "Saca 20 puntos o más en 300 consignas de Historia", "Score 20+ points on 300 History prompts", 300, s.p20.historia || 0, catIcon("historia", 30)],
       ["x", "oro-100", "Atrapa 100 Huesos de Oro", "Catch 100 Golden Bones", 100, s.oro, Corgi.item(5, 30)],
       ["x", "resp-2000", "Responde bien 2,000 consignas", "Answer 2,000 prompts right", 2000, resp, Corgi.item(3, 30)],
