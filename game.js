@@ -1193,7 +1193,7 @@
   }
   function animarCielo(now) {
     requestAnimationFrame(animarCielo);
-    if (document.hidden || now - VIVO.ult < 33) return;
+    if (document.hidden || now - VIVO.ult < (G && G.viaje && VJ.ms ? 15 : 33)) return;
     VIVO.ult = now;
     var t = (now - VIVO.t0) / 1000;
     try {
@@ -1214,13 +1214,13 @@
     var cols = tier >= 4 ? ["#ff5a5a", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#9775fa"]
       : tier >= 3 ? ["#ffffff", "#e8fbff", "#ffe9a8"] : ["#ffffff", "#e6eef8"];
     for (var i = 0; i < n; i++) {
-      var p = i / n, ey = 1 - Math.pow(1 - p, 2.4), ex = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
+      var p = i / n, avance = suave(p);
       var s = document.createElement("i");
       s.className = "humo" + (tier >= 5 ? " oro" : "");
-      s.style.left = "calc(50% + " + Math.round(x0 + (x1 - x0) * ex + (Math.random() - 0.5) * 18) + "px)";
-      s.style.top = Math.round(y0 + (y1 - y0) * ey) + "px";
+      s.style.left = "calc(50% + " + Math.round(x0 + (x1 - x0) * avance + (Math.random() - 0.5) * 18) + "px)";
+      s.style.top = Math.round(y0 + (y1 - y0) * avance) + "px";
       s.style.background = cols[i % cols.length];
-      s.style.setProperty("--t", Math.round(10 + Math.random() * 10 + tier * 3) + "px");
+      s.style.setProperty("--t", Math.round(6 + Math.random() * 6 + tier) + "px");
       s.style.animationDelay = Math.round(p * ms) + "ms";
       w.appendChild(s);
       quitar(s, p * ms + 1900);
@@ -1229,7 +1229,7 @@
   // rayas de viento que pasan hacia abajo: se siente la velocidad
   function viento(tier, ms) {
     if (reduce || tier < 2) return;
-    var cap = $("efectos"), n = (tier - 1) * 9;
+    var cap = $("efectos"), n = (tier - 1) * (chico() ? 3 : 5);
     for (var i = 0; i < n; i++) {
       var l = document.createElement("i");
       l.className = "linea" + (tier >= 5 ? " oro" : "");
@@ -1237,7 +1237,7 @@
       l.style[G.viaje ? "top" : "left"] = (3 + Math.random() * 94) + "%";
       l.style[G.viaje ? "width" : "height"] = Math.round(40 + Math.random() * 90 + tier * 14) + "px";
       l.style.animationDuration = Math.round(420 + Math.random() * 360 - tier * 40) + "ms";
-      l.style.animationDelay = Math.round(Math.random() * ms * 0.85) + "ms";
+      l.style.animationDelay = Math.round(Math.random() * ms * 0.62) + "ms";
       cap.appendChild(l);
       quitar(l, ms + 1000);
     }
@@ -1246,6 +1246,11 @@
   function reaccionRespuesta(tipo, tier) {
     var fl = $("flyer"), previo = fl.querySelector(".respuesta-efecto");
     if (previo) previo.remove();
+    if (!tipo) {
+      $("efectos").textContent = "";
+      var restos = document.querySelectorAll("#flyer .rayos, #world .humo");
+      for (var z = 0; z < restos.length; z++) restos[z].remove();
+    }
     if (tipo && fl.classList.contains(tipo)) { fl.className = "flyer"; void fl.offsetWidth; }
     fl.className = tipo ? "flyer " + tipo + (tipo === "up" ? " t" + tier : "") : "flyer";
     if (!tipo || reduce) return;
@@ -1338,8 +1343,10 @@
     if (!fl) return;
     if (G.viaje) return colocarViaje(pts, ms);
     var x = derivaHasta(G.results.length);
-    fl.style.transition = ms ? "top " + ms + "ms cubic-bezier(.33, 0, .15, 1), left " + ms + "ms cubic-bezier(.45, 0, .55, 1)" : "none";
-    w.style.transition = ms ? "transform " + (ms + 300) + "ms cubic-bezier(.45, 0, .2, 1) 140ms" : "none";
+    // La misma curva que suave() evita que la cámara pierda al globo en los saltos largos.
+    var curva = ms + "ms cubic-bezier(.33333,0,.66667,1)";
+    fl.style.transition = ms ? "top " + curva + ", left " + curva : "none";
+    w.style.transition = ms ? "transform " + curva : "none";
     fl.style.top = flyTop(pts) + "px";
     fl.style.left = "calc(50% + " + Math.round(x - FLY_W / 2) + "px)";
     w.style.transform = "translateY(" + camara(pts) + "px)";
@@ -1354,8 +1361,9 @@
   function sueloViaje() {
     var T = Viajes.tema(G.cat), ask = document.querySelector(".ask");
     var top = ask ? ask.getBoundingClientRect().top : window.innerHeight - 250;
+    // En Cine, reserva el borde inferior de las ruedas al aparecer el resultado.
+    if (G.cat === "cine") top -= chico() ? 6 : 20;
     // Historia reserva sitio para el selector de año y la ficha de resultado.
-    // Una pregunta larga o el teclado pueden necesitar más espacio.
     if (G.cat === "historia") top = Math.min(top, window.innerHeight - Math.min(chico() ? 270 : 320, window.innerHeight * .45));
     return Math.round((top - 34 - (T.subir ? T.subir[chico() ? 1 : 0] : 0)) / PX);
   }
@@ -1380,7 +1388,9 @@
     VJ.veh = { x: Math.round(VJ.vx * PX - w / 2) / PX, y0: VJ.arriba / PX, y: VJ.arriba / PX, u: esc / PX, w: dib.w, h: dib.h, faro: dib.faro, cola: dib.cola };
     // lo atrapado se vuelve a acomodar (cambia con el tamaño de la pantalla)
     $("relics").innerHTML = "";
-    G.results.forEach(function (r, i) { if (r.tier >= 0) relic(r.tier, cumul(i + 1), i); });
+    G.results.forEach(function (r, i) {
+      if (r.tier >= 0 && (G.phase !== "dig" || i < G.results.length - 1)) relic(r.tier, cumul(i + 1), i);
+    });
     VJ.hechas = -1;
     zonasViaje();
     dibujarViaje(0);
@@ -1403,12 +1413,12 @@
   }
   function colocarViaje(pts, ms) {
     VJ.desde = VJ.m; VJ.hasta = pts * 10;
-    VJ.t0 = performance.now() + 140; VJ.ms = reduce ? 0 : ms;
+    VJ.t0 = performance.now(); VJ.ms = reduce ? 0 : ms;
     if (!VJ.ms) VJ.m = VJ.hasta;
     zonasViaje();
     if (!VJ.ms || reduce) dibujarViaje(0);
   }
-  function suave(f) { return f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2; }
+  function suave(f) { return f * f * (3 - 2 * f); }
   function rotularViaje(T) {
     var rotulos = T.rotulos(VJ.m), el = $("epocasHistoria").children;
     for (var j = 0; j < 2; j++) {
@@ -1462,7 +1472,7 @@
       s.style.top = Math.round(VJ.arriba + (aire ? fh * 0.55 : fh - 14) + (Math.random() - 0.5) * 10) + "px";
       if (cols) s.style.background = cols[i % cols.length];
       s.style.setProperty("--t", Math.round(8 + Math.random() * 8 + tier * 2) + "px");
-      s.style.animationDelay = Math.round(140 + p * ms) + "ms";
+      s.style.animationDelay = Math.round(p * ms) + "ms";
       w.appendChild(s);
       quitar(s, p * ms + 2100);
     }
@@ -1480,12 +1490,12 @@
     show(
       (G.viaje
         ? '<div class="scene viaje" id="scene"><canvas id="viaje"></canvas><div class="world" id="world"><div id="ticks"></div><div id="relics"></div></div>' +
-          '<div class="flyer" id="flyer"><div class="sway"></div>' + estelaDe(G.cat) + '</div><div class="found" id="found"></div><div class="efectos" id="efectos"></div>' +
+          '<div class="flyer" id="flyer"><div class="sway"></div>' + estelaDe(G.cat) + '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div>' +
           (Viajes.tema(G.cat).rotulos ? '<div id="epocasHistoria" class="epocas-historia"><span hidden></span><span hidden></span></div>' : "") + "</div>"
         : '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
           '<div id="ticks"></div><div id="relics"></div>' +
-          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(corgiDe(), save.vehiculo, FLY_W) + "</div>" + estelaDe(G.cat) + "</div>" +
-          '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>') +
+          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(corgiDe(), save.vehiculo, FLY_W) + "</div>" + estelaDe(G.cat) +
+          '<div class="found" id="found"></div></div></div><div class="efectos" id="efectos"></div></div>') +
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
       '">' + engrane(18) + "</button>" +
@@ -1888,45 +1898,68 @@
     }
     drawTrail();
 
-    var fl = $("flyer"), found = $("found");
     if (!t) {
       reaccionRespuesta("sad");
       SFX.miss();
-      $("zone").innerHTML = '<div class="digging">' + esc(m ? L("Fuera del rango", "Out of range") : porque(raw)) + "…</div>";
-      return setTimeout(function () { if (G === g) reveal(r); }, reduce ? 0 : 650);
+      $("zone").innerHTML = '<div class="digging" role="status"><i aria-hidden="true"></i>' +
+        esc(m ? L("Fuera del rango", "Out of range") : porque(raw)) + "</div>";
+      return setTimeout(function () { if (G === g) reveal(r); }, reduce ? 0 : 490);
     }
     // La montura toma impulso, avanza y atrapa el hallazgo.
-    var dur = reduce ? 0 : 1250 + tier * 300, n0 = G.results.length - 1;
-    $("zone").innerHTML = '<div class="digging"><span>' + L("Subiendo", "Climbing") + "</span><i></i><i></i><i></i></div>";
+    var dur = reduce ? 0 : 920 + tier * 145, n0 = G.results.length - 1;
+    var nombre = p.anio ? tuValorTxt(r) : an(r.ans, m.a.keys, r.q);
+    $("zone").innerHTML = '<div class="avance t-' + tier + '" role="status">' +
+      '<div class="avance-icono">' + Corgi.item(tier, 32) + '</div>' +
+      '<span>' + esc(nombre) + '</span><b>+' + meters(r.pts) + '</b>' +
+      '<div class="avance-riel" aria-hidden="true"><i id="avanceBarra"></i></div></div>';
     reaccionRespuesta("up", tier);
     SFX.sube(tier);
-    var mas = document.createElement("b");
-    mas.className = "mas t-" + tier; mas.textContent = "+" + (r.pts * 10).toLocaleString(LANG === "en" ? "en-US" : "es-MX") + " m";
-    fl.appendChild(mas); quitar(mas, dur + 900);
-    if (tier >= 5 && !reduce) { var ry = document.createElement("i"); ry.className = "rayos"; fl.appendChild(ry); quitar(ry, dur + 1600); }
+    if (tier >= 5 && !reduce) { var ry = document.createElement("i"); ry.className = "rayos"; $("flyer").appendChild(ry); quitar(ry, dur + 500); }
     estela(from, G.score, n0, dur, tier);
     viento(tier, dur);
     colocar(G.score, dur);
-    countDepth(from, G.score, dur);
-    setTimeout(function () {
-      if (G !== g) return;
-      reaccionRespuesta("cheer", tier);
-      SFX.found(tier);
-      // A un lado de la montura o arriba de ella en el celular.
-      if (G.viaje) {
-        // arriba del vehículo en el celular; a su derecha en pantallas grandes
-        var fw = $("flyer").offsetWidth, fcx = VJ.vx * PX;
-        found.style.top = Math.max(VJ.hud, (chico() ? VJ.arriba - 120 : VJ.arriba - 30) + VJ.dy) + "px";
-        found.style.left = (chico() ? Math.max(104, Math.min(window.innerWidth - 104, fcx)) : fcx + fw / 2 + 150) + "px";
-      } else {
-        found.style.top = (flyTop(G.score) + (chico() ? -40 : 20)) + "px";
-        found.style.left = "calc(50% + " + Math.round(chico() ? G.x * 0.4 : G.x + (G.x > 60 ? -190 : 190)) + "px)";
-      }
-      found.className = "found show t-" + tier;
-      found.innerHTML = Corgi.item(tier, 60) + "<b>" + L(t.say, t.sayEn) + "</b>" + (tier >= 3 ? "<s></s><s></s><s></s><s></s>" : "");
-      relic(tier, G.score, G.results.length - 1);
-      reveal(r);
-    }, dur);
+    recorrer(from, r, dur);
+  }
+
+  // El premio parte del vehículo y termina en la casilla de esta respuesta.
+  function lanzarPremio(casilla, tier, ms) {
+    var origen = $("flyer").getBoundingClientRect(), destino = casilla.getBoundingClientRect();
+    var x = origen.left + origen.width * (G.viaje ? .68 : .5);
+    var y = origen.top + origen.height * (G.viaje ? .18 : .64);
+    var vuelo = document.createElement("span");
+    vuelo.className = "premio-vuelo";
+    vuelo.setAttribute("aria-hidden", "true");
+    vuelo.style.setProperty("--x", Math.round(x - destino.left - destino.width / 2) + "px");
+    vuelo.style.setProperty("--y", Math.round(y - destino.top - destino.height / 2) + "px");
+    vuelo.style.setProperty("--arco", (x < window.innerWidth / 2 ? 1 : -1) * (chico() ? 46 : 82) + "px");
+    vuelo.style.setProperty("--vuelo", ms + "ms");
+    vuelo.innerHTML = "<i></i><i></i><i></i><i></i><i></i><em>" + Corgi.item(tier, chico() ? 36 : 48) + "</em>";
+    casilla.appendChild(vuelo);
+  }
+
+  // El rótulo acompaña a la montura cuando cambia el alto de la ficha de resultado.
+  function mostrarPremio(r) {
+    var found = $("found"), t = TIERS[r.tier];
+    found.className = "found show t-" + r.tier;
+    found.innerHTML = Corgi.item(r.tier, 60) + "<b>" + L(t.say, t.sayEn) + "</b>" +
+      (r.tier >= 3 ? "<s></s><s></s><s></s><s></s>" : "");
+    acomodarPremio();
+  }
+  function acomodarPremio() {
+    var fl = $("flyer"), found = $("found");
+    if (!found || !found.firstChild) return;
+    var rect = fl.getBoundingClientRect(), centro = rect.left + rect.width / 2;
+    var lado = centro > window.innerWidth / 2 ? -1 : 1;
+    var ancho = found.querySelector("b").offsetWidth / 2 + 10;
+    var espacio = Math.max(rect.left, window.innerWidth - rect.right);
+    if (espacio >= ancho * 2) {
+      found.style.left = Math.round(rect.width / 2 + lado * (rect.width / 2 + ancho + Math.min(28, espacio - 2 * ancho))) + "px";
+      found.style.top = Math.max(0, Math.round((rect.height - found.offsetHeight) * .3)) + "px";
+    } else {
+      var arriba = rect.top - document.querySelector(".hud").getBoundingClientRect().bottom;
+      found.style.left = Math.round(Math.max(ancho, Math.min(window.innerWidth - ancho, centro)) - rect.left) + "px";
+      found.style.top = (arriba > found.offsetHeight + 16 ? -found.offsetHeight - 12 : rect.height + 8) + "px";
+    }
   }
 
   // Tres respuestas al azar que valían Hueso o menos, para cuando fallas o pasas
@@ -2062,7 +2095,7 @@
     drawTimer();
     if (G.mode === "contra") {
       var g = G;
-      setTimeout(function () { if (G === g && G.phase === "reveal") next(); }, 1700);
+      setTimeout(function () { if (G === g && G.phase === "reveal" && G.results[G.results.length - 1] === r) next(); }, 1700);
     }
   }
 
@@ -2071,6 +2104,7 @@
     if (G.mode === "practica") return start(G.cat, G.mode, null, null, G.deck[0]);
     if (G.mode === "contra" && G.clock <= 0) return finish();
     $("found").className = "found";
+    $("found").textContent = "";
     G.idx++;
     if (G.idx >= G.deck.length) {
       if (MODES[G.mode].finite) return finish();
@@ -2090,16 +2124,35 @@
       $("metaBarra").classList.toggle("ok", pts >= G.personal.meta);
     }
   }
-  function countDepth(from, to, ms) {
-    if (reduce || from === to) return drawDepth(to);
-    var t0 = performance.now(), g = G;
-    (function step(now) {
-      if (G !== g) return;
-      var k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-      drawDepth(from + (to - from) * e);
-      if (k < 1) requestAnimationFrame(step); else drawDepth(to);
-    })(t0);
-    setTimeout(function () { if (G === g) drawDepth(to); }, ms + 80);
+  function recorrer(from, r, ms) {
+    var g = G, inicio = performance.now(), barra = $("avanceBarra"), casilla = document.querySelector(".dot.fresh");
+    var vuelo = 460 + r.tier * 34, lanzado = false;
+    function paso(now) {
+      if (G !== g || G.phase !== "dig" || G.results[G.results.length - 1] !== r) return;
+      var falta = Math.max(0, ms - Math.max(0, now - inicio));
+      var avance = ms ? suave(1 - falta / ms) : 1;
+      drawDepth(from + r.pts * avance);
+      barra.style.transform = "scaleX(" + avance + ")";
+      if (falta > 0) {
+        if (!lanzado && casilla && falta <= vuelo && falta > 160) {
+          lanzarPremio(casilla, r.tier, falta);
+          lanzado = true;
+        }
+        requestAnimationFrame(paso);
+        return;
+      }
+      if (casilla) {
+        casilla.textContent = r.pts;
+        casilla.classList.remove("fresh");
+        casilla.classList.add("cobrada");
+      }
+      reaccionRespuesta("cheer", r.tier);
+      SFX.found(r.tier);
+      relic(r.tier, G.score, G.results.length - 1);
+      reveal(r);
+      mostrarPremio(r);
+    }
+    paso(inicio);
   }
 
   function finish() {
@@ -3669,7 +3722,12 @@
   var rz = null;
   window.addEventListener("resize", function () {
     clearTimeout(rz);
-    rz = setTimeout(function () { paintBackdrop(); stickSide(); if (G && $("strata")) { paintWorld(); colocar(G.score, 0); } if (G && $("viaje")) { prepararViaje(); colocar(G.score, 0); } }, 200);
+    rz = setTimeout(function () {
+      paintBackdrop(); stickSide();
+      if (G && $("strata")) { paintWorld(); colocar(G.score, 0); }
+      if (G && $("viaje")) { prepararViaje(); colocar(G.score, 0); }
+      if (G && G.phase === "reveal") acomodarPremio();
+    }, 200);
   });
 
   // En el celular, el teclado tapa lo que está pegado abajo: la caja de la consigna sube lo que ocupe el teclado
