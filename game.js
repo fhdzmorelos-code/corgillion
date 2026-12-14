@@ -3152,7 +3152,7 @@
     return b;
   }
   // Dificultad de cada logro: el color de su recuadro y cuántas huellas da
-  var NIVEL_MIS = { f: ["Fácil", "Easy", 30], m: ["Media", "Medium", 60], d: ["Difícil", "Hard", 200], x: ["Muy difícil", "Very hard", 500] };
+  var NIVEL_MIS = { f: ["Fácil", "Easy", 75], m: ["Media", "Medium", 125], d: ["Difícil", "Hard", 200], x: ["Muy difícil", "Very hard", 500] };
   // [nivel, id, texto, texto en inglés, meta, cuánto llevas, ícono, "m" si se mide en metros, huellas si no son las del nivel]
   function logros() {
     var s = save.misiones.stats, dias = diasConDiario(), nDias = Object.keys(dias).length;
