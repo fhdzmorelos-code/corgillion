@@ -2840,7 +2840,7 @@
     return Desfile.emotes().some(function (a) { return a.modelo === save.emote; }) ? save.emote : null;
   }
   // Rareza de cada mascota (la decidió el dueño)
-  var RAREZA_MASCOTA = { Donna: 0, Jaquavius: 1, Brady: 1, Niebla: 2, Nube: 2, Pecas: 3 };
+  var RAREZA_MASCOTA = { Donna: 0, Jaquavius: 1, Brady: 1, Niebla: 2, Nube: 2, Yuzu: 3 };
   var RAREZAS_MASCOTA = [["Común", "Common", "comun"], ["Raro", "Rare", "raro"], ["Épico", "Epic", "epico"], ["Legendario", "Legendary", "legend"]];
   function rarezaMascota(i) { var x = Corgi.variants[i]; return RAREZAS_MASCOTA[x && RAREZA_MASCOTA[x.name] || 0]; }
   function clCorgis() {

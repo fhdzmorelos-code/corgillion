@@ -33,7 +33,7 @@
     ["emote","Voltereta","Backflip","voltereta"],
     ["tono","Obsidiana","Obsidian","#272537","#ffda72","Obsidiana y dorado","Obsidian & gold",3],
     ["estela","Arcoíris","Rainbow","arcoiris"],
-    ["raza","Pecas, el dálmata","Pecas the Dalmatian",30]
+    ["raza","Yuzu, el Shiba Inu","Yuzu the Shiba Inu",32]
   ];
   var K = "#1b1f3b", W = "#fff9e9", S = "#bed4e9", M = "#6175a0", N = "#383859",
       Y = "#ffca44", O = "#e98434", R = "#eb4855", D = "#a12749", P = "#ff86a8", F = "#ffdbab",
@@ -253,7 +253,7 @@
   }
   // La pintura se aplica antes de insertar al piloto, nunca sobre el pelaje.
   function dibujo(n, v, size, mini, tono) {
-    if (n === 30) return perroSvg(size);
+    if (n === 32) return perroSvg(size);
     // Los modelos con luces y sombras propias guardan una versión por tono.
     var clave = tono ? n + "-" + tono : n;
     if (!cache[clave]) {
@@ -261,7 +261,7 @@
       cache[clave] = modelos[n](par[0], par[1]);
     }
     var s = cache[clave];
-    if (n !== 30) {
+    if (n !== 32) {
       if (mini && !perros[v]) perros[v] = C.svg(v,24,"",null).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
       s = s.replace("@P@", mini ? perros[v] : C.svg(v,24).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,""));
     }
@@ -359,52 +359,52 @@
     { n:["Verde oliva","Olive green"], tono:"#64784d" }
   ];
   var obtenidos = {}, tonos = iniciales.slice(), equipo = {};
-  // Pecas usa la misma cuadrícula 24x24 que los corgis (ojos, hocico, cuerpo y patas), con orejas caídas y manchas.
-  var pixel = {
-    name:"Pecas", desc:"Dálmata con collar rojo",
-    pal:{F:"#efedf3", D:"#cdd1de", L:"#ffffff", W:"#ffffff", C:"#30303f", S:"#dde1ec", K:"#30303f", M:"#4f5068", G:"#585a74",
-      a:"#d8343a", b:"#9c1f2b", y:"#f6c12d", manchas:true},
+  var yuzu = {
+    name:"Yuzu", desc:"Shiba Inu con pañuelo índigo",
+    pal:{F:"#e67632",D:"#b94d24",L:"#ffab59",C:"#b54c23",W:"#fff0cc",S:"#f3c78c",P:"#813e31",B:"#f99676",
+         a:"#3b4297",b:"#202f61",y:"#ffcb4b",i:"#8996ed"},
     base:[
-      "........................",
-      "........................",
-      ".......OOOOOOOOOO.......",
-      "..OOOOOFFCCFFFFFFOOOOO..",
-      ".OKKKKKOFFFCFFCFOFFFFFO.",
-      "OKKMKKKOFFFLLFFFOFFFCCFO",
-      "OKMKKKOFCFLWWLFCGOFCFFFO",
-      "OKMKOFFFFFLWWLFGGGGOFFCO",
-      "OKKOFEEHFFWWWWFGHEEGOCFO",
-      "OKKOFEEEFWWWWWWGEEEGOCFO",
-      ".OKOBBFFWWWWWWWWGGBBOFO.",
-      "..OODFFWWWNNNNWWWGGDOO..",
-      "..OODWWWWWWNNWWWWCWDOO..",
-      "...OWWCWWOWOOWOWWWWWO...",
-      "....OOWWWWTTTTWWWWOO....",
-      "...OFFOOWWTTTTWWOOFFO...",
-      "..OFCFFSWWWWWWWWSFCFFO..",
-      "..OFCCFSWWWWWWWWSFFCFO..",
-      "..OFDFFWWWWWWWWWWFFDFO..",
-      "..OFDFFWWWWWWWWWWFFCFO..",
-      "..OFDFOWWWOWWOWWWOFCFO..",
-      "..OFCFOWWWOWWOWWWOFFFO..",
-      "..OWWWOWWWOOOOWWWOWWWO..",
-      "...OOO.OOO....OOO.OOO..."
+      "...OO..............OO...",
+      "..OFFO............OFFO..",
+      "..OFFFO..........OFFFO..",
+      "..OFPPFOOOOOOOOOOFPPFO..",
+      "..OFLPFFFFFLLFFFFFPLFO..",
+      "..OFFFCFFFLFFLFFFCFFFO..",
+      ".OFFFFWWFFFFFFFFWWFFFFO.",
+      ".OFFFFFFFFFLLFFFFFFFFFO.",
+      ".OFFFEEHFFFFFFFFHEEFFFO.",
+      ".OLFFEEEFLLWWLLFEEEFFLO.",
+      "ODWBBLELWWWWWWWWLELBBWDO",
+      "ODWWLWWWWWNNNNWWWWWLWWDO",
+      ".ODWWWWWWWWNNWWWWWWWWDO.",
+      "..OWWWWWWOWOOWOWWWWWWO..",
+      "...OOWWWWWWTTWWWWWWOO...",
+      ".OOOFFOOWWWTTWWWOOFFO...",
+      "OFLFOFSWWWWWWWWWWSFO....",
+      "OFWSODFSWWWWWWWWSFDO....",
+      "ODOWODFSWWWWWWWWSFDO....",
+      "ODFSOFOWWWOWWOWWWOFO....",
+      ".ODFOFLWWWOOOOWWWLFO....",
+      "..OOOFSWWWO..OWWWSFO....",
+      "....OWSWWWO..OWWWSWO....",
+      ".....OOOOO....OOOOO....."
     ],
-    acc:[[15,6,"bbaaaaaaaabb"],[16,11,"yy"],[17,11,"yy"]]
+    acc:[[15,5,"bbbaaaaaaaabbb"],[16,7,"iaaayyaaai"],[17,9,"bayyab"],[18,10,"baab"],[19,11,"bb"]]
   };
-  // Pecas como los corgis, aunque todavía no esté desbloqueado
-  function perroSvg(size) {
-    var i = C.variants.indexOf(pixel), prestado = i < 0;
-    if (prestado) { C.variants.push(pixel); i = C.variants.length - 1; }
+  // Vista previa de la mascota, incluso antes de desbloquearla.
+  function perroSvg(size, perro) {
+    perro = perro || yuzu;
+    var i = C.variants.indexOf(perro), prestado = i < 0;
+    if (prestado) { C.variants.push(perro); C.slotPropio.push("cuello"); i = C.variants.length - 1; }
     var svg = C.svg(i, size, "dm-perro", null);
-    if (prestado) C.variants.pop();
+    if (prestado) { C.variants.pop(); C.slotPropio.pop(); }
     return svg;
   }
   function registrar(a) {
     if (a.tono) { if (a.liso) tonos.push(a.liso); tonos.push(a); return; }
     if (a.cat==="emote" || a.cat==="estela") return;
     if (a.cat==="raza") {
-      C.variants.push(pixel);
+      C.variants.push(yuzu);
       C.slotPropio.push("cuello");
       return;
     }

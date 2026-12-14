@@ -957,10 +957,21 @@
   function panelSecundario(id, x, y) {
     if (id === "avion-0") return x < 17 || y >= 35 || (y >= 22 && y <= 26 && x >= 34);
     if (id === "avion-1") return x < 17 || y >= 36 || (x >= 28 && y >= 28 && y <= 30);
-    if (id === "auto-0") return y <= 26 || y >= 39 || (y >= 32 && y < 34);
     if (id === "auto-1") return y < 29 || y >= 42 || (y === 32 && x < 71);
     if (id === "auto-2") return y < 30 || (y >= 34 && (x < 21 || x >= 49));
     return false;
+  }
+  // En el descapotable solo se esmaltan el marco del parabrisas, el retrovisor,
+  // la manija y las puntas de las defensas. El cristal conserva sus reflejos.
+  function detalleDescapotable(x, y, nivel) {
+    if (y <= 25 && x >= 53 && x <= 66) {
+      if (y === 14 && x >= 58) return 17;
+      if (x === y + 42 || x === y + 41) return 16;
+      if (x <= 57 && y >= 23) return nivel + 10;
+    }
+    if (y === 30 && x >= 35 && x <= 38) return x === 35 ? 18 : 16;
+    if ((y === 32 && x >= 1 && x <= 4) || (y === 33 && x >= 89 && x <= 94)) return nivel + 10;
+    return nivel;
   }
   function pinturaViaje(id, i, w, tono) {
     var m = root.PinturaMonturas && root.PinturaMonturas[id];
@@ -991,7 +1002,10 @@
       if (i && y >= m.salto) y--;
       for (var x = 0; x < w; x++) {
         var nivel = x < fila.length && fila[x] !== "." ? +fila[x] : -1;
-        if (nivel >= 0 && par[1] && panelSecundario(id,x,y)) nivel += 10;
+        if (nivel >= 0 && par[1]) {
+          if (id === "auto-0") nivel = detalleDescapotable(x, y, nivel);
+          else if (panelSecundario(id, x, y)) nivel += 10;
+        }
         d.push(nivel);
       }
     });
