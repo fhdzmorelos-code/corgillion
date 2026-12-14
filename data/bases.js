@@ -71,14 +71,18 @@
         return false;
       });
     }
-    var dondeCompletar = nombre === "CC_ANIME" && CC.cats.cine ? CC.cats[CAT].prompts.concat(CC.cats.cine.prompts) : CC.cats[CAT].prompts;
-    (R.completar || []).forEach(function (f) {
-      dondeCompletar.forEach(function (pr) {
-        if (pr.q !== f[0]) { return; }
-        // sin leer pr.answers aquí: si otra base ya la completó, se armaría antes de tiempo
-        var d = Object.getOwnPropertyDescriptor(pr, "answers");
-        perezosa(pr, N, f, d.get ? function () { return d.get.call(pr); } : d.value);
+    function completar(lista, filas) {
+      filas.forEach(function (f) {
+        lista.forEach(function (pr) {
+          if (pr.q !== f[0]) { return; }
+          // sin leer pr.answers aquí: si otra base ya la completó, se armaría antes de tiempo
+          var d = Object.getOwnPropertyDescriptor(pr, "answers");
+          perezosa(pr, N, f, d.get ? function () { return d.get.call(pr); } : d.value);
+        });
       });
-    });
+    }
+    completar(nombre === "CC_ANIME" && CC.cats.cine ? CC.cats[CAT].prompts.concat(CC.cats.cine.prompts) : CC.cats[CAT].prompts, R.completar || []);
+    // data/diarias.js lo repite con las consignas de los meses del Diario que cargan tarde (están en Clásica)
+    if (CC.retoques && R.completar) { CC.retoques.push([CAT, R.completar, function (cat, filas) { completar(CC.cats[cat].prompts, filas); }]); }
   });
 })(typeof window !== "undefined" ? window : globalThis);

@@ -7,7 +7,8 @@
   var NO = /videojuego|nintendo|playstation|xbox|mario|sonic|zelda|minecraft|smash|pok[ée]mon|anime|manga|deporte|futbol|fútbol|nba|nfl|beisbol|béisbol|mundial|olímpic/i;
   var ya = {};
   cine.prompts.forEach(function (p) { ya[p.q] = 1; });
-  CC.cats.clasica.prompts.forEach(function (p) {
+  // data/diarias.js la vuelve a llamar con las consignas de los meses del Diario que cargan tarde
+  CC.copiarACine = function (lista) { lista.forEach(function (p) {
     if (ya[p.q] || !SI.test(p.q) || NO.test(p.q)) return;
     ya[p.q] = 1;
     var c = { id: "cine:" + p.q, cat: "cine", q: p.q, since: p.since };
@@ -16,5 +17,6 @@
     if (d && d.get) Object.defineProperty(c, "answers", { enumerable: true, configurable: true, get: function () { return p.answers; } });
     else c.answers = p.answers;
     cine.prompts.push(c);
-  });
+  }); };
+  CC.copiarACine(CC.cats.clasica.prompts);
 })();

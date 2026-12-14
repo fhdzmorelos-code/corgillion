@@ -202,7 +202,9 @@
     var all = CC.cats[catId].prompts.filter(function (p) { return (!p.diarioDesde || p.diarioDesde <= t) && !usadas[p.q]; });
     var rnd = seeded(t + "|" + catId);
     var fresh = all.filter(function (p) { return p.since === t; });
-    var older = all.filter(function (p) { return !p.since || p.since < t; });
+    // desde el 16 de diciembre de 2026 rellena solo con consignas sin fecha o recientes (CC.corteDiario, en data/diarias.js)
+    var corte = CC.corteDiario ? CC.corteDiario(t) : "";
+    var older = all.filter(function (p) { return !p.since || (p.since < t && p.since >= corte); });
     var deck = shuffle(fresh, rnd).slice(0, RUN);
     if (deck.length < RUN) deck = deck.concat(shuffle(older, rnd).slice(0, RUN - deck.length));
     mazosDia[k] = deck;

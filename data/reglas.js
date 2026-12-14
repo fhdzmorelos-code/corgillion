@@ -249,10 +249,13 @@
 
   CC.regla = regla;
   CC.reglasDesde = desde;
-  CC.completar = completar;
+  // Cada vez que se completan consignas se anota aquí: data/diarias.js lo repite con los meses del Diario que cargan tarde.
+  CC.retoques = [];
+  function anotar(f) { return function (cat, filas) { if (CC.retoques) { CC.retoques.push([cat, filas, f]); } return f(cat, filas); }; }
+  CC.completar = anotar(completar);
 
   // Igual que completar, pero con una fila ya escrita ["consigna", n0..n5] (la usa data/pokemon_objetos.js).
-  CC.completarFilas = function (cat, filas) {
+  CC.completarFilas = anotar(function (cat, filas) {
     var c = CC.cats[cat];
     if (!c) { return; }
     filas.forEach(function (row) {
@@ -270,7 +273,7 @@
         });
       });
     });
-  };
+  });
   CC.reglasAyuda = H;
   CC.reglasRespuestas = respuestas;
   CC.oscuridad = oscuridad;
@@ -391,7 +394,7 @@
     return p.rocket.indexOf("Jessie") >= 0 || p.rocket.indexOf("James") >= 0; }]);
   comp.push(["Nombra un Pokémon inicial de tipo Planta o una de sus evoluciones", function (p) { return p.lineaInicial && tipo(p, "Planta"); }]);
   comp.push(["Nombra un Pokémon inicial de tipo Fuego o una de sus evoluciones", function (p) { return p.lineaInicial && tipo(p, "Fuego"); }]);
-  completar("pokemon", comp);
+  CC.completar("pokemon", comp);
 
   // ---------- Consignas nuevas con los datos de Serebii (formas, megas, iniciales, anime) ----------
   var MEGA = function (p) { return p.mega === 1; };

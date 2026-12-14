@@ -36,4 +36,4 @@ Cada tanda agrega entre 20 y 40 consignas nuevas y se publica sola. Úsalo así 
 - `python -X utf8 validar_datos.py` → 0 errores.
 - En el navegador (preview corgi-cava): que no haya errores en consola y que `CC.cats.cine.prompts` creció y `CC.qEN` traduce todas.
 - `git pull --rebase` (la tarea diaria también publica) y luego commit + push a main.
-- No tocar `data/diarias.js`, `reglas_diarias.js` ni `en_consignas.js` (son de la tarea diaria).
+- No tocar `data/diarias.js` ni `data/diarias/`, `reglas_diarias.js` ni `en_consignas.js` (son de la tarea diaria).

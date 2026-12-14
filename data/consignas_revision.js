@@ -174,7 +174,6 @@
   ]);
 
   var huevo = "Nombra un platillo o un postre que lleve huevo como ingrediente";
-  var platillos = CC.cats.clasica.prompts.filter(function (p) { return p.q === huevo; })[0];
   var ingles = {}, espanol = {};
   ingles[huevo] = "Name a dish made with eggs.";
   espanol[huevo] = "Nombra un platillo que lleve huevo en su preparación.";
@@ -187,7 +186,8 @@
     "Tomate salteado con huevo/Xihongshi chao jidan;Bánh mì ốp la;Cerdo estofado vietnamita con huevo/Thịt kho trứng;Chả trứng hấp;Cơm tấm con huevo;Gado-gado;Kerak telor;Khai luk khoei/Huevos de yerno;Khai phalo/Kai palo;Martabak telur;Nasi goreng con huevo;Nasi lemak;Pastel de rábano frito de Singapur/Chai tow kway;Roti telur;Semur telur;Tapsilog;Telur balado;Telur masak kicap;Telur pindang;Tortang talong;Tortilla de ostras/Orh luak;Tostada de kaya con huevos;Anda bhurji/Huevos revueltos indios;Appam de huevo/Egg hopper/Mutta appam;Baghali ghatogh;Baida roti;Biryani de huevo/Anda biryani;Çılbır/Huevos turcos con yogur;Curry indio de huevo/Anda curry/Dimer dalna;Kuku sib zamini;Menemen;Mirza ghasemi;Mughlai paratha;Mutta mala;Mutta roast de Kerala/Kerala egg roast;Nargesi esfenaj;Rollo de huevo de Calcuta/Kolkata egg roll;Sabich;Bobotie;Brik de huevo/Brik à l'œuf;Chipsi mayai;Doro wat/Doro wot;Eggah egipcia",
     "Ful medames con huevo;Guiso ghanés de huevo/Ghanaian egg stew;Malva pudding/Pudín de malva;Melktert;Ñame frito con salsa de huevo nigeriana;Ojja de merguez/Ojja merguez;Pastela marroquí de pollo/Bastilla de pollo;Rolex ugandés/Ugandan rolex;Rollo nigeriano de huevo/Nigerian egg roll;Tajín marroquí de kefta con huevo;Barritas Nanaimo/Nanaimo bars;Burrito de desayuno con huevo/Breakfast burrito con huevo;Ensalada Cobb;Ensalada de huevo/Egg salad;Grits con huevo;Huevo en canasta/Egg in a hole/Egg in a basket;Huevos florentinos/Eggs Florentine;Huevos rellenos/Deviled eggs;Huevos Royale/Eggs Royale;Joe's Special;Lamington;Loco moco;Omelette Denver/Denver omelet;Pastel neozelandés de tocino y huevo/Bacon and egg pie;Pavlova;Tartaleta canadiense de mantequilla/Butter tart;Bizcocho de soletilla/Ladyfingers;Bizcocho de vainilla/Pastel de vainilla;Brownies de chocolate/Brownie;Éclairs de crema;Galletas con chispas de chocolate/Chocolate chip cookies;Hot cakes/Pancakes/Tortitas americanas;Huevo duro/Huevo cocido/Hard-boiled egg;Huevo escalfado/Huevo pochado/Poached egg;Huevo pasado por agua/Huevo tibio/Soft-boiled egg;Magdalenas;Merengue horneado/Suspiros;Pastel de zanahoria/Carrot cake;Profiteroles rellenos;Sándwich de huevo frito/Sándwich de huevo;Tortilla de espinacas/Omelette de espinacas;Waffles/Gofres"
   ]);
-  platosNuevos.forEach(function (nuevo) {
+  // es del Diario del 7 de diciembre de 2026: si ese mes carga tarde (data/diarias.js), se completa cuando cargue
+  CC.cuandoConsigna("clasica", huevo, function (platillos) { platosNuevos.forEach(function (nuevo) {
     var existente = platillos.answers.filter(function (a) { return a.keys.indexOf(CC.norm(nuevo.name)) !== -1; })[0];
     if (!existente) { platillos.answers.push(nuevo); return; }
     ["keys", "toks"].forEach(function (campo) {
@@ -195,7 +195,7 @@
         if (existente[campo].indexOf(valor) === -1) existente[campo].push(valor);
       });
     });
-  });
+  }); });
 
   // Los pares incluyen territorios de ultramar y los límites del Sáhara Occidental que figuran en los mapas de la ONU.
   var paises = [
