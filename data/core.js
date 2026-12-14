@@ -72,8 +72,11 @@
     var anios = meta && meta.anios;
     var prompts = rows.map(function (row) {
       // since: fecha (AAAA-MM-DD) desde la que la consigna existe en el juego; sin fecha, siempre
-      var p = { id: id + ":" + row[0], cat: id, q: row[0], answers: anios ? [] : build(row), since: (meta && meta.since) || null };
+      // consigna de número (récords): ["consigna", { v, min, max, paso, u, uEn }, "consigna en inglés"]
+      var num = row[1] && typeof row[1] === "object" ? row[1] : null;
+      var p = { id: id + ":" + row[0], cat: id, q: row[0], answers: anios || num ? [] : build(row), since: (meta && meta.since) || null };
       if (meta && meta.diarioDesde) p.diarioDesde = meta.diarioDesde;
+      if (num) { p.num = num; p.anio = num.v; if (row[2]) QEN[p.q] = row[2]; }
       if (anios) {
         p.anio = Number(row[1]);
         QEN[p.q] = row[2];

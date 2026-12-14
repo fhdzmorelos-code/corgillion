@@ -1518,17 +1518,51 @@
     if (l.indexOf(p.id) < 0) { l.push(p.id); persist(); }
   }
 
-  function selectorAnio(anio) {
-    var limites = Historia.rango(anio), min = limites[0], max = limites[1], inicio = Math.round((min + max) / 2);
-    return '<div class="selector-anio"><input id="ans" type="text" inputmode="numeric" maxlength="16" value="' + (juntaRespuestas() ? "" : inicio) +
-      '" aria-label="' + L("Tu año", "Your year") + '" aria-describedby="fb">' +
-      '<input id="anioRango" type="range" min="' + min + '" max="' + max + '" step="1" value="' + inicio +
-      '" aria-label="' + L("Seleccionar año", "Select year") + '" aria-describedby="fb">' +
-      '<div class="extremos-anio" aria-hidden="true"><span>' + min + "</span><span>" + max + "</span></div></div>";
+  // Consignas de número (récords de Deportes, p.num): usan la barra de Historia, con su propio rango y unidad.
+  // Los puntos dependen de qué tan lejos quedas en porcentaje: hasta 50 % Nubecita ... exacto Hueso de Oro.
+  var PCT_NUM = [0.5, 0.3, 0.2, 0.1, 0.04, 0];
+  function rangoDe(p) { return p.num ? [p.num.min, p.num.max] : Historia.rango(p.anio); }
+  function leerNum(raw, p) {
+    if (!p.num) { var l = Historia.rango(p.anio); return Historia.leerAnio(raw, l[0], l[1]); }
+    var t = String(raw).replace(/\s/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".");
+    if (!/^\d+(\.\d+)?$/.test(t)) return null;
+    var n = +t;
+    return n >= p.num.min && n <= p.num.max ? n : null;
+  }
+  function evaluarDe(raw, p) {
+    if (!p.num) return Historia.evaluar(raw, p.anio);
+    var n = leerNum(raw, p);
+    if (n === null) return null;
+    var dif = Math.round(Math.abs(n - p.anio) * 1000) / 1000, rel = dif / Math.abs(p.anio), tier = PCT_NUM.length - 1;
+    while (tier >= 0 && rel > PCT_NUM[tier] * (p.num.escala || 1) + 1e-9) tier--;
+    return { a: { name: String(n), tier: tier }, diferencia: dif };
+  }
+  // el número con su unidad: "272 cm", "9.58 s"
+  function numTxt(n, num) {
+    var u = num ? L(num.u || "", num.uEn || num.u || "") : "";
+    return (+n).toLocaleString(LANG === "en" ? "en-US" : "es-MX", { maximumFractionDigits: 3 }) + (u ? " " + u : "");
+  }
+  function correctoTxt(r) {
+    return r.num ? L("Respuesta correcta", "Correct answer") + " " + numTxt(r.anio, r.num) : L("Año correcto", "Correct year") + " " + r.anio;
+  }
+  function tuValorTxt(r) { return r.num ? numTxt(r.ans, r.num) : r.ans; }
+  function selectorAnio(p) {
+    var limites = rangoDe(p), min = limites[0], max = limites[1], paso = p.num && p.num.paso || 1;
+    var inicio = Math.round((min + max) / 2 / paso) * paso;
+    inicio = Math.round(inicio * 1000) / 1000;
+    var ext = function (n) { return p.num ? numTxt(n, p.num) : n; };
+    return '<div class="selector-anio"><input id="ans" type="text" inputmode="' + (paso < 1 ? "decimal" : "numeric") + '" maxlength="16" value="' + (juntaRespuestas() ? "" : inicio) +
+      '" aria-label="' + (p.num ? L("Tu respuesta", "Your answer") : L("Tu año", "Your year")) + '" aria-describedby="fb">' +
+      '<input id="anioRango" type="range" min="' + min + '" max="' + max + '" step="' + paso + '" value="' + inicio +
+      '" aria-label="' + (p.num ? L("Seleccionar número", "Select number") : L("Seleccionar año", "Select year")) + '" aria-describedby="fb">' +
+      '<div class="extremos-anio" aria-hidden="true"><span>' + ext(min) + "</span><span>" + ext(max) + "</span></div></div>";
   }
 
-  function ayudaAnio() { return L("Desliza o escribe el año.", "Drag or type the year."); }
-  function ayudaParty() { return G.deck[G.idx].anio ? ayudaAnio() : L("Pulsa Volar para añadir cada respuesta.", "Press Fly to add each answer."); }
+  function ayudaAnio(p) {
+    return p && p.num ? L("Desliza o escribe el número", "Drag or type the number") + (p.num.u ? " (" + L(p.num.u, p.num.uEn || p.num.u) + ")." : ".")
+      : L("Desliza o escribe el año.", "Drag or type the year.");
+  }
+  function ayudaParty() { return G.deck[G.idx].anio ? ayudaAnio(G.deck[G.idx]) : L("Pulsa Volar para añadir cada respuesta.", "Press Fly to add each answer."); }
 
   function ask() {
     var p = G.deck[G.idx];
@@ -1540,10 +1574,10 @@
     q.textContent = qt(p.q);
     q.classList.remove("in"); void q.offsetWidth; q.classList.add("in");
     G.anioElegido = false;
-    var campo = p.anio ? selectorAnio(p.anio)
+    var campo = p.anio ? selectorAnio(p)
       : '<input id="ans" type="text" spellcheck="false" maxlength="' + (p.maxRespuesta || 60) + '" placeholder="' + L("Escribe tu respuesta", "Type your answer") +
         '" aria-label="' + L("Tu respuesta", "Your answer") + '">';
-    var ayuda = p.anio ? ayudaAnio() : juntaRespuestas() ? ayudaParty() : L("Piensa en algo que casi nadie diría.", "Think of something almost nobody would say.");
+    var ayuda = p.anio ? ayudaAnio(p) : juntaRespuestas() ? ayudaParty() : L("Piensa en algo que casi nadie diría.", "Think of something almost nobody would say.");
     $("zone").innerHTML =
       '<form id="form" autocomplete="off"' + (p.anio ? ' class="form-anio"' : "") + ">" + campo +
       '<button class="btn" type="submit">' + L("Volar", "Fly") + "</button></form>" +
@@ -1589,7 +1623,7 @@
     if (!raw) return false;
     var p = G.deck[G.idx];
     if (p.anio && !G.anioElegido) return false;
-    var m = p.anio ? Historia.evaluar(raw, p.anio) : CC.matchFinal(p, raw);
+    var m = p.anio ? evaluarDe(raw, p) : CC.matchFinal(p, raw);
     if (!m) return false;
     aceptar(m, raw, true);
     return true;
@@ -1610,11 +1644,11 @@
     var input = $("ans"), raw = input.value.trim();
     var p = G.deck[G.idx];
     if (p.anio) {
-      var intento = Historia.evaluar(raw, p.anio);
+      var intento = evaluarDe(raw, p);
       if (intento) return aceptar(intento, raw);
       $("fb").className = "fb bad";
       var rango = $("anioRango");
-      $("fb").textContent = L("Elige un año entre ", "Choose a year between ") + rango.min + L(" y ", " and ") + rango.max + ".";
+      $("fb").textContent = (p.num ? L("Elige un número entre ", "Choose a number between ") : L("Elige un año entre ", "Choose a year between ")) + rango.min + L(" y ", " and ") + rango.max + ".";
       reaccionRespuesta("duda");
       input.focus();
       return;
@@ -1726,7 +1760,7 @@
     var titulo = ordenParty(r, mejor) === 0 ? L("¡Eligieron la mejor!", "You picked the best one!")
       : L("La más rara era " + nombre, "The rarest answer was " + nombre) + " (" + premio + ", " + pts + " pts)";
     return '<section class="party-eleccion"><h2>' + titulo + "</h2>" +
-      (r.anio ? '<p class="party-anio">' + L("Año correcto ", "Correct year ") + r.anio + "</p>" : "") +
+      (r.anio ? '<p class="party-anio">' + correctoTxt(r) + "</p>" : "") +
       '<div class="party-cuadricula">' + tarjetas.map(function (a) {
         var elegida = a === r, pts = a.tier < 0 ? 0 : TIERS[a.tier].p;
         var keys = elegida && G.acierto ? G.acierto.keys : null;
@@ -1734,7 +1768,7 @@
           (elegida ? " party-elegida" : "") + '"><b>' + esc(an(a.ans, keys, r.q)) + "</b>" +
           (elegida ? '<small class="party-marca">' + L("Elegida", "Picked") + "</small>" : "") +
           '<div class="party-premio">' + chip(a.tier) + "<span>+" + pts + " pts</span></div>" +
-          (r.anio ? "<small>" + diferenciaAnio(a) + "</small>" : "") + "</div>";
+          (r.anio ? "<small>" + diferenciaAnio(a, r.num) + "</small>" : "") + "</div>";
       }).join("") + "</div>" + (r.tier >= 0 && !r.anio ? '<div class="rv-desc" id="rvDesc" hidden></div>' : "") + "</section>";
   }
 
@@ -1784,6 +1818,7 @@
     };
     if (p.anio) {
       r.anio = p.anio;
+      if (p.num) r.num = { u: p.num.u, uEn: p.num.uEn };
       r.diferencia = m ? m.diferencia : null;
     }
     if (G.phase === "elegir") {
@@ -1941,7 +1976,9 @@
     }).then(poner, function () { poner(null); });
   }
 
-  function diferenciaAnio(r) {
+  function diferenciaAnio(r, num) {
+    num = num || r.num;
+    if (num) return r.diferencia === 0 ? L("¡Exacto!", "Exact!") : numTxt(r.diferencia, num) + L(" de diferencia", " off");
     if (r.diferencia === 0) return L("Año exacto", "Exact year");
     var anios = r.diferencia.toLocaleString(LANG === "en" ? "en-US" : "es-MX");
     return anios + (r.diferencia === 1 ? L(" año de diferencia", " year off") : L(" años de diferencia", " years off"));
@@ -1956,10 +1993,10 @@
       head = revelarParty(r);
     } else if (r.anio) {
       var ajuste = m && G.mode === "contra" ? " · +" + bono(t, G.party) + " s" : r.pen ? " · -" + r.pen + " s" : "";
-      head = '<div class="rv-ans rv-anio">' + L("Año correcto", "Correct year") + " " + esc(r.anio) + "</div>" +
+      head = '<div class="rv-ans rv-anio">' + esc(correctoTxt(r)) + "</div>" +
         '<div class="rv-row">' + chip(r.tier) + '<span class="rv-pts">+' + r.pts + " pts" + ajuste + "</span></div>" +
         '<div class="rv-desc">' + (r.ans
-          ? L("Tu año", "Your year") + " " + esc(r.ans) + " · " + diferenciaAnio(r) : esc(porque(r.why))) + "</div>";
+          ? (r.num ? L("Tu respuesta", "Your answer") : L("Tu año", "Your year")) + " " + esc(tuValorTxt(r)) + " · " + diferenciaAnio(r) : esc(porque(r.why))) + "</div>";
     } else if (m) {
       head = '<div class="rv-ans">' + esc(nom) + "</div>" +
         (r.typed ? '<div class="rv-fix">' + L("Escribiste «" + esc(r.typed) + "»; lo tomé como «" + esc(nom) + "».",
@@ -2161,7 +2198,7 @@
       '<p class="resp-tuya">' + L("Tu respuesta: ", "Your answer: ") + "<b>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + "</b> " + chip(r.tier) +
       (r.tier >= 0 ? " +" + r.pts : "") + "</p>" +
       '<input id="respBusca" class="resp-busca" type="search" autocomplete="off" spellcheck="false" ' + (anio ? 'inputmode="numeric" ' : "") +
-      'placeholder="' + (anio ? L("Prueba un año", "Try a year") : L("Busca una respuesta", "Search an answer")) + '">' +
+      'placeholder="' + (anio ? (p.num ? L("Prueba un número", "Try a number") : L("Prueba un año", "Try a year")) : L("Busca una respuesta", "Search an answer")) + '">' +
       '<div class="resp-lista" id="respLista" aria-live="polite"></div>' +
       '<div class="acts"><button class="btn" type="button" data-resp-cerrar="1">' + L("Cerrar", "Close") + "</button></div></section>";
     document.body.appendChild(capa);
@@ -2170,9 +2207,19 @@
       return '<li class="' + (extra || "") + '"><span>' + nombre + "</span>" + chip(t) + "<b>+" + (t >= 0 ? TIERS[t].p : 0) + "</b></li>";
     }
     function pintarAnio(q) {
-      var lim = Historia.rango(p.anio), html = "", m = q ? Historia.evaluar(q, p.anio) : null;
-      if (q && !m) html += '<p class="resp-nada">' + L("Escribe un año entre ", "Type a year between ") + lim[0] + L(" y ", " and ") + lim[1] + ".</p>";
-      if (m) html += '<ul class="resp-ul">' + fila(esc(q) + " · " + diferenciaAnio({ diferencia: m.diferencia }), m.a.tier, "tuya") + "</ul>";
+      var lim = rangoDe(p), html = "", m = q ? evaluarDe(q, p) : null;
+      if (q && !m) html += '<p class="resp-nada">' + (p.num ? L("Escribe un número entre ", "Type a number between ") : L("Escribe un año entre ", "Type a year between ")) + lim[0] + L(" y ", " and ") + lim[1] + ".</p>";
+      if (m) html += '<ul class="resp-ul">' + fila(esc(p.num ? numTxt(m.a.name, p.num) : q) + " · " + diferenciaAnio({ diferencia: m.diferencia }, p.num), m.a.tier, "tuya") + "</ul>";
+      if (p.num) {
+        var filasN = "";
+        for (var tn = 5; tn >= 0; tn--) {
+          var pc = PCT_NUM[tn] * (p.num.escala || 1), txtN = !pc ? L("Exacto: ", "Exact: ") + numTxt(p.anio, p.num)
+            : numTxt(Math.max(lim[0], p.anio * (1 - pc)), p.num) + " – " + numTxt(Math.min(lim[1], p.anio * (1 + pc)), p.num) + " (±" + Math.round(pc * 1000) / 10 + " %)";
+          filasN += fila(txtN, tn, r.tier === tn ? "tuya" : "");
+        }
+        out.innerHTML = html + '<ul class="resp-ul">' + filasN + "</ul>";
+        return;
+      }
       // la escala: qué tan lejos podía quedar el año para cada premio
       var margen = Historia.margenes, filas = "";
       for (var t = 5; t >= 0; t--) {
@@ -2236,7 +2283,7 @@
     if (meta && hits) say = o.score >= meta ? L("¡Llegamos a la meta! ¡Equipazo!", "We reached the goal! What a team!")
       : L("Casi… la meta estaba un poco más arriba.", "So close… the goal was a bit higher.");
     var rows = o.results.map(function (r, i) {
-      var anio = r.anio ? '<small class="rt-anio">' + L("Año correcto", "Correct year") + " " + esc(r.anio) +
+      var anio = r.anio ? '<small class="rt-anio">' + esc(correctoTxt(r)) +
         (r.ans ? " · " + diferenciaAnio(r) : "") + "</small>" : "";
       var cons = o.mode === "diario" ? '<button class="rt-ver" type="button" data-resp="' + i + '">' + esc(qt(r.q)) +
         "<small>" + L("Ver todas las respuestas", "See all answers") + "</small></button>" : esc(qt(r.q));
@@ -2537,14 +2584,14 @@
     G.anioElegido = true;
     if (e.target === rango) campo.value = rango.value;
     else {
-      var anio = Historia.leerAnio(campo.value.trim(), +rango.min, +rango.max);
+      var anio = leerNum(campo.value.trim(), G.deck[G.idx]);
       if (anio === null) return;
       rango.value = anio;
     }
     var fb = $("fb");
     if (fb.classList.contains("bad")) {
       fb.className = "fb";
-      fb.textContent = ayudaAnio();
+      fb.textContent = ayudaAnio(G.deck[G.idx]);
     }
   });
 
