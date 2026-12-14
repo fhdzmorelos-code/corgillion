@@ -1439,11 +1439,11 @@
     show(
       (G.viaje
         ? '<div class="scene viaje" id="scene"><canvas id="viaje"></canvas><div class="world" id="world"><div id="ticks"></div><div id="relics"></div></div>' +
-          '<div class="flyer" id="flyer"><div class="sway"></div></div><div class="found" id="found"></div><div class="efectos" id="efectos"></div>' +
+          '<div class="flyer" id="flyer"><div class="sway"></div>' + estelaDe(G.cat) + '</div><div class="found" id="found"></div><div class="efectos" id="efectos"></div>' +
           (Viajes.tema(G.cat).rotulos ? '<div id="epocasHistoria" class="epocas-historia"><span hidden></span><span hidden></span></div>' : "") + "</div>"
         : '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
           '<div id="ticks"></div><div id="relics"></div>' +
-          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(corgiDe(), save.vehiculo, FLY_W) + '</div></div>' +
+          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(corgiDe(), save.vehiculo, FLY_W) + "</div>" + estelaDe(G.cat) + "</div>" +
           '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>') +
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
@@ -2710,6 +2710,15 @@
       '<button class="fg-flecha der" type="button" data-cl="pmov" data-v="1" aria-label="' + L("Siguiente", "Next") + '"' + (paseSel < total - 1 ? "" : " disabled") + "></button>" +
       '<ol class="fg-pista">' + pista + "</ol></div>";
   }
+  // La estela elegida (Monturas), solo si la tiene. En Deportes no hay estela: van corriendo.
+  function estelaElegida() {
+    if (!save.estela || !window.Desfile || !window.Estelas) return null;
+    return Desfile.estelas().some(function (a) { return a.modelo === save.estela; }) ? save.estela : null;
+  }
+  function estelaDe(cat) {
+    var e = cat === "deportes" ? null : estelaElegida();
+    return e ? Estelas.viaje(e, cat === "clasica" || !(window.Viajes && Viajes.tiene(cat)) ? "abajo" : "izq") : "";
+  }
   // El emote elegido, solo si de verdad lo tiene
   function emoteElegido() {
     if (!save.emote || !window.Desfile || !window.Emotes) return null;
@@ -2760,7 +2769,7 @@
       grande = Corgi.viajero(closetCorgi, id, w > 100 ? 330 : w > 80 ? 270 : 210);
       nombre = L(nom[0], nom[1]);
     }
-    return '<div class="cl-vista"><div class="cl-vista-esc' + (mv.s === "historia" ? " cl-vista-auto" : "") + '">' + grande + '</div><div class="cl-vista-info"><span class="fg-rareza">' + esc(cn(mv.s)) + "</span>" +
+    return '<div class="cl-vista"><div class="cl-vista-esc' + (mv.s === "historia" ? " cl-vista-auto" : "") + '"><span class="cl-con-estela">' + grande + estelaDe(mv.s) + '</span></div><div class="cl-vista-info"><span class="fg-rareza">' + esc(cn(mv.s)) + "</span>" +
       '<h3 class="fg-nombre">' + esc(nombre) + '</h3><p class="fg-tipo">' + esc(Corgi.variants[closetCorgi].name) + " · " + L("Puesta ✓", "Selected ✓") + "</p></div></div>";
   }
   // Lo del pase mensual que aún no tienes: silueta negra; al tocarla abre el pase
@@ -2780,6 +2789,13 @@
     }).join("");
     var mv = monturaVista || { s: "clasica", v: save.vehiculo || 0 };
     var colores = window.Desfile ? Desfile.selector(mv.s, mv.v, L) : "";
+    var mias = window.Desfile && window.Estelas ? Desfile.estelas() : [], est = estelaElegida();
+    colores += '<div class="cl-slot cl-estela"><span>' + L("Estela (todas menos Deportes)", "Trail (all but Sports)") + '</span><div class="cl-ops">' +
+      '<button class="cl-op' + (est ? "" : " on") + '" type="button" data-cl="estela" data-v="" aria-pressed="' + !est + '">' + L("Nada", "None") + "</button>" +
+      mias.map(function (a) {
+        var on = est === a.modelo, n = esc(L(a.n[0], a.n[1]));
+        return '<button class="cl-op' + (on ? " on" : "") + '" type="button" data-cl="estela" data-v="' + a.modelo + '" aria-pressed="' + on + '" title="' + n + '" aria-label="' + n + '">' + Estelas.icono(a.modelo, 30) + "</button>";
+      }).join("") + (mias.length ? "" : "<em>" + L("Gánalas en el pase mensual", "Earn them in the monthly pass") + "</em>") + "</div></div>";
     var sombra = function (a) { return Desfile.dibujo(a.modelo, closetCorgi, 58, true); };
     globos += bloqueados("clasica", sombra);
     return vistaMontura() + colores + '<h3 class="picks-t">' + esc(cn("clasica")) + '</h3><div class="picks mons">' + globos + "</div>" +
@@ -2939,6 +2955,7 @@
       Corgi.setAtuendos(save.atuendos); persist();
     }
     if (k === "emote") { save.emote = v || null; persist(); }
+    if (k === "estela") { save.estela = v || null; persist(); }
     if (k === "psel") paseSel = +v;
     if (k === "pmov") paseSel = Math.max(0, Math.min(Corgi.accesorios.length - 1, paseSel + +v));
     if (k === "pponer" && accAbierto(v)) {
@@ -3318,6 +3335,7 @@
     if (a.vacio) return '<span class="pm-vacio" style="--s:' + size + 'px">?</span>';
     if (a.tono) return '<span class="pm-tono" style="--s:' + size + "px;--tono:" + a.tono + '"></span>';
     if (a.cat === "emote" && window.Emotes) return Emotes.html(a.modelo, corgiDe(), size);
+    if (a.cat === "estela" && window.Estelas) return Estelas.icono(a.modelo, size);
     if (a.modelo && window.Desfile) return Desfile.dibujo(a.modelo, corgiDe(), Math.round(size * 1.25), true);
     return catIcon(a.cat, size);
   }
@@ -3388,7 +3406,7 @@
       '<h3 class="fg-nombre">' + esc(L(sel.n[0], sel.n[1])) + "</h3>" +
       '<p class="fg-tipo">' + tipoPremio(sel) + " · " + L("Nivel ", "Level ") + (paseMonSel + 1) + "</p>" +
       (tuyo && !sel.vacio ? '<button class="fg-boton" type="button" data-cl="tab" data-v="' + (sel.cat === "raza" || sel.cat === "emote" ? "corgis" : "monturas") + '">' +
-          (sel.cat === "emote" ? L("Ponerlo en el resultado", "Use on results") : sel.cat === "raza" ? L("Ir a Mis mascotas", "Go to My pets") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
+          (sel.cat === "estela" ? L("Ponérsela a mis monturas", "Use on my mounts") : sel.cat === "emote" ? L("Ponerlo en el resultado", "Use on results") : sel.cat === "raza" ? L("Ir a Mis mascotas", "Go to My pets") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
         : tuyo ? '<button class="fg-boton" type="button" disabled>' + L("Desbloqueado ✓", "Unlocked ✓") + "</button>"
         : '<button class="fg-boton" type="button" disabled>' + huella(18) + L("Faltan " + falta, falta + " to go") + "</button>") + "</div>" +
       '<button class="fg-flecha izq" type="button" data-ms="pmov" data-v="-1" aria-label="' + L("Anterior", "Previous") + '"' + (paseMonSel ? "" : " disabled") + "></button>" +
@@ -3400,18 +3418,21 @@
     if (a.vacio || !window.Desfile) return iconoPremio(a, 200);
     if (a.tono) return Desfile.muestra(paseMonVeh % Desfile.monturas.length, corgiDe(), a.tono);
     if (a.cat === "emote" && window.Emotes) return Emotes.html(a.modelo, corgiDe(), 200);
+    // la estela se ve detrás de tu avión de Geografía
+    if (a.cat === "estela" && window.Estelas) return Estelas.html(a.modelo, corgiDe(), 380, (monturasDe("geografia") || [])[idxMontura("geografia")]);
     return Desfile.dibujo(a.modelo, corgiDe(), 300);
   }
   function pedestalPremio(a) {
     if (a.vacio) return L("Por anunciar", "Coming soon");
     if (a.tono) return Desfile.monturas[paseMonVeh % Desfile.monturas.length].nombre;
-    return a.cat === "raza" ? L("Raza nueva", "New breed") : a.cat === "emote" ? Corgi.variants[corgiDe()].name : cn(a.cat);
+    return a.cat === "raza" ? L("Raza nueva", "New breed") : a.cat === "emote" ? Corgi.variants[corgiDe()].name : a.cat === "estela" ? L("Estela", "Trail") : cn(a.cat);
   }
   function tipoPremio(a) {
     if (a.vacio) return L("Premio por anunciar", "Reward to be announced");
     if (a.tono) return L("Color para tus monturas", "Color for your mounts");
     if (a.cat === "raza") return L("Nueva mascota para Mis mascotas", "New pet for My pets");
     if (a.cat === "emote") return L("Emote para tu mascota", "Emote for your pet");
+    if (a.cat === "estela") return L("Estela para tus monturas", "Trail for your mounts");
     return L("Montura nueva de ", "New mount for ") + cn(a.cat);
   }
   function misionesPage(quieta) {

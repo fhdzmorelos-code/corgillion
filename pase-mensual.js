@@ -12,19 +12,19 @@
     ["tono","Lavanda","Lavender","#ac91fa"],
     ["emote","¡Guau!","Woof!","guau"],
     ["tono","Menta","Mint","#68ecc0"],
-    ["tono","Amarillo taxi","Taxi yellow","#ffcf19"],
+    ["estela","Estrellitas","Little stars","estrellas"],
     ["geografia","Avión de papel","Paper plane",4],
     ["tono","Azul marino","Navy","#253a83"],
     ["emote","Corazones","Hearts","corazones"],
-    ["tono","Oliva","Olive","#889138"],
+    ["estela","Burbujas","Bubbles","burbujas"],
     ["tono","Cielo","Sky blue","#7edaff"],
     ["historia","Locomotora de vapor","Steam locomotive",17],
     ["tono","Ciruela","Plum","#863881"],
-    ["tono","Miel","Honey","#dd8b12"],
+    ["estela","Hojas","Leaves","hojas"],
     ["emote","Bailecito","Little dance","baile"],
     ["tono","Rosa frambuesa","Raspberry","#e83585"],
     ["tono","Salmón","Salmon","#ff9a7a"],
-    ["tono","Bosque","Forest","#116047"],
+    ["estela","Confeti","Confetti","confeti"],
     ["emote","Siesta","Nap","siesta"],
     ["tono","Violeta eléctrico","Electric violet","#6d30fa"],
     ["tono","Cobre","Copper","#b45e3a"],
@@ -32,7 +32,7 @@
     ["tono","Azul glaciar","Glacier","#b8f6ff"],
     ["emote","Voltereta","Backflip","voltereta"],
     ["tono","Obsidiana","Obsidian","#272537"],
-    ["tono","Oro solar","Solar gold","#ffb622"],
+    ["estela","Arcoíris","Rainbow","arcoiris"],
     ["raza","Pecas, el dálmata","Pecas the Dalmatian",30]
   ];
   var K = "#1b1f3b", W = "#fff9e9", S = "#bed4e9", M = "#6175a0", N = "#383859",
@@ -208,7 +208,7 @@
   Object.keys(C.monturasCat).forEach(function(cat) {
     C.monturasCat[cat].forEach(function(id) { monturas.push({nombre:C.nombresMontura[id][0],id:id}); });
   });
-  lista.forEach(function(a){ if (a[0] !== "tono" && a[0] !== "raza" && a[0] !== "emote") monturas.push({nombre:a[1],modelo:a[3]}); });
+  lista.forEach(function(a){ if (a[0] !== "tono" && a[0] !== "raza" && a[0] !== "emote" && a[0] !== "estela") monturas.push({nombre:a[1],modelo:a[3]}); });
   function muestra(i, v, tono) {
     var m=monturas[i];
     if (!tono) tono=null;
@@ -328,7 +328,7 @@
   }
   function registrar(a) {
     if (a.tono) { tonos.push(a); return; }
-    if (a.cat==="emote") return;
+    if (a.cat==="emote" || a.cat==="estela") return;
     if (a.cat==="raza") {
       C.variants.push(pixel);
       C.slotPropio.push("cuello");
@@ -388,14 +388,16 @@
     var html=boton("",nombre);
     tonos.forEach(function(a){ html+=boton(a.tono,L(a.n[0],a.n[1])); });
     var proximo=premios("").filter(function(a){return a.tono && !obtenidos[a.nivel];})[0];
-    var aviso=proximo ? L("Próximo color · Nivel ","Next color · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L("24 de 24 colores","24 of 24 colors");
+    var aviso=proximo ? L("Próximo color · Nivel ","Next color · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L(tonos.length+" de "+tonos.length+" colores",tonos.length+" of "+tonos.length+" colors");
     return '<div class="dm-paleta"><strong>'+L("Color de esta montura · ","Mount color · ")+nombre+'</strong>'+
       (tonos.length?'<div>'+html+'</div>':'')+'<small>'+aviso+'</small></div>';
   }
   // Monturas y mascotas del pase que el jugador todavía no tiene (para mostrarlas como silueta)
   // Emotes que el jugador ya ganó en el pase
   function emotes() { return premios("").filter(function(a){ return a.cat==="emote" && obtenidos[a.nivel]; }); }
-  function pendientes() { return premios("").filter(function(a){ return !a.tono && a.cat!=="emote" && !obtenidos[a.nivel]; }); }
+  // Estelas que el jugador ya ganó
+  function estelas() { return premios("").filter(function(a){ return a.cat==="estela" && obtenidos[a.nivel]; }); }
+  function pendientes() { return premios("").filter(function(a){ return !a.tono && a.cat!=="emote" && a.cat!=="estela" && !obtenidos[a.nivel]; }); }
   root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas,
-    sincronizar:sincronizar, selector:selector, pintar:pintar, pendientes:pendientes, perro:perroSvg, emotes:emotes };
+    sincronizar:sincronizar, selector:selector, pintar:pintar, pendientes:pendientes, perro:perroSvg, emotes:emotes, estelas:estelas };
 })(window);
