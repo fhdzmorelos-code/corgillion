@@ -2646,6 +2646,10 @@
   // se abren en orden con los puntos juntados (no se gastan): del 1 al 10 cuestan 1, del 11 al 20 cuestan 2 y del 21 al 30, 3. Los últimos cinco son de oro.
   var SLOTS = [["cabeza", "Cabeza", "Head"], ["cara", "Cara", "Face"], ["cuello", "Cuello", "Neck"], ["cuerpo", "Cuerpo", "Body"]];
   var closetTab = "pase", closetCorgi = null, monturaVista = null;
+  // Los pases (dorado y mensual) tienen su propia página; el Clóset se queda con Mis mascotas y Monturas.
+  // closetTab es la pestaña abierta; cada página recuerda la última que se vio.
+  var TABS_PAG = { pases: ["pase", "pasemon"], closet: ["corgis", "monturas"] }, ultTab = { pases: "pase", closet: "corgis" };
+  function paginaDeTab(t) { return TABS_PAG.pases.indexOf(t) >= 0 ? "pases" : "closet"; }
   function costoPase(i) { return i < 10 ? 1 : i < 20 ? 2 : 3; }
   function metaPase(i) { var t = 0; for (var k = 0; k <= i; k++) t += costoPase(k); return t; }
   function abiertos() { var n = 0; while (n < Corgi.accesorios.length && metaPase(n) <= save.dorados) n++; return n; }
@@ -2660,7 +2664,7 @@
     var el = document.createElement("div");
     el.className = "dorado-aviso"; el.setAttribute("role", "status");
     el.innerHTML = Corgi.item(5, 22) + "<span>" + L("+1 punto dorado", "+1 golden point") +
-      (nuevo ? "</span>" + Corgi.accSvg(nuevo.id, 24) + "<span>" + L("¡Nuevo en el clóset: ", "New in the closet: ") + esc(L(nuevo.n, nuevo.en)) + "!" : "") + "</span>";
+      (nuevo ? "</span>" + Corgi.accSvg(nuevo.id, 24) + "<span>" + L("¡Nuevo en el pase dorado: ", "New in the golden pass: ") + esc(L(nuevo.n, nuevo.en)) + "!" : "") + "</span>";
     document.body.appendChild(el);
     quitar(el, nuevo ? 4200 : 2800);
     if (nuevo) el.style.animationDuration = "4.2s";
@@ -2781,10 +2785,10 @@
   // ---------- Páginas del menú: Clóset · Corgillion · Récords ----------
   // Un carrusel grande arriba (como las pestañas de Fall Guys): la del centro es la página abierta y se gira
   // con las flechas, tocando la de un lado o con Q y E. Cada página cambia el fondo.
-  var PAGINAS = ["misiones", "closet", "juego", "records"], navPag = null, paginaVista = null, dirPagina = 0;
-  function nombrePagina(id) { return id === "closet" ? L("Clóset", "Closet") : id === "records" ? L("Récords", "Records") : id === "misiones" ? L("Misiones", "Missions") : "Corgillion"; }
+  var PAGINAS = ["misiones", "pases", "closet", "juego", "records"], navPag = null, paginaVista = null, dirPagina = 0;
+  function nombrePagina(id) { return id === "pases" ? L("Pases", "Passes") : id === "closet" ? L("Clóset", "Closet") : id === "records" ? L("Récords", "Records") : id === "misiones" ? L("Misiones", "Missions") : "Corgillion"; }
   function iconoPagina(id, s) {
-    return id === "closet" ? Corgi.icon("gancho", s) : id === "records" ? Corgi.icon("trofeo", s) : id === "misiones" ? huella(s) : Corgi.svg(corgiDe(), s);
+    return id === "pases" ? Corgi.item(5, s) : id === "closet" ? Corgi.icon("gancho", s) : id === "records" ? Corgi.icon("trofeo", s) : id === "misiones" ? huella(s) : Corgi.svg(corgiDe(), s);
   }
   function ponerPagina(id) {
     if (!navPag) {
@@ -2805,7 +2809,7 @@
       navPag.innerHTML = '<button class="pag-flecha izq" type="button" data-pgiro="-1" aria-label="' + L("Anterior", "Previous") + '"></button>' +
         '<div class="pag-pista">' + PAGINAS.map(function (p) {
           return '<button class="pag" type="button" data-pag="' + p + '"><span class="pag-ic">' + iconoPagina(p, 34) + "</span><b>" + nombrePagina(p) + "</b>" +
-            (p === "closet" ? '<span class="pag-badge">' + Corgi.item(5, 14) + "<i></i></span>" : "") +
+            (p === "pases" ? '<span class="pag-badge dor">' + Corgi.item(5, 14) + "<i></i></span>" : "") +
             (p === "misiones" ? '<span class="pag-badge ms-badge"><i></i></span>' : "") + "</button>";
         }).join("") + '<span class="pag-puntos" aria-hidden="true">' + PAGINAS.map(function () { return "<i></i>"; }).join("") + "</span>" + '</div><button class="pag-flecha der" type="button" data-pgiro="1" aria-label="' + L("Siguiente", "Next") + '"></button>';
     }
@@ -2818,7 +2822,7 @@
       b.tabIndex = nuevo === 0 ? -1 : 0;
     });
     navPag.querySelector('[data-pag="juego"] .pag-ic').innerHTML = iconoPagina("juego", 34);
-    navPag.querySelector(".pag-badge i").textContent = save.dorados;
+    navPag.querySelector(".pag-badge.dor i").textContent = save.dorados;
     var listas = porCobrar(), mb = navPag.querySelector(".ms-badge");
     mb.hidden = !listas; mb.firstChild.textContent = listas;
     navPag.classList.toggle("ms-listas", listas > 0);
@@ -2831,7 +2835,7 @@
     if (id === paginaVista && document.body.classList.contains("con-paginas")) return;
     var a = PAGINAS.indexOf(paginaVista);
     dirPagina = a < 0 ? 0 : desfase(PAGINAS.indexOf(id), a, PAGINAS.length) > 0 ? 1 : -1;
-    if (id === "closet") closet(); else if (id === "records") recordsPage(); else if (id === "misiones") misionesPage(); else home();
+    if (TABS_PAG[id]) { closetTab = ultTab[id]; closet(); } else if (id === "records") recordsPage(); else if (id === "misiones") misionesPage(); else home();
   }
   function girarPagina(d) {
     var n = PAGINAS.length, k = Math.max(0, PAGINAS.indexOf(paginaVista));
@@ -2880,14 +2884,18 @@
   function closet(quieta) {
     stopTimer(); G = null; vista = closet;
     if (!quieta) closetCorgi = corgiDe();
-    var tabs = [["pase", L("Pase dorado", "Golden pass")], ["pasemon", L("Pase mensual", "Monthly pass")], ["corgis", L("Mis mascotas", "My pets")], ["monturas", L("Monturas", "Mounts")]];
+    var pag = paginaDeTab(closetTab), nombres = { pase: L("Pase dorado", "Golden pass"), pasemon: L("Pase mensual", "Monthly pass"), corgis: L("Mis mascotas", "My pets"), monturas: L("Monturas", "Mounts") };
+    var tabs = TABS_PAG[pag].map(function (t) { return [t, nombres[t]]; });
+    ultTab[pag] = closetTab;
+    // si una pestaña lleva a la otra página (por ejemplo "Ir a Mis mascotas" desde el pase), se gira el carrusel
+    if (pag !== paginaVista) { quieta = false; var a = PAGINAS.indexOf(paginaVista); dirPagina = a < 0 ? 0 : desfase(PAGINAS.indexOf(pag), a, PAGINAS.length) > 0 ? 1 : -1; }
     var html = '<main class="closet-pant pagina" id="closetPantalla"><nav class="cl-tabs">' + tabs.map(function (t) {
         return '<button class="tab' + (closetTab === t[0] ? " on" : "") + '" type="button" data-cl="tab" data-v="' + t[0] + '" aria-pressed="' + (closetTab === t[0]) + '">' + t[1] + "</button>";
       }).join("") + "</nav>" +
       '<section class="panel closet' + (closetTab === "pase" || closetTab === "pasemon" ? " con-pase" : "") + '" data-tab="' + closetTab + '">' +
       (closetTab === "pasemon" ? msPase() : closetTab === "corgis" ? clCorgis() : closetTab === "monturas" ? clMonturas() : clPase()) + "</section></main>";
     if (quieta && $("closetPantalla")) repintar(html); else show(html);
-    ponerPagina("closet");
+    ponerPagina(pag);
     document.body.classList.add("en-closet");
     document.body.setAttribute("data-cltab", closetTab);
     if (closetTab === "pasemon" && window.Desfile) Desfile.iniciar();
@@ -3330,7 +3338,7 @@
     });
     var hechas = l.filter(function (m) { return m.cobrada; }).length;
     return '<div class="ms-cab"><span class="ms-total">' + huella(34) + "<b>" + temp().huellas + "</b><small>" + L("huellas en " + nombreMes(mesActual()), "paw prints in " + nombreMes(mesActual())) + "</small></span>" +
-      "<p>" + L("Las misiones dan huellas. Las que juntas en el mes abren el pase mensual, en el Clóset.", "Missions give paw prints. The ones you earn this month open the monthly pass in the Closet.") + "</p>" +
+      "<p>" + L("Las misiones dan huellas. Las que juntas en el mes abren el pase mensual, en Pases.", "Missions give paw prints. The ones you earn this month open the monthly pass, in Passes.") + "</p>" +
       '<button class="btn small" type="button" data-ms="irpase">' + L("Ver pase mensual", "See monthly pass") + "</button></div>" +
       '<h3 class="picks-t">' + L("Misión del día", "Daily mission") + "</h3>" + msLista([dia]) +
       '<h3 class="picks-t">' + L("Misiones de la semana", "Weekly missions") + "</h3>" + msLista(deSemana()) +
@@ -3399,14 +3407,14 @@
     document.body.classList.add("en-closet");
     document.body.setAttribute("data-cltab", "misiones");
   }
-  // Clics de las misiones y del pase mensual (que vive en el Clóset)
+  // Clics de las misiones y del pase mensual (que vive en la página Pases)
   app.addEventListener("click", function (e) {
     var enCloset = $("closetPantalla");
     if (!$("misionesPantalla") && !enCloset) return;
     var b = e.target.closest("[data-ms]");
     if (!b) return;
     var k = b.dataset.ms, v = b.dataset.v;
-    if (k === "irpase") { closetTab = "pasemon"; return irAPagina("closet"); }
+    if (k === "irpase") { ultTab.pases = "pasemon"; return irAPagina("pases"); }
     if (k === "psel") paseMonSel = +v;
     if (k === "pmov") paseMonSel = Math.max(0, Math.min(premiosDe(mesActual()).length - 1, paseMonSel + +v));
     if (k === "pveh" && window.Desfile) paseMonVeh = (paseMonVeh + 1) % Desfile.monturas.length;
