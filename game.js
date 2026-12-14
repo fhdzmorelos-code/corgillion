@@ -70,6 +70,7 @@
     while (f.length > 120) delete e.dias[f.shift()];
   }
   SFX.setOn(save.sound !== false);
+  if (window.Musica) Musica.setOn(save.musica !== false);
   function corgiDe() {
     var i = +save.corgi;
     return Corgi.variants[i] ? i : 0;
@@ -2657,6 +2658,8 @@
       opcion("lang", "es", "Español", LANG === "es") + opcion("lang", "en", "English", LANG === "en") + "</div></div>" +
       '<div class="aj-fila"><span>' + L("Sonido", "Sound") + '</span><div class="aj-ops">' +
       opcion("sound", "1", L("Sí", "On"), save.sound !== false) + opcion("sound", "0", L("No", "Off"), save.sound === false) + "</div></div>" +
+      '<div class="aj-fila"><span>' + L("Música", "Music") + '</span><div class="aj-ops">' +
+      opcion("musica", "1", L("Sí", "On"), save.musica !== false) + opcion("musica", "0", L("No", "Off"), save.musica === false) + "</div></div>" +
       (LANG === "en" ? '<p class="aj-nota">The answer bank is in Spanish. Common words and most names also work in English, ' +
         "and answers show in English when the game knows the translation.</p>" : "") +
       (verCodigo
@@ -2736,6 +2739,7 @@
     if (b.dataset.aj === "party") { cerrarAjustes(); return cambiarParty(); }
     if (b.dataset.aj === "lang") cambiarIdioma(b.dataset.v);
     if (b.dataset.aj === "sound") { save.sound = b.dataset.v === "1"; SFX.setOn(save.sound); persist(); }
+    if (b.dataset.aj === "musica") { save.musica = b.dataset.v === "1"; Musica.setOn(save.musica); persist(); }
     if (b.dataset.aj === "codigo") verCodigo = true;
     ajustes(true);
   });

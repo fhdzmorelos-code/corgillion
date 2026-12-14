@@ -61,6 +61,8 @@
     unlock: unlock,
     setOn: function (v) { on = !!v; },
     isOn: function () { return on; },
+    // la música de fondo (musica.js) usa el mismo contexto de audio
+    contexto: function () { return unlocked ? ctx : null; },
 
     click: function () { tone(440, 0.05, "square", 0.12); tone(660, 0.07, "square", 0.12, 0.045); },
     hover: function () {
