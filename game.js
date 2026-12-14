@@ -2598,8 +2598,9 @@
     if (on) on.focus();
   }
   // Códigos secretos (Ajustes → Código). "shiny": las monturas de Pokémon salen variocolor (se quita igual).
-  // "corgitodo": da 100 huesos de oro y las huellas del pase mensual completo, para probarlo todo.
-  var verCodigo = false;
+  // "corgitodo" (para probar): suma 100 huesos de oro y 4,500 huellas encima de lo que ya tienes, y abre todo.
+  // "corginada" lo deshace: resta lo mismo y vuelve a cerrar lo que se abrió con el código.
+  var verCodigo = false, BONUS_DORADOS = 100, BONUS_HUELLAS = 4500;
   function usarCodigo(txt) {
     var c = String(txt || "").trim().toLowerCase(), msg = $("ajCodigoMsg");
     if (!c) return;
@@ -2609,12 +2610,31 @@
       // el inicio se vuelve a pintar para que se vean las monturas nuevas
       if (!G && vista) { vista(); ajustes(true); }
     } else if (c === "corgitodo") {
-      save.dorados = Math.max(+save.dorados || 0, metaPase(Corgi.accesorios.length - 1));
-      var falta = metaMon(premiosDe(mesActual()).length - 1) - temp().huellas;
-      if (falta > 0) { temp().huellas += falta; save.huellas += falta; }
-      guardarPremios(); persist();
-      if (msg) msg.textContent = L("¡Listo! Tienes todo el pase dorado y el pase mensual.", "Done! You have both passes unlocked.");
-      if (!G && vista) vista();
+      if (save.bonusPrueba) { if (msg) msg.textContent = L("Ya está puesto. Usa corginada para quitarlo.", "Already on. Use corginada to undo it."); }
+      else {
+        abiertos(); // que paseYa tenga lo que ya era tuyo antes del código
+        var antes = Object.assign({}, save.premiosTemp);
+        save.bonusPrueba = { paseYa: save.paseYa, premios: [] };
+        save.dorados = (+save.dorados || 0) + BONUS_DORADOS;
+        temp().huellas += BONUS_HUELLAS; save.huellas += BONUS_HUELLAS;
+        guardarPremios();
+        save.bonusPrueba.premios = Object.keys(save.premiosTemp).filter(function (id) { return !antes[id]; });
+        persist();
+        if (msg) msg.textContent = L("¡Listo! +100 huesos de oro y +4,500 huellas.", "Done! +100 golden bones and +4,500 paw prints.");
+        if (!G && vista) vista();
+      }
+    } else if (c === "corginada" || c === "coordinada") {
+      var b = save.bonusPrueba;
+      if (!b) { if (msg) msg.textContent = L("No hay nada que quitar.", "Nothing to undo."); }
+      else {
+        save.dorados = Math.max(0, (+save.dorados || 0) - BONUS_DORADOS);
+        temp().huellas = Math.max(0, temp().huellas - BONUS_HUELLAS); save.huellas = Math.max(0, save.huellas - BONUS_HUELLAS);
+        save.paseYa = b.paseYa;
+        b.premios.forEach(function (id) { delete save.premiosTemp[id]; });
+        delete save.bonusPrueba; persist();
+        // lo que el código abrió ya está cargado (mascota, monturas): se vuelve a abrir el juego para quitarlo
+        location.reload();
+      }
     } else if (msg) msg.textContent = L("Ese código no hace nada.", "That code does nothing.");
     var t = $("ajCodigoTxt");
     if (t) { t.value = ""; t.focus(); }
