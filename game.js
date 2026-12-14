@@ -2247,7 +2247,8 @@
         chip(r.tier) + "</td><td>+" + r.pts + "</td></tr>";
     }).join("");
     var curva = campana(o);
-    var retrato = Corgi.svg(corgiDe(), 168);
+    // si eligió un emote en Mis mascotas, su mascota lo hace aquí
+    var em = emoteElegido(), retrato = em ? Emotes.html(em, corgiDe(), 168) : Corgi.svg(corgiDe(), 168);
     var haul = o.results.filter(function (r) { return r.tier >= 0; }).map(function (r, i) {
       return '<span style="--i:' + i + '">' + Corgi.item(r.tier, 40) + "</span>";
     }).join("");
@@ -2709,6 +2710,11 @@
       '<button class="fg-flecha der" type="button" data-cl="pmov" data-v="1" aria-label="' + L("Siguiente", "Next") + '"' + (paseSel < total - 1 ? "" : " disabled") + "></button>" +
       '<ol class="fg-pista">' + pista + "</ol></div>";
   }
+  // El emote elegido, solo si de verdad lo tiene
+  function emoteElegido() {
+    if (!save.emote || !window.Desfile || !window.Emotes) return null;
+    return Desfile.emotes().some(function (a) { return a.modelo === save.emote; }) ? save.emote : null;
+  }
   function clCorgis() {
     var v = closetCorgi, at = save.atuendos[v] || {}, n = abiertos();
     var picks = Corgi.variants.map(function (x, i) {
@@ -2731,6 +2737,11 @@
         (ops.length ? "" : "<em>" + L("Aún no tienes", "None yet") + "</em>") + "</div></div>";
     }).join("");
     picks += bloqueados("raza", function (a) { return Desfile.perro(40); });
+    var mios = window.Desfile && window.Emotes ? Desfile.emotes() : [], em = emoteElegido();
+    filas += '<div class="cl-slot cl-emote"><span>' + L("Emote en el resultado", "Results emote") + '</span><div class="cl-ops">' +
+      op("emote", "", "", !em, L("Nada", "None")) +
+      mios.map(function (a) { return op("emote", "", a.modelo, em === a.modelo, Emotes.html(a.modelo, v, 30), L(a.n[0], a.n[1])); }).join("") +
+      (mios.length ? "" : "<em>" + L("Gánalos en el pase mensual", "Earn them in the monthly pass") + "</em>") + "</div></div>";
     return '<h3 class="picks-t">' + L("Tu mascota", "Your pet") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
       '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota" data-cl="ropa" title="' + L("Toca su ropa para quitársela", "Tap an item to take it off") + '">' + Corgi.svg(v, 144) +
       '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + '</span></div><p class="cl-ropa-ayuda">' + L("Toca su ropa para quitársela", "Tap an item to take it off") + "</p></div><div>" + filas + "</div></div>";
@@ -2927,6 +2938,7 @@
       else delete at[s];
       Corgi.setAtuendos(save.atuendos); persist();
     }
+    if (k === "emote") { save.emote = v || null; persist(); }
     if (k === "psel") paseSel = +v;
     if (k === "pmov") paseSel = Math.max(0, Math.min(Corgi.accesorios.length - 1, paseSel + +v));
     if (k === "pponer" && accAbierto(v)) {
@@ -3375,8 +3387,8 @@
       '<div class="fg-der"><span class="fg-rareza r-' + rz[2] + '">' + L(rz[0], rz[1]) + "</span>" +
       '<h3 class="fg-nombre">' + esc(L(sel.n[0], sel.n[1])) + "</h3>" +
       '<p class="fg-tipo">' + tipoPremio(sel) + " · " + L("Nivel ", "Level ") + (paseMonSel + 1) + "</p>" +
-      (tuyo && !sel.vacio && sel.cat !== "emote" ? '<button class="fg-boton" type="button" data-cl="tab" data-v="' + (sel.cat === "raza" ? "corgis" : "monturas") + '">' +
-          (sel.cat === "raza" ? L("Ir a Mis mascotas", "Go to My pets") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
+      (tuyo && !sel.vacio ? '<button class="fg-boton" type="button" data-cl="tab" data-v="' + (sel.cat === "raza" || sel.cat === "emote" ? "corgis" : "monturas") + '">' +
+          (sel.cat === "emote" ? L("Ponerlo en el resultado", "Use on results") : sel.cat === "raza" ? L("Ir a Mis mascotas", "Go to My pets") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
         : tuyo ? '<button class="fg-boton" type="button" disabled>' + L("Desbloqueado ✓", "Unlocked ✓") + "</button>"
         : '<button class="fg-boton" type="button" disabled>' + huella(18) + L("Faltan " + falta, falta + " to go") + "</button>") + "</div>" +
       '<button class="fg-flecha izq" type="button" data-ms="pmov" data-v="-1" aria-label="' + L("Anterior", "Previous") + '"' + (paseMonSel ? "" : " disabled") + "></button>" +

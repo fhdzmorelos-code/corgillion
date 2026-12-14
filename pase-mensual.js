@@ -393,7 +393,9 @@
       (tonos.length?'<div>'+html+'</div>':'')+'<small>'+aviso+'</small></div>';
   }
   // Monturas y mascotas del pase que el jugador todavía no tiene (para mostrarlas como silueta)
+  // Emotes que el jugador ya ganó en el pase
+  function emotes() { return premios("").filter(function(a){ return a.cat==="emote" && obtenidos[a.nivel]; }); }
   function pendientes() { return premios("").filter(function(a){ return !a.tono && a.cat!=="emote" && !obtenidos[a.nivel]; }); }
   root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas,
-    sincronizar:sincronizar, selector:selector, pintar:pintar, pendientes:pendientes, perro:perroSvg };
+    sincronizar:sincronizar, selector:selector, pintar:pintar, pendientes:pendientes, perro:perroSvg, emotes:emotes };
 })(window);
