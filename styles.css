@@ -1757,3 +1757,7 @@ body.con-paginas #app { padding-top: 128px; }
 /* Botón grande de Modo Party dentro de Ajustes */
 .btn.aj-party { display: block; width: 100%; margin: 14px 0 6px; padding: 18px 12px; font-size: 15px; background: #704fa7; color: #fff5ff; }
 body.party .btn.aj-party { background: #ff9bea; color: var(--ink); }
+
+/* Mascotas y monturas que aún no tienes: silueta negra */
+.pick.bloq svg { filter: brightness(0); opacity: .82; }
+.pick.bloq span { opacity: .75; }

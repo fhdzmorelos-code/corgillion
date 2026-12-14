@@ -245,7 +245,7 @@
         return '<button type="button" data-dm="'+i+'" aria-label="'+a.nivel+'. '+a.n[0]+'" title="'+a.n[0]+' · '+metas[i]+' huellas" class="'+(a.tono?'dm-tono':'dm-especial')+'">'+
           '<small>'+a.nivel+'</small>'+(a.tono?'<i style="--tono:'+a.tono+'"></i>':dibujo(a.modelo,0,72,true))+
           (obtenidos[a.nivel] || metas[i]<=hs?'<b>✓</b>':'')+'</button>';
-      }).join("")+'</div><p>Equipa los premios con ✓ en Mis corgis y Monturas.</p></section></div></div>';
+      }).join("")+'</div><p>Equipa los premios con ✓ en Mis mascotas y Monturas.</p></section></div></div>';
   }
   function actualizar() {
     var caja=document.getElementById("dm-pase");
@@ -264,7 +264,7 @@
     document.getElementById("dm-info").textContent=(obtenidos[a.nivel]?"✓ ":"")+tipo+" · "+metas[sel]+" huellas · "+(sel<10?"Común":sel<20?"Épico":"Legendario");
     document.getElementById("dm-estado").textContent="Nivel "+a.nivel+" · "+(a.faltan ?
       (a.faltan===1?"Falta 1 huella":"Faltan "+a.faltan+" huellas") :
-      "Disponible en "+(a.cat==="raza"?"Mis corgis":"Monturas"));
+      "Disponible en "+(a.cat==="raza"?"Mis mascotas":"Monturas"));
     Array.prototype.forEach.call(caja.querySelectorAll(".dm-rejilla button"),function(b,i){ b.setAttribute("aria-pressed",i===sel?"true":"false"); });
   }
   function iniciar() {
@@ -399,6 +399,8 @@
     return '<div class="dm-paleta"><strong>'+L("Color de esta montura · ","Mount color · ")+nombre+'</strong>'+
       (tonos.length?'<div>'+html+'</div>':'')+'<small>'+aviso+'</small></div>';
   }
+  // Monturas y mascotas del pase que el jugador todavía no tiene (para mostrarlas como silueta)
+  function pendientes() { return premios("").filter(function(a){ return !a.tono && !obtenidos[a.nivel]; }); }
   root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas,
-    sincronizar:sincronizar, selector:selector, pintar:pintar };
+    sincronizar:sincronizar, selector:selector, pintar:pintar, pendientes:pendientes, perro:perroSvg };
 })(window);

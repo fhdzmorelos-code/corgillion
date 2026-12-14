@@ -2726,7 +2726,8 @@
         }).join("") +
         (ops.length ? "" : "<em>" + L("Aún no tienes", "None yet") + "</em>") + "</div></div>";
     }).join("");
-    return '<h3 class="picks-t">' + L("Tu corgi", "Your corgi") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
+    picks += bloqueados("raza", function (a) { return Desfile.perro(40); });
+    return '<h3 class="picks-t">' + L("Tu mascota", "Your pet") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
       '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota" data-cl="ropa" title="' + L("Toca su ropa para quitársela", "Tap an item to take it off") + '">' + Corgi.svg(v, 144) +
       '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + '</span></div><p class="cl-ropa-ayuda">' + L("Toca su ropa para quitársela", "Tap an item to take it off") + "</p></div><div>" + filas + "</div></div>";
   }
@@ -2747,6 +2748,15 @@
     return '<div class="cl-vista"><div class="cl-vista-esc' + (mv.s === "historia" ? " cl-vista-auto" : "") + '">' + grande + '</div><div class="cl-vista-info"><span class="fg-rareza">' + esc(cn(mv.s)) + "</span>" +
       '<h3 class="fg-nombre">' + esc(nombre) + '</h3><p class="fg-tipo">' + esc(Corgi.variants[closetCorgi].name) + " · " + L("Puesta ✓", "Selected ✓") + "</p></div></div>";
   }
+  // Lo del pase mensual que aún no tienes: silueta negra; al tocarla abre el pase
+  function bloqueados(cat, dibujo) {
+    if (!window.Desfile) return "";
+    return Desfile.pendientes().filter(function (a) { return a.cat === cat; }).map(function (a) {
+      var t = L("Se desbloquea en el pase mensual, nivel ", "Unlocks in the monthly pass, level ") + a.nivel;
+      return '<button class="pick bloq' + (cat === "raza" ? "" : " mon") + '" type="button" data-cl="tab" data-v="pasemon" data-n="' + a.nivel + '" title="' + t + '" aria-label="' + t + '">' +
+        dibujo(a) + "<span>" + L("Nivel ", "Level ") + a.nivel + "</span></button>";
+    }).join("");
+  }
   function clMonturas() {
     var globos = Corgi.vehiculos.map(function (veh, i) {
       return '<button class="pick mon' + (i === (save.vehiculo || 0) ? " on" : "") +
@@ -2755,6 +2765,8 @@
     }).join("");
     var mv = monturaVista || { s: "clasica", v: save.vehiculo || 0 };
     var colores = window.Desfile ? Desfile.selector(mv.s, mv.v, L) : "";
+    var sombra = function (a) { return Desfile.dibujo(a.modelo, closetCorgi, 58, true); };
+    globos += bloqueados("clasica", sombra);
     return vistaMontura() + colores + '<h3 class="picks-t">' + esc(cn("clasica")) + '</h3><div class="picks mons">' + globos + "</div>" +
       CC.order.filter(monturasDe).map(function (cat) {
         var piloto = closetCorgi;
@@ -2762,7 +2774,7 @@
           var nom = Corgi.nombresMontura[id] || [id, id];
           return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" type="button" data-cl="montura" data-s="' + cat + '" data-v="' + i + '">' +
             Corgi.viajero(piloto, id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
-        }).join("") + "</div>";
+        }).join("") + bloqueados(cat, sombra) + "</div>";
       }).join("");
   }
 
@@ -2868,7 +2880,7 @@
   function closet(quieta) {
     stopTimer(); G = null; vista = closet;
     if (!quieta) closetCorgi = corgiDe();
-    var tabs = [["pase", L("Pase dorado", "Golden pass")], ["pasemon", L("Pase mensual", "Monthly pass")], ["corgis", L("Mis corgis", "My corgis")], ["monturas", L("Monturas", "Mounts")]];
+    var tabs = [["pase", L("Pase dorado", "Golden pass")], ["pasemon", L("Pase mensual", "Monthly pass")], ["corgis", L("Mis mascotas", "My pets")], ["monturas", L("Monturas", "Mounts")]];
     var html = '<main class="closet-pant pagina" id="closetPantalla"><nav class="cl-tabs">' + tabs.map(function (t) {
         return '<button class="tab' + (closetTab === t[0] ? " on" : "") + '" type="button" data-cl="tab" data-v="' + t[0] + '" aria-pressed="' + (closetTab === t[0]) + '">' + t[1] + "</button>";
       }).join("") + "</nav>" +
@@ -2890,7 +2902,7 @@
     var b = e.target.closest("[data-cl]");
     if (!b) return;
     var k = b.dataset.cl, v = b.dataset.v, s = b.dataset.s;
-    if (k === "tab") closetTab = v;
+    if (k === "tab") { closetTab = v; if (b.dataset.n) paseMonSel = +b.dataset.n - 1; }
     // el corgi que eliges aquí es con el que juegas
     if (k === "corgi" && Corgi.variants[+v]) { closetCorgi = +v; save.corgi = +v; persist(); }
     if (k === "ropa") {
@@ -3355,7 +3367,7 @@
       '<h3 class="fg-nombre">' + esc(L(sel.n[0], sel.n[1])) + "</h3>" +
       '<p class="fg-tipo">' + tipoPremio(sel) + " · " + L("Nivel ", "Level ") + (paseMonSel + 1) + "</p>" +
       (tuyo && !sel.vacio ? '<button class="fg-boton" type="button" data-cl="tab" data-v="' + (sel.cat === "raza" ? "corgis" : "monturas") + '">' +
-          (sel.cat === "raza" ? L("Ir a Mis corgis", "Go to My corgis") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
+          (sel.cat === "raza" ? L("Ir a Mis mascotas", "Go to My pets") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
         : tuyo ? '<button class="fg-boton" type="button" disabled>' + L("Desbloqueado ✓", "Unlocked ✓") + "</button>"
         : '<button class="fg-boton" type="button" disabled>' + huella(18) + L("Faltan " + falta, falta + " to go") + "</button>") + "</div>" +
       '<button class="fg-flecha izq" type="button" data-ms="pmov" data-v="-1" aria-label="' + L("Anterior", "Previous") + '"' + (paseMonSel ? "" : " disabled") + "></button>" +
@@ -3376,7 +3388,7 @@
   function tipoPremio(a) {
     if (a.vacio) return L("Premio por anunciar", "Reward to be announced");
     if (a.tono) return L("Color para tus monturas", "Color for your mounts");
-    if (a.cat === "raza") return L("Nuevo perro para Mis corgis", "New dog for My corgis");
+    if (a.cat === "raza") return L("Nueva mascota para Mis mascotas", "New pet for My pets");
     return L("Montura nueva de ", "New mount for ") + cn(a.cat);
   }
   function misionesPage(quieta) {
