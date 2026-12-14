@@ -239,7 +239,9 @@ for b in R["bloques"]:
         f, n, _, _ = fila(texto, regla)
         if n < MIN or n > MAX: print("FUERA DE RANGO (%d): %s" % (n, texto)); fuera += 1; continue
         print("%6d  %s" % (n, texto)); filas.append(f)
-    bl = {"since": b.get("since"), "filas": filas}
+    bl = {"since": b.get("since")}
+    if b.get("diarioDesde"): bl["diarioDesde"] = b["diarioDesde"]   # fuera del Diario de Clásica hasta esa fecha
+    bl["filas"] = filas
     if b.get("cat"): bl["cat"] = b["cat"]      # "cine": solo en Cine y series (sin "cat": también en Clásica)
     salida["bloques"].append(bl)
 for texto, regla in R.get("completar", []):

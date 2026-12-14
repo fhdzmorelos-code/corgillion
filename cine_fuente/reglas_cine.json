@@ -1841,7 +1841,7 @@
     ]
    ]
   },
-  {"since": "2026-12-14", "filas": [
+  {"since": "2026-12-14", "diarioDesde": "2026-12-15", "filas": [
     ["Nombra una película de terror estrenada en 2020 o después (Horror en IMDb, 1,000+ votos)", {"genero": "Horror", "anio_min": 2020}]
   ]},
   {"since": "2026-12-15", "filas": [["Nombra una película de ciencia ficción de los años 80 (Sci-Fi en IMDb, 1,000+ votos)", {"tipo": "pelicula", "genero": "Sci-Fi", "anio_min": 1980, "anio_max": 1989}]]}

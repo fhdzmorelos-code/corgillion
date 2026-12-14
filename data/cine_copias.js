@@ -11,6 +11,7 @@
     if (ya[p.q] || !SI.test(p.q) || NO.test(p.q)) return;
     ya[p.q] = 1;
     var c = { id: "cine:" + p.q, cat: "cine", q: p.q, since: p.since };
+    if (p.diarioDesde) c.diarioDesde = p.diarioDesde;   // si Clásica la guarda fuera del Diario, en Cine también
     var d = Object.getOwnPropertyDescriptor(p, "answers");
     if (d && d.get) Object.defineProperty(c, "answers", { enumerable: true, configurable: true, get: function () { return p.answers; } });
     else c.answers = p.answers;

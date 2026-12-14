@@ -1635,5 +1635,12 @@ CC.traducciones({
   "Nombra un país cuyo nombre en español lleve la letra U": "Name a country whose Spanish name contains the letter U",
   "Nombra un país que tenga frontera terrestre con exactamente cinco países": "Name a country that shares a land border with exactly five countries",
   "Nombra un país que tenga frontera terrestre con Croacia, Pakistán, Angola o Vietnam": "Name a country that shares a land border with Croatia, Pakistan, Angola or Vietnam",
-  "Nombra un lago de más de 10,000 kilómetros cuadrados": "Name a lake larger than 10,000 square kilometers"
+  "Nombra un lago de más de 10,000 kilómetros cuadrados": "Name a lake larger than 10,000 square kilometers",
+  "Nombra un país cuya bandera tenga algo de color verde (por ejemplo, México)": "Name a country whose flag has some green in it (for example, Mexico)",
+  "Nombra algo que tenga una cadena (por ejemplo, una bicicleta)": "Name something that has a chain (for example, a bicycle)",
+  "Nombra una comida que se prepare envuelta o enrollada (por ejemplo, el tamal)": "Name a food that comes wrapped or rolled up (for example, a tamale)",
+  "Nombra un animal que viva bajo tierra o en una madriguera (por ejemplo, el topo)": "Name an animal that lives underground or in a burrow (for example, the mole)",
+  "Nombra un villano o un jefe de videojuego (por ejemplo, Bowser)": "Name a video game villain or boss (for example, Bowser)",
+  "Nombra una marca que se llame como su fundador (por ejemplo, Ford)": "Name a brand named after its founder (for example, Ford)",
+  "Nombra un objeto cuyo nombre en español junte dos palabras (por ejemplo, sacapuntas)": "Name an object whose Spanish name joins two words (for example, sacapuntas)"
 });

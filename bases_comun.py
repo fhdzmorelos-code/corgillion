@@ -88,7 +88,10 @@ def generar(archivo_reglas, respuestas, NT, NP, var, salida_nombres, salida_regl
                 continue
             print("%6d  %s" % (n, texto))
             filas.append(f)
-        sal["bloques"].append({"since": b.get("since"), "filas": filas})
+        bl = {"since": b.get("since")}
+        if b.get("diarioDesde"): bl["diarioDesde"] = b["diarioDesde"]   # fuera del Diario de Clásica hasta esa fecha
+        bl["filas"] = filas
+        sal["bloques"].append(bl)
     for texto, regla in R.get("completar", []):
         f, n = fila(texto, regla)
         print("%6d  (completa) %s" % (n, texto))

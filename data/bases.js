@@ -54,6 +54,8 @@
           var c = cat;
           if (nombre === "CC_ANIME" && CC.cats.cine && ANIME_ESPECIFICO.test(f[0])) { c = "cine"; CC.add(c, b.since ? { since: b.since } : null, []); }
           var pr = { id: c + ":" + f[0], cat: c, q: f[0], since: b.since || null };
+          // "diarioDesde" del bloque la deja fuera del Diario de Clásica hasta esa fecha (sigue en Libre); Cine y series tiene su propio diario
+          if (b.diarioDesde && c === CAT) { pr.diarioDesde = b.diarioDesde; }
           perezosa(pr, N, f, null);
           CC.cats[c].prompts.push(pr);
         });
