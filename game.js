@@ -41,7 +41,7 @@
 
   // ---------- guardado ----------
   // Los perfiles de prueba locales nunca escriben en la partida normal.
-  var ensayo = window.Desfile && /[?&]ensayo=(\d{1,2})(?:&|$)/.exec(location.search);
+  var ensayo = window.Desfile && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && /[?&]ensayo=(\d{1,2})(?:&|$)/.exec(location.search);
   var nivelPrueba = ensayo ? Math.min(30, +ensayo[1]) : null;
   var KEY = "corgicava.v2" + (ensayo ? ".ensayo." + nivelPrueba : "");
   var save = { corgi: 0, vehiculo: 0, party: false, best: {}, bestParty: {}, daily: {}, dailyParty: {} };
@@ -3249,7 +3249,7 @@
       '<g fill="#1b1f3b" transform="translate(.6 .6)">' + r + '</g><g fill="#ff8fb8">' + r + "</g></svg>";
   }
 
-  // Pase mensual. El primer catálogo se prueba sólo en local antes de asignarle mes.
+  // Pase mensual. Los premios adquiridos se conservan al cambiar de mes.
   // Cada lugar es { id: "AAAA-MM-N", n: [es, en] }; cuando tenga premio puede llevar cat y base (una montura) en lugar de vacio.
   var LUGARES_PASE = 30;
   if (window.Desfile) {

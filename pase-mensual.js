@@ -1,7 +1,7 @@
-// Desfile de medianoche. Vista previa del primer pase, sólo en el equipo local.
+// Desfile de medianoche. Primer pase mensual.
 (function (root) {
   "use strict";
-  if (root.location && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname) && root.location.protocol !== "file:") return;
+
   var C = root.Corgi, px = C.pixel;
   var lista = [
     ["tono","Azul laguna","Lagoon blue","#1688e5"],
@@ -261,7 +261,7 @@
     listaActual.forEach(function(a,i){ a.faltan=obtenidos[a.nivel]?0:Math.max(0,meta(i)-hs); });
     v=piloto;
     metas=listaActual.map(function(a,i){return meta(i);});
-    return '<div id="dm-pase"><header><h2>Desfile de medianoche</h2><span>Vista local · '+hs+' / 4500 huellas</span></header>'+
+    return '<div id="dm-pase"><header><h2>Desfile de medianoche</h2><span>Pase mensual · '+hs+' / 4500 huellas</span></header>'+
       '<div class="dm-columnas"><section class="dm-ficha"><div id="dm-vista" class="kennel"></div>'+
       '<div class="dm-pasos"><button data-dm="menos" aria-label="Anterior">‹</button><strong id="dm-nombre" aria-live="polite"></strong><button data-dm="mas" aria-label="Siguiente">›</button></div>'+
       '<p id="dm-info"></p><p id="dm-estado" aria-live="polite"></p><div class="dm-form"><label>Montura<select id="dm-veh">'+monturas.map(opcion).join("")+'</select></label>'+
