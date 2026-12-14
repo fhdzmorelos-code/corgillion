@@ -3033,6 +3033,9 @@
   save.misiones.cobradas = save.misiones.cobradas || {};
   save.misiones.avisadas = save.misiones.avisadas || {};
   save.huellas = Math.max(0, Math.floor(+save.huellas || 0));
+  // Contador histórico de recompensas: cuántas Nubecitas, Plumas, Huesos, Estrellas, Cometas y Huesos de Oro
+  // ha sacado el jugador (total y por categoría), desde la fecha en "desde". Todavía no tiene uso ni se muestra.
+  if (!save.conteo || !Array.isArray(save.conteo.total)) save.conteo = { desde: today(), total: [0, 0, 0, 0, 0, 0], cat: {} };
   function diaMis() {
     var t = today(), d = save.misiones.dia;
     if (!d || d.fecha !== t) {
@@ -3118,6 +3121,10 @@
   function contarConsigna(p, r) {
     if (!G || G.mode === "practica") return;
     var c = p.cat || G.cat;
+    if (r.tier >= 0 && r.tier < 6) {
+      save.conteo.total[r.tier]++;
+      (save.conteo.cat[c] || (save.conteo.cat[c] = [0, 0, 0, 0, 0, 0]))[r.tier]++;
+    }
     [save.misiones.stats, diaMis().stats].forEach(function (s) {
       if (r.pts > 0) s.resp[c] = (s.resp[c] || 0) + 1;
       if (r.pts >= 20) s.p20[c] = (s.p20[c] || 0) + 1;
