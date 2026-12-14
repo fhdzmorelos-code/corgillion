@@ -3745,14 +3745,6 @@ CC.add("clasica", { since: "2026-12-10" }, [
     "Tú robaste mi corazón;Sukiyaki;Contigo quiero estar;Costumbres;God's Child/God's Child (Baila conmigo)",
     "Ven conmigo;Captive Heart;I'm Getting Used to You"],
 
-  ["Nombra un estampado o un patrón para tela",
-    "Rayas/Rayado/Stripes;Cuadros/Cuadriculado/Checkered/Checks;Lunares/Bolitas/Puntos/Polka dots;Flores/Floral/Flowers",
-    "Animal print/Estampado animal;Leopardo/Leopard;Cebra/Zebra;Camuflaje/Militar/Camouflage;Escocés/Tartán/Tartan/Plaid",
-    "Pata de gallo/Pied de poule/Houndstooth;Cachemira/Paisley;Rombos/Argyle;Tie-dye/Teñido;Vichy/Cuadro vichy/Gingham;Tigre/Tiger;Piel de serpiente/Snakeskin;Corazones/Hearts;Estrellas/Stars",
-    "Espiga/Espiguilla/Herringbone;Zigzag/Chevron;Príncipe de Gales/Prince of Wales check;Tropical;Geométrico/Geometric;Vaca/Cow print;Jaspeado/Marmoleado/Marbled",
-    "Damasco/Damask;Toile de Jouy;Ikat;Batik;Raya diplomática/Diplomática/Pinstripe;Abstracto/Abstract",
-    "Madrás/Madras;Pixelado/Pixel;Bordado otomí/Tenango;Liberty;Ojo de perdiz/Bird's eye;Shibori"],
-
   ["Nombra un trabajo que se pueda hacer a bordo de un barco",
     "Capitán/Captain;Marinero/Sailor;Pescador/Fisherman;Cocinero/Cocinera/Chef/Cook",
     "Grumete/Cabin boy;Timonel/Helmsman;Mesero/Camarero/Waiter;Maquinista/Engineer;Piloto/Pilot;Médico/Doctor;Mecánico/Mechanic",

@@ -1387,7 +1387,6 @@ CC.traducciones({
   "Nombra un objeto que tenga un resorte": "Name an object that has a spring in it",
   "Nombra un animal que pase por una metamorfosis": "Name an animal that goes through metamorphosis",
   "Nombra una canción de Selena (Selena Quintanilla)": "Name a song by Selena (Selena Quintanilla)",
-  "Nombra un estampado o un patrón para tela": "Name a fabric print or pattern",
   "Nombra un trabajo que se pueda hacer a bordo de un barco": "Name a job that can be done aboard a ship",
   "Nombra una empresa de tecnología que no sea de Estados Unidos": "Name a technology company that is not from the United States",
   "Nombra un movimiento que golpee varias veces en un mismo turno": "Name a move that hits multiple times in the same turn",
@@ -1418,7 +1417,6 @@ CC.traducciones({
   "Nombra un país que tenga frontera terrestre con exactamente cuatro países": "Name a country that shares a land border with exactly four countries",
   "Nombra un país de Asia cuyo nombre en español termine en la letra N": "Name an Asian country whose Spanish name ends in N",
   "Nombra una película en la que actúe Gerard Butler": "Name a movie starring Gerard Butler",
-  "Nombra un videojuego de Sega Genesis (Mega Drive)": "Name a Sega Genesis (Mega Drive) video game",
   "Nombra una marca de relojes (por ejemplo, Rolex o Casio)": "Name a watch brand (for example, Rolex or Casio)",
   "Nombra un modelo de carro (por ejemplo, Nissan Tsuru o Ford Mustang)": "Name a car model (for example, Nissan Tsuru or Ford Mustang)",
   "Nombra un videojuego publicado por Xbox (Microsoft)": "Name a game published by Xbox (Microsoft)"
