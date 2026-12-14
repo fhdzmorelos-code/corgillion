@@ -2871,6 +2871,7 @@
     ponerPagina("closet");
     document.body.classList.add("en-closet");
     document.body.setAttribute("data-cltab", closetTab);
+    if (closetTab === "pasemon" && window.Desfile) Desfile.iniciar();
     var pista = app.querySelector(".fg-pista"), carta = app.querySelector(".fg-carta.sel");
     if (pista && carta) {
       var x = carta.parentNode.offsetLeft - (pista.clientWidth - carta.parentNode.offsetWidth) / 2;
@@ -3232,10 +3233,11 @@
       '<g fill="#1b1f3b" transform="translate(.6 .6)">' + r + '</g><g fill="#ff8fb8">' + r + "</g></svg>";
   }
 
-  // Pase mensual: 30 lugares que cambian cada mes. Todavía no tienen premio (llegan después).
+  // Pase mensual. El primer catálogo se prueba sólo en local antes de asignarle mes.
   // Cada lugar es { id: "AAAA-MM-N", n: [es, en] }; cuando tenga premio puede llevar cat y base (una montura) en lugar de vacio.
   var LUGARES_PASE = 30;
   function premiosDe(mes) {
+    if (typeof Desfile !== "undefined") return Desfile.premios(mes);
     var l = [];
     for (var i = 1; i <= LUGARES_PASE; i++) l.push({ id: mes + "-" + i, n: ["Premio " + i, "Reward " + i], vacio: true });
     return l;
@@ -3290,6 +3292,7 @@
   // Mismo estilo que el pase dorado: insignia, el premio en grande, su ficha y la pista de premios del mes
   function msPase() {
     guardarPremios();
+    if (window.Desfile) return Desfile.panel(mesActual(), temp().huellas, corgiDe(), metaMon);
     var mes = mesActual(), lista = premiosDe(mes), n = abiertosMon(), total = lista.length, hs = temp().huellas, dias = diasParaFin();
     if (paseMonSel === null || paseMonSel >= total) paseMonSel = Math.min(n, total - 1);
     var sel = lista[paseMonSel], tuyo = paseMonSel < n || !!save.premiosTemp[sel.id], rz = rarezaMon(paseMonSel), falta = metaMon(paseMonSel) - hs;
@@ -3455,6 +3458,10 @@
   if (enlacePractica) {
     var consigna = CC.cats.geografia.prompts.filter(function (p) { return p.prueba === enlacePractica; })[0];
     if (consigna) return start(consigna.cat, "practica", null, null, consigna);
+  }
+  if (window.Desfile && /[?&]desfile=1(?:&|$)/.test(location.search)) {
+    closetTab = "pasemon";
+    return closet();
   }
   home();
 })();

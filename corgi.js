@@ -387,17 +387,19 @@
       px(21, 48, "#3a3f5c", 6, 2);
   }
   function globoAerostatico(franjas, boca) {
-    return function (corgi, vestido, v) {
+    return function (corgi, vestido, v, tono) {
       var fin = vestido ? 68 : 63;
-      return envoltura(franjas, boca) + cuerdas(18, 12, 44, fin) + cuerdas(29, 35, 44, fin) + llama() +
+      var colores = tono ? [tono].concat(franjas.slice(1)) : franjas;
+      return envoltura(colores, tono ? mezcla(tono, INK, .45) : boca) + cuerdas(18, 12, 44, fin) + cuerdas(29, 35, 44, fin) + llama() +
         '<g transform="translate(12 ' + (vestido ? 46 : 48) + ')">' + corgi + "</g>" + canasta(vestido) +
         '<g transform="translate(24 ' + fin + ')">' + patitas(palDe(v).W) + '</g>';
     };
   }
   // Racimo de globos: los hilos bajan por detrás de la cabeza hasta un arnés en la espalda del corgi
-  function racimo(corgi, vestido) {
+  function racimo(corgi, vestido, v, tono) {
     var bolas = [[24, 9, 6, "#ff922b"], [14, 16, 7, "#ff6b6b"], [33, 15, 7, "#4dabf7"], [10, 29, 6, "#69db7c"], [37, 28, 6, "#cc5de8"], [23, 24, 7, "#ffd43b"]];
     var out = "";
+    if (tono) bolas[0][3] = bolas[1][3] = tono;
     // nudo de los hilos (queda detrás del corgi) y los hilos, que también pasan por detrás
     bolas.forEach(function (b) { out += cuerdas(b[0], b[0] < 24 ? 21 : 26, b[1] + b[2], 60); });
     bolas.forEach(function (b) {
@@ -428,13 +430,13 @@
     return alasDetras(v) + rects(grilla(v), palDe(v)) + brilloAtuendo(v);
   }
   // El corgi en su vehículo: ancho en píxeles; el alto sale de la proporción 48 x 80.
-  function flyer(v, veh, ancho, cls) {
+  function flyer(v, veh, ancho, cls, tono) {
     var k = ((veh || 0) % VEHICULOS.length + VEHICULOS.length) % VEHICULOS.length;
     var at = ATUENDOS[v] || {}, cabeza = ACC_ID[at.cabeza];
     var vestido = !!(at.cuello || at.cuerpo || (cabeza && (cabeza.base || cabeza.id) === "aureola"));
     return '<svg class="flyer-svg ' + (cls || "") + '" width="' + ancho + '" height="' + Math.round(ancho * 80 / 48) +
       '" viewBox="0 0 48 80" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % 5) + 5) % 5].name + '">' +
-      VEHICULOS[k].draw(corgiRects(v), vestido, v) + "</svg>";
+      VEHICULOS[k].draw(corgiRects(v), vestido, v, tono) + "</svg>";
   }
 
   // Globo sin corgi (para el menú): franjas del color de la categoría y la canasta vacía.
@@ -601,9 +603,10 @@
     { n: "Caballero", en: "Gentleman", color: "#237369", luz: "#60b39a", sombra: "#174054" },
     { n: "General", en: "General", color: "#334d89", luz: "#648cc5", sombra: "#272d58" }
   ];
-  function carroceria(i) {
+  function carroceria(i, tono) {
     var c = COCHES[i], laton = "#df9e42", oro = "#ffda78", luz = "#fff1b6", cuero = "#884747";
     var b = lienzo(122, 68), g = lienzo(122, 68), x, lado;
+    if (tono) c = { color: tono, luz: mezcla(tono, "#ffffff", .36), sombra: mezcla(tono, INK, .45) };
     // Respaldo de cuero con costuras, caja trasera y chasis.
     b.pob([26, 27, 32, 25, 42, 26, 50, 43, 76, 43, 76, 50, 32, 50], cuero, INK);
     b.ln(30, 27, 39, 27, "#de8a5a", 2);
@@ -664,9 +667,9 @@
     }
     return { fondo: svgDe(terminar(b)), frente: svgDe(terminar(g)) };
   }
-  function autoHistoria(v, i) {
+  function autoHistoria(v, i, tono) {
     var k = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var c = COCHES[i], coche = c.arte || (c.arte = carroceria(i));
+    var c = COCHES[i], coche = tono ? carroceria(i, tono) : c.arte || (c.arte = carroceria(i));
     var x = i ? 5 : 0, mano = palDe(k).W;
     return '<g transform="translate(' + x + ' ' + x + ')">' + coche.fondo +
       '<g transform="translate(37 0) scale(2)">' + corgiRects(k) + '</g>' + coche.frente +
@@ -846,7 +849,7 @@
 
   // Se reutiliza la animación entre disciplinas para el mismo pelaje y uniforme.
   var pasosPorCorgi = {};
-  function corredor(v, estilo, w, h) {
+  function corredor(v, estilo, w, h, tono) {
     var k = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
     var p = palDe(k), at = ATUENDOS[k] || {}, prenda = ACC_ID[at.cuerpo], cuello = ACC_ID[at.cuello];
     var propio = k === 0 && (cuello || prenda) ? false : at.propio;
@@ -855,15 +858,17 @@
     var equipo = lienzo(40, 30), s = Math.min(w / 40, h / 30);
     var libre = !at.cabeza && (at.propio === false || PROPIO[k] !== "cabeza" || (k === 2 && at.cara));
     if (prenda) uniforme(equipo, prenda);
+    var banda = tono ? { a: mezcla(tono, INK, .35), b: tono, c: mezcla(tono, "#ffffff", .55) } : null;
     // El equipo de cada disciplina cede su lugar a la ropa del clóset.
     if (estilo === 1) {
-      if (libre) pinta(cara, { pal: { a: "#2150a4", b: "#369bf4", c: "#dffaff" },
+      if (libre) pinta(cara, { pal: banda || { a: "#2150a4", b: "#369bf4", c: "#dffaff" },
         px: [[4, 4, "kaaaaaaaaaaaaaak"], [5, 2, "kbbbbbbccccccbbbbbbk"], [6, 2, "kaaaaaaaaaaaaaaaaaak"]] });
-      if (!at.cuerpo && !at.cuello) pinta(cara, { pal: { a: "#2873da", b: "#ffad16", c: "#fff799" },
+      if (!at.cuerpo && !at.cuello) pinta(cara, { pal: { a: tono || "#2873da", b: "#ffad16", c: "#fff799" },
         px: [[16, 6, "aa........aa"], [17, 7, "aa......aa"], [18, 8, "aa....aa"],
           [19, 9, "aakkaa"], [20, 10, "kbck"], [21, 10, "kbbk"]] });
     } else {
       var verde = estilo === 2, tela = verde ? "#32b276" : "#e54a3f", borde = verde ? "#166453" : "#992b40";
+      if (banda) { tela = banda.b; borde = banda.a; }
       if (prenda) {
         // La mochila descansa sobre el lomo. La capa necesita la espalda libre.
         if (prenda.id !== "capa") {
@@ -884,7 +889,7 @@
         equipo.re(10, 11, 7, 1, verde ? "#8fe799" : "#ff9c65");
         equipo.re(12, 14, 2, 2, "#ffdf79");
       }
-      if (verde && libre) pinta(cara, { pal: { a: borde, b: tela, c: "#a2ee84" }, px: ACC_ID.gorra.px });
+      if (verde && libre) pinta(cara, { pal: banda || { a: borde, b: tela, c: "#a2ee84" }, px: ACC_ID.gorra.px });
     }
     if (cuello) vestirCuello(equipo, cara, cuello);
     else if (prenda && k === 0 && at.propio !== false) {
@@ -925,7 +930,13 @@
     gyarados: { x: 26, suelo: 28, s: 1.22, corte: "H10V21H15V25H18V28H38V24H43V14H35V0", silla: "#234b86" }
   };
   var clipJinete = 0;
-  function cuadroEquipado(id, v, d, src, i, piloto) {
+  // Líneas de pintura sobre la chapa y ribete de la silla en las láminas.
+  var FRANJAS = {
+    "avion-0": "M32 26H68L65 28H29Z", "avion-1": "M19 30H54L51 33H20Z",
+    "auto-0": "M27 30H73L70 33H29Z", "auto-1": "M26 32H68L64 35H28Z",
+    "auto-2": "M23 35H58V38H23Z"
+  };
+  function cuadroEquipado(id, v, d, src, i, piloto, tono) {
     var t = ASIENTOS[id], recorte = "", fondo = "", manos = "";
     if (t) {
       var ref = "asiento-" + (++clipJinete), dy = i && t.sube ? -t.sube : 0;
@@ -933,9 +944,11 @@
       recorte = ' clip-path="url(#' + ref + ')"';
       fondo = '<defs><clipPath id="' + ref + '"><path transform="translate(0 ' + dy + ')" d="M0 0' +
         t.corte + 'H' + d.w + 'V' + (d.h - dy) + 'H0Z"/></clipPath></defs><g' + sitio + '>' +
-        (t.silla ? '<path fill="' + t.silla + '" stroke="' + INK + '" d="M-10 -4H10V0L7 2H-7L-10 0Z"/>' : "") +
+        (t.silla ? '<path fill="' + (tono || t.silla) + '" stroke="' + INK + '" d="M-10 -4H10V0L7 2H-7L-10 0Z"/>' : "") +
         '<g transform="translate(-12 -22)">' + piloto + '</g></g>';
       manos = '<g' + sitio + '>' + patitas(palDe(v).W) + '</g>';
+      if (tono && FRANJAS[id]) manos += '<path transform="translate(0 ' + dy + ')" fill="' + tono + '" d="' + FRANJAS[id] + '"/>';
+      if (tono && t.silla) manos += '<g' + sitio + '><path stroke="' + INK + '" stroke-width=".7" fill="' + tono + '" d="M-4 -1H4V2L0 4L-4 2Z"/></g>';
     }
     return fondo + '<image width="' + d.w + '" height="' + d.h + '" href="' + src +
       '" preserveAspectRatio="none" style="image-rendering:pixelated"' + recorte + '/>' + manos;
@@ -943,14 +956,14 @@
   function patitas(color) {
     return '<path fill="' + color + '" stroke="' + INK + '" stroke-width=".8" d="M-8 -1H-4V1H-5V2H-8ZM4 -1H8V2H5V1H4Z"/>';
   }
-  function cuadrosViaje(id, v, d, W, H) {
+  function cuadrosViaje(id, v, d, W, H, tono) {
     var lista = SHINY && d.shiny ? d.shiny : d.frames;
     var k = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
     var cuadros = lista[ASIENTOS[id] ? 0 : k] || lista[0], piloto = ASIENTOS[id] ? corgiRects(k) : "";
     var escala = ' transform="scale(' + W / d.w + ' ' + H / d.h + ')"';
     return cuadros.map(function (src, i) {
       var clase = d.shiny ? 'class="fr" style="--k:' + i + '"' : 'class="' + (i ? "fb" : "fa") + '"';
-      return '<g ' + clase + escala + '>' + cuadroEquipado(id, k, d, src, i, piloto) + "</g>";
+      return '<g ' + clase + escala + '>' + cuadroEquipado(id, k, d, src, i, piloto, tono) + "</g>";
     }).join("");
   }
   function ruedaClasica(x, y) {
@@ -983,8 +996,8 @@
     var base = BASE_CAT[cat][0];
     MONTURAS_CAT[cat] = lista.map(function (d, i) {
       var W = BASE_CAT[cat][1] || d.w, id = base + "-" + i, H = Math.round(W * d.h / d.w);
-      VIAJEROS[id] = { w: W, h: H, clase: "vj-" + base, draw: function (v) {
-        return base === "corre" ? corredor(v, i, W, H) : cuadrosViaje(id, v, d, W, H);
+      VIAJEROS[id] = { w: W, h: H, clase: "vj-" + base, draw: function (v, tono) {
+        return base === "corre" ? corredor(v, i, W, H, tono) : cuadrosViaje(id, v, d, W, H, tono);
       } };
       if (base === "auto") { VIAJEROS[id].faro = [W - 3, Math.round(H * 0.56)]; VIAJEROS[id].cola = [3, Math.round(H * 0.56)]; }
       NOMBRES_MON[id] = [d.n, d.en];
@@ -999,8 +1012,8 @@
     var d = ANIM[id];
     if (!d) return;
     var H = Math.round(W * d.h / d.w), n = d.frames[0].length, o = VIAJEROS[id] || {};
-    VIAJEROS[id] = Object.assign(o, extra || {}, { w: W, h: H, n: n, draw: function (v) {
-      return cuadrosViaje(id, v, d, W, H);
+    VIAJEROS[id] = Object.assign(o, extra || {}, { w: W, h: H, n: n, draw: function (v, tono) {
+      return cuadrosViaje(id, v, d, W, H, tono);
     } });
   }
   // Conserva la altura en juego aunque las hojas nuevas tengan una proporción distinta.
@@ -1013,19 +1026,19 @@
   MONTURAS_CAT.historia = COCHES.map(function (c, i) {
     var id = "veterano-" + i;
     VIAJEROS[id] = { w: i === 2 ? 127 : 126, h: i ? 73 : 68, clase: "vj-veterano",
-      draw: function (v) { return autoHistoria(v, i); } };
+      draw: function (v, tono) { return autoHistoria(v, i, tono); } };
     NOMBRES_MON[id] = [c.n, c.en];
     return id;
   });
   VIAJEROS.veterano = VIAJEROS["veterano-0"];
-  function viajero(v, tipo, ancho) {
+  function viajero(v, tipo, ancho, tono) {
     var o = VIAJEROS[tipo];
     return '<svg class="viajero-svg vj-' + tipo + (o.clase ? " " + o.clase : "") + (o.n ? " n" + o.n + '" style="--n:' + o.n : "") + '" width="' + ancho + '" height="' + Math.round(ancho * o.h / o.w) + '" viewBox="0 0 ' + o.w + " " + o.h +
-      '" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % 5) + 5) % 5].name + '">' + o.draw(v) + "</svg>";
+      '" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % 5) + 5) % 5].name + '">' + o.draw(v, tono) + "</svg>";
   }
 
   root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla, globo: globo,
     viajero: viajero, viajeros: VIAJEROS, monturas: MONTURAS, monturasCat: MONTURAS_CAT, nombresMontura: NOMBRES_MON, setShiny: setShiny,
     accesorios: ACCESORIOS, accSvg: accSvg, setAtuendos: setAtuendos, slotPropio: PROPIO,
-    pixel: { lienzo: lienzo, terminar: terminar } };
+    pixel: { lienzo: lienzo, terminar: terminar, svgDe: svgDe } };
 })(typeof window !== "undefined" ? window : globalThis);

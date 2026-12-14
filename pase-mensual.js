@@ -1,0 +1,316 @@
+// Desfile de medianoche. Vista previa del primer pase, sólo en el equipo local.
+(function (root) {
+  "use strict";
+  if (root.location && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname) && root.location.protocol !== "file:") return;
+  var C = root.Corgi, px = C.pixel;
+  var lista = [
+    ["tono","Azul laguna","Lagoon blue","#1688e5"],
+    ["tono","Mandarina","Tangerine","#ff872e"],
+    ["tono","Verde trébol","Clover green","#35ad51"],
+    ["tono","Rosa chicle","Bubblegum","#ff85bc"],
+    ["clasica","Cometa koi","Koi kite",2],
+    ["tono","Lavanda","Lavender","#ac91fa"],
+    ["tono","Rojo cereza","Cherry red","#c21840"],
+    ["tono","Menta","Mint","#68ecc0"],
+    ["tono","Amarillo taxi","Taxi yellow","#ffcf19"],
+    ["geografia","Avión de papel","Paper plane",4],
+    ["tono","Azul marino","Navy","#253a83"],
+    ["tono","Coral","Coral","#ff6654"],
+    ["tono","Oliva","Olive","#889138"],
+    ["tono","Cielo","Sky blue","#7edaff"],
+    ["historia","Locomotora de vapor","Steam locomotive",17],
+    ["tono","Ciruela","Plum","#863881"],
+    ["tono","Miel","Honey","#dd8b12"],
+    ["tono","Turquesa","Turquoise","#00b4ad"],
+    ["tono","Rosa frambuesa","Raspberry","#e83585"],
+    ["pokemon","Bicicleta de ruta","Road bike",14],
+    ["tono","Bosque","Forest","#116047"],
+    ["tono","Marfil","Ivory","#fff1cb"],
+    ["tono","Violeta eléctrico","Electric violet","#6d30fa"],
+    ["tono","Cobre","Copper","#b45e3a"],
+    ["deportes","Tabla de surf nocturno","Midnight surfboard",25],
+    ["tono","Azul glaciar","Glacier","#b8f6ff"],
+    ["tono","Lima neón","Neon lime","#c4f526"],
+    ["tono","Obsidiana","Obsidian","#272537"],
+    ["tono","Oro solar","Solar gold","#ffb622"],
+    ["raza","Píxel, el dálmata","Pixel the Dalmatian",30]
+  ];
+  var K = "#1b1f3b", W = "#fff9e9", S = "#bed4e9", M = "#6175a0", N = "#383859",
+      Y = "#ffca44", O = "#e98434", R = "#eb4855", D = "#a12749", P = "#ff86a8", F = "#ffdbab",
+      A = "#56e3dc", T = "#199d9e", B = "#3474cc", H = "#87dfff", V = "#7855c2", L = "#c196ff",
+      G = "#57bf78", J = "#1f786e", U = "#94543d", Z = "#cf8551";
+  var g, modelos = [], cache = [], perros = {};
+  // Cada capa se pinta una sola vez. El CSS mueve las piezas sobre su propio eje.
+  function arte(fn) {
+    g = px.lienzo(96, 76);
+    fn();
+    return px.svgDe(px.terminar(g, { sombra: false }));
+  }
+  function r(x, y, w, h, c) { g.re(x, y, w, h, c); }
+  function o(x, y, a, b, c) { g.el(x, y, a, b, c); }
+  function e(x, y, a, b, c) { g.elb(x, y, a, b, c, K); }
+  function p(c, pts) { g.po(pts, c); }
+  function l(c, t, pts) {
+    for (var i = 2; i < pts.length; i += 2) g.ln(pts[i-2], pts[i-1], pts[i], pts[i+1], c, t);
+  }
+  function ojo(x, y, w) {
+    o(x, y, w, w + 1, K); r(x - 1, y - 2, 2, 2, W);
+  }
+  function estrella(x, y, c, m) {
+    r(x - m, y, m * 2 + 1, 1, c); r(x, y - m, 1, m * 2 + 1, c);
+    if (m > 2) r(x - 1, y - 1, 3, 3, c);
+  }
+  function grupo(t, s) { return '<g transform="' + t + '">' + s + '</g>'; }
+  function mover(tipo, s, x, y, retraso) {
+    return '<g class="dm-' + tipo + '" style="transform-origin:' + (x || 0) + 'px ' + (y || 0) +
+      'px;animation-delay:-' + (retraso || 0) + 's">' + s + '</g>';
+  }
+  function brillos(pts, color) {
+    return pts.map(function (v, i) {
+      return mover("luz", arte(function () { estrella(v[0], v[1], color || Y, v[2] || 3); }), v[0], v[1], .39 * i);
+    }).join("");
+  }
+  function piloto(x, suelo, escala) {
+    var k = escala || 1.5;
+    return grupo("translate(" + (x - k * 12) + " " + (suelo - k * 24) + ") scale(" + k + ")", "@P@");
+  }
+  function manos(x, y, distancia) {
+    return arte(function () {
+      [-1, 1].forEach(function (d) {
+        var u = x + (distancia || 9) * d;
+        e(u, y, 4, 3.5, W); r(u - 2, y + 1, 4, 1, S); r(u, y, 1, 1, S);
+      });
+    });
+  }
+  function rueda(x, y, radio, c) {
+    return arte(function () {
+      e(x, y, radio, radio, N); o(x, y, radio-2, radio-2, c || S);
+      if (radio > 6) e(x, y, radio-4, radio-4, M);
+    }) + mover("gira", arte(function () {
+      var a = radio - 2;
+      if (radio > 5) {
+        l(W, 1, [x-a,y,x+a,y]); l(W, 1, [x,y-a,x,y+a]);
+        e(x, y, 3, 3, c || Y);
+      } else { r(x - 1, y - 1, 2, 2, K); r(x + a - 1, y - 1, 1, 2, W); }
+      r(x, y - a, 2, 2, W);
+    }), x, y);
+  }
+  function humo(x, y, color) {
+    return [0, .42, .84].map(function (d) {
+      return mover("humo", arte(function () {
+        o(x, y, 4, 3, color || S); o(x + 2, y - 2, 3, 3, W);
+      }), x, y, d);
+    }).join("");
+  }
+  function agua(y) {
+    return mover("ola", arte(function () {
+      p(B,[5,y,17,y+2,29,y,65,y,77,y-5,91,y-3,81,y+3,58,y+6,25,y+5]);
+      p(A,[8,y-2,24,y+1,48,y+2,72,y-2,81,y-6,91,y-4,79,y,68,y+3,26,y+4]);
+      l(W,2,[13,y,31,y+2,49,y+2]); l(W,2,[66,y,81,y-6,89,y-5]);
+    })) + mover("gota", arte(function () {
+      o(13,y-6,3,2,H); o(6,y-10,2,2,W); o(84,y-11,2,3,A); o(90,y-9,2,1,W);
+    }));
+  }
+  // 02 · Carpa de papel, cola articulada y cesta suspendida.
+  modelos[2] = function () {
+    return mover("cola",arte(function () {
+      p(R,[24,16,4,7,9,17,4,26,25,21]); l(Y,2,[7,11,20,17,7,23]);
+    }),24,18) + arte(function () {
+      l(U,1,[25,23,33,60]); l(U,1,[71,23,63,60]);
+      e(51,17,33,12,R); o(51,22,25,6,F); o(70,17,12,10,W); ojo(73,15,3);
+      for (var x=28;x<60;x+=9) { o(x,16,5,6,D); o(x+2,14,5,6,x%2?Y:W); }
+      r(79,13,4,10,O); r(80,15,2,6,K);
+    }) + piloto(48,64,1.42) + arte(function () {
+      p(U,[30,58,66,58,62,70,34,70]); r(31,58,34,4,Y); r(35,63,26,5,Z);
+      for(var i=36;i<63;i+=5) r(i,63,2,5,F);
+      e(48,64,4,4,R);
+    }) + manos(48,59);
+  };
+  // 04
+  modelos[4] = function () {
+    return mover("planeo", arte(function () {
+      p(S,[6,31,90,38,43,61]); p(W,[6,31,90,38,36,46]);
+      l(B,1,[18,34,34,38,45,36]); r(23,34,3,3,R);
+    }) + piloto(47,44,1.5) + mover("pliegue",arte(function () {
+      p(B,[8,64,90,38,45,66,35,54]); p(H,[10,63,90,38,34,55]);
+      p(W,[6,65,91,37,31,61]); l(T,2,[32,57,44,53,56,53,64,48]); o(31,57,3,3,R);
+      p(S,[36,57,45,65,46,54,86,40]);
+    }),80,41),50,44) + mover("racha",arte(function(){r(6,49,14,1,W);r(9,44,8,1,H);}));
+  };
+  // 17
+  modelos[17] = function () {
+    return humo(73,23) + arte(function(){
+      r(11,14,43,43,J);r(15,17,35,27,T);r(8,11,49,5,D);r(11,10,43,3,R);
+      r(13,13,40,2,Y);r(49,36,33,21,T);e(72,43,11,12,J);
+      r(68,24,10,14,N);r(65,21,16,6,K);r(66,22,14,2,R);
+      r(55,31,7,24,Y);e(82,42,6,6,Y);o(83,41,3,3,W);
+      p(R,[75,53,82,53,91,65,74,64]);
+    })+piloto(32,46,1.24)+arte(function(){
+      r(8,43,45,15,J);r(9,43,45,3,Y);r(6,54,76,4,R);estrella(32,50,Y,3);
+    })+manos(32,44)+rueda(22,59,11,R)+rueda(46,59,11,R)+rueda(69,60,9,Y)+
+      mover("biela",arte(function(){r(21,58,48,3,S);[22,46,69].forEach(function(x){e(x,59,3,3,W);});}));
+  };
+  // 14
+  modelos[14] = function () {
+    function llanta(x) {
+      return mover("gira",arte(function(){
+        var i, a, u, v;
+        e(x,56,15,15,K);o(x,56,13,13,Y);o(x,56,11,11,null);
+        for(i=0;i<4;i++){a=i*Math.PI/4;u=Math.round(11*Math.cos(a));v=Math.round(11*Math.sin(a));l(M,1,[x-u,56-v,x+u,56+v]);}
+        o(x,56,3,3,T);r(x-2,42,4,2,W);
+      }),x,56);
+    }
+    return llanta(19)+llanta(76)+arte(function(){
+      l(R,4,[19,56,36,38,47,56,19,56]);l(R,4,[36,40,64,38,47,56]);
+      l(W,1,[22,55,34,43]);l(T,4,[76,56,64,28,57,28]);l(A,1,[75,54,66,30]);
+      r(24,38,20,4,K);r(26,38,15,2,U);r(56,27,12,3,N);e(69,31,4,4,Y);
+      e(47,56,6,6,S);o(47,56,3,3,K);
+    })+mover("pedal",arte(function(){ l(N,2,[41,56,53,56]);e(53,56,3,3,W); }),47,56)+
+      arte(function(){
+        e(34,34,11,7,"#e08a3c");o(28,32,4,3,"#c26f27");e(23,31,5,4,W);
+      })+
+      grupo("translate(27 5) scale(1.45)",'<svg width="24" height="22" viewBox="0 0 24 22" overflow="hidden">@P@</svg>')+
+      arte(function(){
+        l(K,7,[49,34,59,30]);l(W,5,[49,34,59,30]);e(60,29,4,4,W);
+        l(K,9,[35,36,41,42]);l("#e08a3c",7,[35,36,41,42]);
+      })+
+      mover("pie",arte(function(){
+        l(K,7,[41,44,41,54]);l("#e08a3c",5,[41,44,41,54]);e(41,54,4,3,W);r(37,56,9,2,N);
+      }));
+  };
+  // 25
+  modelos[25] = function () {
+    return mover("ola",arte(function(){
+      p(B,[5,58,9,34,19,21,35,23,38,30,26,28,21,37,27,47,50,57,84,60,67,67,23,67]);
+      p(T,[8,58,12,33,22,26,17,38,23,50,53,63,17,62]);l(A,3,[9,42,14,29,22,23,33,25,36,30]);
+      [13,19,26,33].forEach(function(x){o(x,23+Math.abs(23-x)/2,5,4,W);});
+    }))+mover("surf",piloto(51,53,1.88)+arte(function(){
+      p(V,[16,53,73,47,91,40,86,49,63,57,24,60]);l(P,3,[18,54,71,48,88,43]);
+      l(A,2,[29,57,66,53,82,48]);estrella(65,51,Y,3);
+    }),50,51)+agua(61)+brillos([[11,22],[28,40],[73,22],[86,37],[42,62]],W);
+  };
+  // 30 · Píxel. Orejas, cola, ojos y lengua tienen ritmos independientes.
+  modelos[30] = function () {
+    var cuerpo = arte(function(){
+      e(48,53,18,15,W);o(47,61,15,6,S);o(36,55,5,5,N);o(57,50,5,5,N);
+      e(34,63,7,5,W);e(62,63,7,5,W);
+      [41,55].forEach(function(x){e(x,60,6,10,W);o(x,65,5,3,S);r(x-3,65,1,3,M);r(x,66,1,2,M);});
+      o(41,56,4,3,N);
+      p(D,[30,42,65,42,61,49,49,57,34,49]);p(R,[31,42,63,42,58,49,49,54,34,47]);
+      p(Y,[44,47,50,46,53,49,49,53]);r(47,48,3,2,W);
+      e(48,27,25,20,W);o(48,35,23,11,S);o(48,32,23,12,W);
+      o(36,25,10,10,N);o(39,21,7,8,N);o(50,13,4,3,N);o(55,15,2,2,N);
+      o(61,24,4,1.5,M);o(35,34,4,2,P);o(62,34,4,2,P);
+      o(48,37,12,7,"#fffdfa");o(48,33,5,3,K);r(46,31,3,1,M);
+      l(K,2,[48,34,48,38,44,40,40,38]);l(K,2,[48,38,52,40,56,38]);
+      r(41,35,1,1,N);r(43,36,1,1,N);r(54,35,1,1,N);
+    });
+    return mover("colaPerro",arte(function(){
+      l(K,7,[62,57,73,54,80,45,81,39]);l(W,5,[62,57,73,54,80,45,81,39]);o(79,46,3,3,N);
+    }),63,56)+cuerpo+
+      mover("oreja",arte(function(){p(N,[29,12,20,16,13,28,14,38,19,42,25,39,31,21]);l(M,2,[17,30,20,22,24,19]);}),30,14)+
+      mover("oreja",arte(function(){p(S,[66,12,76,16,83,28,82,38,77,42,71,39,65,21]);p(W,[67,13,75,17,81,28,80,36,76,39,72,35]);
+        o(72,21,4,5,N);o(78,32,3,4,N);o(73,35,2,2,N);
+      }),66,14,.46)+mover("parpado",arte(function(){
+        [38,59].forEach(function(x){ojo(x,28,4);r(x-2,25,3,3,W);r(x+1,30,1,1,W);});
+      }),48,29) + mover("lengua",arte(function(){
+        o(48,41,4,4,P);r(45,40,6,2,P);r(48,40,1,3,R);
+      }),48,39)+brillos([[11,13],[20,54],[85,18],[72,9],[76,63]],Y);
+  };
+  function premios(mes) {
+    return lista.map(function (a, i) {
+      var pintura = a[0] === "tono";
+      return { id: mes+"-"+(i+1), n:[a[1],a[2]], cat:a[0], nivel:i+1,
+        tono:pintura ? a[3] : null, modelo:pintura ? null : a[3] };
+    });
+  }
+  // La pintura se aplica antes de insertar al piloto, nunca sobre el pelaje.
+  var detalles = { 2:R, 4:B, 17:J, 14:R, 25:V };
+  function dibujo(n, v, size, mini, tono) {
+    if (!cache[n]) cache[n] = modelos[n]();
+    var s = cache[n], pal = C.variants[v].pal;
+    if (n === 14) s = s.split("#e08a3c").join(pal.F).split("#c26f27").join(pal.D);
+    if (tono && detalles[n]) s = s.split(detalles[n]).join(tono);
+    if (n !== 30) {
+      if (mini && !perros[v]) perros[v] = C.svg(v,24,"",null).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
+      s = s.replace("@P@", mini ? perros[v] : C.svg(v,24).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,""));
+    }
+    return '<svg class="dm-sprite' + (mini ? ' dm-mini' : '') + '" width="' + size + '" height="' + Math.round(size*76/96) +
+      '" viewBox="0 0 96 76" shape-rendering="crispEdges" aria-hidden="true">' + s + '</svg>';
+  }
+  var monturas = [];
+  C.vehiculos.forEach(function (a,i) { monturas.push({ nombre:a.name, globo:i }); });
+  Object.keys(C.monturasCat).forEach(function(cat) {
+    C.monturasCat[cat].forEach(function(id) { monturas.push({nombre:C.nombresMontura[id][0],id:id}); });
+  });
+  lista.forEach(function(a){ if (a[0] !== "tono" && a[0] !== "raza") monturas.push({nombre:a[1],modelo:a[3]}); });
+  function muestra(i, v, tono) {
+    var m=monturas[i];
+    if (m.modelo) return dibujo(m.modelo,v,300,false,tono);
+    if (m.id) return C.viajero(v,m.id,300,tono);
+    return C.flyer(v,m.globo,140,"",tono);
+  }
+  var sel=0, veh=0, v=0, original=false, listaActual, metas;
+  var categorias={pokemon:"Pokémon",clasica:"Clásica",geografia:"Geografía",historia:"Historia",deportes:"Deportes"};
+  function opcion(a,i) {
+    return '<option value="'+i+'">'+(a.nombre || a.name)+'</option>';
+  }
+  function panel(mes, hs, piloto, meta) {
+    listaActual=premios(mes);
+    v=piloto;
+    metas=listaActual.map(function(a,i){return meta(i);});
+    return '<div id="dm-pase"><header><h2>Desfile de medianoche</h2><span>Vista local · '+hs+' / 4500 huellas</span></header>'+
+      '<div class="dm-columnas"><section class="dm-ficha"><div id="dm-vista" class="kennel"></div>'+
+      '<div class="dm-pasos"><button data-dm="menos" aria-label="Anterior">‹</button><strong id="dm-nombre" aria-live="polite"></strong><button data-dm="mas" aria-label="Siguiente">›</button></div>'+
+      '<p id="dm-info"></p><div class="dm-form"><label>Montura<select id="dm-veh">'+monturas.map(opcion).join("")+'</select></label>'+
+      '<label>Corgi<select id="dm-v">'+C.variants.map(opcion).join("")+'</select></label></div>'+
+      '<button class="dm-original" data-dm="original">Ver original</button></section>'+
+      '<section class="dm-premios"><h3>24 colores · 5 monturas · 1 raza</h3>'+
+      '<div class="dm-rejilla">'+listaActual.map(function(a,i){
+        return '<button type="button" data-dm="'+i+'" aria-label="'+a.nivel+'. '+a.n[0]+'" title="'+a.n[0]+' · '+metas[i]+' huellas" class="'+(a.tono?'dm-tono':'dm-especial')+'">'+
+          '<small>'+a.nivel+'</small>'+(a.tono?'<i style="--tono:'+a.tono+'"></i>':dibujo(a.modelo,0,72,true))+
+          (metas[i]<=hs?'<b>✓</b>':'')+'</button>';
+      }).join("")+'</div><p>Prueba cada tono en las 22 monturas. Tu partida se conserva.</p></section></div></div>';
+  }
+  function actualizar() {
+    var caja=document.getElementById("dm-pase");
+    if (!caja) return;
+    var a=listaActual[sel], tono=a.tono && !original ? a.tono : null;
+    var m=document.getElementById("dm-veh"), p=document.getElementById("dm-v");
+    var boton=caja.querySelector(".dm-original");
+    m.value=veh; p.value=v; m.disabled=!a.tono; p.disabled=a.cat==="raza";
+    m.parentNode.hidden=!a.tono; p.parentNode.hidden=p.disabled;
+    boton.hidden=!a.tono;
+    boton.disabled=!a.tono;
+    boton.textContent=original?"Ver "+a.n[0]:"Ver original";
+    document.getElementById("dm-vista").innerHTML=a.tono?muestra(veh,v,tono):dibujo(a.modelo,v,300,false,null);
+    document.getElementById("dm-nombre").textContent=a.n[0];
+    var tipo=a.tono?(original?"Original":"Color "+a.tono.toUpperCase()):a.cat==="raza"?"Raza nueva":categorias[a.cat];
+    document.getElementById("dm-info").textContent=tipo+" · "+metas[sel]+" huellas · "+(sel<10?"Común":sel<20?"Épico":"Legendario");
+    Array.prototype.forEach.call(caja.querySelectorAll(".dm-rejilla button"),function(b,i){ b.setAttribute("aria-pressed",i===sel?"true":"false"); });
+  }
+  function iniciar() {
+    var caja=document.getElementById("dm-pase");
+    if (!caja) return;
+    caja.onclick=function(e){
+      var b=e.target.closest("[data-dm]");
+      if (!b) return;
+      var k=b.dataset.dm;
+      if(k==="original") original=!original;
+      else {
+        sel=k==="menos"?(sel+29)%30:k==="mas"?(sel+1)%30:+k;
+        original=false;
+        var a=listaActual[sel];
+        if(a.modelo) monturas.forEach(function(m,i){ if(m.modelo===a.modelo) veh=i; });
+      }
+      actualizar();
+    };
+    caja.onchange=function(e){
+      if(e.target.id==="dm-veh") veh=+e.target.value;
+      if(e.target.id==="dm-v") v=+e.target.value;
+      original=false; actualizar();
+    };
+    actualizar();
+  }
+  root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas };
+})(window);
