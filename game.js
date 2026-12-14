@@ -3305,6 +3305,7 @@
   function iconoPremio(a, size) {
     if (a.vacio) return '<span class="pm-vacio" style="--s:' + size + 'px">?</span>';
     if (a.tono) return '<span class="pm-tono" style="--s:' + size + "px;--tono:" + a.tono + '"></span>';
+    if (a.cat === "emote" && window.Emotes) return Emotes.html(a.modelo, corgiDe(), size);
     if (a.modelo && window.Desfile) return Desfile.dibujo(a.modelo, corgiDe(), Math.round(size * 1.25), true);
     return catIcon(a.cat, size);
   }
@@ -3374,7 +3375,7 @@
       '<div class="fg-der"><span class="fg-rareza r-' + rz[2] + '">' + L(rz[0], rz[1]) + "</span>" +
       '<h3 class="fg-nombre">' + esc(L(sel.n[0], sel.n[1])) + "</h3>" +
       '<p class="fg-tipo">' + tipoPremio(sel) + " · " + L("Nivel ", "Level ") + (paseMonSel + 1) + "</p>" +
-      (tuyo && !sel.vacio ? '<button class="fg-boton" type="button" data-cl="tab" data-v="' + (sel.cat === "raza" ? "corgis" : "monturas") + '">' +
+      (tuyo && !sel.vacio && sel.cat !== "emote" ? '<button class="fg-boton" type="button" data-cl="tab" data-v="' + (sel.cat === "raza" ? "corgis" : "monturas") + '">' +
           (sel.cat === "raza" ? L("Ir a Mis mascotas", "Go to My pets") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
         : tuyo ? '<button class="fg-boton" type="button" disabled>' + L("Desbloqueado ✓", "Unlocked ✓") + "</button>"
         : '<button class="fg-boton" type="button" disabled>' + huella(18) + L("Faltan " + falta, falta + " to go") + "</button>") + "</div>" +
@@ -3386,17 +3387,19 @@
   function vistaPremio(a) {
     if (a.vacio || !window.Desfile) return iconoPremio(a, 200);
     if (a.tono) return Desfile.muestra(paseMonVeh % Desfile.monturas.length, corgiDe(), a.tono);
+    if (a.cat === "emote" && window.Emotes) return Emotes.html(a.modelo, corgiDe(), 200);
     return Desfile.dibujo(a.modelo, corgiDe(), 300);
   }
   function pedestalPremio(a) {
     if (a.vacio) return L("Por anunciar", "Coming soon");
     if (a.tono) return Desfile.monturas[paseMonVeh % Desfile.monturas.length].nombre;
-    return a.cat === "raza" ? L("Raza nueva", "New breed") : cn(a.cat);
+    return a.cat === "raza" ? L("Raza nueva", "New breed") : a.cat === "emote" ? Corgi.variants[corgiDe()].name : cn(a.cat);
   }
   function tipoPremio(a) {
     if (a.vacio) return L("Premio por anunciar", "Reward to be announced");
     if (a.tono) return L("Color para tus monturas", "Color for your mounts");
     if (a.cat === "raza") return L("Nueva mascota para Mis mascotas", "New pet for My pets");
+    if (a.cat === "emote") return L("Emote para tu mascota", "Emote for your pet");
     return L("Montura nueva de ", "New mount for ") + cn(a.cat);
   }
   function misionesPage(quieta) {

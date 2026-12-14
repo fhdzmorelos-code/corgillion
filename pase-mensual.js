@@ -6,31 +6,31 @@
   var lista = [
     ["tono","Azul laguna","Lagoon blue","#1688e5"],
     ["tono","Mandarina","Tangerine","#ff872e"],
-    ["tono","Verde trébol","Clover green","#35ad51"],
+    ["emote","Rebote","Bounce","rebote"],
     ["tono","Rosa chicle","Bubblegum","#ff85bc"],
     ["clasica","Cometa koi","Koi kite",2],
     ["tono","Lavanda","Lavender","#ac91fa"],
-    ["tono","Rojo cereza","Cherry red","#c21840"],
+    ["emote","¡Guau!","Woof!","guau"],
     ["tono","Menta","Mint","#68ecc0"],
     ["tono","Amarillo taxi","Taxi yellow","#ffcf19"],
     ["geografia","Avión de papel","Paper plane",4],
     ["tono","Azul marino","Navy","#253a83"],
-    ["tono","Coral","Coral","#ff6654"],
+    ["emote","Corazones","Hearts","corazones"],
     ["tono","Oliva","Olive","#889138"],
     ["tono","Cielo","Sky blue","#7edaff"],
     ["historia","Locomotora de vapor","Steam locomotive",17],
     ["tono","Ciruela","Plum","#863881"],
     ["tono","Miel","Honey","#dd8b12"],
-    ["tono","Turquesa","Turquoise","#00b4ad"],
+    ["emote","Bailecito","Little dance","baile"],
     ["tono","Rosa frambuesa","Raspberry","#e83585"],
     ["tono","Salmón","Salmon","#ff9a7a"],
     ["tono","Bosque","Forest","#116047"],
-    ["tono","Marfil","Ivory","#fff1cb"],
+    ["emote","Siesta","Nap","siesta"],
     ["tono","Violeta eléctrico","Electric violet","#6d30fa"],
     ["tono","Cobre","Copper","#b45e3a"],
     ["deportes","Tabla de surf nocturno","Midnight surfboard",25],
     ["tono","Azul glaciar","Glacier","#b8f6ff"],
-    ["tono","Lima neón","Neon lime","#c4f526"],
+    ["emote","Voltereta","Backflip","voltereta"],
     ["tono","Obsidiana","Obsidian","#272537"],
     ["tono","Oro solar","Solar gold","#ffb622"],
     ["raza","Pecas, el dálmata","Pecas the Dalmatian",30]
@@ -208,7 +208,7 @@
   Object.keys(C.monturasCat).forEach(function(cat) {
     C.monturasCat[cat].forEach(function(id) { monturas.push({nombre:C.nombresMontura[id][0],id:id}); });
   });
-  lista.forEach(function(a){ if (a[0] !== "tono" && a[0] !== "raza") monturas.push({nombre:a[1],modelo:a[3]}); });
+  lista.forEach(function(a){ if (a[0] !== "tono" && a[0] !== "raza" && a[0] !== "emote") monturas.push({nombre:a[1],modelo:a[3]}); });
   function muestra(i, v, tono) {
     var m=monturas[i];
     if (!tono) tono=null;
@@ -328,6 +328,7 @@
   }
   function registrar(a) {
     if (a.tono) { tonos.push(a); return; }
+    if (a.cat==="emote") return;
     if (a.cat==="raza") {
       C.variants.push(pixel);
       C.slotPropio.push("cuello");
@@ -392,7 +393,7 @@
       (tonos.length?'<div>'+html+'</div>':'')+'<small>'+aviso+'</small></div>';
   }
   // Monturas y mascotas del pase que el jugador todavía no tiene (para mostrarlas como silueta)
-  function pendientes() { return premios("").filter(function(a){ return !a.tono && !obtenidos[a.nivel]; }); }
+  function pendientes() { return premios("").filter(function(a){ return !a.tono && a.cat!=="emote" && !obtenidos[a.nivel]; }); }
   root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas,
     sincronizar:sincronizar, selector:selector, pintar:pintar, pendientes:pendientes, perro:perroSvg };
 })(window);
