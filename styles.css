@@ -1684,3 +1684,7 @@ body.con-paginas #app { padding-top: 128px; }
   .ms-cab .btn { margin: 4px 0 0; }
   .ms-leyenda span { font-size: 9px; padding: 3px 7px; }
 }
+
+/* Mis corgis: tocar la ropa del corgi se la quita */
+.closet-pant .cl-flota[data-cl] { cursor: pointer; }
+.cl-ropa-ayuda { margin: 8px 0 0; font-size: 16px; color: #fff; text-shadow: 2px 2px 0 var(--ink); text-align: center; }

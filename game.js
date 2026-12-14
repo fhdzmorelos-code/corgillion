@@ -2715,7 +2715,8 @@
         (ops.length ? "" : "<em>" + L("Aún no tienes", "None yet") + "</em>") + "</div></div>";
     }).join("");
     return '<h3 class="picks-t">' + L("Tu corgi", "Your corgi") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
-      '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota">' + Corgi.svg(v, 144) + '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div></div><div>" + filas + "</div></div>";
+      '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota" data-cl="ropa" title="' + L("Toca su ropa para quitársela", "Tap an item to take it off") + '">' + Corgi.svg(v, 144) +
+      '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + '</span></div><p class="cl-ropa-ayuda">' + L("Toca su ropa para quitársela", "Tap an item to take it off") + "</p></div><div>" + filas + "</div></div>";
   }
   // Monturas de todas las categorías: los globos de Clásica y las de las categorías con viaje propio
   // Arriba, en grande, la última montura que tocaste con tu corgi encima
@@ -2835,6 +2836,21 @@
   }
 
   // El clóset: el pase dorado, tus corgis con su ropa y las monturas, cada pestaña con su color de fondo.
+  // Qué prenda tiene el corgi en la celda (x, y) de su dibujo de 24 x 24: la de más arriba primero, o "propio"
+  function ropaEn(v, at, x, y) {
+    var acc = {}, orden = ["cabeza", "cara", "cuello", "cuerpo"];
+    Corgi.accesorios.forEach(function (a) { acc[a.id] = a; });
+    var tapado = at.propio === false || !!at[Corgi.slotPropio[v]] || (v === 2 && !!at.cara);
+    function toca(filas, dx, dy) {
+      return filas.some(function (f) { var c = x + dx - f[1]; return f[0] === y + dy && c >= 0 && c < f[2].length && f[2][c] !== "."; });
+    }
+    // primero justo donde tocaste y luego una celda alrededor, para que no haya que atinarle al pixel
+    for (var r = 0; r <= 1; r++) for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) {
+      for (var i = 0; i < orden.length; i++) { var a = acc[at[orden[i]]]; if (a && toca(a.px, dx, dy)) return orden[i]; }
+      if (!tapado && toca(Corgi.variants[v].acc, dx, dy)) return "propio";
+    }
+    return null;
+  }
   function closet(quieta) {
     stopTimer(); G = null; vista = closet;
     if (!quieta) closetCorgi = corgiDe();
@@ -2862,6 +2878,13 @@
     if (k === "tab") closetTab = v;
     // el corgi que eliges aquí es con el que juegas
     if (k === "corgi") { closetCorgi = +v; save.corgi = +v; persist(); }
+    if (k === "ropa") {
+      var sv = b.querySelector("svg"), rc = sv.getBoundingClientRect(), ar = save.atuendos[closetCorgi] || (save.atuendos[closetCorgi] = {});
+      var prenda = ropaEn(closetCorgi, ar, Math.floor((e.clientX - rc.left) / rc.width * 24), Math.floor((e.clientY - rc.top) / rc.height * 24));
+      if (!prenda) return;
+      if (prenda === "propio") ar.propio = false; else delete ar[prenda];
+      Corgi.setAtuendos(save.atuendos); persist();
+    }
     if (k === "poner" || k === "propio") {
       var at = save.atuendos[closetCorgi] || (save.atuendos[closetCorgi] = {});
       if (k === "propio") at.propio = v === "1";

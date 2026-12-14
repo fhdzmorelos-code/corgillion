@@ -40,7 +40,11 @@
       frag.appendChild(s);
     }
     if (suelto) frag.appendChild(document.createTextNode(suelto));
-    el.replaceChild(frag, nodo);
+    // todo va dentro de un solo span: en botones con flex y gap las letras sueltas se separaban ("PON É RSELO")
+    var junto = document.createElement("span");
+    junto.className = "acn-txt";
+    junto.appendChild(frag);
+    el.replaceChild(junto, nodo);
   }
 
   function recorre(raiz) {
