@@ -246,6 +246,7 @@
   lista.forEach(function(a){ if (a[0] !== "tono" && a[0] !== "raza") monturas.push({nombre:a[1],modelo:a[3]}); });
   function muestra(i, v, tono) {
     var m=monturas[i];
+    if (!tono) tono=null;
     if (m.modelo) return dibujo(m.modelo,v,300,false,tono);
     if (m.id) return C.viajero(v,m.id,300,tono);
     return C.flyer(v,m.globo,140,"",tono);
@@ -269,8 +270,8 @@
       '<div class="dm-rejilla">'+listaActual.map(function(a,i){
         return '<button type="button" data-dm="'+i+'" aria-label="'+a.nivel+'. '+a.n[0]+'" title="'+a.n[0]+' · '+metas[i]+' huellas" class="'+(a.tono?'dm-tono':'dm-especial')+'">'+
           '<small>'+a.nivel+'</small>'+(a.tono?'<i style="--tono:'+a.tono+'"></i>':dibujo(a.modelo,0,72,true))+
-          (metas[i]<=hs?'<b>✓</b>':'')+'</button>';
-      }).join("")+'</div><p>Prueba cada tono en las 22 monturas. Tu partida se conserva.</p></section></div></div>';
+          (obtenidos[a.nivel] || metas[i]<=hs?'<b>✓</b>':'')+'</button>';
+      }).join("")+'</div><p>Equipa los premios con ✓ en Mis corgis y Monturas.</p></section></div></div>';
   }
   function actualizar() {
     var caja=document.getElementById("dm-pase");
@@ -286,7 +287,7 @@
     document.getElementById("dm-vista").innerHTML=a.tono?muestra(veh,v,tono):dibujo(a.modelo,v,300,false,null);
     document.getElementById("dm-nombre").textContent=a.n[0];
     var tipo=a.tono?(original?"Original":"Color "+a.tono.toUpperCase()):a.cat==="raza"?"Raza nueva":categorias[a.cat];
-    document.getElementById("dm-info").textContent=tipo+" · "+metas[sel]+" huellas · "+(sel<10?"Común":sel<20?"Épico":"Legendario");
+    document.getElementById("dm-info").textContent=(obtenidos[a.nivel]?"✓ ":"")+tipo+" · "+metas[sel]+" huellas · "+(sel<10?"Común":sel<20?"Épico":"Legendario");
     Array.prototype.forEach.call(caja.querySelectorAll(".dm-rejilla button"),function(b,i){ b.setAttribute("aria-pressed",i===sel?"true":"false"); });
   }
   function iniciar() {
@@ -312,5 +313,104 @@
     };
     actualizar();
   }
-  root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas };
+  // El inventario es permanente. En este primer catálogo el contenido de cada
+  // nivel se repite entre meses, pero la selección se guarda por ID de montura.
+  var obtenidos = {}, tonos = [], equipo = {};
+  var pixel = {
+    name:"Píxel", desc:"Dálmata con pañuelo rojo",
+    pal:{F:"#fffaf0", D:"#434459", L:"#ffffff", W:"#fffaf0", C:"#454460", S:"#d9e0ef",
+      a:"#ed4853", b:"#a72d41", y:"#ffd24e", manchas:true},
+    base:[
+      "........................",
+      ".......OOOOOOOOOO.......",
+      ".....OOWWWWWWWWWWOO.....",
+      "...OOWWWWWWWWWWWWWWOO...",
+      "..ODDOWWWDDWWWWWWWOWWO..",
+      ".ODDDOWWWDDWWWWWWWOWWWO.",
+      ".ODDDOWDDWWWWWWWWWOWDDO.",
+      "ODDDDODDDDWWWWWWWWOWDDDO",
+      "ODDDDODDDDDWWWWWWWOWWWWO",
+      "ODDDDODOHDDWWWWHOWODWWWO",
+      ".ODDODDOODWWWWWOOWWODDO.",
+      ".OOOWWDDDWWWWWWWWWWWOOO.",
+      "...OWBWWWWOOOOWWWWBWO...",
+      "...OWWWWWWWOOWWWWWWWO...",
+      "....OWWWWOWOOWOWWWWO....",
+      ".....OOWWWTTTTWWWOO.....",
+      "....OOWOOWWWWWWOOOWO....",
+      "...OWWWWWWWWWWWWWWWWO...",
+      "...OWWWWWWWWWWWWDWWWO...",
+      "...ODDWWWWWWWWWWDDWWO...",
+      "...ODDOWWWWWWWWWWOWWO...",
+      "...OWWOWWWOWWOWWWOWWO...",
+      "...OSSOWWWOWWOWSWOSSO...",
+      "....OO.OOO.OO.OOO.OO...."
+    ],
+    acc:[[16,5,"aaaaaaaaaaaaaa"],[17,7,"baaaaaaaab"],[18,9,"aayyaa"],[19,10,"baab"],[20,11,"aa"]]
+  };
+  function registrar(a) {
+    if (a.tono) { tonos.push(a); return; }
+    if (a.cat==="raza") {
+      C.variants.push(pixel);
+      C.slotPropio.push("cuello");
+      return;
+    }
+    var id="desfile-"+a.modelo;
+    if (a.cat==="clasica") {
+      C.vehiculos.push({name:a.n[0], en:a.n[1], especial:function(v,w,cls,tono){
+        return '<svg class="flyer-svg dm-koi '+(cls||"")+'" width="'+w+'" height="'+Math.round(w*80/48)+'" viewBox="0 0 48 80" aria-label="Cometa koi">'+
+          grupo("translate(-14 10) scale(.79)",dibujo(a.modelo,v,96,false,tono))+'</svg>';
+      }});
+      return;
+    }
+    C.nombresMontura[id]=a.n;
+    var w=a.cat==="historia"?124:a.cat==="deportes"?88:100;
+    C.viajeros[id]={ w:w,h:Math.round(w*76/96),clase:"vj-desfile", draw:function(v,tono){
+      return dibujo(a.modelo,v,w,false,tono);
+    }};
+    // El ciclista circula al nivel del camino de la categoría.
+    if (a.modelo===14) C.viajeros[id].alto=[-26,-24];
+    C.monturasCat[a.cat].push(id);
+  }
+  function sincronizar(save) {
+    var ganados={};
+    Object.keys(save.premiosTemp || {}).forEach(function(id){
+      var m=/^(\d{4}-\d{2})-(\d+)$/.exec(id);
+      if(m && save.premiosTemp[id]===m[1]) ganados[+m[2]]=true;
+    });
+    premios("").forEach(function(a){
+      if(!ganados[a.nivel] || obtenidos[a.nivel]) return;
+      registrar(a);
+      obtenidos[a.nivel]=true;
+    });
+    equipo={};
+    if (!save.tonosMontura || typeof save.tonosMontura!=="object") save.tonosMontura={};
+    Object.keys(save.tonosMontura).forEach(function(id){
+      var elegido=save.tonosMontura[id];
+      if(tonos.some(function(a){ return a.tono===elegido; })) equipo[id]=elegido;
+    });
+    C.setTonos(equipo);
+  }
+  function clave(cat,i) { return cat==="clasica" ? "globo-"+i : C.monturasCat[cat][i]; }
+  function pintar(save,cat,i,c) {
+    var id=clave(cat,i);
+    if(!id || (c && !tonos.some(function(a){ return a.tono===c; }))) return false;
+    if(c) save.tonosMontura[id]=equipo[id]=c;
+    else { delete save.tonosMontura[id]; delete equipo[id]; }
+    return true;
+  }
+  function selector(cat,i,L) {
+    var actual=equipo[clave(cat,i)] || "", nombre="Original";
+    function boton(c,n) {
+      if (actual===c) nombre=n;
+      return '<button type="button" class="dm-muestra" data-cl="tinte" data-v="'+c+'" aria-pressed="'+(actual===c)+
+        '" title="'+n+'" aria-label="'+n+'" style="--muestra:'+(c||"transparent")+'">'+(c?(actual===c?"✓":""):"↺")+'</button>';
+    }
+    var html=boton("",nombre);
+    tonos.forEach(function(a){ html+=boton(a.tono,L(a.n[0],a.n[1])); });
+    return '<div class="dm-paleta"><strong>'+L("Color de esta montura · ","Mount color · ")+nombre+'</strong>'+
+      (tonos.length?'<div>'+html+'</div>':'<p>'+L("Consigue tu primer color en el Pase mensual.","Earn your first color in the monthly pass.")+'</p>')+'</div>';
+  }
+  root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas,
+    sincronizar:sincronizar, selector:selector, pintar:pintar };
 })(window);

@@ -40,12 +40,14 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- guardado ----------
-  var KEY = "corgicava.v2";
+  // Los perfiles de prueba locales nunca escriben en la partida normal.
+  var ensayo = window.Desfile && /[?&]ensayo=(\d{1,2})(?:&|$)/.exec(location.search);
+  var nivelPrueba = ensayo ? Math.min(30, +ensayo[1]) : null;
+  var KEY = "corgicava.v2" + (ensayo ? ".ensayo." + nivelPrueba : "");
   var save = { corgi: 0, vehiculo: 0, party: false, best: {}, bestParty: {}, daily: {}, dailyParty: {} };
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* sin guardado */ }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* sin guardado */ } }
-  if (!(save.vehiculo >= 0 && save.vehiculo < Corgi.vehiculos.length)) save.vehiculo = 0;   // el paraguas ya no existe
-  if (!(save.montura >= 0 && save.montura < Corgi.monturas.length)) save.montura = 0;
+
   if (!save.montCat || typeof save.montCat !== "object") save.montCat = {};   // montura elegida en Geografía, Cine y Deportes
   Corgi.setShiny(!!save.shiny);
   save.dorados = Math.max(0, Math.floor(+save.dorados || 0));   // puntos dorados del pase (ver Clóset)
@@ -1334,7 +1336,7 @@
     var tipo = viajeroDe(G.cat);
     var dib = Corgi.viajeros[tipo], esc = T.escala[chico() ? 1 : 0], w = dib.w * esc, h = Math.round(w * dib.h / dib.w);
     fl.firstChild.innerHTML = Corgi.viajero(corgiDe(), tipo, w);
-    VJ.arriba = Math.max(VJ.hud + 40, VJ.S * PX - T.alto[chico() ? 1 : 0] - h);
+    VJ.arriba = Math.max(VJ.hud + 40, VJ.S * PX - (dib.alto || T.alto)[chico() ? 1 : 0] - h);
     fl.style.width = w + "px"; fl.style.left = Math.round(VJ.vx * PX - w / 2) + "px"; fl.style.top = VJ.arriba + "px";
     // dónde quedó el vehículo, en puntos del lienzo (para su sombra y sus faros)
     VJ.veh = { x: Math.round(VJ.vx * PX - w / 2) / PX, y0: VJ.arriba / PX, y: VJ.arriba / PX, u: esc / PX, w: dib.w, h: dib.h, faro: dib.faro, cola: dib.cola };
@@ -2748,7 +2750,9 @@
         '" type="button" data-cl="montura" data-s="clasica" data-v="' + i + '">' +
         Corgi.flyer(closetCorgi, i, 36) + "<span>" + esc(L(veh.name, veh.en)) + "</span></button>";
     }).join("");
-    return vistaMontura() + '<h3 class="picks-t">' + esc(cn("clasica")) + '</h3><div class="picks mons">' + globos + "</div>" +
+    var mv = monturaVista || { s: "clasica", v: save.vehiculo || 0 };
+    var colores = window.Desfile ? Desfile.selector(mv.s, mv.v, L) : "";
+    return vistaMontura() + colores + '<h3 class="picks-t">' + esc(cn("clasica")) + '</h3><div class="picks mons">' + globos + "</div>" +
       CC.order.filter(monturasDe).map(function (cat) {
         var piloto = closetCorgi;
         return '<h3 class="picks-t">' + esc(cn(cat)) + '</h3><div class="picks mons">' + monturasDe(cat).map(function (id, i) {
@@ -2885,7 +2889,7 @@
     var k = b.dataset.cl, v = b.dataset.v, s = b.dataset.s;
     if (k === "tab") closetTab = v;
     // el corgi que eliges aquí es con el que juegas
-    if (k === "corgi") { closetCorgi = +v; save.corgi = +v; persist(); }
+    if (k === "corgi" && Corgi.variants[+v]) { closetCorgi = +v; save.corgi = +v; persist(); }
     if (k === "ropa") {
       var sv = b.querySelector("svg"), rc = sv.getBoundingClientRect(), ar = save.atuendos[closetCorgi] || (save.atuendos[closetCorgi] = {});
       var prenda = ropaEn(closetCorgi, ar, Math.floor((e.clientX - rc.left) / rc.width * 24), Math.floor((e.clientY - rc.top) / rc.height * 24));
@@ -2908,7 +2912,12 @@
       if (ap[pa.slot] === v) delete ap[pa.slot]; else ap[pa.slot] = v;
       Corgi.setAtuendos(save.atuendos); persist();
     }
+    if (k === "tinte" && window.Desfile) {
+      var mv = monturaVista || { s: "clasica", v: save.vehiculo || 0 };
+      if (Desfile.pintar(save, mv.s, mv.v, v)) persist();
+    }
     if (k === "montura") {
+      if (!(s === "clasica" ? Corgi.vehiculos : monturasDe(s) || [])[+v]) return;
       monturaVista = { s: s, v: +v };
       if (s === "clasica") save.vehiculo = +v;
       else if (s === "pokemon") save.montura = +v;
@@ -2916,6 +2925,13 @@
       persist();
     }
     closet(true);
+    if (k === "montura" && window.Desfile) {
+      var panelColor = app.querySelector(".dm-paleta");
+      var rect = panelColor.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        app.querySelector(".cl-vista").scrollIntoView({ block:"start", behavior:reduce ? "auto" : "smooth" });
+      }
+    }
   });
 
   // ---------- Récords: su propia página ----------
@@ -3236,6 +3252,15 @@
   // Pase mensual. El primer catálogo se prueba sólo en local antes de asignarle mes.
   // Cada lugar es { id: "AAAA-MM-N", n: [es, en] }; cuando tenga premio puede llevar cat y base (una montura) en lugar de vacio.
   var LUGARES_PASE = 30;
+  if (window.Desfile) {
+    if (ensayo && !save.ensayoCreado) {
+      save.ensayoCreado = true;
+      temp().huellas = metaMon(nivelPrueba - 1);
+    }
+    guardarPremios();
+  }
+  if (!(save.vehiculo >= 0 && save.vehiculo < Corgi.vehiculos.length)) save.vehiculo = 0;
+  if (!(save.montura >= 0 && save.montura < Corgi.monturasCat.pokemon.length)) save.montura = 0;
   function premiosDe(mes) {
     if (typeof Desfile !== "undefined") return Desfile.premios(mes);
     var l = [];
@@ -3251,6 +3276,7 @@
   function guardarPremios() {
     var l = premiosDe(mesActual()), n = abiertosMon(), nuevo = false;
     for (var i = 0; i < n; i++) if (!save.premiosTemp[l[i].id]) { save.premiosTemp[l[i].id] = mesActual(); nuevo = true; }
+    if (typeof Desfile !== "undefined") Desfile.sincronizar(save);
     if (nuevo) persist();
   }
   function iconoPremio(a, size) { return a.vacio ? '<span class="pm-vacio" style="--s:' + size + 'px">?</span>' : catIcon(a.cat, size); }
@@ -3458,6 +3484,16 @@
   if (enlacePractica) {
     var consigna = CC.cats.geografia.prompts.filter(function (p) { return p.prueba === enlacePractica; })[0];
     if (consigna) return start(consigna.cat, "practica", null, null, consigna);
+  }
+  if (ensayo) {
+    var avisoEnsayo = document.createElement("div");
+    avisoEnsayo.className = "dm-ensayo";
+    avisoEnsayo.textContent = "Prueba local · Nivel " + nivelPrueba;
+    document.body.appendChild(avisoEnsayo);
+  }
+  if (window.Desfile && /[?&]vestidor=1(?:&|$)/.test(location.search)) {
+    closetTab = "monturas";
+    return closet();
   }
   if (window.Desfile && /[?&]desfile=1(?:&|$)/.test(location.search)) {
     closetTab = "pasemon";

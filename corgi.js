@@ -267,7 +267,7 @@
   }
   // La cuadrícula del corgi con su accesorio propio y su atuendo (las celdas pueden ser letras o colores "#rrggbb").
   function grilla(v, at) {
-    var g = BASE.map(function (r) { return r.split(""); });
+    var g = (VARIANTS[v].base || BASE).map(function (r) { return r.split(""); });
     at = at === undefined ? ATUENDOS[v] || {} : at || {};
     var tapa = at.propio === false || !!at[PROPIO[v]] || (v === 2 && !!at.cara);   // el casco de Brady también tapa la cara
     if (!tapa) VARIANTS[v].acc.forEach(function (a) {
@@ -430,12 +430,16 @@
     return alasDetras(v) + rects(grilla(v), palDe(v)) + brilloAtuendo(v);
   }
   // El corgi en su vehículo: ancho en píxeles; el alto sale de la proporción 48 x 80.
+  var tonosMontura = {};
+  function setTonos(tonos) { tonosMontura = tonos || {}; }
   function flyer(v, veh, ancho, cls, tono) {
     var k = ((veh || 0) % VEHICULOS.length + VEHICULOS.length) % VEHICULOS.length;
+    if (tono === undefined) tono = tonosMontura["globo-" + k];
+    if (VEHICULOS[k].especial) return VEHICULOS[k].especial(v, ancho, cls, tono);
     var at = ATUENDOS[v] || {}, cabeza = ACC_ID[at.cabeza];
     var vestido = !!(at.cuello || at.cuerpo || (cabeza && (cabeza.base || cabeza.id) === "aureola"));
     return '<svg class="flyer-svg ' + (cls || "") + '" width="' + ancho + '" height="' + Math.round(ancho * 80 / 48) +
-      '" viewBox="0 0 48 80" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % 5) + 5) % 5].name + '">' +
+      '" viewBox="0 0 48 80" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length].name + '">' +
       VEHICULOS[k].draw(corgiRects(v), vestido, v, tono) + "</svg>";
   }
 
@@ -819,6 +823,7 @@
     g.elb(20, y, 14, 6, p.F, INK);
     g.el(21, y + 2, 9, 3, p.W);
     g.el(12, y, 5, 4, p.D);
+    if (p.manchas) { g.el(10, y - 2, 2, 2, INK); g.el(16, y + 2, 2, 1, INK); }
     pata(12, 6, true);
     pata(25, 8, true);
     g.el(12, y, 4, 3.5, p.F);
@@ -902,7 +907,7 @@
     // sin las dos filas de pies del retrato sentado.
     for (var y = 15; y < 23; y++) {
       for (var x = 0; x < 24; x++) {
-        if (cara[y][x] !== BASE[y][x]) continue;
+        if (cara[y][x] !== (VARIANTS[k].base || BASE)[y][x]) continue;
         if ((prenda && prenda.id !== "capa") || y >= 20 || x < 7 || x >= 18) cara[y][x] = ".";
         else if (x === 17) cara[y][x] = "O";
       }
@@ -1033,12 +1038,13 @@
   VIAJEROS.veterano = VIAJEROS["veterano-0"];
   function viajero(v, tipo, ancho, tono) {
     var o = VIAJEROS[tipo];
+    if (tono === undefined) tono = tonosMontura[tipo];
     return '<svg class="viajero-svg vj-' + tipo + (o.clase ? " " + o.clase : "") + (o.n ? " n" + o.n + '" style="--n:' + o.n : "") + '" width="' + ancho + '" height="' + Math.round(ancho * o.h / o.w) + '" viewBox="0 0 ' + o.w + " " + o.h +
-      '" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % 5) + 5) % 5].name + '">' + o.draw(v, tono) + "</svg>";
+      '" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length].name + '">' + o.draw(v, tono) + "</svg>";
   }
 
   root.Corgi = { svg: svg, item: item, icon: icon, variants: VARIANTS, flyer: flyer, vehiculos: VEHICULOS, mezcla: mezcla, globo: globo,
     viajero: viajero, viajeros: VIAJEROS, monturas: MONTURAS, monturasCat: MONTURAS_CAT, nombresMontura: NOMBRES_MON, setShiny: setShiny,
     accesorios: ACCESORIOS, accSvg: accSvg, setAtuendos: setAtuendos, slotPropio: PROPIO,
-    pixel: { lienzo: lienzo, terminar: terminar, svgDe: svgDe } };
+    setTonos: setTonos, pixel: { lienzo: lienzo, terminar: terminar, svgDe: svgDe } };
 })(typeof window !== "undefined" ? window : globalThis);
