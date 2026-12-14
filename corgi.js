@@ -235,11 +235,13 @@
         '</g>';
     }).join("") + "</g>";
   }
-  function brilloAtuendo(v, at) {
+  function brilloAtuendo(v, at, corriendo) {
     var traje = at === undefined ? ATUENDOS[v] : at, s = "";
     if (traje) ORDEN_SLOT.forEach(function (slot) {
       var a = ACC_ID[traje[slot]];
-      if (a && a.luces) s += destellos(a.base === "aureola" ? a.luces.map(function (p) {
+      if (corriendo && a && a.luces && slot === "cuerpo") {
+        s += destellos([[-6, 15], [6, 15], [15, 19], [0, 20]]);
+      } else if (a && a.luces) s += destellos(a.base === "aureola" ? a.luces.map(function (p) {
         return p[1] < 12 ? p : [p[0] + (p[0] < 12 ? -4 : 4), p[1]];
       }) : a.luces);
     });
@@ -681,10 +683,122 @@
     [1, 14, 12, 23, 34, 24,  6, 24, 28, 27],
     [2, 16, 17, 24, 30, 26, 11, 26, 23, 27],
     [2, 17, 19, 26, 25, 26, 16, 27, 21, 24],
-    [1, 16, 14, 26, 24, 23, 12, 27, 26, 23],
-    [0, 14,  9, 25, 31, 21,  6, 25, 30, 21]
+    [1, 16, 14, 26, 24, 23, 12, 27, 25, 25],
+    [0, 14,  9, 25, 31, 21,  6, 25, 31, 23]
   ];
-  function zancada(p, paso) {
+  // Perfil del uniforme en la misma rejilla de 40 × 30 que la zancada.
+  // Las filas siguen la curva de la cadera, la cintura y el cuello.
+  function uniforme(g, prenda) {
+    var tipo = prenda.base || prenda.id, p = prenda.pal;
+    if (tipo === "capa") {
+      g.ln(16, 13, 25, 17, INK, 5);
+      g.ln(16, 13, 25, 17, p.b, 3);
+      g.ln(26, 17, 33, 15, INK, 4);
+      g.ln(26, 17, 33, 15, p.a, 2);
+      g.ln(22, 17, 28, 17, p.b, 2);
+      return;
+    }
+    var metal = tipo === "armadura", traje = tipo === "astronauta", frac = tipo === "smoking";
+    var oro = !!prenda.luces, luz = oro ? p.l : frac ? "#626681" : traje ? "#ffffff" : p.c;
+    var base = oro ? p.o : frac ? p.a : p.b, sombra = oro ? p.d : frac ? "#23253c" : p.a;
+    var ribete = oro ? p.a : mezcla(base, sombra, .55);
+    // El borde inferior se estrecha para dejar sitio a las patas al flexionar.
+    var perfilTorso = [[13, 23], [10, 28], [9, 31], [8, 32], [7, 34], [7, 34],
+      [7, 34], [8, 34], [9, 33], [12, 33], [15, 32], [17, 30], [19, 26]];
+    perfilTorso.forEach(function (f, i) {
+      var x = f[0], y = 11 + i, w = f[1] - x + 1;
+      g.re(x, y, w, 1, INK);
+      if (!i || i === perfilTorso.length - 1) return;
+      var anterior = perfilTorso[i - 1], inferior = perfilTorso[i + 1];
+      var iz = Math.max(x + 1, anterior[0], inferior[0]), de = Math.min(f[1] - 1, anterior[1], inferior[1]);
+      var color = i < 3 ? luz : i < 8 ? base : i < 10 ? ribete : sombra;
+      g.re(iz, y, de - iz + 1, 1, color);
+      if (i > 5) g.re(iz, y, 2, 1, sombra);
+    });
+    if (metal) {
+      // Placas solapadas, remaches y escudo sobre el esternón.
+      [10, 15, 20].forEach(function (x) {
+        g.ln(x + 1, 13, x - 1, 18, sombra);
+        g.ln(x + 2, 13, x, 18, luz);
+        g.px(x + 2, 17, sombra);
+        g.px(x + 2, 16, luz);
+      });
+      g.ln(10, 18, 21, 20, sombra);
+      g.ln(11, 19, 21, 21, luz);
+      g.po([22, 15, 34, 15, 33, 20, 28, 23, 22, 20], sombra);
+      g.po([23, 16, 33, 16, 32, 19, 28, 22, 23, 19], base);
+      g.ln(24, 17, 28, 20, luz);
+      g.ln(28, 20, 32, 17, luz);
+      g.elb(28, 18, 2.6, 2.6, oro ? p.j : "#5088c7", INK);
+      g.px(27, 17, oro ? p.b : luz);
+    } else if (traje) {
+      // Costuras del traje presurizado y módulo de control.
+      [11, 16].forEach(function (x) {
+        g.ln(x + 2, 13, x, 19, ribete, 2);
+        g.ln(x + 2, 13, x, 18, luz);
+      });
+      g.re(9, 16, 12, 2, oro ? p.j : p.c);
+      g.re(24, 16, 9, 5, INK);
+      g.re(25, 17, 7, 3, sombra);
+      g.re(26, 18, 3, 1, oro ? p.j : "#89f5ff");
+      g.re(30, 18, 1, 1, oro ? p.b : p.c);
+    } else {
+      // La camisa asoma bajo las solapas del esmoquin o la gabardina.
+      g.po([21, 14, 34, 14, 28, 22], frac ? p.b : "#fff1d2");
+      g.ln(21, 15, 27, 21, sombra, 2);
+      g.ln(32, 15, 29, 20, sombra, 2);
+      g.ln(22, 15, 26, 19, luz);
+      g.ln(32, 15, 30, 18, luz);
+      g.ln(9, 15, 16, 16, ribete);
+      if (frac) {
+        g.po([24, 15, 31, 18, 31, 15, 24, 18], p.c);
+        g.re(27, 16, 2, 1, "#ad2245");
+        g.re(13, 18, 5, 1, p.b);
+        g.re(14, 17, 3, 1, p.c);
+      } else {
+        g.ln(9, 18, 22, 20, sombra, 2);
+        g.re(15, 18, 4, 3, INK);
+        g.re(16, 19, 2, 1, luz);
+      }
+      g.px(28, 19, INK);
+      g.px(28, 21, luz);
+    }
+    // Hombrera o manga del lado visible, por encima de la unión con la pata.
+    g.elb(21, 17.5, 4.7, 4, base, INK);
+    g.re(19, 15, 4, 1, luz);
+    g.re(18, 16, 2, 1, luz);
+    g.re(18, 19, 6, 1, sombra);
+    if (metal || traje) {
+      g.re(19, 20, 4, 1, ribete);
+      g.re(20, 17, 2, 1, metal ? luz : oro ? p.j : p.c);
+    }
+  }
+
+  function telaEnCarrera(g, paso, prenda) {
+    var tipo = prenda.base || prenda.id, p = prenda.pal, y = 18 + paso[0];
+    if (tipo === "capa") {
+      // El broche sigue el hombro, pero el vuelo de la tela se retrasa con la cola.
+      var punta = paso[1] - 6;
+      g.po([0, punta, 7, punta + 1, 14, y - 9, 22, y - 4, 14, y, 6, punta + 7, 1, punta + 5, 4, punta + 3], INK);
+      g.po([2, punta + 1, 8, punta + 2, 14, y - 8, 21, y - 4, 14, y - 1, 6, punta + 6, 3, punta + 5, 6, punta + 3], p.b);
+      g.ln(6, punta + 5, 16, y - 3, p.a, 2);
+      g.ln(7, punta + 2, 14, y - 6, p.c);
+      return;
+    }
+    // La manga se orienta hacia el pie, sin cambiar de largo al recogerlo.
+    function manga(x, j, color, largo) {
+      var dx = paso[j] - x, dy = paso[j + 1] - y;
+      var t = Math.min(.68, largo / Math.sqrt(dx * dx + dy * dy));
+      var u = Math.round(x + dx * t), v = Math.round(y + dy * t);
+      g.ln(x, y, u, v, INK, 6);
+      g.ln(x, y, u, v, color, 4);
+      g.re(u - 1, v, 3, 1, prenda.luces ? p.l : tipo === "armadura" ? p.c : p.b);
+    }
+    manga(25, 8, prenda.luces ? p.o : p.a, 3);
+    if (tipo === "astronauta" || tipo === "armadura") manga(12, 6, p.a, 2);
+  }
+
+  function zancada(p, paso, prenda) {
     var g = lienzo(40, 30), y = 18 + paso[0], cola = paso[1];
     function pata(x, j, cerca) {
       var u = paso[j], v = paso[j + 1];
@@ -707,16 +821,40 @@
     g.el(12, y, 4, 3.5, p.F);
     g.el(26, y, 6, 4, p.W);
     g.el(30, y + 1, 2.5, 2.5, p.S);
+    if (prenda) telaEnCarrera(g, paso, prenda);
     return svgDe(terminar(g, { sombra: false, borde: false }));
   }
 
-  // Las tres disciplinas comparten las mismas patas y cola para cada pelaje.
+  // El cierre queda bajo el hocico y la cinta vuelve por detrás del hombro.
+  // Las piezas colgantes son más cortas que las del retrato sentado.
+  var CUELLO_CORREDOR = {
+    mono:      [[15, 7, "kkk....kkk"], [16, 7, "kcbkkkkbck"], [17, 7, "kbbkaakbbk"], [18, 7, "kkk....kkk"]],
+    corbata:   [[15, 10, "kcck"], [16, 10, "kabk"], [17, 10, "kbbk"], [18, 10, "kcbk"], [19, 10, "kabk"], [20, 11, "kk"]],
+    collar:    [[15, 6, "kaaaaaaaaaak"], [16, 7, "kkkbbbbkkk"], [17, 10, "kcbk"], [18, 10, "kbbk"], [19, 11, "kk"]],
+    paliacate: [[15, 6, "kbbbbbbbbbbk"], [16, 7, "kbcbbbbcbk"], [17, 8, "kabccbak"], [18, 9, "kabbak"], [19, 10, "kkkk"]],
+    bufanda:   [[15, 5, "kbbccbbccbbcck"], [16, 5, "kaaccaaccaacck"], [17, 5, "kbbkkkkkkkkkkk"],
+      [18, 4, "kcck"], [19, 3, "kbbk"], [20, 3, "kkkk"]]
+  };
+  function vestirCuello(g, cara, cuello) {
+    var tono = (cuello.id === "bufanda" || cuello.id === "paliacate") ? cuello.pal.b : cuello.pal.a;
+    g.ln(18, 13, 24, 16, INK, 3);
+    g.ln(18, 13, 24, 16, tono, 2);
+    g.ln(31, 16, 34, 14, INK, 3);
+    g.ln(31, 16, 34, 14, tono);
+    pinta(cara, { pal: cuello.pal, px: CUELLO_CORREDOR[cuello.id] || cuello.px });
+  }
+
+  // Se reutiliza la animación entre disciplinas para el mismo pelaje y uniforme.
   var pasosPorCorgi = {};
   function corredor(v, estilo, w, h) {
     var k = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var p = palDe(k), at = ATUENDOS[k] || {}, cara = grilla(k).slice(0, 23);
+    var p = palDe(k), at = ATUENDOS[k] || {}, prenda = ACC_ID[at.cuerpo], cuello = ACC_ID[at.cuello];
+    var propio = k === 0 && (cuello || prenda) ? false : at.propio;
+    var cara = grilla(k, Object.assign({}, at, { cuerpo: null, cuello: null, propio: propio })).slice(0, 23);
+    var clave = k + "-" + (prenda ? prenda.id : "");
     var equipo = lienzo(40, 30), s = Math.min(w / 40, h / 30);
     var libre = !at.cabeza && (at.propio === false || PROPIO[k] !== "cabeza" || (k === 2 && at.cara));
+    if (prenda) uniforme(equipo, prenda);
     // El equipo de cada disciplina cede su lugar a la ropa del clóset.
     if (estilo === 1) {
       if (libre) pinta(cara, { pal: { a: "#2150a4", b: "#369bf4", c: "#dffaff" },
@@ -726,33 +864,51 @@
           [19, 9, "aakkaa"], [20, 10, "kbck"], [21, 10, "kbbk"]] });
     } else {
       var verde = estilo === 2, tela = verde ? "#32b276" : "#e54a3f", borde = verde ? "#166453" : "#992b40";
-      equipo.re(10, 8, 7, 2, INK);
-      equipo.re(8, 9, 11, 9, INK);
-      equipo.re(7, 12, 2, 5, INK);
-      equipo.re(8, 13, 1, 3, borde);
-      equipo.ln(17, 16, 18, 21, borde, 2);
-      equipo.re(9, 10, 9, 7, borde);
-      equipo.re(9, 10, 9, 5, tela);
-      equipo.re(10, 11, 7, 1, verde ? "#8fe799" : "#ff9c65");
-      equipo.re(12, 14, 2, 2, "#ffdf79");
+      if (prenda) {
+        // La mochila descansa sobre el lomo. La capa necesita la espalda libre.
+        if (prenda.id !== "capa") {
+          equipo.re(9, 8, 9, 7, INK);
+          equipo.re(10, 9, 7, 5, borde);
+          equipo.re(10, 9, 7, 3, tela);
+          equipo.re(11, 9, 5, 1, verde ? "#8fe799" : "#ff9c65");
+          equipo.re(12, 11, 2, 2, "#ffdf79");
+        }
+      } else {
+        equipo.re(10, 8, 7, 2, INK);
+        equipo.re(8, 9, 11, 9, INK);
+        equipo.re(7, 12, 2, 5, INK);
+        equipo.re(8, 13, 1, 3, borde);
+        equipo.ln(17, 16, 18, 21, borde, 2);
+        equipo.re(9, 10, 9, 7, borde);
+        equipo.re(9, 10, 9, 5, tela);
+        equipo.re(10, 11, 7, 1, verde ? "#8fe799" : "#ff9c65");
+        equipo.re(12, 14, 2, 2, "#ffdf79");
+      }
       if (verde && libre) pinta(cara, { pal: { a: borde, b: tela, c: "#a2ee84" }, px: ACC_ID.gorra.px });
+    }
+    if (cuello) vestirCuello(equipo, cara, cuello);
+    else if (prenda && k === 0 && at.propio !== false) {
+      pinta(cara, { pal: p, px: [[15, 6, "aaaaaaaaaaaa"], [16, 9, "abaaba"], [17, 11, "aa"]] });
+    }
+    if (prenda && prenda.id === "capa" && !cuello) {
+      pinta(cara, { pal: prenda.pal, px: [[15, 3, "kbbk"], [16, 4, "kcck"], [17, 4, "kcak"], [18, 5, "kk"]] });
     }
     // La cara y toda la ropa comparten un anclaje. Las patas salen del pecho,
     // sin las dos filas de pies del retrato sentado.
     for (var y = 15; y < 23; y++) {
       for (var x = 0; x < 24; x++) {
         if (cara[y][x] !== BASE[y][x]) continue;
-        if (y >= 20 || x < 7 || x >= 18) cara[y][x] = ".";
+        if ((prenda && prenda.id !== "capa") || y >= 20 || x < 7 || x >= 18) cara[y][x] = ".";
         else if (x === 17) cara[y][x] = "O";
       }
     }
-    if (!pasosPorCorgi[k]) pasosPorCorgi[k] = PASOS.map(function (paso, i) {
+    if (!pasosPorCorgi[clave]) pasosPorCorgi[clave] = PASOS.map(function (paso, i) {
       var attrs = i ? 'class="paso" style="--fase:' + (i - PASOS.length) + '"' : 'class="quieto"';
-      return '<g ' + attrs + '>' + zancada(p, paso) + '</g>';
+      return '<g ' + attrs + '>' + zancada(p, paso, prenda) + '</g>';
     }).join("");
     return '<g transform="translate(' + (w - 40 * s) / 2 + ' ' + (h - 30 * s) + ') scale(' + s + ')">' +
-      pasosPorCorgi[k] + '<g class="lomo">' + svgDe(terminar(equipo, { sombra: false, borde: false })) +
-      '<g transform="translate(15 0)">' + alasDetras(k) + rects(cara, p) + brilloAtuendo(k) + '</g></g></g>';
+      pasosPorCorgi[clave] + '<g class="lomo">' + svgDe(terminar(equipo, { sombra: false, borde: false })) +
+      '<g transform="translate(15 0)">' + alasDetras(k) + rects(cara, p) + brilloAtuendo(k, at, true) + '</g></g></g>';
   }
 
   // Conservar la lámina de la montura por delante del piloto. El contorno
