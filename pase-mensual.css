@@ -89,6 +89,15 @@
 #dm-pase h3{font-size:15px}
 }
 
+.dm-paleta .dm-pares {margin-bottom:9px}
+.dm-muestra.dm-duo {position:relative}
+.dm-duo::after {content:"";position:absolute;width:8px;height:8px;right:-3px;bottom:-3px;border:2px solid var(--ink);background:var(--distintivo)}
+.dm-r0 {--distintivo:#60afff}
+.dm-r1 {--distintivo:#b784ff}
+.dm-r2 {--distintivo:#ff872e}
+.dm-r3 {--distintivo:#ffe26d}
+.dm-r3::after {transform:rotate(45deg);box-shadow:0 0 6px #ffcc4d}
+.closet-pant .fg-nombre.pm-combinacion {font-size:clamp(16px,1.65vw,25px);line-height:1.35;text-wrap:balance;overflow-wrap:normal}
 .dm-paleta>span b {color:#ffd43b}
 .dm-paleta small {display:block;margin-top:5px;color:#fff;font-size:13px;opacity:.85;text-shadow:1px 1px 0 var(--ink)}
 .dm-muestra {width:38px;min-width:38px;padding:0;background:var(--muestra);box-shadow:inset -3px -3px 0 #0003,inset 3px 3px 0 #fff5}

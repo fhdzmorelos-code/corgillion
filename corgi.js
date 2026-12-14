@@ -396,8 +396,9 @@
   function globoAerostatico(franjas, boca) {
     return function (corgi, vestido, v, tono) {
       var fin = vestido ? 68 : 63;
-      var colores = tono ? [tono].concat(franjas.slice(1)) : franjas;
-      return envoltura(colores, tono ? mezcla(tono, INK, .45) : boca) + cuerdas(18, 12, 44, fin) + cuerdas(29, 35, 44, fin) + llama() +
+      var par = (tono || "").split("+");
+      var colores = par[1] ? par : tono ? [tono].concat(franjas.slice(1)) : franjas;
+      return envoltura(colores, tono ? mezcla(par[0], INK, .45) : boca) + cuerdas(18, 12, 44, fin) + cuerdas(29, 35, 44, fin) + llama() +
         '<g transform="translate(12 ' + (vestido ? 46 : 48) + ')">' + corgi + "</g>" + canasta(vestido) +
         '<g transform="translate(24 ' + fin + ')">' + patitas(palDe(v).W) + '</g>';
     };
@@ -406,7 +407,9 @@
   function racimo(corgi, vestido, v, tono) {
     var bolas = [[24, 9, 6, "#ff922b"], [14, 16, 7, "#ff6b6b"], [33, 15, 7, "#4dabf7"], [10, 29, 6, "#69db7c"], [37, 28, 6, "#cc5de8"], [23, 24, 7, "#ffd43b"]];
     var out = "";
-    if (tono) bolas[0][3] = bolas[1][3] = tono;
+    var par = (tono || "").split("+");
+    if (par[1]) bolas.forEach(function (b, i) { b[3] = par[i % 2]; });
+    else if (tono) bolas[0][3] = bolas[1][3] = tono;
     // nudo de los hilos (queda detrás del corgi) y los hilos, que también pasan por detrás
     bolas.forEach(function (b) { out += cuerdas(b[0], b[0] < 24 ? 21 : 26, b[1] + b[2], 60); });
     bolas.forEach(function (b) {
@@ -617,6 +620,8 @@
   function carroceria(i, tono) {
     var c = COCHES[i], laton = "#df9e42", oro = "#ffda78", luz = "#fff1b6", cuero = "#884747";
     var b = lienzo(122, 68), g = lienzo(122, 68), x, lado;
+    var par = (tono || "").split("+"), acento = par[1];
+    tono = par[0];
     if (tono) c = { color: tono, luz: mezcla(tono, "#ffffff", .36), sombra: mezcla(tono, INK, .45) };
     // Respaldo de cuero con costuras, caja trasera y chasis.
     b.pob([26, 27, 32, 25, 42, 26, 50, 43, 76, 43, 76, 50, 32, 50], cuero, INK);
@@ -653,7 +658,7 @@
     g.pob([6, 46, 32, 42, 40, 44, 78, 44, 86, 37, 112, 38, 117, 50, 107, 54, 16, 54], c.color, INK);
     g.re(42, 46, 40, 6, c.color); g.re(44, 51, 40, 3, c.sombra);
     g.re(45, 46, 34, 1, c.luz); g.re(48, 49, 7, 2, INK); g.re(48, 49, 6, 1, oro);
-    g.re(44, 53, 38, 1, laton); g.re(43, 55, 42, 3, INK); g.re(44, 55, 40, 1, "#aaa4a4");
+    g.re(44, 53, 38, 1, acento || laton); g.re(43, 55, 42, 3, INK); g.re(44, 55, 40, 1, "#aaa4a4");
     g.ln(80, 36, 89, 45, INK, 3);
     g.ln(76, 42, 84, 30, INK, 4); g.ln(76, 42, 84, 30, cuero, 2);
     g.pob([85, 43, 85, 31, 88, 28, 108, 28, 113, 32, 113, 46, 86, 46], c.color, INK);
@@ -665,13 +670,14 @@
     g.re(109, 25, 2, 5, laton); g.el(110, 25, 3, 2, oro);
     g.re(112, 43, 7, 8, INK); g.re(112, 46, 8, 2, oro);
     g.elb(114, 37, 6, 6, laton, INK); g.el(115, 37, 4, 4, luz); g.re(114, 34, 3, 3, "#ffffff");
+    var esmalte = acento ? { color:acento, luz:mezcla(acento,"#ffffff",.32), sombra:mezcla(acento,INK,.33) } : c;
     // Los dos guardabarros siguen el mismo eje que los cubos de las ruedas.
     for (lado = 0; lado < 2; lado++) {
       x = lado ? (i === 2 ? 100 : 99) : 30;
       g.pob([x-19, 51, x-15, 44, x-9, 40, x+9, 40, x+15, 44, x+18, 51,
-        x+13, 51, x+8, 45, x-8, 45, x-13, 51], c.sombra, INK);
-      g.re(x-9, 41, 18, 2, c.color); g.re(x-7, 41, 13, 1, c.luz);
-      g.ln(x-14, 45, x-9, 42, c.luz); g.ln(x+9, 42, x+14, 45, c.color);
+        x+13, 51, x+8, 45, x-8, 45, x-13, 51], esmalte.sombra, INK);
+      g.re(x-9, 41, 18, 2, esmalte.color); g.re(x-7, 41, 13, 1, esmalte.luz);
+      g.ln(x-14, 45, x-9, 42, esmalte.luz); g.ln(x+9, 42, x+14, 45, esmalte.color);
     }
     if (i === 2) {
       g.po([64, 45, 66, 48, 70, 48, 67, 50, 68, 53, 64, 51, 61, 53, 62, 50, 59, 48, 63, 48], oro);
@@ -870,12 +876,14 @@
     var equipo = lienzo(40, 30), s = Math.min(w / 40, h / 30);
     var libre = !at.cabeza && (at.propio === false || PROPIO[k] !== "cabeza" || (k === 2 && at.cara));
     if (prenda) uniforme(equipo, prenda);
-    var banda = tono ? { a: mezcla(tono, INK, .35), b: tono, c: mezcla(tono, "#ffffff", .55) } : null;
+    var par = (tono || "").split("+"), acento = par[1];
+    tono = par[0];
+    var banda = tono ? { a: mezcla(tono, INK, .35), b: tono, c: acento || mezcla(tono, "#ffffff", .55) } : null;
     // El equipo de cada disciplina cede su lugar a la ropa del clóset.
     if (estilo === 1) {
       if (libre) pinta(cara, { pal: banda || { a: "#2150a4", b: "#369bf4", c: "#dffaff" },
         px: [[4, 4, "kaaaaaaaaaaaaaak"], [5, 2, "kbbbbbbccccccbbbbbbk"], [6, 2, "kaaaaaaaaaaaaaaaaaak"]] });
-      if (!at.cuerpo && !at.cuello) pinta(cara, { pal: { a: tono || "#2873da", b: "#ffad16", c: "#fff799" },
+      if (!at.cuerpo && !at.cuello) pinta(cara, { pal: { a: tono || "#2873da", b: acento || "#ffad16", c: "#fff799" },
         px: [[16, 6, "aa........aa"], [17, 7, "aa......aa"], [18, 8, "aa....aa"],
           [19, 9, "aakkaa"], [20, 10, "kbck"], [21, 10, "kbbk"]] });
     } else {
@@ -887,7 +895,7 @@
           equipo.re(9, 8, 9, 7, INK);
           equipo.re(10, 9, 7, 5, borde);
           equipo.re(10, 9, 7, 3, tela);
-          equipo.re(11, 9, 5, 1, verde ? "#8fe799" : "#ff9c65");
+          equipo.re(11, 9, 5, 1, acento || (verde ? "#8fe799" : "#ff9c65"));
           equipo.re(12, 11, 2, 2, "#ffdf79");
         }
       } else {
@@ -896,9 +904,9 @@
         equipo.re(7, 12, 2, 5, INK);
         equipo.re(8, 13, 1, 3, borde);
         equipo.ln(17, 16, 18, 21, borde, 2);
-        equipo.re(9, 10, 9, 7, borde);
+        equipo.re(9, 10, 9, 7, acento || borde);
         equipo.re(9, 10, 9, 5, tela);
-        equipo.re(10, 11, 7, 1, verde ? "#8fe799" : "#ff9c65");
+        equipo.re(10, 11, 7, 1, acento || (verde ? "#8fe799" : "#ff9c65"));
         equipo.re(12, 14, 2, 2, "#ffdf79");
       }
       if (verde && libre) pinta(cara, { pal: banda || { a: borde, b: tela, c: "#a2ee84" }, px: ACC_ID.gorra.px });
@@ -945,6 +953,15 @@
   // La pintura comparte cuadrícula y recorte con la lámina del vehículo.
   // Conservar el tono elegido en la chapa y graduar la luz hacia tinta y blanco.
   var capasPintura = {};
+  // El segundo esmalte sigue los paneles de cada modelo en la lámina original.
+  function panelSecundario(id, x, y) {
+    if (id === "avion-0") return x < 17 || y >= 35 || (y >= 22 && y <= 26 && x >= 34);
+    if (id === "avion-1") return x < 17 || y >= 36 || (x >= 28 && y >= 28 && y <= 30);
+    if (id === "auto-0") return y <= 26 || y >= 39 || (y >= 32 && y < 34);
+    if (id === "auto-1") return y < 29 || y >= 42 || (y === 32 && x < 71);
+    if (id === "auto-2") return y < 30 || (y >= 34 && (x < 21 || x >= 49));
+    return false;
+  }
   function pinturaViaje(id, i, w, tono) {
     var m = root.PinturaMonturas && root.PinturaMonturas[id];
     if (!m) return "";
@@ -954,11 +971,14 @@
     var clave = id + (i && m.salto ? ":1" : ":0");
     var cache = capasPintura[clave];
     if (cache && cache.tono === tono) return cache.svg;
-    // En tonos oscuros se necesita más contraste en los bordes iluminados.
-    var oscuro = Math.max(parseInt(tono.slice(1, 3), 16), parseInt(tono.slice(3, 5), 16), parseInt(tono.slice(5, 7), 16)) < 100;
-    var pal = [-0.91, -0.77, -0.62, -0.44, -0.28, -0.14, 0, 0.18, 0.37, 0.63].map(function (k) {
-      if (k > 0 && oscuro) k += 0.1;
-      return mezcla(tono, k < 0 ? "#090a20" : "#f9ffff", Math.abs(k));
+    var par = tono.split("+"), pal = [];
+    par.forEach(function (color, j) {
+      var oscuro = Math.max(parseInt(color.slice(1,3),16), parseInt(color.slice(3,5),16), parseInt(color.slice(5,7),16)) < 100;
+      [-.91, -.77, -.62, -.44, -.28, -.14, 0, .18, .37, .63].forEach(function (k) {
+        if (j && k < 0) k = k < -.6 ? k : Math.min(0,k+.28);
+        if (k > 0 && oscuro) k += .1;
+        pal.push(mezcla(color, k < 0 ? "#090a20" : "#f9ffff", Math.abs(k)));
+      });
     });
     var d = [], filas = m.filas;
     if (i && m.salto) {
@@ -966,8 +986,14 @@
       var corte = m.salto - m.y;
       filas = filas.slice(0, corte).concat(filas.slice(corte - 1));
     }
-    filas.forEach(function (fila) {
-      for (var x = 0; x < w; x++) d.push(x < fila.length && fila[x] !== "." ? +fila[x] : -1);
+    filas.forEach(function (fila, indice) {
+      var y = m.y + indice;
+      if (i && y >= m.salto) y--;
+      for (var x = 0; x < w; x++) {
+        var nivel = x < fila.length && fila[x] !== "." ? +fila[x] : -1;
+        if (nivel >= 0 && par[1] && panelSecundario(id,x,y)) nivel += 10;
+        d.push(nivel);
+      }
     });
     var svg = '<g transform="translate(0 ' + (m.y - (i && m.salto ? 1 : 0)) + ')">' +
       svgDe({ w: w, h: d.length / w, d: d, pal: pal }) + '</g>';

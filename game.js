@@ -3444,7 +3444,7 @@
   function costoMon(i) { return i < 10 ? 100 : i < 20 ? 150 : 200; }
   function metaMon(i) { var t = 0; for (var k = 0; k <= i; k++) t += costoMon(k); return t; }
   function abiertosMon() { var l = premiosDe(mesActual()), n = 0; while (n < l.length && metaMon(n) <= temp().huellas) n++; return n; }
-  function rarezaMon(i) { return RAREZA[i < 10 ? 0 : i < 20 ? 1 : 2]; }
+  function rarezaMon(i, a) { return RAREZA[a.rareza != null ? a.rareza : i < 10 ? 0 : i < 20 ? 1 : 2]; }
   // Guarda para siempre los premios de este mes que ya se abrieron
   function guardarPremios() {
     var l = premiosDe(mesActual()), n = abiertosMon(), nuevo = false;
@@ -3454,7 +3454,7 @@
   }
   function iconoPremio(a, size) {
     if (a.vacio) return '<span class="pm-vacio" style="--s:' + size + 'px">?</span>';
-    if (a.tono) return '<span class="pm-tono" style="--s:' + size + "px;--tono:" + a.tono + '"></span>';
+    if (a.tono) return '<span class="pm-tono" style="--s:' + size + "px;--tono:" + Desfile.muestraColor(a.tono) + '"></span>';
     if (a.cat === "emote" && window.Emotes) return Emotes.html(a.modelo, corgiDe(), size);
     if (a.cat === "estela" && window.Estelas) return Estelas.icono(a.modelo, size);
     if (a.modelo && window.Desfile) return Desfile.dibujo(a.modelo, corgiDe(), Math.round(size * 1.25), true);
@@ -3502,10 +3502,10 @@
     guardarPremios();
     var mes = mesActual(), lista = premiosDe(mes), n = abiertosMon(), total = lista.length, hs = temp().huellas, dias = diasParaFin();
     if (paseMonSel === null || paseMonSel >= total) paseMonSel = Math.min(n, total - 1);
-    var sel = lista[paseMonSel], tuyo = paseMonSel < n || !!save.premiosTemp[sel.id], rz = rarezaMon(paseMonSel), falta = metaMon(paseMonSel) - hs;
+    var sel = lista[paseMonSel], tuyo = paseMonSel < n || !!save.premiosTemp[sel.id], rz = rarezaMon(paseMonSel, sel), falta = metaMon(paseMonSel) - hs;
     var pista = lista.map(function (a, i) {
       var ok = i < n || !!save.premiosTemp[a.id];
-      return '<li><button class="fg-carta r-' + rarezaMon(i)[2] + (ok ? " ok" : "") + (i === paseMonSel ? " sel" : "") + '" type="button" data-ms="psel" data-v="' + i +
+      return '<li><button class="fg-carta r-' + rarezaMon(i, a)[2] + (ok ? " ok" : "") + (i === paseMonSel ? " sel" : "") + '" type="button" data-ms="psel" data-v="' + i +
         '" aria-label="' + (i + 1) + ". " + esc(L(a.n[0], a.n[1])) + '" aria-pressed="' + (i === paseMonSel) + '">' +
         iconoPremio(a, i === paseMonSel ? 52 : 42) +
         (ok ? '<i class="fg-check" aria-hidden="true"></i>' : "<small>" + huella(12) + metaMon(i) + "</small>") + "</button>" +
@@ -3524,7 +3524,7 @@
       '</div><div class="fg-pedestal"><span>' + esc(pedestalPremio(sel)) + "</span></div>" +
       (sel.tono ? '<button class="pm-otra" type="button" data-ms="pveh">' + L("Probar en otra montura", "Try another mount") + "</button>" : "") + "</div>" +
       '<div class="fg-der"><span class="fg-rareza r-' + rz[2] + '">' + L(rz[0], rz[1]) + "</span>" +
-      '<h3 class="fg-nombre">' + esc(L(sel.n[0], sel.n[1])) + "</h3>" +
+      '<h3 class="fg-nombre' + (sel.tono ? " pm-combinacion" : "") + '">' + esc(L(sel.n[0], sel.n[1])) + "</h3>" +
       '<p class="fg-tipo">' + tipoPremio(sel) + " · " + L("Nivel ", "Level ") + (paseMonSel + 1) + "</p>" +
       (tuyo && !sel.vacio ? '<button class="fg-boton" type="button" data-cl="tab" data-v="' + (sel.cat === "raza" || sel.cat === "emote" ? "corgis" : "monturas") + '">' +
           (sel.cat === "estela" ? L("Ponérsela a mis monturas", "Use on my mounts") : sel.cat === "emote" ? L("Ponerlo en el resultado", "Use on results") : sel.cat === "raza" ? L("Ir a Mis mascotas", "Go to My pets") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
@@ -3550,7 +3550,7 @@
   }
   function tipoPremio(a) {
     if (a.vacio) return L("Premio por anunciar", "Reward to be announced");
-    if (a.tono) return L("Color para tus monturas", "Color for your mounts");
+    if (a.tono) return L("Combinación para monturas", "Mount color pair");
     if (a.cat === "raza") return L("Nueva mascota para Mis mascotas", "New pet for My pets");
     if (a.cat === "emote") return L("Emote para tu mascota", "Emote for your pet");
     if (a.cat === "estela") return L("Estela para tus monturas", "Trail for your mounts");

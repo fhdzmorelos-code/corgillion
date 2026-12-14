@@ -4,34 +4,34 @@
 
   var C = root.Corgi, px = C.pixel;
   var lista = [
-    ["tono","Azul laguna","Lagoon blue","#1688e5"],
-    ["tono","Mandarina","Tangerine","#ff872e"],
+    ["tono","Azul laguna","Lagoon blue","#1688e5","#ff7665","Laguna y coral","Lagoon & coral",0],
+    ["tono","Mandarina","Tangerine","#ff872e","#ffeab2","Mandarina y crema","Tangerine & cream",0],
     ["emote","Rebote","Bounce","rebote"],
-    ["tono","Rosa chicle","Bubblegum","#ff85bc"],
+    ["tono","Rosa chicle","Bubblegum","#ff85bc","#9c1646","Chicle y cereza","Bubblegum & cherry",0],
     ["clasica","Cometa koi","Koi kite",2],
-    ["tono","Lavanda","Lavender","#ac91fa"],
+    ["tono","Lavanda","Lavender","#ac91fa","#fff096","Lavanda y limón","Lavender & lemon",0],
     ["emote","¡Guau!","Woof!","guau"],
-    ["tono","Menta","Mint","#68ecc0"],
+    ["tono","Menta","Mint","#68ecc0","#6a3842","Menta y cacao","Mint & cocoa",0],
     ["estela","Estrellitas","Little stars","estrellas"],
     ["geografia","Avión de papel","Paper plane",4],
-    ["tono","Azul marino","Navy","#253a83"],
+    ["tono","Azul marino","Navy","#253a83","#ffc34a","Azul marino y dorado","Navy & gold",2],
     ["emote","Corazones","Hearts","corazones"],
     ["estela","Burbujas","Bubbles","burbujas"],
-    ["tono","Cielo","Sky blue","#7edaff"],
+    ["tono","Cielo","Sky blue","#7edaff","#b9442c","Cielo y terracota","Sky & terracotta",1],
     ["historia","Locomotora de vapor","Steam locomotive",17],
-    ["tono","Ciruela","Plum","#863881"],
+    ["tono","Ciruela","Plum","#863881","#53dbad","Ciruela y jade","Plum & jade",1],
     ["estela","Hojas","Leaves","hojas"],
     ["emote","Bailecito","Little dance","baile"],
-    ["tono","Rosa frambuesa","Raspberry","#e83585"],
-    ["tono","Salmón","Salmon","#ff9a7a"],
+    ["tono","Rosa frambuesa","Raspberry","#e83585","#23234b","Frambuesa y noche","Raspberry & midnight",1],
+    ["tono","Salmón","Salmon","#ff9a7a","#12545e","Salmón y petróleo","Salmon & teal",1],
     ["estela","Confeti","Confetti","confeti"],
     ["emote","Siesta","Nap","siesta"],
-    ["tono","Violeta eléctrico","Electric violet","#6d30fa"],
-    ["tono","Cobre","Copper","#b45e3a"],
+    ["tono","Violeta eléctrico","Electric violet","#6d30fa","#c2fc51","Violeta y lima","Violet & lime",2],
+    ["tono","Cobre","Copper","#b45e3a","#50e2e2","Cobre y turquesa","Copper & turquoise",2],
     ["deportes","Tabla de surf nocturno","Midnight surfboard",25],
-    ["tono","Azul glaciar","Glacier","#b8f6ff"],
+    ["tono","Azul glaciar","Glacier","#b8f6ff","#3641ad","Glaciar y zafiro","Glacier & sapphire",2],
     ["emote","Voltereta","Backflip","voltereta"],
-    ["tono","Obsidiana","Obsidian","#272537"],
+    ["tono","Obsidiana","Obsidian","#272537","#ffda72","Obsidiana y dorado","Obsidian & gold",3],
     ["estela","Arcoíris","Rainbow","arcoiris"],
     ["raza","Pecas, el dálmata","Pecas the Dalmatian",30]
   ];
@@ -112,44 +112,44 @@
     }));
   }
   // 02 · Carpa de papel, cola articulada y cesta suspendida.
-  modelos[2] = function (tono) {
+  modelos[2] = function (tono, acento) {
     var base = tono || R, sombra = tono ? C.mezcla(base,K,.46) : D;
     var luz = C.mezcla(base,W,.38);
     return mover("cola",arte(function () {
-      p(base,[24,16,4,7,9,17,4,26,25,21]);
+      p(acento || base,[24,16,4,7,9,17,4,26,25,21]);
       if (tono) p(sombra,[5,25,20,17,24,21]);
       l(Y,2,[7,11,20,17,7,23]);
     }),24,18) + arte(function () {
       l(U,1,[25,23,33,60]); l(U,1,[71,23,63,60]);
-      e(51,17,33,12,base); o(51,22,25,6,tono ? C.mezcla(base,W,.68) : F);
+      e(51,17,33,12,base); o(51,22,25,6,acento || (tono ? C.mezcla(base,W,.68) : F));
       o(70,17,12,10,W); ojo(73,15,3);
       for (var x=28;x<60;x+=9) {
         o(x,16,5,6,sombra);
-        o(x+2,14,5,6,tono ? (x%2 ? luz : base) : (x%2 ? Y : W));
+        o(x+2,14,5,6,tono ? (x%2 ? (acento || luz) : base) : (x%2 ? Y : W));
         if (tono) { r(x,10,4,1,W); r(x-1,11,1,2,W); }
       }
       r(79,13,4,10,O); r(80,15,2,6,K);
     }) + piloto(48,64,1.42) + arte(function () {
       p(U,[30,58,66,58,62,70,34,70]); r(31,58,34,4,Y); r(35,63,26,5,Z);
       for(var i=36;i<63;i+=5) r(i,63,2,5,F);
-      e(48,64,4,4,base);
+      e(48,64,4,4,acento || base);
     }) + manos(48,59);
   };
   // 04
-  modelos[4] = function (tono) {
+  modelos[4] = function (tono, acento) {
     // El papel toma el mismo color en ambas alas. La luz separa los dobleces.
     var luz = tono ? C.mezcla(tono,W,.58) : W;
     var sombra = tono ? C.mezcla(tono,"#090a20",.32) : S;
     var pliegue = tono ? C.mezcla(tono,"#090a20",.56) : S;
-    var ala = tono ? C.mezcla(tono,W,.13) : W;
+    var ala = acento ? tono : tono ? C.mezcla(tono,W,.13) : W;
     return mover("planeo", arte(function () {
       p(sombra,[6,31,90,38,43,61]); p(ala,[6,31,90,38,36,46]);
       if (tono) l(luz,1,[9,32,30,34]);
       l(tono ? pliegue : B,1,[18,34,34,38,45,36]); r(23,34,3,3,R);
       if (tono) r(23,34,2,1,W);
     }) + piloto(47,44,1.5) + mover("pliegue",arte(function () {
-      p(tono || B,[8,64,90,38,45,66,35,54]); p(tono ? sombra : H,[10,63,90,38,34,55]);
-      p(luz,[6,65,91,37,31,61]); l(tono ? sombra : T,2,[32,57,44,53,56,53,64,48]);
+      p(acento || tono || B,[8,64,90,38,45,66,35,54]); p(tono ? sombra : H,[10,63,90,38,34,55]);
+      p(acento ? C.mezcla(acento,W,.44) : luz,[6,65,91,37,31,61]); l(tono ? sombra : T,2,[32,57,44,53,56,53,64,48]);
       if (tono) o(31,57,3.6,3.6,pliegue);
       o(31,57,3,3,R);
       if (tono) r(30,55,2,1,W);
@@ -158,28 +158,28 @@
     }),80,41),50,44) + mover("racha",arte(function(){r(6,49,14,1,W);r(9,44,8,1,H);}));
   };
   // 17
-  modelos[17] = function (tono) {
+  modelos[17] = function (tono, acento) {
     // La cabina y la caldera comparten color. Las piezas de latón quedan libres.
     var base = tono || J, sombra = tono ? C.mezcla(base,K,.46) : T;
     var borde = tono ? C.mezcla(base,K,.28) : R, luz = C.mezcla(base,W,.44);
     return humo(73,23) + arte(function(){
       r(11,14,43,43,base);r(15,17,35,27,sombra);
-      r(8,11,49,5,tono ? sombra : D);r(11,10,43,3,tono ? base : R);
-      r(13,13,40,2,Y);r(49,36,33,21,tono ? base : T);e(72,43,11,12,base);
+      r(8,11,49,5,tono ? sombra : D);r(11,10,43,3,acento || tono || R);
+      r(13,13,40,2,acento || Y);r(49,36,33,21,tono ? base : T);e(72,43,11,12,base);
       if (tono) {
         r(12,17,1,25,luz);r(12,10,41,1,luz);
         r(52,38,26,2,luz);r(52,49,28,5,borde);r(52,52,27,2,sombra);
       }
       r(68,24,10,14,N);r(65,21,16,6,K);r(66,22,14,2,tono ? base : R);
-      r(55,31,7,24,Y);e(82,42,6,6,Y);o(83,41,3,3,W);
-      p(tono || R,[75,53,82,53,91,65,74,64]);
+      r(55,31,7,24,acento || Y);e(82,42,6,6,Y);o(83,41,3,3,W);
+      p(acento || tono || R,[75,53,82,53,91,65,74,64]);
     })+piloto(32,46,1.24)+arte(function(){
-      r(8,43,45,15,base);r(9,43,45,3,Y);r(6,54,76,4,borde);estrella(32,50,Y,3);
+      r(8,43,45,15,base);r(9,43,45,3,acento || Y);r(6,54,76,4,acento || borde);estrella(32,50,Y,3);
     })+manos(32,44)+rueda(22,59,11,tono || R)+rueda(46,59,11,tono || R)+rueda(69,60,9,Y)+
       mover("biela",arte(function(){r(21,58,48,3,S);[22,46,69].forEach(function(x){e(x,59,3,3,W);});}));
   };
   // 14
-  modelos[14] = function (tono) {
+  modelos[14] = function (tono, acento) {
     function llanta(x) {
       return mover("gira",arte(function(){
         var i, a, u, v;
@@ -191,17 +191,17 @@
     return llanta(19)+llanta(76)+arte(function(){
       // El cuadro y la horquilla comparten esmalte al elegir una pintura.
       // La versión original conserva su horquilla turquesa.
-      var base = tono || R, frente = tono || T;
+      var base = tono || R, frente = acento || tono || T;
       function tubo(color, ancho, puntos, reflejo) {
         l(C.mezcla(color,K,.46),ancho+1,puntos);
         l(color,ancho,puntos);
         l(C.mezcla(color,W,.52),1,reflejo);
       }
       tubo(base,4,[19,56,47,56],[22,54,40,54]);
-      tubo(base,4,[19,56,36,39],[19,54,31,42]);
+      tubo(acento || base,4,[19,56,36,39],[19,54,31,42]);
       tubo(base,4,[36,39,47,56],[38,41,44,50]);
       tubo(base,5,[47,56,67,38],[50,51,61,41]);
-      tubo(base,5,[36,40,67,38],[44,37,63,36]);
+      tubo(acento || base,5,[36,40,67,38],[44,37,63,36]);
       tubo(frente,4,[76,56,64,30],[74,54,65,34]);
       e(19,56,2,2,S);e(76,56,2,2,S);
       r(24,38,20,4,K);r(26,38,15,2,U);r(56,27,12,3,N);e(69,31,4,4,Y);
@@ -211,7 +211,7 @@
       piloto(35,41,1.42);
   };
   // 25
-  modelos[25] = function (tono) {
+  modelos[25] = function (tono, acento) {
     return mover("ola",arte(function(){
       p(B,[5,58,9,34,19,21,35,23,38,30,26,28,21,37,27,47,50,57,84,60,67,67,23,67]);
       p(T,[8,58,12,33,22,26,17,38,23,50,53,63,17,62]);l(A,3,[9,42,14,29,22,23,33,25,36,30]);
@@ -221,22 +221,34 @@
       var base = tono || V, canto = [16,53,73,47,91,40,86,49,63,57,24,60];
       p(base,canto);
       if (tono) {
-        p(C.mezcla(base,K,.48),[21,57,62,54,87,46,86,49,63,57,24,60]);
-        l(C.mezcla(base,W,.42),2,[18,54,71,48,88,43]);
+        p(acento || C.mezcla(base,K,.48),[21,57,62,54,87,46,86,49,63,57,24,60]);
+        l(acento || C.mezcla(base,W,.42),2,[18,54,71,48,88,43]);
         l(C.mezcla(base,W,.8),1,[30,52,48,50]);
         l(C.mezcla(base,W,.8),1,[74,47,85,43]);
       } else {
         l(P,3,[18,54,71,48,88,43]);
         l(A,2,[29,57,66,53,82,48]);
       }
-      estrella(65,51,Y,3);
+      estrella(65,51,acento || Y,3);
     }),50,51)+agua(61)+brillos([[11,22],[28,40],[73,22],[86,37],[42,62]],W);
   };
+  // Cada combinación conserva el tono liso del nivel, incluso en partidas anteriores.
+  function muestraColor(tono) {
+    var par=tono.split("+");
+    return par[1] ? "linear-gradient(135deg,"+par[0]+" 50%,"+par[1]+" 50%)" : par[0];
+  }
   function premios(mes) {
     return lista.map(function (a, i) {
       var pintura = a[0] === "tono";
-      return { id: mes+"-"+(i+1), n:[a[1],a[2]], cat:a[0], nivel:i+1,
+      var premio = { id: mes+"-"+(i+1), n:[a[1],a[2]], cat:a[0], nivel:i+1,
         tono:pintura ? a[3] : null, modelo:pintura ? null : a[3] };
+      if (pintura && a[4]) {
+        premio.liso = { n:premio.n, tono:a[3] };
+        premio.tono = a[3]+"+"+a[4];
+        premio.n = [a[5],a[6]];
+        premio.rareza = a[7];
+      }
+      return premio;
     });
   }
   // La pintura se aplica antes de insertar al piloto, nunca sobre el pelaje.
@@ -244,7 +256,10 @@
     if (n === 30) return perroSvg(size);
     // Los modelos con luces y sombras propias guardan una versión por tono.
     var clave = tono ? n + "-" + tono : n;
-    if (!cache[clave]) cache[clave] = modelos[n](tono);
+    if (!cache[clave]) {
+      var par = (tono || "").split("+");
+      cache[clave] = modelos[n](par[0], par[1]);
+    }
     var s = cache[clave];
     if (n !== 30) {
       if (mini && !perros[v]) perros[v] = C.svg(v,24,"",null).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
@@ -288,7 +303,7 @@
       '<section class="dm-premios"><h3>24 colores · 5 monturas · 1 raza</h3>'+
       '<div class="dm-rejilla">'+listaActual.map(function(a,i){
         return '<button type="button" data-dm="'+i+'" aria-label="'+a.nivel+'. '+a.n[0]+'" title="'+a.n[0]+' · '+metas[i]+' huellas" class="'+(a.tono?'dm-tono':'dm-especial')+'">'+
-          '<small>'+a.nivel+'</small>'+(a.tono?'<i style="--tono:'+a.tono+'"></i>':dibujo(a.modelo,0,72,true))+
+          '<small>'+a.nivel+'</small>'+(a.tono?'<i style="--tono:'+muestraColor(a.tono)+'"></i>':dibujo(a.modelo,0,72,true))+
           (obtenidos[a.nivel] || metas[i]<=hs?'<b>✓</b>':'')+'</button>';
       }).join("")+'</div><p>Equipa los premios con ✓ en Mis mascotas y Monturas.</p></section></div></div>';
   }
@@ -305,7 +320,7 @@
     boton.textContent=original?"Ver "+a.n[0]:"Ver original";
     document.getElementById("dm-vista").innerHTML=a.tono?muestra(veh,v,tono):dibujo(a.modelo,v,300,false,null);
     document.getElementById("dm-nombre").textContent=a.n[0];
-    var tipo=a.tono?(original?"Original":"Color "+a.tono.toUpperCase()):a.cat==="raza"?"Raza nueva":categorias[a.cat];
+    var tipo=a.tono?(original?"Original":a.n[0]):a.cat==="raza"?"Raza nueva":categorias[a.cat];
     document.getElementById("dm-info").textContent=(obtenidos[a.nivel]?"✓ ":"")+tipo+" · "+metas[sel]+" huellas · "+(sel<10?"Común":sel<20?"Épico":"Legendario");
     document.getElementById("dm-estado").textContent="Nivel "+a.nivel+" · "+(a.faltan ?
       (a.faltan===1?"Falta 1 huella":"Faltan "+a.faltan+" huellas") :
@@ -386,7 +401,7 @@
     return svg;
   }
   function registrar(a) {
-    if (a.tono) { tonos.push(a); return; }
+    if (a.tono) { if (a.liso) tonos.push(a.liso); tonos.push(a); return; }
     if (a.cat==="emote" || a.cat==="estela") return;
     if (a.cat==="raza") {
       C.variants.push(pixel);
@@ -438,19 +453,27 @@
     return true;
   }
   function selector(cat,i,L) {
-    var actual=equipo[clave(cat,i)] || "", nombre="Original";
-    function boton(c,n) {
-      if (actual===c) nombre=n;
-      return '<button type="button" class="cl-op dm-muestra'+(c?'':' dm-original')+(actual===c?' on':'')+'" data-cl="tinte" data-v="'+c+'" aria-pressed="'+(actual===c)+
-        '" title="'+n+'" aria-label="'+n+'"'+(c?' style="--muestra:'+c+'"':'')+'>'+(c?'':L("Original","Original"))+'</button>';
+    var actual=equipo[clave(cat,i)] || "", nombre="Original", lisos="", pares="";
+    var etiquetas=[L("Común","Common"),L("Épico","Epic"),L("Legendario","Legendary"),L("Dorado","Golden")];
+    function boton(c,n,rz) {
+      var titulo=n+(rz==null ? "" : " · "+etiquetas[rz]);
+      if (actual===c) nombre=titulo;
+      var clase=c ? (rz==null ? "" : " dm-duo dm-r"+rz) : " dm-original";
+      return '<button type="button" class="cl-op dm-muestra'+clase+(actual===c?' on':'')+'" data-cl="tinte" data-v="'+c+'" aria-pressed="'+(actual===c)+
+        '" title="'+titulo+'" aria-label="'+titulo+'"'+(c?' style="--muestra:'+muestraColor(c)+'"':'')+'>'+(c?'':L("Original","Original"))+'</button>';
     }
-    var html=boton("",nombre);
-    tonos.forEach(function(a){ html+=boton(a.tono,L(a.n[0],a.n[1])); });
-    var proximo=premios("").filter(function(a){return a.tono && !obtenidos[a.nivel];})[0];
-    var ganados=tonos.length-iniciales.length;
-    var aviso=proximo ? L("Próximo color · Nivel ","Next color · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L(ganados+" de "+ganados+" colores del pase",ganados+" of "+ganados+" pass colors");
+    lisos=boton("",nombre);
+    tonos.forEach(function(a){
+      var b=boton(a.tono,L(a.n[0],a.n[1]),a.rareza);
+      if(a.rareza!=null) pares+=b; else lisos+=b;
+    });
+    var premioColor=premios("").filter(function(a){return a.tono;});
+    var proximo=premioColor.filter(function(a){return !obtenidos[a.nivel];})[0];
+    var total=premioColor.length;
+    var aviso=proximo ? L("Próxima combinación · Nivel ","Next pair · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L(total+" de "+total+" combinaciones del pase",total+" of "+total+" pass color pairs");
     return '<div class="cl-slot dm-paleta"><span>'+L("Color","Color")+' · <b>'+nombre+'</b></span>'+
-      '<div class="cl-ops">'+html+'</div><small>'+aviso+'</small></div>';
+      (pares?'<div class="cl-ops dm-pares" role="group" aria-label="'+L("Combinaciones","Color pairs")+'">'+pares+'</div>':'')+
+      '<div class="cl-ops" role="group" aria-label="'+L("Colores lisos","Solid colors")+'">'+lisos+'</div><small>'+aviso+'</small></div>';
   }
   // Monturas y mascotas del pase que el jugador todavía no tiene (para mostrarlas como silueta)
   // Emotes que el jugador ya ganó en el pase
@@ -458,6 +481,6 @@
   // Estelas que el jugador ya ganó
   function estelas() { return premios("").filter(function(a){ return a.cat==="estela" && obtenidos[a.nivel]; }); }
   function pendientes() { return premios("").filter(function(a){ return !a.tono && a.cat!=="emote" && a.cat!=="estela" && !obtenidos[a.nivel]; }); }
-  root.Desfile = { premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas,
+  root.Desfile = { muestraColor:muestraColor, premios:premios, dibujo:dibujo, muestra:muestra, panel:panel, iniciar:iniciar, monturas:monturas,
     sincronizar:sincronizar, selector:selector, pintar:pintar, pendientes:pendientes, perro:perroSvg, emotes:emotes, estelas:estelas };
 })(window);
