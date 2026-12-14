@@ -151,7 +151,7 @@
       mover("biela",arte(function(){r(21,58,48,3,S);[22,46,69].forEach(function(x){e(x,59,3,3,W);});}));
   };
   // 14
-  modelos[14] = function () {
+  modelos[14] = function (tono) {
     function llanta(x) {
       return mover("gira",arte(function(){
         var i, a, u, v;
@@ -161,8 +161,21 @@
       }),x,56);
     }
     return llanta(19)+llanta(76)+arte(function(){
-      l(R,4,[19,56,36,38,47,56,19,56]);l(R,4,[36,40,64,38,47,56]);
-      l(W,1,[22,55,34,43]);l(T,4,[76,56,64,28,57,28]);l(A,1,[75,54,66,30]);
+      // El cuadro y la horquilla comparten esmalte al elegir una pintura.
+      // La versión original conserva su horquilla turquesa.
+      var base = tono || R, frente = tono || T;
+      function tubo(color, ancho, puntos, reflejo) {
+        l(C.mezcla(color,K,.46),ancho+1,puntos);
+        l(color,ancho,puntos);
+        l(C.mezcla(color,W,.52),1,reflejo);
+      }
+      tubo(base,4,[19,56,47,56],[22,54,40,54]);
+      tubo(base,4,[19,56,36,39],[19,54,31,42]);
+      tubo(base,4,[36,39,47,56],[38,41,44,50]);
+      tubo(base,5,[47,56,67,38],[50,51,61,41]);
+      tubo(base,5,[36,40,67,38],[44,37,63,36]);
+      tubo(frente,4,[76,56,64,30],[74,54,65,34]);
+      e(19,56,2,2,S);e(76,56,2,2,S);
       r(24,38,20,4,K);r(26,38,15,2,U);r(56,27,12,3,N);e(69,31,4,4,Y);
       e(47,56,6,6,S);o(47,56,3,3,K);
     })+arte(function(){ l(N,2,[41,56,53,56]);e(53,56,3,3,W); })+
@@ -188,11 +201,13 @@
     });
   }
   // La pintura se aplica antes de insertar al piloto, nunca sobre el pelaje.
-  var detalles = { 2:R, 4:B, 17:J, 14:R, 25:V };
+  var detalles = { 2:R, 4:B, 17:J, 25:V };
   function dibujo(n, v, size, mini, tono) {
     if (n === 30) return perroSvg(size);
-    if (!cache[n]) cache[n] = modelos[n]();
-    var s = cache[n], pal = C.variants[v].pal;
+    // La bici calcula luces y sombras por tono. Las demás comparten una plantilla.
+    var clave = n === 14 && tono ? n + "-" + tono : n;
+    if (!cache[clave]) cache[clave] = modelos[n](tono);
+    var s = cache[clave];
     if (tono && detalles[n]) s = s.split(detalles[n]).join(tono);
     if (n !== 30) {
       if (mini && !perros[v]) perros[v] = C.svg(v,24,"",null).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
