@@ -296,7 +296,7 @@
   // Pecas usa la misma cuadrícula 24x24 que los corgis (ojos, hocico, cuerpo y patas), con orejas caídas y manchas.
   var pixel = {
     name:"Pecas", desc:"Dálmata con collar rojo",
-    pal:{F:"#efedf3", D:"#cdd1de", L:"#ffffff", W:"#ffffff", C:"#30303f", S:"#dde1ec", K:"#30303f", M:"#4f5068",
+    pal:{F:"#efedf3", D:"#cdd1de", L:"#ffffff", W:"#ffffff", C:"#30303f", S:"#dde1ec", K:"#30303f", M:"#4f5068", G:"#585a74",
       a:"#d8343a", b:"#9c1f2b", y:"#f6c12d", manchas:true},
     base:[
       "........................",
@@ -305,12 +305,12 @@
       "..OOOOOFFCCFFFFFFOOOOO..",
       ".OKKKKKOFFFCFFCFOFFFFFO.",
       "OKKMKKKOFFFLLFFFOFFFCCFO",
-      "OKMKKKOFCFLWWLFCFOFCFFFO",
-      "OKMKOFFFFFLWWLFFFFFOFFCO",
-      "OKKOFEEHFFWWWWFFHEEFOCFO",
-      "OKKOFEEEFWWWWWWFEEEFOCFO",
-      ".OKOBBFFWWWWWWWWFCBBOFO.",
-      "..OODFFWWWNNNNWWWFFDOO..",
+      "OKMKKKOFCFLWWLFCGOFCFFFO",
+      "OKMKOFFFFFLWWLFGGGGOFFCO",
+      "OKKOFEEHFFWWWWFGHEEGOCFO",
+      "OKKOFEEEFWWWWWWGEEEGOCFO",
+      ".OKOBBFFWWWWWWWWGGBBOFO.",
+      "..OODFFWWWNNNNWWWGGDOO..",
       "..OODWWWWWWNNWWWWCWDOO..",
       "...OWWCWWOWOOWOWWWWWO...",
       "....OOWWWWTTTTWWWWOO....",
