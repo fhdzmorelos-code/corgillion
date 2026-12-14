@@ -2644,16 +2644,27 @@
   });
   // ---------- Clóset: puntos dorados, pase de 30 accesorios y monturas ----------
   // Cada respuesta de 100 pts (Hueso de Oro) da 1 punto dorado; las demás no dan nada. Los accesorios del pase
-  // se abren en orden con los puntos juntados (no se gastan): del 1 al 10 cuestan 1, del 11 al 20 cuestan 2 y del 21 al 30, 3. Los últimos cinco son de oro.
+  // se abren en orden con los puntos juntados (no se gastan): del 1 al 10 cuestan 1, del 11 al 20 cuestan 3, del 21 al 25 cuestan 4 y los últimos cinco (los de oro) 8:
+  // el último pide 100 en total. Lo que ya se había abierto con los precios de antes (1, 2 y 3) no se vuelve a cerrar.
   var SLOTS = [["cabeza", "Cabeza", "Head"], ["cara", "Cara", "Face"], ["cuello", "Cuello", "Neck"], ["cuerpo", "Cuerpo", "Body"]];
   var closetTab = "pase", closetCorgi = null, monturaVista = null;
   // Los pases (dorado y mensual) tienen su propia página; el Clóset se queda con Mis mascotas y Monturas.
   // closetTab es la pestaña abierta; cada página recuerda la última que se vio.
   var TABS_PAG = { pases: ["pase", "pasemon"], closet: ["corgis", "monturas"] }, ultTab = { pases: "pase", closet: "corgis" };
   function paginaDeTab(t) { return TABS_PAG.pases.indexOf(t) >= 0 ? "pases" : "closet"; }
-  function costoPase(i) { return i < 10 ? 1 : i < 20 ? 2 : 3; }
+  function costoPase(i) { return i < 10 ? 1 : i < 20 ? 3 : i < 25 ? 4 : 8; }
   function metaPase(i) { var t = 0; for (var k = 0; k <= i; k++) t += costoPase(k); return t; }
-  function abiertos() { var n = 0; while (n < Corgi.accesorios.length && metaPase(n) <= save.dorados) n++; return n; }
+  function abiertos() {
+    var n = 0, total = Corgi.accesorios.length;
+    while (n < total && metaPase(n) <= save.dorados) n++;
+    if (save.paseYa == null) { // una sola vez: lo que tenía con los precios viejos
+      var viejo = 0, t = 0;
+      while (viejo < total && (t += viejo < 10 ? 1 : viejo < 20 ? 2 : 3) <= save.dorados) viejo++;
+      save.paseYa = viejo; persist();
+    }
+    if (n > save.paseYa) { save.paseYa = n; persist(); }
+    return Math.max(n, save.paseYa);
+  }
   function accAbierto(id) {
     var n = abiertos();
     return Corgi.accesorios.some(function (a, i) { return a.id === id && i < n; });
