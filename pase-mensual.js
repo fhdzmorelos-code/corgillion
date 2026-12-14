@@ -136,14 +136,25 @@
     }) + manos(48,59);
   };
   // 04
-  modelos[4] = function () {
+  modelos[4] = function (tono) {
+    // El papel toma el mismo color en ambas alas. La luz separa los dobleces.
+    var luz = tono ? C.mezcla(tono,W,.58) : W;
+    var sombra = tono ? C.mezcla(tono,"#090a20",.32) : S;
+    var pliegue = tono ? C.mezcla(tono,"#090a20",.56) : S;
+    var ala = tono ? C.mezcla(tono,W,.13) : W;
     return mover("planeo", arte(function () {
-      p(S,[6,31,90,38,43,61]); p(W,[6,31,90,38,36,46]);
-      l(B,1,[18,34,34,38,45,36]); r(23,34,3,3,R);
+      p(sombra,[6,31,90,38,43,61]); p(ala,[6,31,90,38,36,46]);
+      if (tono) l(luz,1,[9,32,30,34]);
+      l(tono ? pliegue : B,1,[18,34,34,38,45,36]); r(23,34,3,3,R);
+      if (tono) r(23,34,2,1,W);
     }) + piloto(47,44,1.5) + mover("pliegue",arte(function () {
-      p(B,[8,64,90,38,45,66,35,54]); p(H,[10,63,90,38,34,55]);
-      p(W,[6,65,91,37,31,61]); l(T,2,[32,57,44,53,56,53,64,48]); o(31,57,3,3,R);
-      p(S,[36,57,45,65,46,54,86,40]);
+      p(tono || B,[8,64,90,38,45,66,35,54]); p(tono ? sombra : H,[10,63,90,38,34,55]);
+      p(luz,[6,65,91,37,31,61]); l(tono ? sombra : T,2,[32,57,44,53,56,53,64,48]);
+      if (tono) o(31,57,3.6,3.6,pliegue);
+      o(31,57,3,3,R);
+      if (tono) r(30,55,2,1,W);
+      p(pliegue,[36,57,45,65,46,54,86,40]);
+      if (tono) l(ala,1,[45,64,46,54]);
     }),80,41),50,44) + mover("racha",arte(function(){r(6,49,14,1,W);r(9,44,8,1,H);}));
   };
   // 17
@@ -229,14 +240,12 @@
     });
   }
   // La pintura se aplica antes de insertar al piloto, nunca sobre el pelaje.
-  var detalles = { 4:B };
   function dibujo(n, v, size, mini, tono) {
     if (n === 30) return perroSvg(size);
     // Los modelos con luces y sombras propias guardan una versión por tono.
-    var clave = tono && !detalles[n] ? n + "-" + tono : n;
+    var clave = tono ? n + "-" + tono : n;
     if (!cache[clave]) cache[clave] = modelos[n](tono);
     var s = cache[clave];
-    if (tono && detalles[n]) s = s.split(detalles[n]).join(tono);
     if (n !== 30) {
       if (mini && !perros[v]) perros[v] = C.svg(v,24,"",null).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
       s = s.replace("@P@", mini ? perros[v] : C.svg(v,24).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,""));
