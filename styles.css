@@ -248,7 +248,6 @@ body.jugando #fondoCat { display: none; }
   --salto-premio: -12px; --giro-premio: -6deg; --ancho-chispa: 1.8; --alto-chispa: .8;
 }
 .scene[data-categoria="historia"] {
-  --impulso: impulsoHistoria;
   --chispa-clara: #ffdf93; --chispa-media: #cb9560; --chispa-oscura: #916550;
   --origen-x: 14%; --origen-y: 75%;
   --salto-premio: -8px; --giro-premio: 5deg;
@@ -283,13 +282,6 @@ body.jugando #fondoCat { display: none; }
   20% { transform: translateX(-8px) rotate(4deg) scaleY(.94); }
   44% { transform: translate(calc(24px * var(--fuerza)), -10px) rotate(-7deg); }
   73% { transform: translate(12px, 2px) rotate(3deg); }
-}
-@keyframes impulsoHistoria {
-  0%, 100% { transform: none; }
-  12% { transform: translate(-4px, -2px) rotate(-3deg); }
-  27% { transform: translate(-7px, 2px) rotate(3deg); }
-  55% { transform: translate(calc(18px * var(--fuerza)), -7px) rotate(-5deg); }
-  78% { transform: translate(8px, 2px) rotate(2deg); }
 }
 
 /* Una ráfaga breve sigue al corgi y deja despejada la consigna. */
@@ -392,9 +384,6 @@ body.jugando #fondoCat { display: none; }
 .scene[data-categoria="pokemon"] .humo { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .viajero-svg { display: block; }
 .stage .vj-veterano { margin: auto; }
-.rueda-historia { transform-origin: center; transform-box: fill-box; }
-.flyer.up .rueda-historia { animation: rueda-historia .7s steps(10) infinite; }
-@keyframes rueda-historia { to { transform: rotate(1turn); } }
 .epocas-historia {
   position: absolute; inset-inline: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
   pointer-events: none; color: #fff1d7; font-family: var(--body); font-size: clamp(14px, 1.65vw, 24px); text-align: center;
@@ -1206,9 +1195,14 @@ body.party .pers-op.on { background: var(--c); color: #fff; }
   .cl-vestidor > div:last-child { justify-self: stretch; }
   .cl-retrato svg { width: 112px; height: 112px; }
 }
-.dorado-aviso { position: fixed; left: 50%; top: 18px; z-index: 60; display: flex; align-items: center; gap: 8px; padding: 8px 14px; white-space: nowrap;
+.dorado-aviso { position: fixed; left: 50%; top: 18px; z-index: 60; display: flex; align-items: center; gap: 8px; padding: 8px 14px;
   background: #fff3bf; border: var(--px) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-family: var(--head); font-size: 11px; color: var(--ink);
+  width: max-content; max-width: calc(100vw - 24px); line-height: 1.45;
   transform: translateX(-50%); animation: dorado 2.8s var(--ease) both; pointer-events: none; }
+.dorado-aviso svg { flex: none; }
+@media (max-width: 850px) {
+  .dorado-aviso { display: grid; grid-template-columns: 24px 1fr; gap: 4px 8px; font-size: 10px; }
+}
 @keyframes dorado { 0% { opacity: 0; transform: translate(-50%, -20px); } 12%, 82% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -12px); } }
 
 /* Pase al estilo del rango de coronas (Fall Guys) */
@@ -1236,13 +1230,48 @@ body.party .pers-op.on { background: var(--c); color: #fff; }
 .fg-pedestal { width: 128px; height: 46px; display: grid; place-items: end center; padding-bottom: 6px; border: var(--px) solid var(--ink); border-radius: 50% 50% 8px 8px / 14px 14px 8px 8px;
   background: linear-gradient(90deg, #ffd43b 0 22%, #fff3bf 22% 34%, #ffd43b 34% 78%, #e0a820 78%); }
 .fg-pedestal span { font-family: var(--head); font-size: 10px; color: var(--ink); text-transform: uppercase; }
-.fg-der { grid-area: der; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; }
+.fg-der { min-width: 0; grid-area: der; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; }
 .fg-rareza { padding: 2px 10px; border: 3px solid var(--ink); font-family: var(--head); font-size: 10px; text-transform: uppercase; color: var(--ink); }
 .r-comun { --rz: #74c0fc; --rz2: #339af0; }
 .r-epico { --rz: #b197fc; --rz2: #7950f2; }
 .r-legend { --rz: #ffd43b; --rz2: #f08c00; }
+/* Ediciones de oro. Cuatro destellos escalonados, con el mismo ciclo en la
+   tarjeta, el retrato y el jinete. La opción de movimiento reducido los fija. */
+.r-oro { --rz: #fff2a3; --rz2: #e39922; }
+.fg-rareza.r-oro, .fg-carta.r-oro {
+  background: linear-gradient(135deg, #a35816 0, #f7bb33 15%, #ffed8a 33%, #fffacf 41%, #ffc536 52%, #e6911a 76%, #ffdf75);
+  background-size: 180% 180%;
+  animation: oro-metal 4.4s ease-in-out infinite alternate;
+}
+.fg-carta.r-oro:not(.ok) { filter: saturate(.72) brightness(.88); }
+.fg-carta.r-oro.sel { filter: none; }
+.oro-luces { pointer-events: none; }
+/* Las luces de la paleta ORO aclaran el metal entre dos destellos. */
+svg [fill="#ffed80"] { animation: oro-reflejo 2.2s ease-in-out infinite; }
+@keyframes oro-reflejo { 0%, 55%, 100% { fill: #ffed80; } 28%, 82% { fill: #fffef2; } }
+.oro-chispa { transform-box: fill-box; transform-origin: center; animation: oro-destello 2.2s steps(6) infinite; }
+svg.corgi, svg.acc-svg, svg.viajero-svg { overflow: visible; }
+@keyframes oro-destello {
+  0% { opacity: 0; transform: translateY(1px) scale(.18); }
+  10% { opacity: 1; transform: translateY(0) scale(1); }
+  22% { opacity: .95; transform: translateY(-.7px) scale(.68); }
+  38%, 100% { opacity: 0; transform: translateY(-2px) scale(.16); }
+}
+@keyframes oro-metal { to { background-position: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .oro-chispa { transform: scale(.45); }
+  .oro-luces > g:nth-child(even) { display: none; }
+}
+
+/* La carrocería de Historia conserva siempre su altura y su silueta. */
+.stage-vj .viajero-svg.vj-veterano, .scene[data-categoria="historia"] .flyer .sway { animation: none; }
+.radios-historia { transform-box: fill-box; transform-origin: center; }
+.kennel .radios-historia, .closet .radios-historia { animation: radios-rodar .5s steps(6) infinite; }
+.viaje .flyer.up .radios-historia { animation: radios-rodar .3s steps(5) infinite; }
+@keyframes radios-rodar { to { transform: rotate(45deg); } }
+
 .fg-rareza { background: var(--rz); }
-.fg-nombre { font-family: var(--head); font-weight: 400; font-size: 20px; line-height: 1.15; text-transform: uppercase; text-shadow: 3px 3px 0 var(--ink); }
+.fg-nombre { max-width: 100%; overflow-wrap: anywhere; font-family: var(--head); font-weight: 400; font-size: 20px; line-height: 1.15; text-transform: uppercase; text-shadow: 3px 3px 0 var(--ink); }
 .fg-tipo { font-size: 17px; text-shadow: 2px 2px 0 var(--ink); }
 .fg-boton { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 8px 22px; border: var(--px) solid var(--ink); border-radius: 99px;
   background: #fff; color: var(--ink); font-family: var(--head); font-size: 12px; text-transform: uppercase; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
@@ -1585,6 +1614,7 @@ body.en-closet[data-cltab="records"] { --cl1: #91a7ff; --cl2: #7048e8; --cl3: #5
 .cl-vista { position: sticky; top: 10px; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 36px; min-height: 230px; margin-bottom: 20px; padding: 16px 20px;
   background: rgba(27, 31, 59, .45); border: var(--px) solid var(--ink); box-shadow: 6px 6px 0 rgba(27, 31, 59, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .cl-vista-esc { animation: fg-flota 2.6s ease-in-out infinite; }
+.cl-vista-esc.cl-vista-auto { animation: none; }
 .cl-vista-esc svg { display: block; max-width: 100%; height: auto; filter: drop-shadow(4px 4px 0 rgba(27, 31, 59, .35)); }
 .cl-vista-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: #fff; }
 .cl-vista-info .fg-rareza { background: #fff; }

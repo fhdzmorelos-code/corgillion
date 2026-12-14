@@ -68,10 +68,9 @@
     while (f.length > 120) delete e.dias[f.shift()];
   }
   SFX.setOn(save.sound !== false);
-  function corgiDisponible(cat, variante) { return cat !== "pokemon" || variante.name !== "Nube"; }
-  function corgiDe(cat) {
-    var i = +save.corgi, variante = Corgi.variants[i];
-    return variante && corgiDisponible(cat, variante) ? i : 0;
+  function corgiDe() {
+    var i = +save.corgi;
+    return Corgi.variants[i] ? i : 0;
   }
   // Con qué viaja el corgi en cada categoría: su montura elegida, el vehículo propio de la categoría
   // o, en las que no tienen viaje de lado (Clásica y otras), el globo o lo que se eligió en "Vuela en".
@@ -447,9 +446,8 @@
   }
 
   function panelCorgi(cat) {
-    var corgi = corgiDe(cat), v = Corgi.variants[corgi];
+    var corgi = corgiDe(), v = Corgi.variants[corgi];
     var picks = Corgi.variants.map(function (x, i) {
-      if (!corgiDisponible(cat, x)) return "";
       return '<button class="pick' + (i === corgi ? " on" : "") + '" data-corgi="' + i +
         '" title="' + esc(vd(i)) + '">' + Corgi.svg(i, 48) + "<span>" + esc(x.name) + "</span></button>";
     }).join("");
@@ -1267,7 +1265,7 @@
     if (mode !== "practica") timer = setInterval(tick, 100);
   }
 
-  var PXM = 0.5, SUELO = 230, TECHO = 640, FLY_W = 120, FLY_H = 200;
+  var PXM = 0.5, SUELO = 380, TECHO = 640, FLY_W = 120, FLY_H = 200;
   // En el celular todo es más chico: el globo, cuánto se corre a los lados y dónde salen los hallazgos
   function chico() { return window.innerWidth < 700; }
   function medirFlyer() { FLY_W = chico() ? 84 : 120; FLY_H = Math.round(FLY_W * 80 / 48); }
@@ -1289,7 +1287,10 @@
     var vh = window.innerHeight;
     // el suelo queda justo encima de la caja de la consigna y el globo debajo de la barra de arriba
     var ask = document.querySelector(".ask"), hud = document.querySelector(".hud");
-    var abajo = ask ? ask.offsetHeight + 34 : 250, arriba = hud ? hud.getBoundingClientRect().bottom + 12 : Math.min(150, vh * 0.2);
+    // El panel tiene margen inferior y la canasta cuelga 12 px por debajo del suelo.
+    var reserva = Math.min(chico() ? 230 : 285, vh * .4);
+    var abajo = ask ? Math.max(reserva, ask.offsetHeight + (chico() ? 38 : 48)) : reserva;
+    var arriba = hud ? hud.getBoundingClientRect().bottom + 12 : Math.min(150, vh * 0.2);
     return Math.round(Math.max(vh - abajo - sueloY(), arriba - flyTop(pts)));
   }
   function colocar(pts, ms) {
@@ -1304,7 +1305,7 @@
     w.style.transform = "translateY(" + camara(pts) + "px)";
     G.x = x;
   }
-  // ---------- Viajes (Geografía, Deportes, Cine y Pokémon): el mundo pasa de lado ----------
+  // ---------- Viajes (Geografía, Deportes, Cine, Historia y Pokémon): el mundo pasa de lado ----------
   // El lienzo #viaje se redibuja en cada cuadro desde la posición de la cámara (en metros); el vehículo se queda quieto.
   // #world solo lleva las etiquetas de las zonas y lo atrapado, y se corre de lado junto con el lienzo.
   var VJ = { m: 0, desde: 0, hasta: 0, t0: 0, ms: 0, S: 100, S0: 100, dy: 0, vx: 80, arriba: 0, hud: 80, hechas: -1, zonas: [] };
@@ -1313,6 +1314,9 @@
   function sueloViaje() {
     var T = Viajes.tema(G.cat), ask = document.querySelector(".ask");
     var top = ask ? ask.getBoundingClientRect().top : window.innerHeight - 250;
+    // Historia reserva sitio para el selector de año y la ficha de resultado.
+    // Una pregunta larga o el teclado pueden necesitar más espacio.
+    if (G.cat === "historia") top = Math.min(top, window.innerHeight - Math.min(chico() ? 270 : 320, window.innerHeight * .45));
     return Math.round((top - 34 - (T.subir ? T.subir[chico() ? 1 : 0] : 0)) / PX);
   }
   function prepararViaje() {
@@ -1329,7 +1333,7 @@
     // el vehículo: centrado en la columna vx, con la parte de abajo a "alto" px del suelo
     var tipo = viajeroDe(G.cat);
     var dib = Corgi.viajeros[tipo], esc = T.escala[chico() ? 1 : 0], w = dib.w * esc, h = Math.round(w * dib.h / dib.w);
-    fl.firstChild.innerHTML = Corgi.viajero(corgiDe(G.cat), tipo, w);
+    fl.firstChild.innerHTML = Corgi.viajero(corgiDe(), tipo, w);
     VJ.arriba = Math.max(VJ.hud + 40, VJ.S * PX - T.alto[chico() ? 1 : 0] - h);
     fl.style.width = w + "px"; fl.style.left = Math.round(VJ.vx * PX - w / 2) + "px"; fl.style.top = VJ.arriba + "px";
     // dónde quedó el vehículo, en puntos del lienzo (para su sombra y sus faros)
@@ -1385,7 +1389,8 @@
     }
     var T = Viajes.tema(G.cat), W = Math.ceil(window.innerWidth / PX), H = Math.ceil(window.innerHeight / PX);
     // el suelo se acomoda poco a poco si la caja de la consigna cambió de alto (de golpe si no hay animación)
-    var meta = sueloViaje();
+    // Al quitar el selector de año para avanzar, ni la carretera ni el coche saltan.
+    var meta = G.cat === "historia" && G.phase === "dig" ? VJ.S : sueloViaje();
     if (meta !== VJ.S) VJ.S += reduce || !t ? meta - VJ.S : (meta > VJ.S ? 1 : -1) * Math.max(1, Math.round(Math.abs(meta - VJ.S) * 0.25));
     var dy = (VJ.S - VJ.S0) * PX;
     if (dy !== VJ.dy) { VJ.dy = dy; $("flyer").style.top = (VJ.arriba + dy) + "px"; }
@@ -1439,7 +1444,7 @@
           (Viajes.tema(G.cat).rotulos ? '<div id="epocasHistoria" class="epocas-historia"><span hidden></span><span hidden></span></div>' : "") + "</div>"
         : '<div class="scene" id="scene"><div class="world" id="world"><canvas id="strata"></canvas><canvas id="vivo" class="vivo"></canvas>' +
           '<div id="ticks"></div><div id="relics"></div>' +
-          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(corgiDe(G.cat), save.vehiculo, FLY_W) + '</div></div>' +
+          '<div class="flyer" id="flyer"><div class="sway">' + Corgi.flyer(corgiDe(), save.vehiculo, FLY_W) + '</div></div>' +
           '<div class="found" id="found"></div></div><div class="efectos" id="efectos"></div></div>') +
       '<header class="hud"><div class="hud-izq"><button class="btn ghost" data-go="quit">' + (fin ? L("Salir", "Quit") : L("Retirarse", "Retire")) +
       '</button><button class="btn ghost small" data-go="ajustes" title="' + L("Ajustes", "Settings") + '" aria-label="' + L("Ajustes", "Settings") +
@@ -1464,7 +1469,7 @@
       paintWorld();
       G.results.forEach(function (r, i) { if (r.tier >= 0) relic(r.tier, cumul(i + 1), i); });
     }
-    colocar(G.score, 0); drawDepth(G.score); ask();
+    drawDepth(G.score); ask();
     // el suelo del viaje queda justo encima de la caja de la consigna, que ya tiene su alto de verdad
     if (G.viaje) prepararViaje();
   }
@@ -1554,6 +1559,8 @@
     setTimeout(function () { void p.answers; }, 60);
     reaccionRespuesta();
     drawTimer();
+    // Esperar a que la pregunta y su formulario tengan el alto real.
+    if (!G.viaje) colocar(G.score, 0);
   }
 
   function tick() {
@@ -2241,7 +2248,7 @@
         chip(r.tier) + "</td><td>+" + r.pts + "</td></tr>";
     }).join("");
     var curva = campana(o);
-    var retrato = Corgi.svg(corgiDe(o.cat), 168);
+    var retrato = Corgi.svg(corgiDe(), 168);
     var haul = o.results.filter(function (r) { return r.tier >= 0; }).map(function (r, i) {
       return '<span style="--i:' + i + '">' + Corgi.item(r.tier, 40) + "</span>";
     }).join("");
@@ -2629,9 +2636,9 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && $("ajustesCapa")) { cerrarAjustes(); var a = $("ans"); if (a) a.focus(); }
   });
-  // ---------- Clóset: puntos dorados, pase de 25 accesorios y monturas ----------
+  // ---------- Clóset: puntos dorados, pase de 30 accesorios y monturas ----------
   // Cada respuesta de 100 pts (Hueso de Oro) da 1 punto dorado; las demás no dan nada. Los accesorios del pase
-  // se abren en orden con los puntos juntados (no se gastan): del 1 al 10 cuestan 1, del 11 al 20 cuestan 2 y del 21 al 25, 3.
+  // se abren en orden con los puntos juntados (no se gastan): del 1 al 10 cuestan 1, del 11 al 20 cuestan 2 y del 21 al 30, 3. Los últimos cinco son de oro.
   var SLOTS = [["cabeza", "Cabeza", "Head"], ["cara", "Cara", "Face"], ["cuello", "Cuello", "Neck"], ["cuerpo", "Cuerpo", "Body"]];
   var closetTab = "pase", closetCorgi = null, monturaVista = null;
   function costoPase(i) { return i < 10 ? 1 : i < 20 ? 2 : 3; }
@@ -2656,8 +2663,8 @@
   // Pase al estilo del rango de coronas de Fall Guys: insignia con el nivel a la izquierda, el corgi en su pedestal
   // con la recompensa elegida, su ficha a la derecha y abajo la pista de recompensas con números y flechas.
   var paseSel = null;
-  var RAREZA = [["Común", "Common", "comun"], ["Épico", "Epic", "epico"], ["Legendario", "Legendary", "legend"]];
-  function rarezaDe(i) { return RAREZA[i < 10 ? 0 : i < 20 ? 1 : 2]; }
+  var RAREZA = [["Común", "Common", "comun"], ["Épico", "Epic", "epico"], ["Legendario", "Legendary", "legend"], ["Dorado", "Golden", "oro"]];
+  function rarezaDe(i) { return RAREZA[Corgi.accesorios[i].luces ? 3 : i < 10 ? 0 : i < 20 ? 1 : 2]; }
   function clPase() {
     var n = abiertos(), lista = Corgi.accesorios, total = lista.length;
     if (paseSel === null) paseSel = Math.min(n, total - 1);
@@ -2732,7 +2739,7 @@
       grande = Corgi.viajero(closetCorgi, id, w > 100 ? 330 : w > 80 ? 270 : 210);
       nombre = L(nom[0], nom[1]);
     }
-    return '<div class="cl-vista"><div class="cl-vista-esc">' + grande + '</div><div class="cl-vista-info"><span class="fg-rareza">' + esc(cn(mv.s)) + "</span>" +
+    return '<div class="cl-vista"><div class="cl-vista-esc' + (mv.s === "historia" ? " cl-vista-auto" : "") + '">' + grande + '</div><div class="cl-vista-info"><span class="fg-rareza">' + esc(cn(mv.s)) + "</span>" +
       '<h3 class="fg-nombre">' + esc(nombre) + '</h3><p class="fg-tipo">' + esc(Corgi.variants[closetCorgi].name) + " · " + L("Puesta ✓", "Selected ✓") + "</p></div></div>";
   }
   function clMonturas() {
@@ -2743,7 +2750,7 @@
     }).join("");
     return vistaMontura() + '<h3 class="picks-t">' + esc(cn("clasica")) + '</h3><div class="picks mons">' + globos + "</div>" +
       CC.order.filter(monturasDe).map(function (cat) {
-        var piloto = corgiDisponible(cat, Corgi.variants[closetCorgi]) ? closetCorgi : 0;
+        var piloto = closetCorgi;
         return '<h3 class="picks-t">' + esc(cn(cat)) + '</h3><div class="picks mons">' + monturasDe(cat).map(function (id, i) {
           var nom = Corgi.nombresMontura[id] || [id, id];
           return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" type="button" data-cl="montura" data-s="' + cat + '" data-v="' + i + '">' +
