@@ -272,10 +272,9 @@ body.jugando #fondoCat { display: none; }
 }
 @keyframes impulsoCorredor {
   0%, 100% { transform: none; }
-  17% { transform: translateX(-6px) rotate(-5deg) scaleY(.86); }
-  44% { transform: translate(calc(21px * var(--fuerza)), -14px) rotate(8deg); }
-  65% { transform: translate(13px, 1px) scaleY(.89); }
-  82% { transform: translate(7px, -7px); }
+  16% { transform: translateX(-3px); }
+  48% { transform: translateX(calc(12px * var(--fuerza))); }
+  76% { transform: translateX(5px); }
 }
 @keyframes impulsoCine {
   0%, 100% { transform: none; }
@@ -411,6 +410,28 @@ body.jugando #fondoCat { display: none; }
 @keyframes fr2 { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
 @keyframes fr3 { 0% { visibility: visible; } 33.4%, 100% { visibility: hidden; } }
 @keyframes fr4 { 0% { visibility: visible; } 25%, 100% { visibility: hidden; } }
+/* El corredor apoya las patas al detenerse. El lomo comparte el ritmo de los seis pasos. */
+.vj-corre .paso { visibility: hidden; }
+.vj-corre .lomo { transform: translateY(2px); }
+.stage-vj .viajero-svg.vj-corre, .cl-vista-esc:has(.vj-corre) { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .viaje .flyer.up .vj-corre { --zancada: .08s; }
+  :is(.kennel, .cl-vista-esc, .stage-vj) .vj-corre { --zancada: .105s; }
+  :is(.viaje .flyer.up, .kennel, .cl-vista-esc, .stage-vj) .vj-corre .quieto { visibility: hidden; }
+  :is(.viaje .flyer.up, .kennel, .cl-vista-esc, .stage-vj) .vj-corre .paso {
+    animation: paso-corgi calc(6 * var(--zancada)) steps(1) infinite;
+    animation-delay: calc(var(--fase) * var(--zancada));
+  }
+  :is(.viaje .flyer.up, .kennel, .cl-vista-esc, .stage-vj) .vj-corre .lomo {
+    animation: lomo-corgi calc(6 * var(--zancada)) steps(1) infinite;
+  }
+  @keyframes paso-corgi { 0% { visibility: visible; } 16.66667%, 100% { visibility: hidden; } }
+  @keyframes lomo-corgi {
+    0%, 83.33333%, 100% { transform: translateY(0); }
+    16.66667%, 66.66667% { transform: translateY(1px); }
+    33.33333% { transform: translateY(2px); }
+  }
+}
 .vj-ave { animation: flota 1.6s ease-in-out infinite; }
 .vj-ave .fa { animation: cuadroA .5s steps(1) infinite; }
 .vj-ave .fb { animation: cuadroB .5s steps(1) infinite; }

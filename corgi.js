@@ -239,7 +239,9 @@
     var traje = at === undefined ? ATUENDOS[v] : at, s = "";
     if (traje) ORDEN_SLOT.forEach(function (slot) {
       var a = ACC_ID[traje[slot]];
-      if (a && a.luces) s += destellos(a.luces);
+      if (a && a.luces) s += destellos(a.base === "aureola" ? a.luces.map(function (p) {
+        return p[1] < 12 ? p : [p[0] + (p[0] < 12 ? -4 : 4), p[1]];
+      }) : a.luces);
     });
     return s;
   }
@@ -252,8 +254,9 @@
   // Atuendo de cada corgi: { "3": { cabeza: "copa", cara: "pipa", propio: false } }. Lo pone game.js.
   var ATUENDOS = {};
   function setAtuendos(o) { ATUENDOS = o || {}; }
-  function pinta(g, a) {
+  function pinta(g, a, soloHalo) {
     a.px.forEach(function (f) {
+      if (soloHalo && f[0] > 11) return;
       for (var i = 0; i < f[2].length; i++) {
         var ch = f[2][i];
         if (ch !== ".") g[f[0]][f[1] + i] = ch === "k" ? INK : a.pal[ch];
@@ -268,8 +271,23 @@
     if (!tapa) VARIANTS[v].acc.forEach(function (a) {
       for (var i = 0; i < a[2].length; i++) if (a[2][i] !== ".") g[a[0]][a[1] + i] = a[2][i];
     });
-    ORDEN_SLOT.forEach(function (sl) { if (ACC_ID[at[sl]]) pinta(g, ACC_ID[at[sl]]); });
+    ORDEN_SLOT.forEach(function (sl) {
+      var a = ACC_ID[at[sl]];
+      if (a) pinta(g, a, (a.base || a.id) === "aureola");
+    });
     return g;
+  }
+  // Las plumas nacen detrás del pecho. Sólo el halo pasa por delante de las orejas.
+  function alasDetras(v, at) {
+    var traje = at === undefined ? ATUENDOS[v] : at, a = traje && ACC_ID[traje.cabeza];
+    if (!a || (a.base || a.id) !== "aureola") return "";
+    var g = [], y;
+    for (y = 0; y < 24; y++) g.push(new Array(25).join(".").split(""));
+    pinta(g, a);
+    var plumas = g.slice(12);
+    return '<g transform="translate(-4 12)">' + rects(plumas.map(function (r) {
+      return r.slice(0, 12).concat("........".split(""), r.slice(12));
+    }), a.pal) + '</g>';
   }
   // El accesorio solo, recortado a su tamaño (para el clóset y el pase).
   function accSvg(id, size, cls) {
@@ -310,7 +328,7 @@
     var g = grilla(v, at);
     return '<svg class="corgi ' + (cls || "") + '" width="' + size + '" height="' + size +
       '" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Corgi ' +
-      VARIANTS[v].name + '">' + rects(g, Object.assign({}, COMMON, VARIANTS[v].pal)) + brilloAtuendo(v, at) + "</svg>";
+      VARIANTS[v].name + '">' + alasDetras(v, at) + rects(g, palDe(v)) + brilloAtuendo(v, at) + "</svg>";
   }
 
   // ---------- Vehículos: en qué sube el corgi ----------
@@ -367,10 +385,11 @@
       px(21, 48, "#3a3f5c", 6, 2);
   }
   function globoAerostatico(franjas, boca) {
-    return function (corgi, vestido) {
+    return function (corgi, vestido, v) {
       var fin = vestido ? 68 : 63;
       return envoltura(franjas, boca) + cuerdas(18, 12, 44, fin) + cuerdas(29, 35, 44, fin) + llama() +
-        '<g transform="translate(12 ' + (vestido ? 46 : 48) + ')">' + corgi + "</g>" + canasta(vestido);
+        '<g transform="translate(12 ' + (vestido ? 46 : 48) + ')">' + corgi + "</g>" + canasta(vestido) +
+        '<g transform="translate(24 ' + fin + ')">' + patitas(palDe(v).W) + '</g>';
     };
   }
   // Racimo de globos: los hilos bajan por detrás de la cabeza hasta un arnés en la espalda del corgi
@@ -404,7 +423,7 @@
   function palDe(v) { v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length; return Object.assign({}, COMMON, VARIANTS[v].pal); }
   function corgiRects(v) {
     v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    return rects(grilla(v), Object.assign({}, COMMON, VARIANTS[v].pal, { O: INK, E: INK, N: INK })) + brilloAtuendo(v);
+    return alasDetras(v) + rects(grilla(v), palDe(v)) + brilloAtuendo(v);
   }
   // El corgi en su vehículo: ancho en píxeles; el alto sale de la proporción 48 x 80.
   function flyer(v, veh, ancho, cls) {
@@ -413,7 +432,7 @@
     var vestido = !!(at.cuello || at.cuerpo || (cabeza && (cabeza.base || cabeza.id) === "aureola"));
     return '<svg class="flyer-svg ' + (cls || "") + '" width="' + ancho + '" height="' + Math.round(ancho * 80 / 48) +
       '" viewBox="0 0 48 80" shape-rendering="crispEdges" role="img" aria-label="Corgi ' + VARIANTS[((v % 5) + 5) % 5].name + '">' +
-      VEHICULOS[k].draw(corgiRects(v), vestido) + "</svg>";
+      VEHICULOS[k].draw(corgiRects(v), vestido, v) + "</svg>";
   }
 
   // Globo sin corgi (para el menú): franjas del color de la categoría y la canasta vacía.
@@ -653,203 +672,129 @@
       '<rect x="45" y="42" rx="2" width="9" height="5"/><rect x="73" y="39" rx="2" width="8" height="6"/></g></g>' +
       ruedaClasica(30 + x, 55 + x) + ruedaClasica((i === 2 ? 100 : 99) + x, 55 + x);
   }
-  // Coordenadas en la lámina original, antes de escalarla para el menú o el viaje.
-  // Frente (centro, base, ancho), ojo visible (x, y, escala) y caja del torso.
-  // Los autos de Cine y los corredores suben un píxel en su segundo cuadro.
-  var AJUSTE = {
-    "avion-0":    { frente: [48, 7, 19], ojo: [49, 11, .82], torso: [40, 14, 15, 6] },
-    "avion-1":    { frente: [43, 8, 19], ojo: [43, 12, .88], torso: [34, 17, 17, 8] },
-    "auto-0":     { frente: [46, 9, 19], ojo: [49, 11, .88], torso: [35, 17, 18, 9], sube: 1 },
-    "auto-1":     { frente: [43, 8, 18], ojo: [43, 11, .93], torso: [33, 16, 13, 11], sube: 1 },
-    "auto-2":     { frente: [35, 12, 23], ojo: [37, 14, .94], torso: [23, 20, 18, 10], sube: 1 },
-    "corre-0":    { frente: [52, 12, 26], ojo: [56, 16, 1.3], torso: [28, 23, 27, 15], sube: 1 },
-    "corre-1":    { frente: [55, 13, 26], ojo: [60, 18, 1.3], torso: [30, 24, 29, 15], sube: 1 },
-    "corre-2":    { frente: [58, 15, 29], ojo: [64, 18, 1.3], torso: [31, 24, 32, 17], sube: 1 },
-    pidgeot:      { frente: [54, 21, 21], ojo: [59, 22, 1], torso: [39, 31, 19, 9] },
-    charizard:    { frente: [49, 12, 21], ojo: [54, 13, 1], torso: [34, 21, 19, 9] },
-    gyarados:     { frente: [39, 9, 18], ojo: [44, 12, .9], torso: [26, 18, 17, 9], espejo: true }
-  };
-
-  // Diseños de perfil. Se reutilizan los tonos de cada pieza frontal. Los huecos
-  // dejan ver el pelo, los ojos, las patitas y el borde del asiento.
-  var PERFIL_ACC = {
-    gorra: ["...kkkkkk....","..kbcbbbbk...","..kbbbbbbbk..",".kbbbbbccbk..",".kbbbbbbaaak.","..kkkaaaaaaak",".....kkkkkkk."],
-    paja: ["....kkkkk.....","...kbcbbbk....","...kbbbbbk....","...kaaaaak....","kkkkbbbbbbkkkk","kbcbbbbbbbbbbk",".kkkkkkkkkkkk."],
-    lana: ["....kk.....","...kcck....","...kkkk....","..kbcbbbk..",".kbbababbk.","kccccccccck","kkkkkkkkkkk"],
-    detective: ["...kk.kk.....","...kbkck.....","..kkcbcbk....",".kbbbcbcbk...","kbakbbbcbckk.","kaakaaaaaaaak",".kkkkkkkkkkk."],
-    copa: ["..kkkkkkk...","..kbaaaak...","..kbaaaak...","..kaaaaak...","..kccccck...","kkaaaaaaaakk",".kkkkkkkkkk."],
-    mago: [".....kkkk....","....kbbbk....","...kbbbk.....","..kbbbbbk....","..kbbbcbbk...",".kbbbcccbbk..","kaaaaaaaaaaak",".kkkkkkkkkkk."],
-    chef: ["..kk.kkk.kk..",".kcckccckcck.","kccccccccccck",".kaccaccacck.","..kccccccck..","..kaaaaaaak..","..kkkkkkkkk.."],
-    pirata: ["....kkkkk.....","kk.kaaaaak..kk","kakaacacaakkak","kaaaacccaaaaak",".kaaaaaaaaaak.",".kbbbbbbbbbbk.","..kkkkkkkkkk.."],
-    laureles: ["...ac.........","...acb..ac....","cc..ab..acb.cc","abcb.a..ab..cb",".aaba.a.ab.aba","...acbba.aaa..","....abbaaa...."],
-    lentes: ["......bbbb..",".....b....b.","bbbbbb....bb",".....b....b.","......bbbb.."],
-    sol: [".....kkkkkkk","kkkkkkacaaak",".....kaacaak",".....kaaaak.","......kkkk.."],
-    monoculo: [".bbbb..","bc...b.","b....b.","b....b.",".bbbb..","b......",".b.....",".b.....","..b...."],
-    bigote: ["kk.......","kbk..kkk.","kbkckbcbk",".kbbbbbkk","..kkkkk.."],
-    pipa: ["......kkkk","......kbbk","kkkkkkkbbk",".kkkkkkaak",".......kk."],
-    mono: ["kkk...kkk","kcbkkkbck","kbbaaabbk","kbbkkkbbk","kkk...kkk"],
-    bufanda: ["kkk..........","kbckk........","kbcbckkkkkkk.",".kkbbccbbccbk","...kkkkaaccak",".......kkkkk."],
-    paliacate: ["kkk........","kbbkk......",".kbcbkkkkkk","..kbbcbbcbk","...kkbcbbk.",".....kbbk..","......kk..."],
-    collar: ["kkk..........","kaakk........",".kkaakkkkkk..","...kkaaaaaak.",".....kkkbbkk.",".......kbbbk.","........kkk.."],
-    corbata: ["kkkkkk",".kaak.","..kk..",".kbbk.",".kbbk.","kbbbbk",".kaak.","..kk.."],
-    gabardina: ["..kkkk....kk.","kkbbcck..kck.","kbbbcbbkkcbk.","kbbbacbcbcbk.","kababbaabaak.","kaababaabbbk.","kaaaaaaaaaak.","kkkkkkkkkkkk."],
-    smoking: [".kkkk...kk.kk","kaabbk..cckcc","kaaabbk...cck","kaaaabkk..kak","kaaaaabbkkaak","kaaaacaaakcak",".kkkkkkkkkkk."],
-    capa: ["........kkkkk.",".....kkkbbkcck","...kkbbbabbkk.","..kbbbabbkk...","kkbbbabbk.....","kbbaabkk......","kkkkkk........"],
-    astronauta: ["..kkkkkkkkk..",".kaabbaaaakk.","kbbbbbbbaaabk","kabbabkkkkkbk","kbbbbakacckbk","kabbabkaaakak","kaaaaakkkkkak",".kkkkkkkkkkk."],
-    armadura: ["..kkkkk....kk.","kkcbbbckkkkbbk","kbcccbbkbccabk","kbbbbbaakcaabk",".kkkkkkaacaaak",".kbabkaaacaak.",".kaaakkaaaaak.","..kkk..kkkkk.."],
-    ala: ["kk..........","kckk........","kccckk......","kbcccckk....",".kbbcccckk..","kccccccccck.","kbbcccccccck",".kkbbcccbbk.","...kcccbbk..","....kkkkk..."]
-  };
-  // Conservan los reflejos y las sombras de sus versiones doradas.
-  var PERFIL_ORO = {
-    pirata: ["....kkkkk.....","kk.koooook..kk","kokoobobookkok","koooobbboooook",".kooooooooook.",".kllllllllllk.","..kkkkkkkkkk.."],
-    astronauta: ["..kkkkkkkkk..",".kaaooaaaakk.","koooooooaaaok","kaooaokkkkkok","kooooakjblkok","kaooaokjjjkak","kaaaaakkkkkak",".kkkkkkkkkkk."],
-    laureles: ["kk..kk..kk....","klk.klk.kak.kk",".kakkakkalkkak",".kalaallaallak","..kkkaaaaakkk.",".....kkkkk...."],
-    armadura: ["..kkkkk....kk.","kkbooobkkkkook","kobbbookobbaok","koooooaakbaaok",".kkkkkkaabaadk",".koaokdaabadk.",".kdddkkdddddk.","..kkk..kkkkk.."],
-    ala: ["kk..........","klkk........","kollkk......","kaoollkk....",".kaaooolkk..","klloooooolk.","kaaooooooook",".kkaaoooaak.","...klooaak..","....kkkkk..."]
-  };
-
-  // Una ruta por tono. Los puntos de luz son del propio accesorio, por lo que
-  // cambian de tamaño con el piloto, incluso en las miniaturas del clóset.
-  function piezaPerfil(filas, pal, x, y, w, h, luces) {
-    var trazos = {}, ancho = filas[0].length;
-    filas.forEach(function (fila, j) {
-      for (var i = 0, fin; i < fila.length; i = fin) {
-        var ch = fila.charAt(i);
-        fin = i + 1;
-        while (fila.charAt(fin) === ch) fin++;
-        if (ch === ".") continue;
-        trazos[ch] = (trazos[ch] || "") + "M" + i + " " + j + "h" + (fin - i) + "v1H" + i + "z";
-      }
-    });
-    return '<g transform="translate(' + Math.round(x) + ' ' + Math.round(y) + ') scale(' +
-      Math.round(w) / ancho + ' ' + Math.round(h) / filas.length + ')">' +
-      Object.keys(trazos).map(function (c) {
-        return '<path fill="' + (c === "k" ? INK : pal[c]) + '" d="' + trazos[c] + '"/>';
-      }).join("") + destellos(luces) + "</g>";
-  }
-
-  function vestirPerfil(id, a) {
-    var t = AJUSTE[id], f = t.frente, e = t.ojo, b = t.torso;
-    var nombre = a.base || a.id, oro = !!a.luces, x, y, w, h;
-    var perfil = nombre === "aureola" ? "ala" : nombre;
-    var filas = oro ? PERFIL_ORO[perfil] : PERFIL_ACC[perfil];
-    var luces = oro ? [[2, 1], [filas[0].length - 3, 2], [4, filas.length - 2], [8, 1]] : null;
-    var extra = "", s = e[2];
-    if (nombre === "aureola") {
-      // Ala visible en el costado del lomo, aro flotando entre las orejas.
-      w = b[2] * .96; h = w * .77; x = b[0] - w * .44; y = b[1] + b[3] * .6 - h;
-      extra = piezaPerfil(["..llyyyyll..", ".y........y.", "..yyyyyyyy.."],
-        oro ? { l: ORO.b, y: ORO.o } : { l: a.pal.c, y: a.pal.a }, f[0] - 6 * s, f[1] - 14 * s, 13 * s, 4 * s, oro ? [[2, 0], [9, 2]] : null);
-    } else if (a.slot === "cabeza") {
-      w = f[2] * (nombre === "paja" ? 1.24 : nombre === "copa" ? .91 : 1);
-      h = Math.max(5, Math.round(filas.length * s * (nombre === "laureles" ? 1.15 : 1.47)));
-      x = f[0] - w / 2; y = f[1] - h;
-      if (nombre === "pirata") {
-        extra = piezaPerfil(["k.......","kk......",".kkkkkk.",".knnnnk.","..knnk..","...kk..."],
-          { n: oro ? ORO.d : a.pal.a }, e[0] - 5 * s, e[1] - 5 * s, 10 * s, 8 * s);
-      }
-    } else if (a.slot === "cara") {
-      var ancla = { lentes: [8, 2], sol: [8, 2], monoculo: [3, 2], bigote: [0, -4], pipa: [-4, -4] }[nombre];
-      x = e[0] - ancla[0] * s; y = e[1] - ancla[1] * s;
-      w = filas[0].length * s; h = filas.length * s;
-    } else if (a.slot === "cuello") {
-      var corto = nombre === "mono" || nombre === "corbata";
-      w = corto ? filas[0].length * s : b[2] * .87;
-      h = Math.min(b[3], filas.length * s);
-      x = b[0] + b[2] * .92 - w; y = b[1];
-      if (!corto) y -= s;
-    } else {
-      x = b[0]; y = b[1]; w = b[2]; h = b[3];
-      if (nombre === "capa") { x -= w * .57; w *= 1.46; y -= 1; }
-    }
-    return '<g data-acc="' + a.id + '">' + piezaPerfil(filas, a.pal, x, y, w, h, luces) + extra + "</g>";
-  }
-
-  // Las hojas de los jinetes repiten a Donna en el quinto lugar. Esta máscara
-  // de píxeles viste sólo el pelaje y el pañuelo de Nube, sin cambiar el fondo
-  // de ningún cuadro. El perfil que mira a la izquierda es un poco más pequeño.
-  var NUBE_JINETE = [
-    [
-      "..........LF.............DD.......", "...........LLF.........DDD........",
-      ".............LF........DD.........", "..........F...LF......DD.D........",
-      "..........F...FF........DD........", "..........FF....FFFFFFFF..........",
-      "..........FF..FFFFLLLLLLLF........", "...........F.FFLLLFLLLFFFFF.......",
-      "............FLLFFLLFFFLLFFFF......", "............LFFFFFFFFFF..WWF......",
-      "...........FFFFFFFFFFFF..WWF......", "...........FFFFFFFFFFFF..WWF......",
-      "............FFFFFFFFFFF..WWF......", "............DDDFFFFFFFFWWWWWF.....",
-      "............DDDDFFFFFFFWWWWWWW....", ".....zzzz....DDDFFFFWWWWWWWWWW....",
-      "......zzzppp.DDDDFFWWWWWWWWWWWW.F.", "....pppppzzzp.FDDDWSSWWWWWWW...W..",
-      "....zzzzz...zz..DDDDWSSSSSSWWWFF..", ".........FFL..zz..FDDWDD...FWF....",
-      ".D.....FFLLFFFuu....FD............", ".DD....LLFFFFFDFuuuu..W...........",
-      ".DDDD.LFFDDDDDDDWWWWWW............", "..DDD.FDDDDDDDDDDWWWW.............",
-      ".....DDDDDD....DDWWWWWF...........", ".....DDDDD.DDDDDDWWSWWWFFF........",
-      "......DDDDDDDDDDDDFWSWWWWWW.......", "......DDDDDDDF.....FWSSS.W........",
-      "........DSSSSS.......WFF.........."
-    ], [
-      "..........LF............DD.......", "...........LLF........DDD........",
-      ".............LF.......DD.........", "..........F...FF.......DD........",
-      "..........FF....FFFFFFF..........", "..........FF..FFFLLLLLLLF........",
-      "...........F.FFLLFLLLFFFFF.......", "............FLLFFLFFFLLFFFF......",
-      "............LFFFFFFFFF..WWF......", "...........FFFFFFFFFFF..WWF......",
-      "...........FFFFFFFFFFF..WWF......", "............FFFFFFFFFF..WWF......",
-      "............DDDDFFFFFFWWWWWW.....", "......zzz....DDDFFFWWWWWWWWW.....",
-      "......zzzppp.DDDDFWWWWWWWWWWW.F..", ".....ppppzzzp.FDDWSSWWWWWWW..W...",
-      ".....zzzz...zz..DDDWSSSSSSWWFF...", ".........FFL..zz.FDDWDD...FF.....",
-      "..D....FFLLFFFuu...FD............", "..DD...LLFFFFFDFuuu..W...........",
-      "..DDDDLFFDDDDDDDWWWWW............", "...DDDFDDDDDDDDDDWWW.............",
-      "......DDDD.DDDDDDWSWWWFFF........", "......DDDDDDDDDDDFWSWWWWWW.......",
-      "......DDDDDDDF....FWSSS.W........", "........DSSSSS......WFF.........."
-    ]
+  // Cada pose indica la altura del lomo y la cola, luego los cuatro apoyos
+  // (trasera y delantera del lado lejano, seguidas por las del lado cercano).
+  // La primera es de reposo. Al correr se alternan extensión, apoyo y recogida.
+  var PASOS = [
+    [2, 15, 15, 26, 31, 26, 10, 27, 24, 27],
+    [0, 13,  8, 23, 36, 21,  4, 21, 31, 24],
+    [1, 14, 12, 23, 34, 24,  6, 24, 28, 27],
+    [2, 16, 17, 24, 30, 26, 11, 26, 23, 27],
+    [2, 17, 19, 26, 25, 26, 16, 27, 21, 24],
+    [1, 16, 14, 26, 24, 23, 12, 27, 26, 23],
+    [0, 14,  9, 25, 31, 21,  6, 25, 30, 21]
   ];
-  var cacheNube = {};
-  function nubeJinete(id, corona) {
-    var perfil = id === "gyarados" ? 1 : 0, filas = NUBE_JINETE[perfil];
-    var x = perfil ? 20 : id === "pidgeot" ? 35 : 30, y = id === "pidgeot" ? 9 : 0;
-    var pal = Object.assign({}, palDe(4), { p: "#8ad6ff", u: "#264c89" });
-    if (!cacheNube[perfil]) cacheNube[perfil] = piezaPerfil(filas, pal, 0, 2, filas[0].length, filas.length);
-    return '<g transform="translate(' + x + ' ' + y + ')">' + cacheNube[perfil] +
-      (corona ? piezaPerfil(["kk..kk..kk","kokoookook","kLooooooLk","koroozooak","kkkkkkkkkk"],
-        Object.assign({ a: "#bb730d" }, pal), perfil ? 12 : 13, 0, 11, 7) : "") + "</g>";
-  }
-
-  var clipJinete = 0;
-  function cuadroEquipado(id, v, d, src, i) {
-    var t = AJUSTE[id], at = ATUENDOS[v] || {}, cabeza = ACC_ID[at.cabeza];
-    var dy = i && t.sube ? -t.sube : 0, capa = "", corte = "", defs = "";
-    // Algunos pilotos traen sombrero en el propio PNG. Recortamos sólo su parte
-    // superior y reponemos la frente del mismo pelaje antes de vestir la cabeza.
-    var jinete = !!d.shiny;
-    if (jinete && v === 4) capa = nubeJinete(id, !cabeza && at.propio !== false);
-    var oculta = /^(avion|auto-2|corre-2)/.test(id) || (jinete && (v === 1 || v === 2 || v === 3));
-    var recorta = oculta && (cabeza || (jinete && (at.propio === false || (v !== 1 && at.cara))));
-    if (recorta) {
-      var f = t.frente, centro = t.espejo ? d.w - f[0] : f[0], inicio = Math.floor(centro - f[2] / 2) - 2;
-      var fin = Math.ceil(centro + f[2] / 2) + 2, linea = f[1] + dy;
-      if (id === "corre-2") { fin = d.w; linea++; }   // La visera verde sobresale hasta el borde.
-      var ref = "corte-jinete-" + (++clipJinete);
-      defs = '<defs><clipPath id="' + ref + '"><path d="M0 0H' + inicio + 'V' + linea + 'H' + fin + 'V0H' +
-        d.w + 'V' + d.h + 'H0Z"/></clipPath></defs>';
-      corte = ' clip-path="url(#' + ref + ')"';
-      capa = piezaPerfil([".kk.......kk.",".kFk.....kDk.",".kPFkkkkkDFk.",".kPFFFFLFFLk.",
-        ".kFFFFLLFFLFk","kDFFFFFFFFFFk","kDFFFFFFFFFFk"], palDe(v),
-        f[0] - f[2] * .42, f[1] - 7 * t.ojo[2], f[2] * .84, 7 * t.ojo[2] + 1);
+  function zancada(p, paso) {
+    var g = lienzo(40, 30), y = 18 + paso[0], cola = paso[1];
+    function pata(x, j, cerca) {
+      var u = paso[j], v = paso[j + 1];
+      g.ln(x, y + 1, u, v, INK, 6);
+      g.ln(x, y + 1, u, v, cerca ? p.F : p.D, 4);
+      g.el(u, v, 2.2, 1.6, cerca ? p.W : p.S);
     }
-    ORDEN_SLOT.forEach(function (sl) {
-      var a = ACC_ID[at[sl]];
-      if (a && a.slot === sl) capa += vestirPerfil(id, a);
-    });
-    return defs + '<image width="' + d.w + '" height="' + d.h + '" href="' + src +
-      '" preserveAspectRatio="none" style="image-rendering:pixelated"' + corte + '/>' +
-      (capa ? '<g transform="translate(0 ' + dy + ')' + (t.espejo ? ' translate(' + d.w + ' 0) scale(-1 1)' : '') + '">' + capa + "</g>" : "");
+    pata(15, 2, false);
+    pata(29, 4, false);
+    g.ln(10, y, 4, cola, INK, 6);
+    g.ln(10, y, 4, cola, p.L, 4);
+    g.el(4, cola, 2, 2, p.W);
+    g.re(2, cola - 3, 4, 1, INK);
+    g.re(1, cola - 2, 1, 4, INK);
+    g.elb(20, y, 14, 6, p.F, INK);
+    g.el(21, y + 2, 9, 3, p.W);
+    g.el(12, y, 5, 4, p.D);
+    pata(12, 6, true);
+    pata(25, 8, true);
+    g.el(12, y, 4, 3.5, p.F);
+    g.el(26, y, 6, 4, p.W);
+    g.el(30, y + 1, 2.5, 2.5, p.S);
+    return svgDe(terminar(g, { sombra: false, borde: false }));
   }
 
+  // Las tres disciplinas comparten las mismas patas y cola para cada pelaje.
+  var pasosPorCorgi = {};
+  function corredor(v, estilo, w, h) {
+    var k = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
+    var p = palDe(k), at = ATUENDOS[k] || {}, cara = grilla(k).slice(0, 23);
+    var equipo = lienzo(40, 30), s = Math.min(w / 40, h / 30);
+    var libre = !at.cabeza && (at.propio === false || PROPIO[k] !== "cabeza" || (k === 2 && at.cara));
+    // El equipo de cada disciplina cede su lugar a la ropa del clóset.
+    if (estilo === 1) {
+      if (libre) pinta(cara, { pal: { a: "#2150a4", b: "#369bf4", c: "#dffaff" },
+        px: [[4, 4, "kaaaaaaaaaaaaaak"], [5, 2, "kbbbbbbccccccbbbbbbk"], [6, 2, "kaaaaaaaaaaaaaaaaaak"]] });
+      if (!at.cuerpo && !at.cuello) pinta(cara, { pal: { a: "#2873da", b: "#ffad16", c: "#fff799" },
+        px: [[16, 6, "aa........aa"], [17, 7, "aa......aa"], [18, 8, "aa....aa"],
+          [19, 9, "aakkaa"], [20, 10, "kbck"], [21, 10, "kbbk"]] });
+    } else {
+      var verde = estilo === 2, tela = verde ? "#32b276" : "#e54a3f", borde = verde ? "#166453" : "#992b40";
+      equipo.re(10, 8, 7, 2, INK);
+      equipo.re(8, 9, 11, 9, INK);
+      equipo.re(7, 12, 2, 5, INK);
+      equipo.re(8, 13, 1, 3, borde);
+      equipo.ln(17, 16, 18, 21, borde, 2);
+      equipo.re(9, 10, 9, 7, borde);
+      equipo.re(9, 10, 9, 5, tela);
+      equipo.re(10, 11, 7, 1, verde ? "#8fe799" : "#ff9c65");
+      equipo.re(12, 14, 2, 2, "#ffdf79");
+      if (verde && libre) pinta(cara, { pal: { a: borde, b: tela, c: "#a2ee84" }, px: ACC_ID.gorra.px });
+    }
+    // La cara y toda la ropa comparten un anclaje. Las patas salen del pecho,
+    // sin las dos filas de pies del retrato sentado.
+    for (var y = 15; y < 23; y++) {
+      for (var x = 0; x < 24; x++) {
+        if (cara[y][x] !== BASE[y][x]) continue;
+        if (y >= 20 || x < 7 || x >= 18) cara[y][x] = ".";
+        else if (x === 17) cara[y][x] = "O";
+      }
+    }
+    if (!pasosPorCorgi[k]) pasosPorCorgi[k] = PASOS.map(function (paso, i) {
+      var attrs = i ? 'class="paso" style="--fase:' + (i - PASOS.length) + '"' : 'class="quieto"';
+      return '<g ' + attrs + '>' + zancada(p, paso) + '</g>';
+    }).join("");
+    return '<g transform="translate(' + (w - 40 * s) / 2 + ' ' + (h - 30 * s) + ') scale(' + s + ')">' +
+      pasosPorCorgi[k] + '<g class="lomo">' + svgDe(terminar(equipo, { sombra: false, borde: false })) +
+      '<g transform="translate(15 0)">' + alasDetras(k) + rects(cara, p) + brilloAtuendo(k) + '</g></g></g>';
+  }
+
+  // Conservar la lámina de la montura por delante del piloto. El contorno
+  // sigue la cabina o la silla y deja libre el hueco del antiguo conductor.
+  // x y suelo sitúan el centro y la base del pecho en píxeles de la lámina.
+  var ASIENTOS = {
+    "avion-0": { x: 46, suelo: 21, s: 1, corte: "H21V18H33V20H39V21H55V15H58V0" },
+    "avion-1": { x: 41, suelo: 26, s: 1.13, corte: "H14V18H31V26H45L50 20H55V0" },
+    "auto-0": { x: 44, suelo: 26, s: 1.15, corte: "H26V20H35V26H53V22H56V0", sube: 1 },
+    "auto-1": { x: 39, suelo: 27, s: 1.15, corte: "H24V21H32V27H44V25H50V15H55V0", sube: 1 },
+    "auto-2": { x: 34, suelo: 31, s: 1.25, corte: "H16V16H21V22H25V31H43V15H50V0", sube: 1 },
+    pidgeot: { x: 52, suelo: 40, s: 1.36, corte: "H38V25H35V34H40V40H50V41H62V34H70V23H64V0", silla: "#a75332" },
+    charizard: { x: 47, suelo: 31, s: 1.34, corte: "H39V16H34V24H33V28H37V31H49V32H56V29H58V24H64V0", silla: "#97512f" },
+    gyarados: { x: 26, suelo: 28, s: 1.22, corte: "H10V21H15V25H18V28H38V24H43V14H35V0", silla: "#234b86" }
+  };
+  var clipJinete = 0;
+  function cuadroEquipado(id, v, d, src, i, piloto) {
+    var t = ASIENTOS[id], recorte = "", fondo = "", manos = "";
+    if (t) {
+      var ref = "asiento-" + (++clipJinete), dy = i && t.sube ? -t.sube : 0;
+      var sitio = ' transform="translate(' + t.x + ' ' + (t.suelo + dy) + ') scale(' + t.s + ')"';
+      recorte = ' clip-path="url(#' + ref + ')"';
+      fondo = '<defs><clipPath id="' + ref + '"><path transform="translate(0 ' + dy + ')" d="M0 0' +
+        t.corte + 'H' + d.w + 'V' + (d.h - dy) + 'H0Z"/></clipPath></defs><g' + sitio + '>' +
+        (t.silla ? '<path fill="' + t.silla + '" stroke="' + INK + '" d="M-10 -4H10V0L7 2H-7L-10 0Z"/>' : "") +
+        '<g transform="translate(-12 -22)">' + piloto + '</g></g>';
+      manos = '<g' + sitio + '>' + patitas(palDe(v).W) + '</g>';
+    }
+    return fondo + '<image width="' + d.w + '" height="' + d.h + '" href="' + src +
+      '" preserveAspectRatio="none" style="image-rendering:pixelated"' + recorte + '/>' + manos;
+  }
+  function patitas(color) {
+    return '<path fill="' + color + '" stroke="' + INK + '" stroke-width=".8" d="M-8 -1H-4V1H-5V2H-8ZM4 -1H8V2H5V1H4Z"/>';
+  }
   function cuadrosViaje(id, v, d, W, H) {
     var lista = SHINY && d.shiny ? d.shiny : d.frames;
     var k = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
-    var cuadros = lista[k] || lista[0], escala = ' transform="scale(' + W / d.w + ' ' + H / d.h + ')"';
+    var cuadros = lista[ASIENTOS[id] ? 0 : k] || lista[0], piloto = ASIENTOS[id] ? corgiRects(k) : "";
+    var escala = ' transform="scale(' + W / d.w + ' ' + H / d.h + ')"';
     return cuadros.map(function (src, i) {
       var clase = d.shiny ? 'class="fr" style="--k:' + i + '"' : 'class="' + (i ? "fb" : "fa") + '"';
-      return '<g ' + clase + escala + '>' + cuadroEquipado(id, k, d, src, i) + "</g>";
+      return '<g ' + clase + escala + '>' + cuadroEquipado(id, k, d, src, i, piloto) + "</g>";
     }).join("");
   }
   function ruedaClasica(x, y) {
@@ -883,7 +828,7 @@
     MONTURAS_CAT[cat] = lista.map(function (d, i) {
       var W = BASE_CAT[cat][1] || d.w, id = base + "-" + i, H = Math.round(W * d.h / d.w);
       VIAJEROS[id] = { w: W, h: H, clase: "vj-" + base, draw: function (v) {
-        return cuadrosViaje(id, v, d, W, H);
+        return base === "corre" ? corredor(v, i, W, H) : cuadrosViaje(id, v, d, W, H);
       } };
       if (base === "auto") { VIAJEROS[id].faro = [W - 3, Math.round(H * 0.56)]; VIAJEROS[id].cola = [3, Math.round(H * 0.56)]; }
       NOMBRES_MON[id] = [d.n, d.en];
