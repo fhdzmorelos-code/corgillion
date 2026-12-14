@@ -204,9 +204,10 @@
   // La Bicicleta de ruta es la montura de Pokémon para todos (ya no es premio del pase)
   registrar({ cat:"pokemon", n:["Bicicleta de ruta","Road bike"], modelo:14 });
   var monturas = [];
-  C.vehiculos.forEach(function (a,i) { monturas.push({ nombre:a.name, globo:i }); });
+  // (sin las monturas archivadas: se guardan para pases futuros)
+  C.vehiculos.forEach(function (a,i) { if (!a.archivada) monturas.push({ nombre:a.name, globo:i }); });
   Object.keys(C.monturasCat).forEach(function(cat) {
-    C.monturasCat[cat].forEach(function(id) { monturas.push({nombre:C.nombresMontura[id][0],id:id}); });
+    C.monturasCat[cat].forEach(function(id) { if (!(C.viajeros[id]||{}).archivada) monturas.push({nombre:C.nombresMontura[id][0],id:id}); });
   });
   lista.forEach(function(a){ if (a[0] !== "tono" && a[0] !== "raza" && a[0] !== "emote" && a[0] !== "estela") monturas.push({nombre:a[1],modelo:a[3]}); });
   function muestra(i, v, tono) {
@@ -382,15 +383,15 @@
     var actual=equipo[clave(cat,i)] || "", nombre="Original";
     function boton(c,n) {
       if (actual===c) nombre=n;
-      return '<button type="button" class="dm-muestra" data-cl="tinte" data-v="'+c+'" aria-pressed="'+(actual===c)+
-        '" title="'+n+'" aria-label="'+n+'" style="--muestra:'+(c||"transparent")+'">'+(c?(actual===c?"✓":""):"↺")+'</button>';
+      return '<button type="button" class="cl-op dm-muestra'+(c?'':' dm-original')+(actual===c?' on':'')+'" data-cl="tinte" data-v="'+c+'" aria-pressed="'+(actual===c)+
+        '" title="'+n+'" aria-label="'+n+'"'+(c?' style="--muestra:'+c+'"':'')+'>'+(c?'':L("Original","Original"))+'</button>';
     }
     var html=boton("",nombre);
     tonos.forEach(function(a){ html+=boton(a.tono,L(a.n[0],a.n[1])); });
     var proximo=premios("").filter(function(a){return a.tono && !obtenidos[a.nivel];})[0];
     var aviso=proximo ? L("Próximo color · Nivel ","Next color · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L(tonos.length+" de "+tonos.length+" colores",tonos.length+" of "+tonos.length+" colors");
-    return '<div class="dm-paleta"><strong>'+L("Color de esta montura · ","Mount color · ")+nombre+'</strong>'+
-      (tonos.length?'<div>'+html+'</div>':'')+'<small>'+aviso+'</small></div>';
+    return '<div class="cl-slot dm-paleta"><span>'+L("Color","Color")+' · <b>'+nombre+'</b></span>'+
+      (tonos.length?'<div class="cl-ops">'+html+'</div>':'')+'<small>'+aviso+'</small></div>';
   }
   // Monturas y mascotas del pase que el jugador todavía no tiene (para mostrarlas como silueta)
   // Emotes que el jugador ya ganó en el pase

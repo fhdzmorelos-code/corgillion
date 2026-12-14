@@ -77,9 +77,20 @@
   // Con qué viaja el corgi en cada categoría: su montura elegida, el vehículo propio de la categoría
   // o, en las que no tienen viaje de lado (Clásica y otras), el globo o lo que se eligió en "Vuela en".
   function monturasDe(cat) { return Corgi.monturasCat[cat] || null; }
+  // Las monturas archivadas (corgi.js) no se ofrecen; si tenías una puesta, viajas en la primera que sí está.
+  function ofrecida(cat, i) {
+    if (cat === "clasica") return !!Corgi.vehiculos[i] && !Corgi.vehiculos[i].archivada;
+    var l = monturasDe(cat);
+    return !!l && i >= 0 && i < l.length && !(Corgi.viajeros[l[i]] || {}).archivada;
+  }
+  function primeraOfrecida(cat) {
+    var n = cat === "clasica" ? Corgi.vehiculos.length : (monturasDe(cat) || []).length;
+    for (var i = 0; i < n; i++) if (ofrecida(cat, i)) return i;
+    return 0;
+  }
   function idxMontura(cat) {
-    var l = monturasDe(cat), i = cat === "pokemon" ? save.montura : save.montCat[cat];
-    return l && i >= 0 && i < l.length ? i : 0;
+    var i = cat === "pokemon" ? save.montura : save.montCat[cat];
+    return ofrecida(cat, i) ? i : primeraOfrecida(cat);
   }
   function viajeroDe(cat) {
     var T = Viajes.tema(cat), l = monturasDe(cat);
@@ -442,6 +453,7 @@
     if (l) {
       html = '<h3 class="picks-t">' + L("Viaja en", "Ride") + " · " + esc(cn(cat)) + '</h3><div class="picks mons">' +
         l.map(function (id, i) {
+          if (!ofrecida(cat, i)) return "";
           var nom = Corgi.nombresMontura[id] || [id, id];
           return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" data-mc="' + cat + '" data-mi="' + i + '">' +
             Corgi.viajero(corgi, id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
@@ -451,6 +463,7 @@
     } else {
       html = '<h3 class="picks-t">' + L("Vuela en", "Ride") + " · " + esc(cn(cat)) + '</h3><div class="picks vehs">' +
         Corgi.vehiculos.map(function (x, i) {
+          if (!ofrecida("clasica", i)) return "";
           return '<button class="pick veh' + (i === (save.vehiculo || 0) ? " on" : "") + '" data-veh="' + i + '">' +
             Corgi.flyer(corgi, i, 36) + "<span>" + esc(L(x.name, x.en)) + "</span></button>";
         }).join("") + "</div>";
@@ -1551,7 +1564,8 @@
   // el número con su unidad: "272 cm", "9.58 s"
   function numTxt(n, num) {
     var u = num ? L(num.u || "", num.uEn || num.u || "") : "";
-    return (+n).toLocaleString(LANG === "en" ? "en-US" : "es-MX", { maximumFractionDigits: 3 }) + (u ? " " + u : "");
+    var dec = num && num.paso < 1 ? (String(num.paso).split(".")[1] || "").length : 0;   // tantos decimales como la barra
+    return (+n).toLocaleString(LANG === "en" ? "en-US" : "es-MX", { maximumFractionDigits: dec }) + (u ? " " + u : "");
   }
   function correctoTxt(r) {
     return r.num ? L("Respuesta correcta", "Correct answer") + " " + numTxt(r.anio, r.num) : L("Año correcto", "Correct year") + " " + r.anio;
@@ -2884,6 +2898,7 @@
   }
   function clMonturas() {
     var globos = Corgi.vehiculos.map(function (veh, i) {
+      if (!ofrecida("clasica", i)) return "";
       return '<button class="pick mon' + (i === (save.vehiculo || 0) ? " on" : "") +
         '" type="button" data-cl="montura" data-s="clasica" data-v="' + i + '">' +
         Corgi.flyer(closetCorgi, i, 36) + "<span>" + esc(L(veh.name, veh.en)) + "</span></button>";
@@ -2903,6 +2918,7 @@
       CC.order.filter(monturasDe).map(function (cat) {
         var piloto = closetCorgi;
         return '<h3 class="picks-t">' + esc(cn(cat)) + '</h3><div class="picks mons">' + monturasDe(cat).map(function (id, i) {
+          if (!ofrecida(cat, i)) return "";
           var nom = Corgi.nombresMontura[id] || [id, id];
           return '<button class="pick mon' + (i === idxMontura(cat) ? " on" : "") + '" type="button" data-cl="montura" data-s="' + cat + '" data-v="' + i + '">' +
             Corgi.viajero(piloto, id, 58) + "<span>" + esc(L(nom[0], nom[1])) + "</span></button>";
@@ -3412,7 +3428,7 @@
     }
     guardarPremios();
   }
-  if (!(save.vehiculo >= 0 && save.vehiculo < Corgi.vehiculos.length)) save.vehiculo = 0;
+  if (!ofrecida("clasica", save.vehiculo)) save.vehiculo = 0;
   if (!(save.montura >= 0 && save.montura < Corgi.monturasCat.pokemon.length)) save.montura = 0;
   function premiosDe(mes) {
     if (typeof Desfile !== "undefined") return Desfile.premios(mes);
