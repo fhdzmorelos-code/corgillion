@@ -1688,3 +1688,10 @@ body.con-paginas #app { padding-top: 128px; }
 /* Mis corgis: tocar la ropa del corgi se la quita */
 .closet-pant .cl-flota[data-cl] { cursor: pointer; }
 .cl-ropa-ayuda { margin: 8px 0 0; font-size: 16px; color: #fff; text-shadow: 2px 2px 0 var(--ink); text-align: center; }
+
+/* Temporada: el perro nuevo se ve como silueta hasta que llegue su dibujo */
+.pm-sombra { display: inline-grid; place-items: center; }
+.pm-sombra svg { filter: brightness(0) invert(.12); opacity: .85; }
+.closet-pant .pm-perro .pm-sombra svg { width: 220px; height: 220px; filter: brightness(0) invert(.12) drop-shadow(5px 5px 0 rgba(255, 255, 255, .35)); }
+.fg-carta.ok .pm-sombra svg { filter: brightness(0) invert(.25); }
+@media (max-width: 700px) { .closet-pant .pm-perro .pm-sombra svg { width: 180px; height: 180px; } }
