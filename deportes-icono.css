@@ -1,0 +1,17 @@
+/* Deportes: ícono del deporte en la esquina del recuadro de la consigna y un tinte de su color (deportes-icono.js) */
+body .ask[data-deporte] { background-image: linear-gradient(var(--dep-tinte), var(--dep-tinte)); }
+.dep-icono {
+  position: absolute; top: -26px; right: -16px; z-index: 2; width: 60px; height: 60px; display: grid; place-items: center;
+  background: #fff; border: var(--px) solid var(--ink); box-shadow: 4px 4px 0 rgba(27, 31, 59, .45);
+  outline: 3px solid var(--dep-color); outline-offset: -8px; transform: rotate(6deg); pointer-events: auto;
+}
+.dep-icono svg { display: block; width: 44px; height: 44px; }
+/* En Party la caja tiene barra de desplazamiento y recortaría la esquina: el ícono va adentro, junto a la pregunta */
+body.party .dep-icono { top: 46px; right: 18px; transform: none; }
+body.party .ask[data-deporte] .q { padding-right: 72px; }
+@media (max-width: 760px) {
+  .dep-icono { top: -20px; right: -6px; width: 44px; height: 44px; outline-offset: -6px; }
+  .dep-icono svg { width: 30px; height: 30px; }
+  body.party .dep-icono { top: 40px; right: 10px; }
+  body.party .ask[data-deporte] .q { padding-right: 52px; }
+}

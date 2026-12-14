@@ -1598,6 +1598,7 @@
     drawTrail();
     var q = $("q");
     q.textContent = qt(p.q);
+    if (window.DeporteIcono) DeporteIcono.marcar(q.parentNode, p);
     q.classList.remove("in"); void q.offsetWidth; q.classList.add("in");
     G.anioElegido = false;
     var campo = p.anio ? selectorAnio(p)
