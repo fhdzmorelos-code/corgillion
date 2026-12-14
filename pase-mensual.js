@@ -285,7 +285,13 @@
   }
   // El inventario es permanente. En este primer catálogo el contenido de cada
   // nivel se repite entre meses, pero la selección se guarda por ID de montura.
-  var obtenidos = {}, tonos = [], equipo = {};
+  // Pinturas iniciales del globo, el descapotable y el caza. No ocupan niveles del pase.
+  var iniciales = [
+    { n:["Rojo clásico","Classic red"], tono:"#e8423f" },
+    { n:["Azul deportivo","Sport blue"], tono:"#1357b5" },
+    { n:["Verde oliva","Olive green"], tono:"#64784d" }
+  ];
+  var obtenidos = {}, tonos = iniciales.slice(), equipo = {};
   // Pecas usa la misma cuadrícula 24x24 que los corgis (ojos, hocico, cuerpo y patas), con orejas caídas y manchas.
   var pixel = {
     name:"Pecas", desc:"Dálmata con collar rojo",
@@ -389,9 +395,10 @@
     var html=boton("",nombre);
     tonos.forEach(function(a){ html+=boton(a.tono,L(a.n[0],a.n[1])); });
     var proximo=premios("").filter(function(a){return a.tono && !obtenidos[a.nivel];})[0];
-    var aviso=proximo ? L("Próximo color · Nivel ","Next color · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L(tonos.length+" de "+tonos.length+" colores",tonos.length+" of "+tonos.length+" colors");
+    var ganados=tonos.length-iniciales.length;
+    var aviso=proximo ? L("Próximo color · Nivel ","Next color · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L(ganados+" de "+ganados+" colores del pase",ganados+" of "+ganados+" pass colors");
     return '<div class="cl-slot dm-paleta"><span>'+L("Color","Color")+' · <b>'+nombre+'</b></span>'+
-      (tonos.length?'<div class="cl-ops">'+html+'</div>':'')+'<small>'+aviso+'</small></div>';
+      '<div class="cl-ops">'+html+'</div><small>'+aviso+'</small></div>';
   }
   // Monturas y mascotas del pase que el jugador todavía no tiene (para mostrarlas como silueta)
   // Emotes que el jugador ya ganó en el pase

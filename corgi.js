@@ -933,7 +933,7 @@
   // x y suelo sitúan el centro y la base del pecho en píxeles de la lámina.
   var ASIENTOS = {
     "avion-0": { x: 46, suelo: 21, s: 1, corte: "H21V18H33V20H39V21H55V15H58V0" },
-    "avion-1": { x: 41, suelo: 26, s: 1.13, corte: "H14V18H31V26H45L50 20H55V0" },
+    "avion-1": { x: 41, suelo: 26, s: 1.13, corte: "H14V19H31V26H45L50 20H55V0" },
     "auto-0": { x: 44, suelo: 26, s: 1.15, corte: "H26V20H35V26H53V22H56V0", sube: 1 },
     "auto-1": { x: 39, suelo: 27, s: 1.15, corte: "H24V21H32V27H44V25H50V15H55V0", sube: 1 },
     "auto-2": { x: 34, suelo: 31, s: 1.25, corte: "H16V16H21V22H25V31H43V15H50V0", sube: 1 },
@@ -942,12 +942,38 @@
     gyarados: { x: 26, suelo: 28, s: 1.22, corte: "H10V21H15V25H18V28H38V24H43V14H35V0", silla: "#234b86" }
   };
   var clipJinete = 0;
-  // Líneas de pintura sobre la chapa y ribete de la silla en las láminas.
-  var FRANJAS = {
-    "avion-0": "M32 26H68L65 28H29Z", "avion-1": "M19 30H54L51 33H20Z",
-    "auto-0": "M27 30H73L70 33H29Z", "auto-1": "M26 32H68L64 35H28Z",
-    "auto-2": "M23 35H58V38H23Z"
-  };
+  // La pintura comparte cuadrícula y recorte con la lámina del vehículo.
+  // Conservar el tono elegido en la chapa y graduar la luz hacia tinta y blanco.
+  var capasPintura = {};
+  function pinturaViaje(id, i, w, tono) {
+    var m = root.PinturaMonturas && root.PinturaMonturas[id];
+    if (!m) return "";
+    // La avioneta conserva su acabado rojo con el nuevo timón incluso sin tinte.
+    if (!tono && id === "avion-0") tono = "#cd2519";
+    if (!tono) return "";
+    var clave = id + (i && m.salto ? ":1" : ":0");
+    var cache = capasPintura[clave];
+    if (cache && cache.tono === tono) return cache.svg;
+    // En tonos oscuros se necesita más contraste en los bordes iluminados.
+    var oscuro = Math.max(parseInt(tono.slice(1, 3), 16), parseInt(tono.slice(3, 5), 16), parseInt(tono.slice(5, 7), 16)) < 100;
+    var pal = [-0.91, -0.77, -0.62, -0.44, -0.28, -0.14, 0, 0.18, 0.37, 0.63].map(function (k) {
+      if (k > 0 && oscuro) k += 0.1;
+      return mezcla(tono, k < 0 ? "#090a20" : "#f9ffff", Math.abs(k));
+    });
+    var d = [], filas = m.filas;
+    if (i && m.salto) {
+      // La lámina repite una fila al subir la cabina. Las ruedas quedan en el suelo.
+      var corte = m.salto - m.y;
+      filas = filas.slice(0, corte).concat(filas.slice(corte - 1));
+    }
+    filas.forEach(function (fila) {
+      for (var x = 0; x < w; x++) d.push(x < fila.length && fila[x] !== "." ? +fila[x] : -1);
+    });
+    var svg = '<g transform="translate(0 ' + (m.y - (i && m.salto ? 1 : 0)) + ')">' +
+      svgDe({ w: w, h: d.length / w, d: d, pal: pal }) + '</g>';
+    capasPintura[clave] = { tono: tono, svg: svg };
+    return svg;
+  }
   function cuadroEquipado(id, v, d, src, i, piloto, tono) {
     var t = ASIENTOS[id], recorte = "", fondo = "", manos = "";
     if (t) {
@@ -959,11 +985,10 @@
         (t.silla ? '<path fill="' + (tono || t.silla) + '" stroke="' + INK + '" d="M-10 -4H10V0L7 2H-7L-10 0Z"/>' : "") +
         '<g transform="translate(-12 -22)">' + piloto + '</g></g>';
       manos = '<g' + sitio + '>' + patitas(palDe(v).W) + '</g>';
-      if (tono && FRANJAS[id]) manos += '<path transform="translate(0 ' + dy + ')" fill="' + tono + '" d="' + FRANJAS[id] + '"/>';
       if (tono && t.silla) manos += '<g' + sitio + '><path stroke="' + INK + '" stroke-width=".7" fill="' + tono + '" d="M-4 -1H4V2L0 4L-4 2Z"/></g>';
     }
-    return fondo + '<image width="' + d.w + '" height="' + d.h + '" href="' + src +
-      '" preserveAspectRatio="none" style="image-rendering:pixelated"' + recorte + '/>' + manos;
+    return fondo + '<g' + recorte + '><image width="' + d.w + '" height="' + d.h + '" href="' + src +
+      '" preserveAspectRatio="none" style="image-rendering:pixelated"/>' + pinturaViaje(id, i, d.w, tono) + '</g>' + manos;
   }
   function patitas(color) {
     return '<path fill="' + color + '" stroke="' + INK + '" stroke-width=".8" d="M-8 -1H-4V1H-5V2H-8ZM4 -1H8V2H5V1H4Z"/>';
