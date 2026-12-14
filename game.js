@@ -3279,7 +3279,14 @@
     if (typeof Desfile !== "undefined") Desfile.sincronizar(save);
     if (nuevo) persist();
   }
-  function iconoPremio(a, size) { return a.vacio ? '<span class="pm-vacio" style="--s:' + size + 'px">?</span>' : catIcon(a.cat, size); }
+  function iconoPremio(a, size) {
+    if (a.vacio) return '<span class="pm-vacio" style="--s:' + size + 'px">?</span>';
+    if (a.tono) return '<span class="pm-tono" style="--s:' + size + "px;--tono:" + a.tono + '"></span>';
+    if (a.modelo && window.Desfile) return Desfile.dibujo(a.modelo, corgiDe(), Math.round(size * 1.25), true);
+    return catIcon(a.cat, size);
+  }
+  // Con qué montura se prueba un color del pase mensual (índice de Desfile.monturas)
+  var paseMonVeh = 0;
   function vistaBase(cat, idx, corgi) {
     if (cat === "clasica") return Corgi.flyer(corgi, idx % Corgi.vehiculos.length, 110, "idle");
     var l = monturasDe(cat), T = Viajes.tema(cat), id = l ? l[idx % l.length] : T && T.veh;
@@ -3318,7 +3325,6 @@
   // Mismo estilo que el pase dorado: insignia, el premio en grande, su ficha y la pista de premios del mes
   function msPase() {
     guardarPremios();
-    if (window.Desfile) return Desfile.panel(mesActual(), temp().huellas, corgiDe(), metaMon);
     var mes = mesActual(), lista = premiosDe(mes), n = abiertosMon(), total = lista.length, hs = temp().huellas, dias = diasParaFin();
     if (paseMonSel === null || paseMonSel >= total) paseMonSel = Math.min(n, total - 1);
     var sel = lista[paseMonSel], tuyo = paseMonSel < n || !!save.premiosTemp[sel.id], rz = rarezaMon(paseMonSel), falta = metaMon(paseMonSel) - hs;
@@ -3339,16 +3345,36 @@
       '<div><span class="fg-pill">' + huella(18) + hs + "</span>" + '<span class="fg-pill">' + n + " / " + total + "</span></div></div>" +
       '<p class="fg-falta">' + (n < total ? L("Te faltan " + (metaMon(n) - hs) + " para el " + (n + 1), (metaMon(n) - hs) + " more for #" + (n + 1))
         : L("¡Pase completo!", "Pass complete!")) + "<br>" + L(dias === 1 ? "Termina mañana" : "Termina en " + dias + " días", dias === 1 ? "Ends tomorrow" : "Ends in " + dias + " days") + "</p></div>" +
-      '<div class="fg-centro"><div class="fg-corgi pm-vista">' + (sel.vacio ? iconoPremio(sel, 200) : vistaBase(sel.cat, sel.base, corgiDe())) +
-      '</div><div class="fg-pedestal"><span>' + (sel.vacio ? L("Por anunciar", "Coming soon") : esc(cn(sel.cat))) + "</span></div></div>" +
+      '<div class="fg-centro"><div class="fg-corgi pm-vista">' + vistaPremio(sel) +
+      '</div><div class="fg-pedestal"><span>' + esc(pedestalPremio(sel)) + "</span></div>" +
+      (sel.tono ? '<button class="pm-otra" type="button" data-ms="pveh">' + L("Probar en otra montura", "Try another mount") + "</button>" : "") + "</div>" +
       '<div class="fg-der"><span class="fg-rareza r-' + rz[2] + '">' + L(rz[0], rz[1]) + "</span>" +
       '<h3 class="fg-nombre">' + esc(L(sel.n[0], sel.n[1])) + "</h3>" +
-      '<p class="fg-tipo">' + (sel.vacio ? L("Premio por anunciar", "Reward to be announced") : L("Muestra: el dibujo llega pronto", "Preview: artwork coming soon")) + "</p>" +
-      (tuyo ? '<button class="fg-boton" type="button" disabled>' + L("Desbloqueado ✓", "Unlocked ✓") + "</button>"
+      '<p class="fg-tipo">' + tipoPremio(sel) + " · " + L("Nivel ", "Level ") + (paseMonSel + 1) + "</p>" +
+      (tuyo && !sel.vacio ? '<button class="fg-boton" type="button" data-cl="tab" data-v="' + (sel.cat === "raza" ? "corgis" : "monturas") + '">' +
+          (sel.cat === "raza" ? L("Ir a Mis corgis", "Go to My corgis") : sel.tono ? L("Pintar mis monturas", "Paint my mounts") : L("Ir a Monturas", "Go to Mounts")) + "</button>"
+        : tuyo ? '<button class="fg-boton" type="button" disabled>' + L("Desbloqueado ✓", "Unlocked ✓") + "</button>"
         : '<button class="fg-boton" type="button" disabled>' + huella(18) + L("Faltan " + falta, falta + " to go") + "</button>") + "</div>" +
       '<button class="fg-flecha izq" type="button" data-ms="pmov" data-v="-1" aria-label="' + L("Anterior", "Previous") + '"' + (paseMonSel ? "" : " disabled") + "></button>" +
       '<button class="fg-flecha der" type="button" data-ms="pmov" data-v="1" aria-label="' + L("Siguiente", "Next") + '"' + (paseMonSel < total - 1 ? "" : " disabled") + "></button>" +
       '<ol class="fg-pista">' + pista + "</ol></div>";
+  }
+  // Lo que se ve en grande: el color puesto en una montura, la montura nueva o la raza
+  function vistaPremio(a) {
+    if (a.vacio || !window.Desfile) return iconoPremio(a, 200);
+    if (a.tono) return Desfile.muestra(paseMonVeh % Desfile.monturas.length, corgiDe(), a.tono);
+    return Desfile.dibujo(a.modelo, corgiDe(), 300);
+  }
+  function pedestalPremio(a) {
+    if (a.vacio) return L("Por anunciar", "Coming soon");
+    if (a.tono) return Desfile.monturas[paseMonVeh % Desfile.monturas.length].nombre;
+    return a.cat === "raza" ? L("Raza nueva", "New breed") : cn(a.cat);
+  }
+  function tipoPremio(a) {
+    if (a.vacio) return L("Premio por anunciar", "Reward to be announced");
+    if (a.tono) return L("Color para tus monturas", "Color for your mounts");
+    if (a.cat === "raza") return L("Nuevo perro para Mis corgis", "New dog for My corgis");
+    return L("Montura nueva de ", "New mount for ") + cn(a.cat);
   }
   function misionesPage(quieta) {
     stopTimer(); G = null; vista = misionesPage;
@@ -3368,6 +3394,7 @@
     if (k === "irpase") { closetTab = "pasemon"; return irAPagina("closet"); }
     if (k === "psel") paseMonSel = +v;
     if (k === "pmov") paseMonSel = Math.max(0, Math.min(premiosDe(mesActual()).length - 1, paseMonSel + +v));
+    if (k === "pveh" && window.Desfile) paseMonVeh = (paseMonVeh + 1) % Desfile.monturas.length;
     if (k === "cobrar") {
       var m = todasMis().filter(function (x) { return x.clave === v; })[0];
       if (m && m.lista && !m.cobrada) {

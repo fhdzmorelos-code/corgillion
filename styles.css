@@ -1745,3 +1745,11 @@ body.con-paginas #app { padding-top: 128px; }
   color: #fff; background: rgba(27, 31, 59, .22); border: calc(var(--s) / 16) dashed rgba(255, 255, 255, .8); text-shadow: 3px 3px 0 var(--ink); box-sizing: border-box; }
 .fg-carta .pm-vacio { border-width: 2px; text-shadow: 2px 2px 0 var(--ink); }
 @media (max-width: 700px) { .closet-pant .pm-vista .pm-vacio { --s: 150px !important; } }
+
+/* Pase mensual con premios: muestra de color pixelada y botón para probarla en otra montura */
+.pm-tono { display: inline-block; width: calc(var(--s) * .8); height: calc(var(--s) * .8); background: var(--tono); border: 3px solid var(--ink);
+  box-shadow: inset 0 calc(var(--s) * .1) 0 rgba(255, 255, 255, .35), inset 0 calc(var(--s) * -.1) 0 rgba(0, 0, 0, .25), 3px 3px 0 rgba(27, 31, 59, .35); }
+.fg-carta .dm-sprite { width: 100%; height: auto; max-width: 70px; }
+.pm-otra { margin-top: 12px; padding: 7px 12px; font-family: var(--head); font-size: 9px; color: var(--ink); background: #fff; border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink); cursor: pointer; position: relative; z-index: 2; }
+.pm-otra:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
