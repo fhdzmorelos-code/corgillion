@@ -325,9 +325,16 @@
   }
 
   // at: atuendo a mostrar (si no se da, el que tiene guardado ese corgi; null = sin nada puesto)
-  function svg(v, size, cls, at) {
+  // dormido: ojos cerrados (para el emote Siesta). Solo cambia los píxeles de ojo que se ven, así lentes y antifaces se quedan.
+  function svg(v, size, cls, at, dormido) {
     v = ((v % VARIANTS.length) + VARIANTS.length) % VARIANTS.length;
     var g = grilla(v, at);
+    if (dormido) [[5, 7, 4], [16, 18, 19]].forEach(function (o) {
+      for (var x = o[0]; x <= o[1]; x++) {
+        if (g[8][x] === "E" || g[8][x] === "H") g[8][x] = g[8][o[2]];
+        if (g[9][x] === "H") g[9][x] = "E";
+      }
+    });
     return '<svg class="corgi ' + (cls || "") + '" width="' + size + '" height="' + size +
       '" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Corgi ' +
       VARIANTS[v].name + '">' + alasDetras(v, at) + rects(g, palDe(v)) + brilloAtuendo(v, at) + "</svg>";

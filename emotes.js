@@ -39,7 +39,7 @@
   // El corgi haciendo el emote, de "size" px
   function html(id, v, size) {
     return '<span class="emote em-' + id + '" style="--s:' + size + 'px" aria-hidden="true"><span class="em-perro">' +
-      C.svg(v, size) + "</span>" + extras(id) + "</span>";
+      C.svg(v, size, "", undefined, id === "siesta") + "</span>" + extras(id) + "</span>";
   }
 
   root.Emotes = { lista: LISTA, html: html };
