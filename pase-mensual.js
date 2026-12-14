@@ -23,7 +23,7 @@
     ["tono","Miel","Honey","#dd8b12"],
     ["tono","Turquesa","Turquoise","#00b4ad"],
     ["tono","Rosa frambuesa","Raspberry","#e83585"],
-    ["pokemon","Bicicleta de ruta","Road bike",14],
+    ["deportes","Bicicleta de ruta","Road bike",14],
     ["tono","Bosque","Forest","#116047"],
     ["tono","Marfil","Ivory","#fff1cb"],
     ["tono","Violeta eléctrico","Electric violet","#6d30fa"],
