@@ -500,7 +500,6 @@
     save.party = !save.party;
     persist();
     home();
-    app.querySelector(".party-switch").focus();
     if (!save.party || reduce) return;
     var logo = app.querySelector(".logo h1"), rafaga = document.createElement("span");
     var alcance = Math.min(window.innerWidth * 0.43, 440);
@@ -533,8 +532,6 @@
     var cats = menuGlobos();
 
     show(
-      '<button class="btn ghost small party-switch" data-go="party" type="button">' +
-      (save.party ? L("Modo normal", "Normal Mode") : L("Modo Party", "Party Mode")) + "</button>" +
       '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + '<span class="logo-nombre">' + GAME_NAME +
       (save.party ? tituloParty() : "") +
       "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
@@ -2578,6 +2575,11 @@
     capa.id = "ajustesCapa"; capa.className = "capa";
     capa.innerHTML = '<section class="panel ajustes' + (otraVez ? " quieta" : "") + '" role="dialog" aria-modal="true" aria-labelledby="ajTit">' +
       '<h2 id="ajTit">' + L("Ajustes", "Settings") + "</h2>" +
+      // Party se prende y se apaga aquí, fuera de una partida
+      (G ? "" : '<button class="btn aj-party" type="button" data-aj="party">' +
+        (save.party ? L("Volver al modo normal", "Back to normal mode") : L("Modo Party", "Party Mode")) + "</button>" +
+        '<p class="aj-nota">' + (save.party ? L("Estás en modo Party.", "You're in Party mode.")
+          : L("Para jugar en grupo: todos escriben, se juntan las respuestas y escogen una.", "For groups: everyone types, answers are pooled and you pick one.")) + "</p>") +
       '<div class="aj-fila"><span>' + L("Idioma", "Language") + '</span><div class="aj-ops">' +
       opcion("lang", "es", "Español", LANG === "es") + opcion("lang", "en", "English", LANG === "en") + "</div></div>" +
       '<div class="aj-fila"><span>' + L("Sonido", "Sound") + '</span><div class="aj-ops">' +
@@ -2630,6 +2632,7 @@
     if (!b) { if (e.target === capa) cerrarAjustes(); return; }
     SFX.click();
     if (b.dataset.aj === "cerrar") return cerrarAjustes();
+    if (b.dataset.aj === "party") { cerrarAjustes(); return cambiarParty(); }
     if (b.dataset.aj === "lang") cambiarIdioma(b.dataset.v);
     if (b.dataset.aj === "sound") { save.sound = b.dataset.v === "1"; SFX.setOn(save.sound); persist(); }
     if (b.dataset.aj === "codigo") verCodigo = true;
