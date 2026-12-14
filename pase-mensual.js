@@ -189,34 +189,6 @@
       l(A,2,[29,57,66,53,82,48]);estrella(65,51,Y,3);
     }),50,51)+agua(61)+brillos([[11,22],[28,40],[73,22],[86,37],[42,62]],W);
   };
-  // 30 · Píxel. Orejas, cola, ojos y lengua tienen ritmos independientes.
-  modelos[30] = function () {
-    var cuerpo = arte(function(){
-      e(48,53,18,15,W);o(47,61,15,6,S);o(36,55,5,5,N);o(57,50,5,5,N);
-      e(34,63,7,5,W);e(62,63,7,5,W);
-      [41,55].forEach(function(x){e(x,60,6,10,W);o(x,65,5,3,S);r(x-3,65,1,3,M);r(x,66,1,2,M);});
-      o(41,56,4,3,N);
-      p(D,[30,42,65,42,61,49,49,57,34,49]);p(R,[31,42,63,42,58,49,49,54,34,47]);
-      p(Y,[44,47,50,46,53,49,49,53]);r(47,48,3,2,W);
-      e(48,27,25,20,W);o(48,35,23,11,S);o(48,32,23,12,W);
-      o(36,25,10,10,N);o(39,21,7,8,N);o(50,13,4,3,N);o(55,15,2,2,N);
-      o(61,24,4,1.5,M);o(35,34,4,2,P);o(62,34,4,2,P);
-      o(48,37,12,7,"#fffdfa");o(48,33,5,3,K);r(46,31,3,1,M);
-      l(K,2,[48,34,48,38,44,40,40,38]);l(K,2,[48,38,52,40,56,38]);
-      r(41,35,1,1,N);r(43,36,1,1,N);r(54,35,1,1,N);
-    });
-    return mover("colaPerro",arte(function(){
-      l(K,7,[62,57,73,54,80,45,81,39]);l(W,5,[62,57,73,54,80,45,81,39]);o(79,46,3,3,N);
-    }),63,56)+cuerpo+
-      mover("oreja",arte(function(){p(N,[29,12,20,16,13,28,14,38,19,42,25,39,31,21]);l(M,2,[17,30,20,22,24,19]);}),30,14)+
-      mover("oreja",arte(function(){p(S,[66,12,76,16,83,28,82,38,77,42,71,39,65,21]);p(W,[67,13,75,17,81,28,80,36,76,39,72,35]);
-        o(72,21,4,5,N);o(78,32,3,4,N);o(73,35,2,2,N);
-      }),66,14,.46)+mover("parpado",arte(function(){
-        [38,59].forEach(function(x){ojo(x,28,4);r(x-2,25,3,3,W);r(x+1,30,1,1,W);});
-      }),48,29) + mover("lengua",arte(function(){
-        o(48,41,4,4,P);r(45,40,6,2,P);r(48,40,1,3,R);
-      }),48,39)+brillos([[11,13],[20,54],[85,18],[72,9],[76,63]],Y);
-  };
   function premios(mes) {
     return lista.map(function (a, i) {
       var pintura = a[0] === "tono";
@@ -227,6 +199,7 @@
   // La pintura se aplica antes de insertar al piloto, nunca sobre el pelaje.
   var detalles = { 2:R, 4:B, 17:J, 14:R, 25:V };
   function dibujo(n, v, size, mini, tono) {
+    if (n === 30) return perroSvg(size);
     if (!cache[n]) cache[n] = modelos[n]();
     var s = cache[n], pal = C.variants[v].pal;
     if (n === 14) s = s.split("#e08a3c").join(pal.F).split("#c26f27").join(pal.D);
@@ -320,38 +293,47 @@
   // El inventario es permanente. En este primer catálogo el contenido de cada
   // nivel se repite entre meses, pero la selección se guarda por ID de montura.
   var obtenidos = {}, tonos = [], equipo = {};
+  // Píxel usa la misma cuadrícula 24x24 que los corgis (ojos, hocico, cuerpo y patas), con orejas caídas y manchas.
   var pixel = {
-    name:"Píxel", desc:"Dálmata con pañuelo rojo",
-    pal:{F:"#fffaf0", D:"#434459", L:"#ffffff", W:"#fffaf0", C:"#454460", S:"#d9e0ef",
-      a:"#ed4853", b:"#a72d41", y:"#ffd24e", manchas:true},
+    name:"Píxel", desc:"Dálmata con collar rojo",
+    pal:{F:"#efedf3", D:"#cdd1de", L:"#ffffff", W:"#ffffff", C:"#30303f", S:"#dde1ec", K:"#30303f", M:"#4f5068",
+      a:"#d8343a", b:"#9c1f2b", y:"#f6c12d", manchas:true},
     base:[
       "........................",
+      "........................",
       ".......OOOOOOOOOO.......",
-      ".....OOWWWWWWWWWWOO.....",
-      "...OOWWWWWWWWWWWWWWOO...",
-      "..ODDOWWWDDWWWWWWWOWWO..",
-      ".ODDDOWWWDDWWWWWWWOWWWO.",
-      ".ODDDOWDDWWWWWWWWWOWDDO.",
-      "ODDDDODDDDWWWWWWWWOWDDDO",
-      "ODDDDODDDDDWWWWWWWOWWWWO",
-      "ODDDDODOHDDWWWWHOWODWWWO",
-      ".ODDODDOODWWWWWOOWWODDO.",
-      ".OOOWWDDDWWWWWWWWWWWOOO.",
-      "...OWBWWWWOOOOWWWWBWO...",
-      "...OWWWWWWWOOWWWWWWWO...",
-      "....OWWWWOWOOWOWWWWO....",
-      ".....OOWWWTTTTWWWOO.....",
-      "....OOWOOWWWWWWOOOWO....",
-      "...OWWWWWWWWWWWWWWWWO...",
-      "...OWWWWWWWWWWWWDWWWO...",
-      "...ODDWWWWWWWWWWDDWWO...",
-      "...ODDOWWWWWWWWWWOWWO...",
-      "...OWWOWWWOWWOWWWOWWO...",
-      "...OSSOWWWOWWOWSWOSSO...",
-      "....OO.OOO.OO.OOO.OO...."
+      "..OOOOOFFCCFFFFFFOOOOO..",
+      ".OKKKKKOFFFCFFCFOFFFFFO.",
+      "OKKMKKKOFFFLLFFFOFFFCCFO",
+      "OKMKKKOFCFLWWLFCFOFCFFFO",
+      "OKMKKKOFFFLWWLFFFOFFFFCO",
+      "OKKKKOFEEHWWWWHEEFOFFCFO",
+      "OKKKKOFEEEWWWWEEEFOFCCFO",
+      ".OKKOFBBFWWWWWWFBBFOFFO.",
+      "..OODFFWWWNNNNWWWFFDOO..",
+      "..OODWWWWWWNNWWWWCWDOO..",
+      "...OWWCWWOWOOWOWWWWWO...",
+      "....OOWWWWTTTTWWWWOO....",
+      "...OFFOOWWTTTTWWOOFFO...",
+      "..OFCFFSWWWWWWWWSFCFFO..",
+      "..OFCCFSWWWWWWWWSFFCFO..",
+      "..OFDFFWWWWWWWWWWFFDFO..",
+      "..OFDFFWWWWWWWWWWFFCFO..",
+      "..OFDFOWWWOWWOWWWOFCFO..",
+      "..OFCFOWWWOWWOWWWOFFFO..",
+      "..OWWWOWWWOOOOWWWOWWWO..",
+      "...OOO.OOO....OOO.OOO..."
     ],
-    acc:[[16,5,"aaaaaaaaaaaaaa"],[17,7,"baaaaaaaab"],[18,9,"aayyaa"],[19,10,"baab"],[20,11,"aa"]]
+    acc:[[15,6,"bbaaaaaaaabb"],[16,11,"yy"],[17,11,"yy"]]
   };
+  // Píxel como los corgis, aunque todavía no esté desbloqueado
+  function perroSvg(size) {
+    var i = C.variants.indexOf(pixel), prestado = i < 0;
+    if (prestado) { C.variants.push(pixel); i = C.variants.length - 1; }
+    var svg = C.svg(i, size, "dm-perro", null);
+    if (prestado) C.variants.pop();
+    return svg;
+  }
   function registrar(a) {
     if (a.tono) { tonos.push(a); return; }
     if (a.cat==="raza") {
