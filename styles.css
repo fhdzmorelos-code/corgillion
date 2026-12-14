@@ -1255,7 +1255,8 @@ body.party .pers-op.on { background: var(--c); color: #fff; }
 .fg-rareza { padding: 2px 10px; border: 3px solid var(--ink); font-family: var(--head); font-size: 10px; text-transform: uppercase; color: var(--ink); }
 .r-comun { --rz: #74c0fc; --rz2: #339af0; }
 .r-epico { --rz: #b197fc; --rz2: #7950f2; }
-.r-legend { --rz: #ffd43b; --rz2: #f08c00; }
+.r-raro { --rz: #69db7c; --rz2: #2f9e44; }
+.r-legend { --rz: #ff922b; --rz2: #e8590c; }
 /* Ediciones de oro. Cuatro destellos escalonados, con el mismo ciclo en la
    tarjeta, el retrato y el jinete. La opción de movimiento reducido los fija. */
 .r-oro { --rz: #fff2a3; --rz2: #e39922; }
@@ -1629,7 +1630,9 @@ body.en-closet[data-cltab="records"] { --cl1: #91a7ff; --cl2: #7048e8; --cl3: #5
 }
 
 /* Mis corgis: cada accesorio con un fondo suave del color de su rareza */
-.closet-pant .cl-op[class*=" r-"] { background: linear-gradient(160deg, #fff 15%, color-mix(in srgb, var(--rz) 38%, #fff)); }
+.closet-pant .cl-op[class*=" r-"] { background: linear-gradient(160deg, color-mix(in srgb, var(--rz) 45%, #fff), color-mix(in srgb, var(--rz) 85%, #fff)); }
+.closet-pant .cl-op.r-oro:not(.on) { background: linear-gradient(135deg, #a35816 0, #f7bb33 15%, #ffed8a 33%, #fffacf 41%, #ffc536 52%, #e6911a 76%, #ffdf75);
+  background-size: 180% 180%; animation: oro-metal 4.4s ease-in-out infinite alternate; }
 .closet-pant .cl-op[class*=" r-"].on { background: linear-gradient(160deg, var(--rz), var(--rz2)); outline: 3px solid #fff; outline-offset: -6px; box-shadow: 3px 3px 0 var(--ink); }
 /* Monturas: la que tocaste, en grande y con tu corgi, se queda a la vista mientras eliges */
 .cl-vista { position: sticky; top: 10px; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 36px; min-height: 230px; margin-bottom: 20px; padding: 16px 20px;
@@ -1899,3 +1902,20 @@ body.party .btn.aj-party { background: #ff9bea; color: var(--ink); }
 /* En el globo la estela solo sale mientras sube */
 .flyer .es-viaje.es-abajo { opacity: 0; transition: opacity .5s; }
 .flyer.up .es-viaje.es-abajo { opacity: 1; transition-duration: .15s; }
+
+/* Mis mascotas: cada mascota con el color de su rareza, y el retrato más grande */
+.closet-pant .cl-picks .pick[class*=" r-"] { background: linear-gradient(160deg, color-mix(in srgb, var(--rz) 40%, #fff), color-mix(in srgb, var(--rz) 80%, #fff)); }
+.closet-pant .cl-picks .pick[class*=" r-"].on { background: linear-gradient(160deg, var(--rz), var(--rz2)); }
+.cl-rareza { display: none; }
+.closet-pant .cl-rareza { display: inline-block; margin-top: 10px; background: var(--rz); font-size: 12px; }
+@media (min-width: 701px) {
+  .closet-pant .cl-vestidor { grid-template-columns: 390px 1fr; gap: 24px; }
+  .closet-pant .cl-retrato svg { width: 300px; height: 300px; }
+  .closet-pant .cl-flota .emote { width: 300px; height: 300px; --s: 300px !important; }
+  .closet-pant .cl-pedestal { width: 280px; height: 72px; }
+}
+@media (max-width: 700px) {
+  .closet-pant .cl-retrato svg { width: 240px; height: 240px; }
+  .closet-pant .cl-flota .emote { width: 240px; height: 240px; --s: 240px !important; }
+  .closet-pant .cl-pedestal { width: 230px; }
+}

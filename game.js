@@ -2763,10 +2763,14 @@
     if (!save.emote || !window.Desfile || !window.Emotes) return null;
     return Desfile.emotes().some(function (a) { return a.modelo === save.emote; }) ? save.emote : null;
   }
+  // Rareza de cada mascota (la decidió el dueño)
+  var RAREZA_MASCOTA = { Donna: 0, Jaquavius: 1, Brady: 1, Niebla: 2, Nube: 2, Pecas: 3 };
+  var RAREZAS_MASCOTA = [["Común", "Common", "comun"], ["Raro", "Rare", "raro"], ["Épico", "Epic", "epico"], ["Legendario", "Legendary", "legend"]];
+  function rarezaMascota(i) { var x = Corgi.variants[i]; return RAREZAS_MASCOTA[x && RAREZA_MASCOTA[x.name] || 0]; }
   function clCorgis() {
-    var v = closetCorgi, at = save.atuendos[v] || {}, n = abiertos();
+    var v = closetCorgi, at = save.atuendos[v] || {}, n = abiertos(), rzv = rarezaMascota(v);
     var picks = Corgi.variants.map(function (x, i) {
-      return '<button class="pick' + (i === v ? " on" : "") + '" type="button" data-cl="corgi" data-v="' + i + '" aria-pressed="' + (i === v) + '">' + Corgi.svg(i, 40) + "<span>" + esc(x.name) + "</span></button>";
+      return '<button class="pick r-' + rarezaMascota(i)[2] + (i === v ? " on" : "") + '" type="button" data-cl="corgi" data-v="' + i + '" aria-pressed="' + (i === v) + '">' + Corgi.svg(i, 40) + "<span>" + esc(x.name) + "</span></button>";
     }).join("");
     var op = function (k, s, val, on, dentro, titulo, cls) {
       return '<button class="cl-op' + (on ? " on" : "") + (cls ? " " + cls : "") + '" type="button" data-cl="' + k + '" data-s="' + s + '" data-v="' + val + '" aria-pressed="' + on + '"' +
@@ -2792,7 +2796,7 @@
       (mios.length ? "" : "<em>" + L("Gánalos en el pase mensual", "Earn them in the monthly pass") + "</em>") + "</div></div>";
     return '<h3 class="picks-t">' + L("Tu mascota", "Your pet") + '</h3><div class="picks cl-picks">' + picks + "</div>" +
       '<div class="cl-vestidor"><div class="cl-retrato"><div class="cl-flota" data-cl="ropa">' + (em ? Emotes.html(em, v, 144) : Corgi.svg(v, 144)) +
-      '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + "</span></div></div><div>" + filas + "</div></div>";
+      '</div><div class="fg-pedestal cl-pedestal"><span>' + esc(Corgi.variants[v].name) + '</span></div><span class="fg-rareza cl-rareza r-' + rzv[2] + '">' + L(rzv[0], rzv[1]) + "</span></div><div>" + filas + "</div></div>";
   }
   // Monturas de todas las categorías: los globos de Clásica y las de las categorías con viaje propio
   // Arriba, en grande, la última montura que tocaste con tu corgi encima
