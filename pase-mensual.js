@@ -165,18 +165,9 @@
       l(W,1,[22,55,34,43]);l(T,4,[76,56,64,28,57,28]);l(A,1,[75,54,66,30]);
       r(24,38,20,4,K);r(26,38,15,2,U);r(56,27,12,3,N);e(69,31,4,4,Y);
       e(47,56,6,6,S);o(47,56,3,3,K);
-    })+mover("pedal",arte(function(){ l(N,2,[41,56,53,56]);e(53,56,3,3,W); }),47,56)+
-      arte(function(){
-        e(34,34,11,7,"#e08a3c");o(28,32,4,3,"#c26f27");e(23,31,5,4,W);
-      })+
-      grupo("translate(27 5) scale(1.45)",'<svg width="24" height="22" viewBox="0 0 24 22" overflow="hidden">@P@</svg>')+
-      arte(function(){
-        l(K,7,[49,34,59,30]);l(W,5,[49,34,59,30]);e(60,29,4,4,W);
-        l(K,9,[35,36,41,42]);l("#e08a3c",7,[35,36,41,42]);
-      })+
-      mover("pie",arte(function(){
-        l(K,7,[41,44,41,54]);l("#e08a3c",5,[41,44,41,54]);e(41,54,4,3,W);r(37,56,9,2,N);
-      }));
+    })+arte(function(){ l(N,2,[41,56,53,56]);e(53,56,3,3,W); })+
+      // El corgi va sentado en el asiento, como en las otras monturas: sin pedalear
+      piloto(35,41,1.42);
   };
   // 25
   modelos[25] = function () {
@@ -202,7 +193,6 @@
     if (n === 30) return perroSvg(size);
     if (!cache[n]) cache[n] = modelos[n]();
     var s = cache[n], pal = C.variants[v].pal;
-    if (n === 14) s = s.split("#e08a3c").join(pal.F).split("#c26f27").join(pal.D);
     if (tono && detalles[n]) s = s.split(detalles[n]).join(tono);
     if (n !== 30) {
       if (mini && !perros[v]) perros[v] = C.svg(v,24,"",null).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
@@ -357,7 +347,7 @@
       return dibujo(a.modelo,v,w,false,tono);
     }};
     // El ciclista circula al nivel del camino de la categoría.
-    if (a.modelo===14) C.viajeros[id].alto=[-26,-24];
+    if (a.modelo===14) C.viajeros[id].alto=[-54,-42];
     C.monturasCat[a.cat].push(id);
   }
   function sincronizar(save) {
