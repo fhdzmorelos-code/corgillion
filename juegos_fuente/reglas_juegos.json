@@ -57,7 +57,11 @@
   ]},
   {"since": "2026-12-14", "diarioDesde": "2026-12-15", "filas": [
     ["Nombra un videojuego de la primera Xbox (la consola original de 2001)", {"plataforma": "Q132020"}]
+  ]},
+  {"since": "2026-12-16", "filas": [
+    ["Nombra un videojuego de Sega Genesis (Mega Drive)", {"plataforma": "Q10676"}]
   ]}
+
 ],
  "completar": [
   ["Nombra un juego de la saga The Legend of Zelda", {"saga": "Q12393"}],

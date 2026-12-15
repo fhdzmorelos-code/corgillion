@@ -209,7 +209,17 @@
     ["Nombra un país que tenga frontera terrestre con exactamente cinco países", {"tipo": "pais", "fronteras_min": 5, "fronteras_max": 5}],
     ["Nombra un país que tenga frontera terrestre con Croacia, Pakistán, Angola o Vietnam", {"tipo": "pais", "frontera_con": ["HRV", "PAK", "AGO", "VNM"]}],
     ["Nombra un lago de más de 10,000 kilómetros cuadrados", {"tipo": "lago", "medida_min": 10000, "excluir": ["Lago Bogoria", "Lago Černé", "Lago Fitri", "Lago Hoàn Kiếm", "Lago Indawgyi", "Sapanca Gölü", "Lago Skadar", "Lake Michigan–Huron"]}]
+   ]},
+  {"since": "2026-12-16", "filas": [
+    ["Nombra un lago de Italia, de Suiza o de Austria", {"tipo": "lago", "pais": ["ITA", "CHE", "AUT"]}],
+    ["Nombra una capital nacional cuyo nombre en español lleve la letra U", {"tipo": "capital", "contiene": "u"}],
+    ["Nombra un país cuyo nombre en español lleve la letra B", {"tipo": "pais", "contiene": "b"}],
+    ["Nombra una ciudad de Grecia, Rumania, Bulgaria, Hungría o la República Checa", {"tipo": "ciudad", "pais": ["GRC", "ROU", "BGR", "HUN", "CZE"]}],
+    ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra F, con la G o con la H", {"tipo": "ciudad", "pais": "USA", "empieza": ["f", "g", "h"]}],
+    ["Nombra una ciudad de México cuyo nombre termine en la letra O", {"tipo": "ciudad", "pais": "MEX", "termina": "o", "excluir": ["Toluca de Lerdo", "Pachuca de Soto", "Uruapan del Progreso", "Zamora de Hidalgo", "Poza Rica de Hidalgo", "Huixquilucan de Degollado", "Tultitlán de Mariano Escobedo"]}],
+    ["Nombra un país que tenga frontera terrestre con Argentina, Alemania o China", {"tipo": "pais", "frontera_con": ["ARG", "DEU", "CHN"]}]
    ]}
+
 ],
  "completar": [
   ["Nombra una ciudad de Argentina", {"tipo": "ciudad", "pais": "ARG"}],

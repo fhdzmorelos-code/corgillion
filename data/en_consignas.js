@@ -1644,3 +1644,41 @@ CC.traducciones({
   "Nombra una marca que se llame como su fundador (por ejemplo, Ford)": "Name a brand named after its founder (for example, Ford)",
   "Nombra un objeto cuyo nombre en español junte dos palabras (por ejemplo, sacapuntas)": "Name an object whose Spanish name joins two words (for example, sacapuntas)"
 });
+
+// 2026-12-16
+CC.traducciones({
+  "Nombra una comida o una bebida cuyo nombre en español empiece con la letra C (por ejemplo, el café)": "Name a food or drink whose Spanish name starts with C (for example, café)",
+  "Nombra un animal que viva en México en estado silvestre (por ejemplo, el ajolote)": "Name an animal that lives in the wild in Mexico (for example, the axolotl)",
+  "Nombra algo que tenga punta (por ejemplo, un lápiz)": "Name something that has a point or a tip (for example, a pencil)",
+  "Nombra un modelo de celular (por ejemplo, el iPhone 11 o el Nokia 3310)": "Name a cell phone model (for example, the iPhone 11 or the Nokia 3310)",
+  "Nombra una ciudad o un pueblo cuyo nombre empiece con San, Santa, Santo, São o Saint (por ejemplo, San Francisco)": "Name a city or town whose name starts with San, Santa, Santo, São or Saint (for example, San Francisco)",
+  "Nombra un videojuego de Sega Genesis (Mega Drive)": "Name a Sega Genesis (Mega Drive) video game",
+  "Nombra una película británica o coproducida por el Reino Unido (1,000+ votos en IMDb)": "Name a British film or a UK co-production (1,000+ IMDb votes)",
+  "Nombra un Pokémon cuyo nombre en español termine en la letra T": "Name a Pokémon whose Spanish name ends with T",
+  "Nombra un Pokémon de tipo Psíquico de la quinta generación o posterior que no sea legendario ni mítico": "Name a Psychic-type Pokémon from Generation 5 or later that is not legendary or mythical",
+  "Nombra un Pokémon que pueda tener la habilidad Cuerpo Llama": "Name a Pokémon that can have the Flame Body ability",
+  "Nombra un Pokémon que mida dos metros o más y pese menos de 100 kilos": "Name a Pokémon that is two meters tall or more and weighs less than 100 kilograms",
+  "Nombra un Pokémon de tipo Siniestro de la cuarta generación o anteriores": "Name a Dark-type Pokémon from Generation 4 or earlier",
+  "Nombra un Pokémon de color marrón (café) que sea de tipo Normal": "Name a brown Normal-type Pokémon",
+  "Nombra un Pokémon de tipo Lucha de la quinta generación o posterior": "Name a Fighting-type Pokémon from Generation 5 or later",
+  "Nombra un Pokémon de un solo tipo con 100 o más de velocidad base que no sea legendario ni mítico": "Name a single-type Pokémon with 100 or more base Speed that is not legendary or mythical",
+  "Nombra un movimiento cuyo nombre en español lleve la palabra Ataque, Danza o Viento (como Ataque Rápido o Danza Dragón)": "Name a move whose Spanish name contains the word Ataque, Danza or Viento (like Quick Attack or Dragon Dance)",
+  "Nombra una naturaleza de Pokémon (por ejemplo, Firme o Modesta)": "Name a Pokémon Nature (for example, Adamant or Modest)",
+  "Nombra un futbolista que haya jugado en el Ajax o en el PSV Eindhoven (actual o histórico)": "Name a footballer who has played for Ajax or PSV Eindhoven (current or former)",
+  "Nombra un futbolista que haya anotado un gol con la selección mexicana en un Mundial (de 1930 a 2022)": "Name a footballer who scored a goal for Mexico at a World Cup (1930 to 2022)",
+  "Nombra un futbolista que haya jugado en el Real Betis o en el Villarreal (actual o histórico)": "Name a footballer who has played for Real Betis or Villarreal (current or former)",
+  "Nombra un pateador (kicker) o un despejador (punter) de la NFL (actual o histórico)": "Name an NFL kicker or punter (current or former)",
+  "Nombra un jugador de la NFL cuyo apellido empiece con la letra B (actual o histórico)": "Name an NFL player whose last name starts with B (current or former)",
+  "Nombra un jugador que haya jugado en los Pacers de Indiana (actual o histórico)": "Name a player who has played for the Indiana Pacers (current or former)",
+  "Nombra un pelotero que haya jugado en los Padres de San Diego (actual o histórico)": "Name a baseball player who has played for the San Diego Padres (current or former)",
+  "Nombra un lago de Italia, de Suiza o de Austria": "Name a lake in Italy, Switzerland or Austria",
+  "Nombra una capital nacional cuyo nombre en español lleve la letra U": "Name a national capital whose Spanish name contains the letter U",
+  "Nombra un país cuyo nombre en español lleve la letra B": "Name a country whose Spanish name contains the letter B",
+  "Nombra una ciudad de Grecia, Rumania, Bulgaria, Hungría o la República Checa": "Name a city in Greece, Romania, Bulgaria, Hungary or the Czech Republic",
+  "Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra F, con la G o con la H": "Name a US city whose name starts with F, G or H",
+  "Nombra una ciudad de México cuyo nombre termine en la letra O": "Name a Mexican city whose name ends with O",
+  "Nombra un país que tenga frontera terrestre con Argentina, Alemania o China": "Name a country that shares a land border with Argentina, Germany or China",
+  "Nombra una estación del Metro de la Ciudad de México": "Name a Mexico City Metro station",
+  "Nombra un barrio famoso de una ciudad que no esté en México (por ejemplo, Harlem o Montmartre)": "Name a famous neighborhood of a city outside Mexico (for example, Harlem or Montmartre)",
+  "Nombra un lugar o un monumento famoso de Baja California o de Baja California Sur (por ejemplo, el Arco de Cabo San Lucas)": "Name a famous place or landmark in Baja California or Baja California Sur (for example, the Arch of Cabo San Lucas)"
+});

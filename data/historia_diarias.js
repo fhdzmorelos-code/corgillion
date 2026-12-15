@@ -77,3 +77,13 @@ CC.add("historia", { since: "2026-12-15", anios: true }, [
   ["¿En qué año se inauguró Brasilia como la nueva capital de Brasil?", "1960", "In what year was Brasília inaugurated as the new capital of Brazil?"],
   ["¿En qué año se jugó en Sudáfrica el primer Mundial de fútbol celebrado en África?", "2010", "In what year was the first football World Cup in Africa played in South Africa?"]
 ]);
+
+CC.add("historia", { since: "2026-12-16", anios: true }, [
+  ["¿En qué año murió el poeta Dante Alighieri en Rávena?", "1321", "In what year did the poet Dante Alighieri die in Ravenna?"],
+  ["¿En qué año encontró Andrés de Urdaneta la ruta de regreso (tornaviaje) de Filipinas a Acapulco?", "1565", "In what year did Andrés de Urdaneta find the return route (tornaviaje) from the Philippines to Acapulco?"],
+  ["¿En qué año fue nombrado shōgun Tokugawa Ieyasu, iniciando el shogunato Tokugawa en Japón?", "1603", "In what year was Tokugawa Ieyasu appointed shōgun, beginning the Tokugawa shogunate in Japan?"],
+  ["¿En qué año murió la escritora novohispana Sor Juana Inés de la Cruz en la Ciudad de México?", "1695", "In what year did the New Spain writer Sor Juana Inés de la Cruz die in Mexico City?"],
+  ["¿En qué año se inauguró el ferrocarril de pasajeros entre Liverpool y Mánchester, en Inglaterra?", "1830", "In what year did the Liverpool and Manchester passenger railway open in England?"],
+  ["¿En qué año recibió el mexicano Mario Molina el Premio Nobel de Química por sus estudios sobre la capa de ozono?", "1995", "In what year did Mexican scientist Mario Molina receive the Nobel Prize in Chemistry for his work on the ozone layer?"],
+  ["¿En qué año ganó Alfonso Cuarón el Óscar a Mejor Director por la película Gravity?", "2014", "In what year did Alfonso Cuarón win the Oscar for Best Director for the film Gravity?"]
+]);

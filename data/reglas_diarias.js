@@ -273,3 +273,14 @@ CC.regla("pokemon", { since: "2026-12-15" }, [
   ["Nombra un Pokémon de tipo Normal de la cuarta generación o posterior que no sea legendario ni mítico", {"tipo": ["Normal"], "gen_min": 4, "leg": "no"}],
   ["Nombra un Pokémon de tipo Acero con 100 o más de defensa base", {"tipo": ["Acero"], "defensa_min": 100}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-16" }, [
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra T", {"termina": "t"}],
+  ["Nombra un Pokémon de tipo Psíquico de la quinta generación o posterior que no sea legendario ni mítico", {"tipo": ["Psíquico"], "gen_min": 5, "leg": "no"}],
+  ["Nombra un Pokémon que pueda tener la habilidad Cuerpo Llama", {"habilidad": "Cuerpo Llama"}],
+  ["Nombra un Pokémon que mida dos metros o más y pese menos de 100 kilos", {"alt_min": 2, "peso_max": 99.9}],
+  ["Nombra un Pokémon de tipo Siniestro de la cuarta generación o anteriores", {"tipo": ["Siniestro"], "gen_max": 4}],
+  ["Nombra un Pokémon de color marrón (café) que sea de tipo Normal", {"color": "Marrón", "tipo": ["Normal"]}],
+  ["Nombra un Pokémon de tipo Lucha de la quinta generación o posterior", {"tipo": ["Lucha"], "gen_min": 5}],
+  ["Nombra un Pokémon de un solo tipo con 100 o más de velocidad base que no sea legendario ni mítico", {"num_tipos": 1, "velocidad_min": 100, "leg": "no"}]
+]);
