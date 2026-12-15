@@ -16,8 +16,15 @@
       .replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
   }
 
+  // En algunos nombres de animales, el hábitat distingue dos respuestas de la misma consigna.
+  // Conserva solo ese sufijo. Prefijos geográficos como "Río" en "Río Bravo" siguen siendo opcionales.
+  var HABITAT = { erizo: "mar", avispa: "mar", tortuga: "mar", serpiente: "mar",
+    nutria: "rio", zorro: "desierto", iguana: "desierto" };
+
   function norm(s) {
     var t = toks(s), f = t.filter(function (x) { return !STOP[x]; });
+    var fin = t[t.length - 1];
+    if (f.length === 1 && t.length > 1 && HABITAT[f[0]] === fin) return f[0] + fin;
     return (f.length ? f : t).join("");
   }
 

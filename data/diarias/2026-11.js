@@ -332,7 +332,7 @@ CC.add("clasica", { since: "2026-11-19" }, [
 
   ["Nombra un animal que viva en el desierto",
     "Camello/Dromedario;Serpiente/Víbora;Escorpión/Alacrán;Lagarto",
-    "Coyote;Zorro del desierto/Fénec/Zorro fénec;Tarántula;Lagartija;Águila;Buitre;Cascabel/Serpiente de cascabel",
+    "Coyote;Zorro/Fox;Tarántula;Lagartija;Águila;Buitre;Cascabel/Serpiente de cascabel",
     "Correcaminos;Iguana;Cuervo;Tortuga del desierto;Jerbo/Gerbo;Halcón;Víbora cornuda;Hiena;Liebre;Gato de arena/Gato del desierto;Ratón canguro/Rata canguro;Monstruo de Gila;Gacela;Órix;Hormiga;Escarabajo",
     "Diablo espinoso;Pecarí;Borrego cimarrón;Ardilla de tierra;Araña camello;Chacal;Gecko;Avestruz;Suricata;Caracal;Murciélago",
     "Addax;Lagarto cornudo;Culebra de nariz de pala;Sapo de espuelas;Ciempiés gigante del desierto;Escincos/Escinco",
