@@ -620,14 +620,6 @@ CC.add("clasica", { since: "2026-12-06" }, [
 ]);
 
 CC.add("pokemon", { since: "2026-12-06" }, [
-  ["Nombra una habilidad de Pokémon",
-    "Intimidación/Intimidate;Levitación/Levitate;Electricidad Estática/Static;Mar Llamas/Blaze;Torrente/Torrent;Espesura/Overgrow",
-    "Presión/Pressure;Sincronía/Synchronize;Robustez/Sturdy;Clorofila/Chlorophyll;Nado Rápido/Swift Swim;Enjambre/Swarm;Absorbe Agua/Water Absorb;Absorbe Elec/Volt Absorb;Cuerpo Llama/Flame Body;Insomnio/Insomnia;Agallas/Guts",
-    "Impulso/Speed Boost;Superguarda/Wonder Guard;Sequía/Drought;Llovizna/Drizzle;Chorro Arena/Sand Stream;Nevada/Snow Warning;Adaptable/Adaptability;Mutatipo/Protean;Disfraz/Disguise;Fuga/Run Away;Recogida/Pickup;Vista Lince/Keen Eye;Cabeza Roca/Rock Head;Mudar/Shed Skin;Sebo/Thick Fat;Absorbe Fuego/Flash Fire;Rastro/Trace;Impostor/Imposter",
-    "Potencia/Huge Power;Muro Mágico/Magic Guard;Experto/Technician;Compensación/Multiscale;Regeneración/Regenerator;Bromista/Prankster;Potencia Bruta/Sheer Force;Autoestima/Moxie;Cura Natural/Natural Cure;Dicha/Serene Grace;Punto Tóxico/Poison Point;Velo Arena/Sand Veil;Gran Encanto/Cute Charm;Fuerte Afecto/Battle Bond;Ausente/Truant;Sombra Trampa/Shadow Tag;Cacheo/Frisk;Fuerza Mental/Inner Focus;Ritmo Propio/Own Tempo;Despiste/Oblivious",
-    "Inicio Lento/Slow Start;Energía Pura/Pure Power;Respondón/Contrary;Puño Férreo/Iron Fist;Garra Dura/Tough Claws;Piel Feérica/Pixilate;Mandíbula Fuerte/Strong Jaw;Alas Vendaval/Gale Wings;Líbero/Libero;Ignorante/Unaware;Encadenado/Skill Link;Piel Tosca/Rough Skin;Herbívoro/Sap Sipper;Francotirador/Sniper;Irascible/Anger Point;Hedor/Stench;Humedad/Damp",
-    "Espada Indómita/Intrepid Sword;Escudo Recio/Dauntless Shield;Monotema/Gorilla Tactics;Megadisparador/Mega Launcher;Punta Acero/Iron Barbs;Ímpetu Arena/Sand Rush;Simple"],
-
   ["Nombra un movimiento que pueda dormir o envenenar al objetivo",
     "Canto/Sing;Hipnosis/Hypnosis;Somnífero/Sleep Powder;Tóxico/Toxic;Picotazo Veneno/Poison Sting;Polvo Veneno/Poison Powder",
     "Bomba Lodo/Sludge Bomb;Bostezo/Yawn;Espora/Spore;Puya Nociva/Poison Jab;Residuos/Sludge;Gas Venenoso/Poison Gas;Colmillo Veneno/Poison Fang",

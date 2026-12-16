@@ -171,13 +171,11 @@ CC.regla("pokemon", { since: "2026-12-08" }, [
   ["Nombra un Pokémon de la octava generación con dos tipos", {"gen": 8, "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Lucha con 90 o más de velocidad base", {"tipo": ["Lucha"], "velocidad_min": 90}],
   ["Nombra un Pokémon de tipo Agua que sea la última etapa de una línea evolutiva de tres etapas", {"tipo": ["Agua"], "evo": "final3"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Intimidación", {"habilidad": "Intimidación"}],
   ["Nombra un Pokémon de la sexta generación de un solo tipo", {"gen": 6, "num_tipos": 1}]
 ]);
 
 CC.regla("pokemon", { since: "2026-12-09" }, [
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra Z", {"empieza": "z"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Levitación", {"habilidad": "Levitación"}],
   ["Nombra un Pokémon de tipo Dragón con 100 o más de velocidad base", {"tipo": ["Dragón"], "velocidad_min": 100}],
   ["Nombra un Pokémon de tipo Acero que también tenga otro tipo", {"tipo": ["Acero"], "num_tipos": 2}],
   ["Nombra un Pokémon de tipo Siniestro que pese 50 kilos o más", {"tipo": ["Siniestro"], "peso_min": 50}],
@@ -187,7 +185,6 @@ CC.regla("pokemon", { since: "2026-12-09" }, [
 
 CC.regla("pokemon", { since: "2026-12-10" }, [
   ["Nombra un Pokémon cuyo nombre en español empiece con la letra W", {"empieza": "w"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Nado Rápido", {"habilidad": "Nado Rápido"}],
   ["Nombra un Pokémon cuyas estadísticas base sumen 250 o menos", {"total_max": 250}],
   ["Nombra un Pokémon de tipo Hada de la sexta generación o posterior", {"tipo": ["Hada"], "gen_min": 6}],
   ["Nombra un Pokémon que mida tres metros o más", {"alt_min": 3}],
@@ -200,7 +197,6 @@ CC.regla("pokemon", { since: "2026-12-11" }, [
   ["Nombra un Pokémon cuyo nombre en español termine en la letra S", {"termina": "s"}],
   ["Nombra un Pokémon de tipo Planta con 90 o más de velocidad base", {"tipo": ["Planta"], "velocidad_min": 90}],
   ["Nombra un Pokémon de tipo Volador de la cuarta generación o posterior que no sea legendario ni mítico", {"tipo": ["Volador"], "gen_min": 4, "leg": "no"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Robustez", {"habilidad": "Robustez"}],
   ["Nombra un Pokémon de tipo Hada que pese 10 kilos o menos", {"tipo": ["Hada"], "peso_max": 10}],
   ["Nombra un Pokémon de tipo Agua de la tercera generación o posterior que pueda evolucionar", {"tipo": ["Agua"], "gen_min": 3, "evo": "evoluciona"}]
 ]);
@@ -212,7 +208,6 @@ CC.regla("pokemon", { since: "2026-12-11" }, [
 
 CC.regla("pokemon", { since: "2026-12-12" }, [
   ["Nombra un Pokémon de tipo Fuego que pese 10 kilos o menos", {"tipo": ["Fuego"], "peso_max": 10}],
-  ["Nombra un Pokémon que pueda tener la habilidad Clorofila", {"habilidad": "Clorofila"}],
   ["Nombra un Pokémon de tipo Veneno con 90 o más de velocidad base", {"tipo": ["Veneno"], "velocidad_min": 90}],
   ["Nombra un Pokémon de la quinta generación o posterior con 120 o más de ataque base que no sea legendario ni mítico", {"gen_min": 5, "ataque_min": 120, "leg": "no"}],
   ["Nombra un Pokémon de tipo Eléctrico que mida 50 centímetros o menos", {"tipo": ["Eléctrico"], "alt_max": 0.5}],
@@ -220,7 +215,6 @@ CC.regla("pokemon", { since: "2026-12-12" }, [
 ]);
 
 CC.regla("pokemon", { since: "2026-12-13" }, [
-  ["Nombra un Pokémon que pueda tener la habilidad Presión", {"habilidad": "Presión"}],
   ["Nombra un Pokémon de la primera generación con 100 o más de velocidad base", {"gen": [1], "velocidad_min": 100}],
   ["Nombra un Pokémon cuyo nombre en español termine en la letra U", {"termina": "u"}],
   ["Nombra un Pokémon de color morado que sea de tipo Veneno", {"color": "Morado", "tipo": ["Veneno"]}],
@@ -259,13 +253,11 @@ CC.regla("pokemon", { since: "2026-12-14" }, [
   ["Nombra un Pokémon de tipo Tierra con 100 o más de defensa base", {"tipo": ["Tierra"], "defensa_min": 100}],
   ["Nombra un Pokémon de color verde", {"color": "Verde"}],
   ["Nombra un Pokémon cuyo nombre en español termine en la letra L", {"termina": "l"}],
-  ["Nombra un Pokémon que pueda tener la habilidad Absorbe Agua", {"habilidad": "Absorbe Agua"}],
   ["Nombra un Pokémon que mida un metro o menos y pese 50 kilos o más", {"alt_max": 1, "peso_min": 50}],
   ["Nombra un Pokémon de tipo Dragón de la sexta generación o posterior", {"tipo": ["Dragón"], "gen_min": 6}]
 ]);
 
 CC.regla("pokemon", { since: "2026-12-15" }, [
-  ["Nombra un Pokémon que pueda tener la habilidad Agallas", {"habilidad": "Agallas"}],
   ["Nombra un Pokémon de tipo Fuego con 100 o más de ataque especial base", {"tipo": ["Fuego"], "ataque_esp_min": 100}],
   ["Nombra un Pokémon de la primera generación que pese 100 kilos o más", {"gen": [1], "peso_min": 100}],
   ["Nombra un Pokémon de la primera a la tercera generación cuyo nombre en español tenga exactamente siete letras", {"letras": 7, "gen_max": 3}],
