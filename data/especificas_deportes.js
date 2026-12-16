@@ -166,3 +166,22 @@ CC.aparte(["deportes"], [
   "",
   ""]
 ]);
+
+// Tanda del 15 de diciembre de 2026: disciplinas y pruebas de los Juegos Olímpicos.
+CC.aparte(["clasica", "deportes", "geografia"], [
+["Nombra un deporte de los Juegos Olímpicos de invierno", "", "Esquí alpino/Alpine skiing;Patinaje sobre hielo/Ice skating",
+  "Eslalon/Slalom",
+  "Eslalon gigante/Slalom gigante/Giant slalom;Supergigante/Super-G;Descenso/Downhill;Halfpipe/Medio tubo;Slopestyle;Big air;Snowboard cross/Boardercross;Danza sobre hielo/Ice dance;Patinaje en parejas/Pairs skating;Bobsleigh a dos/Two-man bobsleigh;Bobsleigh a cuatro/Four-man bobsleigh;Esquí nórdico/Nordic skiing",
+  "Combinada alpina/Alpine combined;Eslalon gigante paralelo/Parallel giant slalom;Salida en masa/Mass start;Persecución por equipos/Team pursuit;Monobob;Trampolín largo/Large hill;Trampolín normal/Normal hill;Dobles mixtos de curling/Mixed doubles curling",
+  "Baches/Moguls;Saltos acrobáticos/Aerials;Patrulla militar/Military patrol;Esquí de velocidad/Speed skiing;Carrera de trineos con perros/Sled dog racing;Pentatlón de invierno/Winter pentathlon;Skijoring;Bandy"],
+]);
+(function () {
+  var fila = ["", "", "Gimnasia artística/Artistic gymnastics;100 metros planos/100 metros/100 meters",
+    "Salto con pértiga/Pole vault;Salto de altura/High jump;Salto de longitud/Long jump;Salto triple/Triple jump;Lanzamiento de jabalina/Javelin;Lanzamiento de disco/Discus;Lanzamiento de martillo/Hammer throw;Lanzamiento de bala/Lanzamiento de peso/Shot put;Decatlón/Decathlon;Heptatlón/Heptathlon;Marcha atlética/Race walking;Carrera con vallas/Vallas/Hurdles;Relevos 4x100/4x100;Carrera de obstáculos/3000 metros con obstáculos/Steeplechase;Ciclismo de ruta/Road cycling;Ciclismo de pista/Track cycling;Florete/Foil;Espada (esgrima)/Épée;Sable (esgrima)/Sabre",
+    "BMX racing/BMX carreras;Tiro con pistola/Pistol shooting;Tiro con rifle/Rifle shooting;Fosa olímpica/Trap;Skeet;Canotaje de velocidad/Canoa sprint/Canoe sprint;Eslalon en canoa/Canoe slalom;Windsurf;Kitesurf/Fórmula Kite;Skateboarding park/Skate park;Skateboarding street/Skate street;Escalada en bloque/Boulder/Bouldering;Escalada de velocidad/Speed climbing;Ocho con timonel/Remo de ocho/Eight;Single scull/Skiff de remo;Doble scull/Double sculls",
+    "Escalada de dificultad/Lead climbing;Tira y afloja/Tug of war;Jeu de paume;Pelota vasca/Basque pelota;Croquet;Polo;Roque;Motonáutica/Powerboating;Natación con obstáculos/Obstacle swimming;Tiro al pichón/Live pigeon shooting;Racquets"];
+  CC.aparte(["clasica", "deportes", "geografia"], [
+    ["Nombra un deporte de los Juegos Olímpicos de verano"].concat(fila.slice(1)),
+    ["Nombra un deporte que se compita en los Juegos Olímpicos de verano"].concat(fila.slice(1))
+  ]);
+})();

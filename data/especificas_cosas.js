@@ -1113,3 +1113,40 @@ CC.aparte(["clasica"], [
   "Huerto de verduras;Porche delantero/Front porch;Porche trasero/Back porch;Porche cubierto;Cuarto de juegos de mesa;Cuarto de herramientas de jardín;Bodega de jardín;Bodega subterránea;Bodega bajo la escalera;Huerto urbano;Huerto de azotea/Huerto en la azotea;Huerto de frutales",
   ""]
 ]);
+
+
+// Tanda del 15 de diciembre de 2026: parque público, control remoto y lugares con boleto.
+CC.aparte(["clasica", "deportes", "geografia"], [
+["Nombra algo que se encuentre en un parque público (por ejemplo, una banca)", "", "",
+  "Columpio de llanta/Tire swing;Columpio para bebé/Baby swing;Resbaladilla de tubo/Resbaladilla de túnel/Tube slide;Resbaladilla de caracol/Spiral slide;Barras de mono/Monkey bars;Sube y baja de resorte;Carrusel de empuje;Bote de basura de reciclaje/Recycling bin;Fuente danzante;Fuente con chorros para niños/Splash pad;Paletero/Carrito de paletas;Elotero/Carrito de elotes;Carrito de esquites;Globero;Vendedor de algodones;Cancha de básquetbol/Basketball court;Cancha de fútbol rápido;Cancha de frontón;Pista para correr/Pista de trote/Running track;Skatepark/Rampa de patinetas;Parque para perros/Área canina/Pipicán/Dog park;Dispensador de bolsas para perro;Ahuehuete;Fresno;Bicicleta pública/Ecobici",
+  "Columpio de canasta/Columpio de nido;Columpio adaptado/Columpio inclusivo;Red de trepar/Red de escalada;Muro de escalar/Climbing wall;Telaraña de cuerdas;Balancín de muelle/Caballito de resorte/Spring rider;Lancha de pedales/Pedal boat;Módulo de policía;Caseta de vigilancia;Bolardo;Biciestacionamiento/Bike rack;Estación de Ecobici;Huerto comunitario/Community garden;Jardín de mariposas;Jardín de cactáceas;Rosaleda/Rose garden;Glorieta;Hemiciclo;Obelisco;Asta bandera/Flagpole;Mural;Grafiti/Graffiti;Escenario al aire libre;Concha acústica/Bandshell;Biblioteca al aire libre;Mesa de ping-pong de concreto;Cancha de petanca;Cancha de voleibol de playa;Trenecito;Pony para pasear;Fotógrafo de parque;Organillero;Merolico;Lotero;Bolero/Limpiabotas;Mimo;Ardilla gris;Tlacuache/Zarigüeya;Tórtola;Zanate;Gorrión común;Pato real/Mallard;Garza blanca",
+  "Reloj floral/Floral clock;Túnel de concreto;Domo geodésico para trepar;Embarcadero;Teatro guiñol;Puente japonés;Jardín zen;Contenedor soterrado",
+  ""],
+
+["Nombra algo que se maneje con control remoto", "", "",
+  "Pantalla plana/Smart TV;Televisión de tubo;Minisplit;Aire acondicionado de ventana;Ventilador de torre;Ventilador de pedestal;Ventilador de piso;Calentador de cuarzo;Teatro en casa/Home theater;Minicomponente;Radiograbadora;Roku;Apple TV;Chromecast;Fire TV Stick;Decodificador de Sky/Sky;Decodificador de Izzi/Izzi;Decodificador de Totalplay/Totalplay;Carrito monstruo de control remoto/Monster truck RC;Carrito de carreras RC;Carrito todoterreno RC;Camión de volteo de control remoto;Tractor de juguete RC;Tren de juguete RC;Dron con cámara;Dron de carreras/Dron FPV;Planeador RC;Lancha de carreras RC;Velero RC;Dinosaurio de control remoto;Araña de control remoto;Tiburón inflable de control remoto;Perro robot de juguete;Puerta de cochera/Garage door;Portón corredizo;Pluma de estacionamiento/Barrera vehicular;Foco LED de colores;Deshumidificador",
+  "Proyector de cine en casa;Reproductor de VHS/Videocasetera;Grabadora de DVD;Amplificador de audio;Aire acondicionado portátil;Calefactor de aceite;Silla salvaescaleras/Stairlift;Robot de limpieza de albercas/Pool robot;Robot aspirador y trapeador;Robot limpiador de ventanas;Máquina de nieve artificial;Carrito eléctrico montable para niños/Power Wheels;Patineta eléctrica;Robot de batalla;Robot sumo;Dron agrícola;Dron de rescate;Cerradura inteligente",
+  "Robot submarino ROV/ROV;ROV Jason;Dron MQ-9 Reaper/Reaper;Dron Predator/Predator;Dron Bayraktar/Bayraktar;Robot Spot de Boston Dynamics/Spot;Robot quirúrgico Da Vinci;Robot de demolición;Robot inspector de ductos;Torpedo filoguiado;Misil teledirigido;Manipulador de celda caliente;Globo dirigible RC;Ornitóptero RC;Planeador de ladera",
+  "Rover Sojourner/Sojourner;Rover Curiosity/Curiosity;Rover Perseverance/Perseverance;Helicóptero Ingenuity/Ingenuity;Lunojod"],
+
+["Nombra un lugar donde se necesite boleto para entrar", "", "",
+  "Cine VIP;Cine 4DX;Sala Macro XE/Macro XE;Cine al aire libre;Autocinema;Estadio Azteca/Estadio Banorte;Arena Ciudad de México;Auditorio Nacional;Palacio de los Deportes;Foro Sol/Estadio GNP Seguros;Arena México;Plaza México/Plaza de toros México;Palacio de Bellas Artes;Museo Nacional de Antropología;Museo Frida Kahlo/Casa Azul;Feria de Chapultepec;KidZania;Acuario Inbursa;Acuario de Veracruz;Zoológico de Chapultepec;Autobús foráneo;Ferri a Cozumel",
+  "Teotihuacán/Zona arqueológica de Teotihuacán;Africam Safari;Xel-Há;Xplor;Estadio Akron;Estadio BBVA;Estadio Universitario/Volcán;Estadio Olímpico Universitario;Estadio Cuauhtémoc;Estadio Jalisco;Estadio Alfredo Harp Helú;Arena Monterrey;Teatro Metropólitan;Pepsi Center;Lunario;Sala Nezahualcóyotl;Teatro Degollado;Teatro Juárez;Museo Soumaya;Museo Jumex;Museo del Templo Mayor;Museo Nacional de Historia;Museo de las Momias de Guanajuato;Museo Casa de León Trotsky;Museo Dolores Olmedo;Museo Anahuacalli;Monte Albán;Uxmal;Calakmul;Cobá;El Tajín;Mitla;Xochicalco;Grutas de Cacahuamilpa;Grutas de Tolantongo;Cenote Ik Kil;Xenses;Xoximilco;Selvática;Tequila Express/José Cuervo Express;Paseo en trajinera;Corrida de toros;Arena Coliseo;Palenque de gallos;Lienzo charro;Autódromo Hermanos Rodríguez;Vive Latino/Festival Vive Latino;Corona Capital;EDC México;Festival Cervantino/Festival Internacional Cervantino;Guelaguetza",
+  "Teleférico de Zacatecas;Hipódromo de las Américas;Planetario Luis Enrique Erro;Museo Universitario Arte Contemporáneo/MUAC;Museo Tamayo;Museo de Arte Popular;Museo del Juguete Antiguo México/MUJAM;Museo de la Tortura;Museo del Chocolate;Museo del Tequila y el Mezcal;Museo de Cera de la Ciudad de México;Ripley ¡Aunque usted no lo crea!/Ripley;Sótano de las Golondrinas;Hierve el Agua;Cascadas de Agua Azul;Nevado de Toluca;Mina de Valenciana;Museo Casa Diego Rivera",
+  "Bonampak;Yaxchilán;Paquimé;Cantona;Plazuelas"],
+]);
+
+// Tanda del 15 de diciembre de 2026: recámara y pared.
+CC.aparte(["clasica", "deportes", "geografia"], [
+["Nombra algo que se encuentre en una recámara (por ejemplo, una almohada)", "Buró/Mesita de noche/Mesa de noche/Nightstand", "",
+  "Cama matrimonial/Double bed;Cama individual/Single bed;Cama king size/King size;Cama queen size/Queen size;Cobija de borrega/Cobija de peluche;Lámpara de buró/Bedside lamp;Lámpara de pie/Floor lamp;Vestidor/Walk-in closet;Smart TV",
+  "Sofá cama/Sofa bed;Cama nido/Trundle bed;Almohada de plumas/Feather pillow;Almohada viscoelástica/Memory foam pillow;Almohada larga/Body pillow;Colchón ortopédico;Colchón de resortes/Spring mattress;Cobija San Marcos/San Marcos;Sábana ajustable/Fitted sheet;Sábana de franela/Flannel sheet;Edredón nórdico/Duvet;Edredón de plumas;Lámpara de lava/Lava lamp;Despertador de campanas;Radio despertador/Clock radio;Ventilador de techo/Ceiling fan;Ventilador de pie;Silla gamer/Gaming chair;Oso de peluche/Teddy bear",
+  "Cama abatible/Murphy bed;Cama de agua/Waterbed;Lámpara de sal/Salt lamp;Despertador con luz/Simulador de amanecer/Sunrise alarm clock",
+  ""],
+
+["Nombra algo que se cuelgue en la pared", "", "",
+  "Pintura al óleo/Óleo/Oil painting;Retrato/Portrait;Foto de graduación;Título universitario;Certificado;Imagen de la Virgen de Guadalupe/Virgen de Guadalupe;Mapamundi/World map;Bandera de México;Gancho de pared/Wall hook",
+  "Acuarela/Watercolor;Lienzo/Canvas;Calendario azteca/Piedra del Sol;Mapa antiguo;Guitarra eléctrica;Máscara de luchador/Máscara de lucha libre;Máscara africana;Plato de Talavera;Escudo de armas/Coat of arms;Cuadro de punto de cruz/Punto de cruz",
+  "Litografía/Lithograph;Grabado/Engraving;Espejo de sol/Sunburst mirror;Espejo veneciano/Venetian mirror;Máscara veneciana;Katana;Sable;Trofeo de caza;Bordado tenango/Tenango",
+  ""],
+]);
