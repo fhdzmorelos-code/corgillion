@@ -276,3 +276,13 @@ CC.regla("pokemon", { since: "2026-12-16" }, [
   ["Nombra un Pokémon de tipo Lucha de la quinta generación o posterior", {"tipo": ["Lucha"], "gen_min": 5}],
   ["Nombra un Pokémon de un solo tipo con 100 o más de velocidad base que no sea legendario ni mítico", {"num_tipos": 1, "velocidad_min": 100, "leg": "no"}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-17" }, [
+  ["Nombra un Pokémon cuyo nombre en español empiece con la letra I o con la letra J", {"empieza": ["i", "j"]}],
+  ["Nombra un Pokémon de tipo Agua con 100 o más de ataque especial base", {"tipo": ["Agua"], "ataque_esp_min": 100}],
+  ["Nombra un Pokémon de tipo Normal que mida 50 centímetros o menos", {"tipo": ["Normal"], "alt_max": 0.5}],
+  ["Nombra un Pokémon de tipo Roca de la quinta generación o posterior", {"tipo": ["Roca"], "gen_min": 5}],
+  ["Nombra un Pokémon de la segunda generación con 100 o más de ataque base", {"gen": [2], "ataque_min": 100}],
+  ["Nombra un Pokémon de color blanco que sea de tipo Hielo", {"color": "Blanco", "tipo": ["Hielo"]}],
+  ["Nombra un Pokémon de tipo Planta que habite en el bosque", {"tipo": ["Planta"], "habitat": "bosque"}]
+]);

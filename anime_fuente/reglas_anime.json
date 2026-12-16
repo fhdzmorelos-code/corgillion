@@ -39,7 +39,9 @@
   {"since": "2026-12-13", "filas": [
    ["Nombra un anime de drama (Drama en AniList)", {"genero": "Drama"}]
   ]},
-  {"since": "2026-12-15", "filas": [["Nombra un personaje de un anime estrenado antes del año 2000 (por ejemplo, de Dragon Ball o Sailor Moon)", {"persona": "cualquiera", "anio_max": 1999}]]}
+  {"since": "2026-12-15", "filas": [["Nombra un personaje de un anime estrenado antes del año 2000 (por ejemplo, de Dragon Ball o Sailor Moon)", {"persona": "cualquiera", "anio_max": 1999}]]},
+  {"since": "2026-12-17", "filas": [["Nombra una serie, una película o un especial de anime de Dragon Ball, Naruto (incluye Boruto), One Piece o Pokémon", {"titulo": ["Dragon Ball", "Naruto", "One Piece", "Pokémon", "Pokemon", "Boruto"]}]]}
+
  ],
  "completar": [
   ["Nombra un anime de deportes", {"genero": "Sports"}],

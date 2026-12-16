@@ -87,3 +87,13 @@ CC.add("historia", { since: "2026-12-16", anios: true }, [
   ["¿En qué año recibió el mexicano Mario Molina el Premio Nobel de Química por sus estudios sobre la capa de ozono?", "1995", "In what year did Mexican scientist Mario Molina receive the Nobel Prize in Chemistry for his work on the ozone layer?"],
   ["¿En qué año ganó Alfonso Cuarón el Óscar a Mejor Director por la película Gravity?", "2014", "In what year did Alfonso Cuarón win the Oscar for Best Director for the film Gravity?"]
 ]);
+
+CC.add("historia", { since: "2026-12-17", anios: true }, [
+  ["¿En qué año se produjo el Gran Cisma de Oriente, con las excomuniones mutuas entre los legados del papa y el patriarca de Constantinopla?", "1054", "In what year did the East–West Schism take place, with the mutual excommunications between the papal legates and the Patriarch of Constantinople?"],
+  ["¿En qué año murió Gengis Kan, fundador del Imperio mongol?", "1227", "In what year did Genghis Khan, founder of the Mongol Empire, die?"],
+  ["¿En qué año comenzó en Perú la rebelión de Túpac Amaru II contra las autoridades coloniales españolas?", "1780", "In what year did Túpac Amaru II's rebellion against the Spanish colonial authorities begin in Peru?"],
+  ["¿En qué año presentó el químico ruso Dmitri Mendeléyev su tabla periódica de los elementos?", "1869", "In what year did Russian chemist Dmitri Mendeleev present his periodic table of the elements?"],
+  ["¿En qué año patentó Karl Benz su automóvil de tres ruedas, considerado el primer automóvil moderno?", "1886", "In what year did Karl Benz patent his three-wheeled motor car, considered the first modern automobile?"],
+  ["¿En qué año se inauguró oficialmente la Ciudad Universitaria de la UNAM, en el sur de la Ciudad de México?", "1952", "In what year was UNAM's University City officially inaugurated in the south of Mexico City?"],
+  ["¿En qué año fueron rescatados los 33 mineros atrapados en la mina San José, en Chile?", "2010", "In what year were the 33 miners trapped in the San José mine in Chile rescued?"]
+]);

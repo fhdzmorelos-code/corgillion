@@ -1845,7 +1845,9 @@
     ["Nombra una película de terror estrenada en 2020 o después (Horror en IMDb, 1,000+ votos)", {"genero": "Horror", "anio_min": 2020}]
   ]},
   {"since": "2026-12-15", "filas": [["Nombra una película de ciencia ficción de los años 80 (Sci-Fi en IMDb, 1,000+ votos)", {"tipo": "pelicula", "genero": "Sci-Fi", "anio_min": 1980, "anio_max": 1989}]]},
-  {"since": "2026-12-16", "filas": [["Nombra una película británica o coproducida por el Reino Unido (1,000+ votos en IMDb)", {"pais": "GBR"}]]}
+  {"since": "2026-12-16", "filas": [["Nombra una película británica o coproducida por el Reino Unido (1,000+ votos en IMDb)", {"pais": "GBR"}]]},
+  {"since": "2026-12-17", "filas": [["Nombra una película de acción (Action en IMDb, 1,000+ votos)", {"genero": "Action"}]]}
+
 
  ],
  "completar": [

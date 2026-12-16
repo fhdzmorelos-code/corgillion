@@ -1682,3 +1682,41 @@ CC.traducciones({
   "Nombra un barrio famoso de una ciudad que no esté en México (por ejemplo, Harlem o Montmartre)": "Name a famous neighborhood of a city outside Mexico (for example, Harlem or Montmartre)",
   "Nombra un lugar o un monumento famoso de Baja California o de Baja California Sur (por ejemplo, el Arco de Cabo San Lucas)": "Name a famous place or landmark in Baja California or Baja California Sur (for example, the Arch of Cabo San Lucas)"
 });
+
+// 2026-12-17
+CC.traducciones({
+  "Nombra una comida que lleve queso (por ejemplo, la quesadilla o el pay de queso)": "Name a food that contains cheese (for example, a quesadilla or cheesecake)",
+  "Nombra un animal cuyo nombre en español empiece con la letra M (por ejemplo, el mono)": "Name an animal whose Spanish name starts with M (for example, mono, monkey)",
+  "Nombra algo que tenga antena o antenas (por ejemplo, una hormiga o un radio)": "Name something that has an antenna or antennae (for example, an ant or a radio)",
+  "Nombra un producto o un servicio de Apple, actual o descontinuado (por ejemplo, el iPod o el iPhone 4)": "Name an Apple product or service, current or discontinued (for example, the iPod or the iPhone 4)",
+  "Nombra un país o una ciudad cuyo nombre en español empiece con la letra B (los pueblos también cuentan)": "Name a country or a city whose Spanish name starts with B (towns count too)",
+  "Nombra una película de acción (Action en IMDb, 1,000+ votos)": "Name an action movie (Action on IMDb, 1,000+ votes)",
+  "Nombra una serie, una película o un especial de anime de Dragon Ball, Naruto (incluye Boruto), One Piece o Pokémon": "Name an anime series, movie or special from Dragon Ball, Naruto (Boruto included), One Piece or Pokémon",
+  "Nombra un Pokémon cuyo nombre en español empiece con la letra I o con la letra J": "Name a Pokémon whose Spanish name starts with I or J",
+  "Nombra un Pokémon de tipo Agua con 100 o más de ataque especial base": "Name a Water-type Pokémon with a base Special Attack of 100 or more",
+  "Nombra un Pokémon de tipo Normal que mida 50 centímetros o menos": "Name a Normal-type Pokémon that is 50 centimeters tall or less",
+  "Nombra un Pokémon de tipo Roca de la quinta generación o posterior": "Name a Rock-type Pokémon from the fifth generation or later",
+  "Nombra un Pokémon de la segunda generación con 100 o más de ataque base": "Name a second-generation Pokémon with a base Attack of 100 or more",
+  "Nombra un Pokémon de color blanco que sea de tipo Hielo": "Name a white Pokémon that is Ice-type",
+  "Nombra un Pokémon de tipo Planta que habite en el bosque": "Name a Grass-type Pokémon that lives in the forest",
+  "Nombra un movimiento de Pokémon cuyo nombre en español empiece con la letra C (por ejemplo, Cuchillada)": "Name a Pokémon move whose Spanish name starts with C (for example, Cuchillada, Slash)",
+  "Nombra un movimiento de Pokémon cuyo nombre en español sea una sola palabra (por ejemplo, Placaje o Lanzallamas)": "Name a Pokémon move whose Spanish name is a single word (for example, Placaje or Lanzallamas)",
+  "Nombra un movimiento de Pokémon cuyo nombre en español lleve la palabra Bomba, Pulso, Roca, Tajo o Veneno (también dentro de otra palabra, como Hidrobomba o Lanzarrocas)": "Name a Pokémon move whose Spanish name contains the word Bomba, Pulso, Roca, Tajo or Veneno (also inside another word, like Hidrobomba or Lanzarrocas)",
+  "Nombra un defensa famoso del fútbol mundial que no sea mexicano (por ejemplo, Sergio Ramos o Paolo Maldini)": "Name a famous non-Mexican defender from world football (for example, Sergio Ramos or Paolo Maldini)",
+  "Nombra un futbolista que haya anotado un gol en un Mundial masculino (de 1930 a 2022, sin contar autogoles ni tandas de penales)": "Name a footballer who scored a goal at a men's World Cup (1930 to 2022, own goals and penalty shootouts don't count)",
+  "Nombra un mediocampista famoso del fútbol mundial que no sea mexicano (por ejemplo, Zidane o Xavi)": "Name a famous non-Mexican midfielder from world football (for example, Zidane or Xavi)",
+  "Nombra un jugador de la NFL cuyo apellido empiece con la letra M (actual o histórico, por ejemplo, Patrick Mahomes)": "Name an NFL player whose last name starts with M (current or former, for example, Patrick Mahomes)",
+  "Nombra un jugador que haya ganado dos o más Super Bowls (contando hasta el Super Bowl LIX, de febrero de 2025)": "Name a player who has won two or more Super Bowls (up to Super Bowl LIX, February 2025)",
+  "Nombra un pívot o centro de la NBA (actual o histórico, por ejemplo, Shaquille O'Neal)": "Name an NBA center (current or former, for example, Shaquille O'Neal)",
+  "Nombra un jugador de béisbol que esté en el Salón de la Fama de Cooperstown (elegidos hasta 2025)": "Name a baseball player in the Cooperstown Hall of Fame (inducted through 2025)",
+  "Nombra un país de Europa que tenga costa en el mar": "Name a European country that has a sea coast",
+  "Nombra un país que tenga frontera terrestre con Honduras, Eslovaquia, Uganda o Uzbekistán": "Name a country that shares a land border with Honduras, Slovakia, Uganda or Uzbekistan",
+  "Nombra un volcán de Italia, de Islandia o de España": "Name a volcano in Italy, Iceland or Spain",
+  "Nombra un río del Reino Unido o de Irlanda": "Name a river in the United Kingdom or Ireland",
+  "Nombra una ciudad de México cuyo nombre tenga dos palabras o más (también cuenta el nombre oficial, como Oaxaca de Juárez)": "Name a Mexican city whose name has two or more words (the official name counts too, like Oaxaca de Juárez)",
+  "Nombra una capital nacional cuyo nombre en español tenga nueve letras o más": "Name a national capital whose Spanish name has nine or more letters",
+  "Nombra una cueva, una gruta o un sistema de cavernas famoso del mundo (por ejemplo, las Grutas de Cacahuamilpa)": "Name a famous cave, grotto or cave system in the world (for example, the Cacahuamilpa Caves)",
+  "Nombra un lugar o un monumento famoso de Medio Oriente que no esté en Turquía ni en Egipto (por ejemplo, Petra o el Burj Khalifa)": "Name a famous place or landmark in the Middle East outside Turkey and Egypt (for example, Petra or the Burj Khalifa)",
+  "Nombra una región natural, cultural o geográfica de México que no sea un estado (por ejemplo, la Huasteca o el Bajío)": "Name a natural, cultural or geographic region of Mexico that is not a state (for example, La Huasteca or El Bajío)",
+  "Nombra la capital de una provincia de España o de Argentina (por ejemplo, Sevilla o Córdoba)": "Name the capital of a province of Spain or Argentina (for example, Seville or Córdoba)"
+});

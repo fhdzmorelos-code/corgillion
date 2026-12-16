@@ -218,7 +218,16 @@
     ["Nombra una ciudad de Estados Unidos cuyo nombre empiece con la letra F, con la G o con la H", {"tipo": "ciudad", "pais": "USA", "empieza": ["f", "g", "h"]}],
     ["Nombra una ciudad de México cuyo nombre termine en la letra O", {"tipo": "ciudad", "pais": "MEX", "termina": "o", "excluir": ["Toluca de Lerdo", "Pachuca de Soto", "Uruapan del Progreso", "Zamora de Hidalgo", "Poza Rica de Hidalgo", "Huixquilucan de Degollado", "Tultitlán de Mariano Escobedo"]}],
     ["Nombra un país que tenga frontera terrestre con Argentina, Alemania o China", {"tipo": "pais", "frontera_con": ["ARG", "DEU", "CHN"]}]
-   ]}
+   ]},
+  {"since": "2026-12-17", "filas": [
+    ["Nombra un país de Europa que tenga costa en el mar", {"tipo": "pais", "continente": "Europa", "sin_mar": false}],
+    ["Nombra un país que tenga frontera terrestre con Honduras, Eslovaquia, Uganda o Uzbekistán", {"tipo": "pais", "frontera_con": ["HND", "SVK", "UGA", "UZB"]}],
+    ["Nombra un volcán de Italia, de Islandia o de España", {"tipo": "volcan", "pais": ["ITA", "ISL", "ESP"]}],
+    ["Nombra un río del Reino Unido o de Irlanda", {"tipo": "rio", "pais": ["GBR", "IRL"]}],
+    ["Nombra una ciudad de México cuyo nombre tenga dos palabras o más (también cuenta el nombre oficial, como Oaxaca de Juárez)", {"tipo": "ciudad", "pais": "MEX", "palabras_min": 2}],
+    ["Nombra una capital nacional cuyo nombre en español tenga nueve letras o más", {"tipo": "capital", "letras_min": 9}]
+  ]}
+
 
 ],
  "completar": [
