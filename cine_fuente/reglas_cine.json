@@ -1846,7 +1846,16 @@
   ]},
   {"since": "2026-12-15", "filas": [["Nombra una película de ciencia ficción de los años 80 (Sci-Fi en IMDb, 1,000+ votos)", {"tipo": "pelicula", "genero": "Sci-Fi", "anio_min": 1980, "anio_max": 1989}]]},
   {"since": "2026-12-16", "filas": [["Nombra una película británica o coproducida por el Reino Unido (1,000+ votos en IMDb)", {"pais": "GBR"}]]},
-  {"since": "2026-12-17", "filas": [["Nombra una película de acción (Action en IMDb, 1,000+ votos)", {"genero": "Action"}]]}
+  {"since": "2026-12-17", "filas": [["Nombra una película de acción (Action en IMDb, 1,000+ votos)", {"genero": "Action"}]]},
+  {"since": "2026-12-18", "cat": "cine", "filas": [
+    ["Nombra una película que combine acción y comedia (1,000+ votos en IMDb)", {"genero": ["Action", "Comedy"]}],
+    ["Nombra una película animada estrenada antes de 2010 (1,000+ votos en IMDb)", {"genero": "Animation", "anio_max": 2009}],
+    ["Nombra una película que dure dos horas o más (1,000+ votos en IMDb)", {"duracion_min": 120}],
+    ["Nombra una serie de comedia estrenada entre 2000 y 2009 (1,000+ votos en IMDb)", {"tipo": "serie", "genero": "Comedy", "anio_min": 2000, "anio_max": 2009}],
+    ["Nombra una película que combine aventura y fantasía (1,000+ votos en IMDb)", {"genero": ["Adventure", "Fantasy"]}],
+    ["Nombra una serie de crimen estrenada entre 2010 y 2019 (1,000+ votos en IMDb)", {"tipo": "serie", "genero": "Crime", "anio_min": 2010, "anio_max": 2019}],
+    ["Nombra una película que combine terror y comedia (1,000+ votos en IMDb)", {"genero": ["Horror", "Comedy"]}]
+  ]}
 
 
  ],

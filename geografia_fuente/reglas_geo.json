@@ -226,6 +226,14 @@
     ["Nombra un río del Reino Unido o de Irlanda", {"tipo": "rio", "pais": ["GBR", "IRL"]}],
     ["Nombra una ciudad de México cuyo nombre tenga dos palabras o más (también cuenta el nombre oficial, como Oaxaca de Juárez)", {"tipo": "ciudad", "pais": "MEX", "palabras_min": 2}],
     ["Nombra una capital nacional cuyo nombre en español tenga nueve letras o más", {"tipo": "capital", "letras_min": 9}]
+  ]},
+  {"since": "2026-12-18", "filas": [
+    ["Nombra una ciudad de Argentina cuyo nombre tenga dos palabras o más", {"tipo": "ciudad", "pais": "ARG", "palabras_min": 2}],
+    ["Nombra un río de Brasil que también pase por otro país o sirva de frontera", {"tipo": "rio", "pais": "BRA", "varios_paises": true}],
+    ["Nombra un país de Asia cuyo nombre en español termine en la letra A", {"tipo": "pais", "continente": "Asia", "termina": "a"}],
+    ["Nombra una capital nacional con la letra R en español (Europa, Turquía o Armenia)", {"tipo": "capital", "continente": "Europa", "contiene": "r"}],
+    ["Nombra un país de África con costa marítima, incluidas las islas", {"tipo": "pais", "continente": "África", "sin_mar": false}],
+    ["Nombra un país que tenga frontera terrestre con Perú, Turquía o Tailandia", {"tipo": "pais", "frontera_con": ["PER", "TUR", "THA"]}]
   ]}
 
 

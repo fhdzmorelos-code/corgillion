@@ -21,6 +21,20 @@
     }));
   }
 
+  // Una película o juego puede compartir un alias con otra edición. El título con
+  // año siempre identifica su propia edición. Sin año se conserva la primera coincidencia.
+  function reservarTitulos(lista) {
+    var usadas = Object.create(null);
+    lista.forEach(function (a) { usadas[CC.norm(a.name)] = a; });
+    lista.forEach(function (a) {
+      a.keys = a.keys.filter(function (k) {
+        if (usadas[k]) return usadas[k] === a;
+        usadas[k] = a;
+        return true;
+      });
+    });
+  }
+
   // answers se calcula al primer uso; si la consigna ya tenía respuestas, se conservan y se suman las nuevas
   function perezosa(pr, N, f, previas) {
     var cache = null;
@@ -29,6 +43,7 @@
       get: function () {
         if (cache) { return cache; }
         var nuevas = CC.build(fila(N, f));
+        if (pr.since === "2026-12-18" && !previas) reservarTitulos(nuevas);
         if (!previas) { cache = nuevas; return cache; }
         var base = typeof previas === "function" ? previas() : previas, claves = {};
         base.forEach(function (a) { a.keys.forEach(function (k) { claves[k] = 1; }); });
@@ -56,6 +71,7 @@
           var pr = { id: c + ":" + f[0], cat: c, q: f[0], since: b.since || null };
           // "diarioDesde" del bloque la deja fuera del Diario de Clásica hasta esa fecha (sigue en Libre); Cine y series tiene su propio diario
           if (b.diarioDesde && c === CAT) { pr.diarioDesde = b.diarioDesde; }
+          if (pr.since === "2026-12-18") pr.maxRespuesta = 120;
           perezosa(pr, N, f, null);
           CC.cats[c].prompts.push(pr);
         });

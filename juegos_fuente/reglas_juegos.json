@@ -60,6 +60,10 @@
   ]},
   {"since": "2026-12-16", "filas": [
     ["Nombra un videojuego de Sega Genesis (Mega Drive)", {"plataforma": "Q10676"}]
+  ]},
+  {"since": "2026-12-18", "filas": [
+    ["Nombra un videojuego estrenado entre 2000 y 2009", {"anio_min": 2000, "anio_max": 2009}],
+    ["Nombra un videojuego con modo multijugador", {"modo": "Q6895044"}]
   ]}
 
 ],

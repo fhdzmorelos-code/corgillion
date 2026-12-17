@@ -182,10 +182,10 @@
     }
     return a;
   }
-  // Consignas disponibles hoy: las nuevas no aparecen antes de su fecha de estreno.
+  // Solo en modos libres. El Diario siempre respeta la fecha original de estreno.
   function pool(catId) {
     var t = today();
-    return CC.cats[catId].prompts.filter(function (p) { return !p.since || p.since <= t; });
+    return CC.cats[catId].prompts.filter(function (p) { return !p.since || (p.libreDesde || p.since) <= t; });
   }
   // Mazo del diario de la fecha t: primero las consignas que se estrenan ese día, luego las anteriores.
   // Con una fecha sin estrenos el resultado es el mismo mazo de siempre, así que el avance guardado no se rompe.
@@ -205,7 +205,8 @@
     // desde el 16 de diciembre de 2026 rellena solo con consignas sin fecha o recientes (CC.corteDiario, en data/diarias.js)
     var corte = CC.corteDiario ? CC.corteDiario(t) : "";
     var older = all.filter(function (p) { return !p.since || (p.since < t && p.since >= corte); });
-    var deck = shuffle(fresh, rnd).slice(0, RUN);
+    var reservadas = fresh.filter(function (p) { return p.libreDesde; });
+    var deck = shuffle(reservadas.length === RUN ? reservadas : fresh, rnd).slice(0, RUN);
     if (deck.length < RUN) deck = deck.concat(shuffle(older, rnd).slice(0, RUN - deck.length));
     mazosDia[k] = deck;
     return deck.slice();

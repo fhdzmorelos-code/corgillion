@@ -1720,3 +1720,42 @@ CC.traducciones({
   "Nombra una región natural, cultural o geográfica de México que no sea un estado (por ejemplo, la Huasteca o el Bajío)": "Name a natural, cultural or geographic region of Mexico that is not a state (for example, La Huasteca or El Bajío)",
   "Nombra la capital de una provincia de España o de Argentina (por ejemplo, Sevilla o Córdoba)": "Name the capital of a province of Spain or Argentina (for example, Seville or Córdoba)"
 });
+
+// 18 de diciembre de 2026
+CC.traducciones({
+  "Nombra una ciudad de Argentina cuyo nombre tenga dos palabras o más": "Name a city in Argentina with two or more words in its name",
+  "Nombra un río de Brasil que también pase por otro país o sirva de frontera": "Name a river in Brazil that also flows through another country or forms an international border",
+  "Nombra un país de Asia cuyo nombre en español termine en la letra A": "Name a country in Asia whose Spanish name ends in A",
+  "Nombra una capital nacional con la letra R en español (Europa, Turquía o Armenia)": "Name a national capital with R in its Spanish name (Europe, Turkey or Armenia)",
+  "Nombra un país de África con costa marítima, incluidas las islas": "Name an African country with a seacoast, including island countries",
+  "Nombra un país que tenga frontera terrestre con Perú, Turquía o Tailandia": "Name a country that shares a land border with Peru, Turkey or Thailand",
+  "Nombra un videojuego estrenado entre 2000 y 2009": "Name a video game first released from 2000 through 2009",
+  "Nombra un videojuego con modo multijugador": "Name a video game with a multiplayer mode",
+  "Nombra una película que combine acción y comedia (1,000+ votos en IMDb)": "Name an action comedy movie (1,000+ votes on IMDb)",
+  "Nombra una película animada estrenada antes de 2010 (1,000+ votos en IMDb)": "Name an animated movie released before 2010 (1,000+ votes on IMDb)",
+  "Nombra una película que dure dos horas o más (1,000+ votos en IMDb)": "Name a movie that runs for at least two hours (1,000+ votes on IMDb)",
+  "Nombra una serie de comedia estrenada entre 2000 y 2009 (1,000+ votos en IMDb)": "Name a comedy series that premiered from 2000 through 2009 (1,000+ votes on IMDb)",
+  "Nombra una película que combine aventura y fantasía (1,000+ votos en IMDb)": "Name a fantasy adventure movie (1,000+ votes on IMDb)",
+  "Nombra una serie de crimen estrenada entre 2010 y 2019 (1,000+ votos en IMDb)": "Name a crime series that premiered from 2010 through 2019 (1,000+ votes on IMDb)",
+  "Nombra una película que combine terror y comedia (1,000+ votos en IMDb)": "Name a horror comedy movie (1,000+ votes on IMDb)",
+  "Nombra un Pokémon de tipo Planta cuyo nombre en español tenga seis letras o menos": "Name a Grass-type Pokémon with six or fewer letters in its Spanish name",
+  "Nombra un Pokémon de tipo Normal con 100 o más de velocidad base": "Name a Normal-type Pokémon with a base Speed of at least 100",
+  "Nombra un Pokémon de tipo Psíquico que pese 100 kilos o más": "Name a Psychic-type Pokémon weighing at least 100 kg",
+  "Nombra un Pokémon de tipo Agua sin evolución ni preevolución": "Name a Water-type Pokémon that neither evolves nor evolves from another Pokémon",
+  "Nombra un Pokémon de tipo Lucha de las tres primeras generaciones": "Name a Fighting-type Pokémon introduced in the first three generations",
+  "Nombra un Pokémon de tipo Siniestro que mida un metro o menos": "Name a Dark-type Pokémon measuring one meter or less",
+  "Nombra un Pokémon de tipo Fuego con 100 o más de ataque físico base": "Name a Fire-type Pokémon with a base Attack of at least 100",
+  "Nombra un estado de México cuyo nombre común termine en vocal": "Name a Mexican state whose common Spanish name ends in a vowel",
+  "Nombra una selección que jugó los octavos de final del Mundial de Brasil 2014": "Name a team that played in the round of 16 at the 2014 World Cup in Brazil",
+  "Nombra un futbolista que jugó por Argentina en la final de Catar 2022, incluidos los que entraron de cambio": "Name a player who took the field for Argentina in the 2022 World Cup final, including substitutes",
+  "Nombra un piloto con al menos tres títulos mundiales de Fórmula 1 hasta 2024": "Name a driver with at least three Formula One world championships through 2024",
+  "Nombra un jugador con al menos 30,000 puntos de temporada regular en la NBA hasta el cierre de 2024-25": "Name a player with at least 30,000 NBA regular-season points through the 2024–25 season",
+  "Nombra un jugador que ganó al menos dos veces el MVP de temporada regular de la NFL de la AP hasta 2024": "Name a player who won the AP NFL regular-season MVP at least twice through the 2024 season",
+  "Nombra un equipo que ganó la Serie Mundial de béisbol entre 2010 y 2024, ambos incluidos": "Name a team that won the World Series between 2010 and 2024 inclusive",
+  "Nombra una de las 16 disciplinas de los Juegos Olímpicos de Invierno de Milán-Cortina 2026": "Name one of the 16 disciplines at the Milano Cortina 2026 Winter Olympics",
+  "Nombra un modelo de carro que lleve un número escrito con cifras en el nombre": "Name a car model with a digit in its name",
+  "Nombra un animal cuyo nombre en español contenga la letra R": "Name an animal whose Spanish name contains the letter R",
+  "Nombra una canción grabada por los Beatles, Queen o ABBA": "Name a song recorded by the Beatles, Queen or ABBA",
+  "Nombra una fruta o verdura cuyo nombre en español contenga la letra A": "Name a fruit or vegetable whose Spanish name contains the letter A",
+  "Nombra una prenda o un accesorio que se use en la cabeza, el cuello o los hombros": "Name a garment or accessory worn on the head, neck or shoulders"
+});

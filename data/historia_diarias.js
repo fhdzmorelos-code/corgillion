@@ -97,3 +97,13 @@ CC.add("historia", { since: "2026-12-17", anios: true }, [
   ["¿En qué año se inauguró oficialmente la Ciudad Universitaria de la UNAM, en el sur de la Ciudad de México?", "1952", "In what year was UNAM's University City officially inaugurated in the south of Mexico City?"],
   ["¿En qué año fueron rescatados los 33 mineros atrapados en la mina San José, en Chile?", "2010", "In what year were the 33 miners trapped in the San José mine in Chile rescued?"]
 ]);
+
+CC.add("historia", { since: "2026-12-18", anios: true }, [
+    ["¿En qué año firmaron los Reyes Católicos el decreto de la Alhambra que ordenó la expulsión de los judíos de sus reinos?", "1492", "In what year did the Catholic Monarchs sign the Alhambra Decree ordering the expulsion of Jews from their kingdoms?"],
+    ["¿En qué año encontraron soldados franceses la piedra de Rosetta en Egipto?", "1799", "In what year did French soldiers discover the Rosetta Stone in Egypt?"],
+    ["¿En qué año llegó la expedición de Roald Amundsen al Polo Sur?", "1911", "In what year did Roald Amundsen’s expedition reach the South Pole?"],
+    ["¿En qué año despegó de Toulouse el prototipo del avión supersónico Concorde en su primer vuelo?", "1969", "In what year did the Concorde supersonic prototype take off from Toulouse on its first flight?"],
+    ["¿En qué año viajó al espacio Rodolfo Neri Vela, el primer astronauta mexicano?", "1985", "In what year did Rodolfo Neri Vela, the first Mexican astronaut, fly into space?"],
+    ["¿En qué año se inauguró la primera línea del Metrobús de la Ciudad de México, sobre Insurgentes?", "2005", "In what year did Mexico City’s first Metrobús line open on Avenida Insurgentes?"],
+    ["¿En qué año presentó Steve Jobs el primer iPad de Apple?", "2010", "In what year did Steve Jobs unveil Apple’s first iPad?"]
+]);

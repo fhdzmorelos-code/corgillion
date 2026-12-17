@@ -286,3 +286,13 @@ CC.regla("pokemon", { since: "2026-12-17" }, [
   ["Nombra un Pokémon de color blanco que sea de tipo Hielo", {"color": "Blanco", "tipo": ["Hielo"]}],
   ["Nombra un Pokémon de tipo Planta que habite en el bosque", {"tipo": ["Planta"], "habitat": "bosque"}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-18" }, [
+    ["Nombra un Pokémon de tipo Planta cuyo nombre en español tenga seis letras o menos", {"tipo": ["Planta"], "letras_max": 6}],
+    ["Nombra un Pokémon de tipo Normal con 100 o más de velocidad base", {"tipo": ["Normal"], "velocidad_min": 100}],
+    ["Nombra un Pokémon de tipo Psíquico que pese 100 kilos o más", {"tipo": ["Psíquico"], "peso_min": 100}],
+    ["Nombra un Pokémon de tipo Agua sin evolución ni preevolución", {"tipo": ["Agua"], "evo": "ninguna"}],
+    ["Nombra un Pokémon de tipo Lucha de las tres primeras generaciones", {"tipo": ["Lucha"], "gen_max": 3}],
+    ["Nombra un Pokémon de tipo Siniestro que mida un metro o menos", {"tipo": ["Siniestro"], "alt_max": 1}],
+    ["Nombra un Pokémon de tipo Fuego con 100 o más de ataque físico base", {"tipo": ["Fuego"], "ataque_min": 100}]
+]);
