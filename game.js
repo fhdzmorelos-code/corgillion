@@ -86,7 +86,9 @@
     while (f.length > 120) delete e.dias[f.shift()];
   }
   SFX.setOn(save.sound !== false);
-  if (window.Musica) Musica.setOn(save.musica !== false);
+  var volumen = typeof save.volumenMusica === "number" ? Math.max(0, Math.min(100, Math.round(save.volumenMusica))) : 65;
+  Musica.setVolume(volumen);
+  Musica.setOn(save.musica !== false);
   function corgiDe() {
     var i = +save.corgi;
     return Corgi.variants[i] ? i : 0;
@@ -237,7 +239,8 @@
     return t < 0 ? '<span class="chip t-x">' + L("Nada", "Nothing") + "</span>"
       : '<span class="chip t-' + t + '">' + Corgi.item(t, 18) + tn(t) + "</span>";
   }
-  function show(html) {
+  function show(html, enPartida) {
+    if (!enPartida && window.Musica) Musica.cambiar("menu");
     document.body.classList.remove("jugando", "party-menu", "en-closet", "con-paginas");
     app.innerHTML = html;
     if (reduce) dibujarFondoCat(0);
@@ -253,7 +256,7 @@
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
   // ---------- Menú de categorías: carrusel de íconos ----------
-  // Cada categoría es su ícono grande y animado; el del centro crece y abajo salen sus modos como boletos.
+  // Cada categoría es su ícono grande y animado; el del centro crece y debajo aparece el Reto diario.
   var COLOR_MODO = { diario: "#ffcf3f", clasico: "#ff7a59", sinfinal: "#4dabf7", contra: "#e8423f", ronda: "#b06a2c" };
   function extraModo(id, m) {
     var d = diarioDe(save.party)[claveGuardado(id)], t = fechaDiario(save.party);
@@ -381,21 +384,38 @@
   function desfase(i, k, n) { var off = ((i - k) % n + n) % n; return off > n / 2 ? off - n : off; }
   function boletos(id) {
     if (id === "personal") return panelPersonal();
-    return '<section class="panel boletos" id="boletos" style="--c:' + CC.cats[id].color + '"><div class="mi-cab"><h2>' + catIcon(id, 24) +
-      "<span>" + esc(cn(id)) + "</span></h2><p>" + esc(cd(id)) + '</p></div><div class="bol-fila">' +
-      Object.keys(MODES).filter(modoVisible).map(function (m, i) {
-        var desc = save.party && m === "contra"
-          ? (id === "historia"
-            ? L("1:00 en el reloj. Acercarte suma hasta +20 s; pasar resta 5 s.", "1:00 on the clock. Close guesses add up to +20 s; skipping costs 5 s.")
-            : L("1:00 en el reloj. Lo raro suma hasta +20 s; pasar resta 5 s.", "1:00 on the clock. Rare answers add up to +20 s; skipping costs 5 s."))
-          : id === "historia" && m === "contra"
-          ? L("0:45 en el reloj. Acercarte suma hasta +15 s; pasar resta 5 s.", "0:45 on the clock. Close guesses add up to +15 s; skipping costs 5 s.")
-          : L(MODES[m].d, MODES[m].de);
-        return '<button class="boleto" data-cat="' + id + '" data-mode="' + m + '" style="--m:' + COLOR_MODO[m] + ";--i:" + i + '">' +
-          '<span class="bol-talon"><b>' + (i + 1) + "</b></span><span class=\"bol-cuerpo\"><span class=\"mode-n\">" + mn(m) +
-          '</span><span class="mode-d">' + desc + '</span><span class="mode-x">' + extraModo(id, m) + "</span></span></button>";
-      }).join("") + "</div></section>";
+    var d = diarioDe(save.party)[claveGuardado(id)];
+    var hoy = d && d.date === fechaDiario(save.party);
+    var accion = hoy ? (d.done ? L("Ver resultados", "View results") : L("Continuar", "Continue")) : L("Jugar el Diario", "Play Daily");
+    var tipo = viajeroDe(id), v = corgiDe();
+    var dibujo = tipo ? Corgi.viajero(v, tipo, 240) : Corgi.flyer(v, save.vehiculo, 144);
+    var flecha = '<i class="reto-flecha" aria-hidden="true"></i>';
+    var modos = [
+      ["clasico", L("7 consignas al azar en cada partida.", "7 random prompts each time you play.")],
+      ["sinfinal", L("Sigue respondiendo hasta que decidas retirarte.", "Keep playing until you decide to stop.")],
+      ["contra", L("Empiezas con ", "Start with ") + tiempoContra(save.party) + L(" s. Gana hasta ", " s. Earn up to ") +
+        bono(TIERS[5], save.party) + L(" s extra. Pasar resta 5 s.", " s extra. Skipping costs 5 s.")]
+    ];
+    return '<section class="retos" id="boletos" data-reto="' + id + '">' +
+      '<div class="reto-dia"><canvas id="portada" aria-hidden="true"></canvas>' +
+      '<div class="reto-montura" aria-hidden="true">' + dibujo + '</div>' +
+      '<div class="reto-texto"><div class="reto-cat">' + catIcon(id, 26) + '<span>' + esc(cn(id)) + '</span><i></i>' +
+      extraModo(id, "diario") + '</div><h2>' + L("Reto diario", "Daily challenge") + '</h2>' +
+      '<p>' + L("7 consignas iguales para todos.<br>Solo tienes un intento.", "The same 7 prompts for everyone.<br>One attempt per day.") + '</p>' +
+      '<button type="button" class="reto-jugar" data-cat="' + id + '" data-mode="diario">' + accion + flecha + '</button></div></div>' +
+      '<h3 class="reto-titulo">' + L("Más formas de jugar", "More ways to play") + '</h3>' +
+      '<div class="reto-opciones">' + modos.map(function (modo) {
+        var m = modo[0];
+        return '<button type="button" class="reto-op" data-cat="' + id + '" data-mode="' + m + '">' +
+          '<span class="reto-ico">' + Portadas.icono(m) + '</span><span class="reto-info"><b>' + mn(m) + '</b><span>' +
+          modo[1] + '</span><small>' + Corgi.icon("trofeo", 17) + extraModo(id, m) + '</small></span>' + flecha + '</button>';
+      }).join("") + '</div></section>';
   }
+  function dibujarPortada() {
+    var cv = $("portada");
+    if (cv) Portadas.pintar(cv, catSel());
+  }
+
   function menuGlobos() {
     var orden = ordenMenu(), sel = catSel(), n = orden.length, k = orden.indexOf(sel);
     var gl = orden.map(function (id, i) {
@@ -418,6 +438,13 @@
     SFX.sube(0);
     var b = $("boletos");
     if (b) b.outerHTML = boletos(id);
+    dibujarPortada();
+    var guia = $("guiaReto");
+    if (guia) {
+      var abierta = guia.open;
+      guia.outerHTML = comoSeJuega();
+      $("guiaReto").open = abierta;
+    }
     var corgi = $("panelCorgi");
     if (corgi) { corgi.outerHTML = panelCorgi(id); stickSide(); }
     var icono = navPag && navPag.querySelector('[data-pag="juego"] .pag-ic');
@@ -450,15 +477,6 @@
       if (e.key === "ArrowRight") { e.preventDefault(); girar(1); }
     });
   }
-  // el globo o boleto del modo sale volando antes de empezar
-  function despegar(el) {
-    if (reduce || !(el.classList.contains("gmodo") || el.classList.contains("boleto"))) return begin(el.dataset.cat, el.dataset.mode);
-    if (el.classList.contains("despega")) return;
-    el.classList.add("despega");
-    SFX.sube(2);
-    setTimeout(function () { if (el.isConnected) begin(el.dataset.cat, el.dataset.mode); }, 480);
-  }
-
   // El corgi de "Tu corgi" se ve en lo que usa para viajar en la categoría del centro del carrusel.
   function escenario(cat, corgi) {
     var tipo = viajeroDe(cat);
@@ -600,26 +618,32 @@
     temaParty();
     stickSide();
     montarMenu();
+    dibujarPortada();
     if (!save.party) flush();
   }
 
   // Cómo se juega: tres pasos y lo que puedes atrapar en el aire
   function comoSeJuega() {
+    var historia = catSel() === "historia";
     var pasos = [
-      [L("Lee la consigna", "Read the prompt"), L("Cada una tiene muchas respuestas válidas.", "Each one has lots of valid answers.")],
-      [L("Piensa en algo raro", "Think of something rare"), L("Lo obvio vale poco; lo que casi nadie diría, mucho.", "Obvious answers are worth little; the ones almost nobody says, a lot.")],
-      [L("¡Sube!", "Climb!"), L("Cada punto son 10 m. Desde muy arriba se ve el espacio.", "Each point is 10 m. Up high you'll reach space.")]
+      [L("Lee la consigna", "Read the prompt"), historia ? L("Adivina el año del suceso.", "Guess the year of the event.") :
+        L("Hay muchas respuestas válidas.", "There are many valid answers.")],
+      historia ? [L("Acércate al año", "Get close"), L("Cuanto más te acerques, más puntos ganas.", "Closer guesses earn more points.")] :
+        [L("Busca una respuesta rara", "Think of something rare"), L("Cuanto más rara sea, más puntos ganas.", "Rarer answers earn more points.")],
+      [L("¡Sube con tu corgi!", "Climb with your corgi!"), L("Cada punto te eleva 10 metros.", "Each point takes you up 10 meters.")]
     ];
     var niveles = TIERS.map(function (x, i) {
-      return '<li class="nivel t-' + i + '" style="--i:' + i + '">' + Corgi.item(i, 32) + "<b>" + tn(i) + "</b><span>" +
-        x.p + " pts · " + x.p * 10 + " m · +" + bono(x, save.party) + " s</span></li>";
+      return '<li><span>' + Corgi.item(i, 36) + '</span><strong>' + tn(i) + '</strong><b>' +
+        x.p + ' pts</b><small>' + x.p * 10 + ' m · +' + bono(x, save.party) + ' s</small></li>';
     }).join("");
-    return '<section class="panel how"><h2>' + L("Cómo se juega", "How to play") + '</h2><ol class="pasos">' +
-      pasos.map(function (p, i) { return '<li style="--i:' + i + '"><b>' + p[0] + "</b><span>" + p[1] + "</span></li>"; }).join("") +
-      '</ol><h3 class="picks-t">' + L("Lo que atrapas en el aire", "What you catch in the air") + '</h3><ul class="niveles">' + niveles + "</ul>" +
-      '<p class="how-nota">' + L("Si escribes con erratas, el corgi corrige la respuesta; si duda, te pregunta cuál querías. También entiende respuestas en inglés.",
-        "If you make a typo, the corgi fixes it; if it isn't sure, it asks which one you meant. Common words and most names also work in English.") + "</p></section>";
+    return '<details class="guia-reto" id="guiaReto"><summary>' + Corgi.item(3, 25) + L("Cómo se juega", "How to play") + '</summary>' +
+      '<div class="guia-contenido"><p>' + esc(cd(catSel())) + '</p><ol>' +
+      pasos.map(function (p) { return '<li><strong>' + p[0] + '</strong><span>' + p[1] + '</span></li>'; }).join("") +
+      '</ol><ul>' + niveles + '</ul><p>' + L("Los segundos extra se suman en Contrarreloj.", "Extra seconds apply in Time Attack.") +
+      (historia ? "" : L(" Tu corgi corrige erratas y acepta respuestas en inglés. Si tiene dudas, te deja elegir.",
+        " Your corgi fixes typos and accepts answers in English. If unsure, it lets you choose.")) + '</p></div></details>';
   }
+
 
   // La columna del corgi acompaña al bajar por la página: se queda fija y, si es más alta que la ventana, se fija por su parte de abajo.
   function stickSide() {
@@ -1538,7 +1562,8 @@
       // arriba de la consigna: cuál va y el reloj en grande; debajo, la barra del tiempo
       '<section class="ask">' + (practica ? "" : '<div class="timer"><div class="ask-cab"><span class="ask-num" id="askNum"></span>' +
         '<b class="timer-txt" id="ttxt"></b></div><div class="timer-riel"><div class="timer-fill" id="tfill"></div></div></div>') +
-      '<div class="q" id="q"></div><div id="zone"></div></section>'
+      '<div class="q" id="q"></div><div id="zone"></div></section>',
+      true
     );
     $("scene").setAttribute("data-categoria", G.cat);
     document.body.classList.add("jugando");
@@ -1657,6 +1682,7 @@
 
   function ask() {
     var p = G.deck[G.idx];
+    if (window.Musica) Musica.cambiar(G.personal && p.cat || G.cat);
     marcarVista(p);
     G.phase = "ask"; G.qLeft = tiempoConsigna(G.party); G.last = performance.now(); G.lastTick = 0;
     G.juntas = []; G.ops = null;
@@ -2723,10 +2749,10 @@
     if (el.dataset.carr) {
       var cr = $("carrusel");
       if (cr && cr._arrastre) { cr._arrastre = false; return; }
-      return el.getAttribute("data-off") === "0" ? document.querySelector(".boleto, .pers-op") && document.querySelector(".boleto, .pers-op").focus() : elegirGlobo(el.dataset.carr);
+      return el.getAttribute("data-off") === "0" ? document.querySelector(".reto-jugar, .pers-op") && document.querySelector(".reto-jugar, .pers-op").focus() : elegirGlobo(el.dataset.carr);
     }
     if (el.dataset.pers) return persClick(el.dataset.pers, el.dataset.val);
-    if (el.dataset.mode) return despegar(el);
+    if (el.dataset.mode) return begin(el.dataset.cat, el.dataset.mode);
     switch (el.dataset.go) {
       case "login": return loginScreen(home);
       case "logout": save.player = null; persist(); return home();
@@ -2828,6 +2854,10 @@
       opcion("sound", "1", L("Sí", "On"), save.sound !== false) + opcion("sound", "0", L("No", "Off"), save.sound === false) + "</div></div>" +
       '<div class="aj-fila"><span>' + L("Música", "Music") + '</span><div class="aj-ops">' +
       opcion("musica", "1", L("Sí", "On"), save.musica !== false) + opcion("musica", "0", L("No", "Off"), save.musica === false) + "</div></div>" +
+      '<div class="aj-vol"><label for="volMusica">' + L("Volumen de música", "Music volume") +
+      '</label><output for="volMusica" id="nivelMusica">' + volumen + '%</output>' +
+      '<input type="range" id="volMusica" min="0" max="100" step="1" value="' + volumen + '" aria-valuetext="' + volumen +
+      '%"' + (save.musica === false ? ' disabled' : '') + '></div>' +
       (LANG === "en" ? '<p class="aj-nota">The answer bank is in Spanish. Common words and most names also work in English, ' +
         "and answers show in English when the game knows the translation.</p>" : "") +
       (verCodigo
@@ -2837,8 +2867,17 @@
       '<div class="acts"><a class="btn ghost" href="arte/viaje-pokemon/creditos.html?v=7" target="_blank" rel="noopener">' +
       L("Créditos", "Credits") + '</a><button class="btn" type="button" data-aj="cerrar">' + L("Listo", "Done") + "</button></div></section>";
     document.body.appendChild(capa);
+    var barra = $("volMusica");
+    barra.addEventListener("input", function () {
+      volumen = +barra.value;
+      $("nivelMusica").textContent = volumen + "%";
+      barra.setAttribute("aria-valuetext", volumen + "%");
+      Musica.setVolume(volumen);
+      save.volumenMusica = volumen;
+    });
+    barra.addEventListener("change", persist);
     var on = verCodigo ? $("ajCodigoTxt") : capa.querySelector(".tab.on");
-    if (on) on.focus();
+    if (on) on.focus({ preventScroll: true });
   }
   // Códigos secretos (Ajustes → Código). "shiny": las monturas de Pokémon salen variocolor (se quita igual).
   // "corgitodo" (para probar): suma 100 huesos de oro y 4,500 huellas encima de lo que ya tienes, y abre todo.
@@ -3829,7 +3868,7 @@
   window.addEventListener("resize", function () {
     clearTimeout(rz);
     rz = setTimeout(function () {
-      paintBackdrop(); stickSide();
+      paintBackdrop(); stickSide(); dibujarPortada();
       if (G && $("strata")) { paintWorld(); colocar(G.score, 0); }
       if (G && $("viaje")) { prepararViaje(); colocar(G.score, 0); }
       if (G && G.phase === "reveal") acomodarPremio();
