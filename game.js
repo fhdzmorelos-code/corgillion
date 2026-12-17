@@ -1151,8 +1151,15 @@
   }
 
   // Fondo del inicio: nubes que pasan, globos que suben, pájaros y, de noche, estrellas, fugaces y luciérnagas
+  // Tamaño de las capas fijas del fondo (100vw × 100vh). En el iPhone no coincide con innerHeight, que cambia
+  // al moverse la barra del navegador: si se dibujara con innerHeight, el cielo se estiraría y se rearmaría al hacer scroll.
+  function tamFondo() {
+    var ids = ["cieloFijo", "cieloVivo", "fondoCat"];
+    for (var i = 0; i < ids.length; i++) { var c = $(ids[i]); if (c && c.clientHeight) return { w: c.clientWidth, h: c.clientHeight }; }
+    return { w: window.innerWidth, h: window.innerHeight };
+  }
   function armarInicioVivo() {
-    var W = Math.ceil(window.innerWidth / PX) + 1, H = Math.ceil(window.innerHeight / PX) + 1, r = seeded("vivo-inicio-" + momento()), i;
+    var tf = tamFondo(), W = Math.ceil(tf.w / PX) + 1, H = Math.ceil(tf.h / PX) + 1, r = seeded("vivo-inicio-" + momento()), i;
     var V = { W: W, H: H, nubes: [], globos: [], aves: [], est: [], luces: [] };
     var colores = ["#e8423f", "#4dabf7", "#ffd43b", "#69db7c", "#cc5de8", "#ff922b"];
     for (i = 0; i < W * H / 2600; i++) V.nubes.push([r() * (W + 80), 4 + r() * (H - 30), 10 + Math.floor(r() * 18), (r() < 0.5 ? -1 : 1) * (0.8 + r() * 2.5), HORA.estrellas ? 0.6 : 0.9]);
@@ -1168,7 +1175,8 @@
     var cv = $("cieloVivo");
     if (!cv) return;
     var V = VIVO.inicio;
-    if (!V || V.W !== Math.ceil(window.innerWidth / PX) + 1 || V.H !== Math.ceil(window.innerHeight / PX) + 1) V = VIVO.inicio = armarInicioVivo();
+    var tf = tamFondo();
+    if (!V || V.W !== Math.ceil(tf.w / PX) + 1 || V.H !== Math.ceil(tf.h / PX) + 1) V = VIVO.inicio = armarInicioVivo();
     var k = capaVivo(cv, V.W, V.H);
     V.est.forEach(function (s) { titilar(k, s[0], s[1], t, s[2], s[3], s[4]); });
     if (HORA.astro === "luna") {
@@ -1202,7 +1210,7 @@
       if (reduce || t >= FONDO.hasta) { FONDO.cat = quiero; FONDO.t0 = t; if (quiero) cv.classList.add("on"); }
     }
     if (!FONDO.cat) return false;
-    var W = Math.ceil(window.innerWidth / PX), H = Math.ceil(window.innerHeight / PX);
+    var tf = tamFondo(), W = Math.ceil(tf.w / PX), H = Math.ceil(tf.h / PX);
     var geo = FONDO.cat === "geografia", S = Math.round(H * (geo ? 0.55 : 0.62));
     Viajes.dibujar(FONDO.cat, cv, { W: W, H: H, S: S, vx: Math.round(W * (geo ? 0.5 : 0.3)), m: (t - FONDO.t0) * 28 + (geo ? 300 : 120), t: t, hora: HORA,
       noche: HORA === HORAS.noche, tarde: HORA === HORAS.atardecer, tono: tono, veh: null });
@@ -3771,8 +3779,20 @@
     var c = cv.getContext("2d");
     return { cv: cv, c: c, px: function (x, y, col, ww, hh) { c.fillStyle = col; c.fillRect(x * PX, y * PX, (ww || 1) * PX, (hh || 1) * PX); } };
   }
+  // El cielo quieto va en su propia capa fija: como fondo del <body> con background-attachment: fixed,
+  // el iPhone lo estiraba a lo largo de toda la página.
+  var fondoHecho = "";
   function paintBackdrop() {
-    var W = Math.ceil(window.innerWidth / PX) + 1, H = Math.ceil(window.innerHeight / PX) + 1, G0 = H - 12;
+    var capa = $("cieloFijo");
+    if (!capa) {
+      capa = document.createElement("div"); capa.id = "cieloFijo"; capa.setAttribute("aria-hidden", "true");
+      document.body.insertBefore(capa, document.body.firstChild);
+    }
+    var tf = tamFondo(), W = Math.ceil(tf.w / PX) + 1, H = Math.ceil(tf.h / PX) + 1, G0 = H - 12;
+    // en el celular, la barra del navegador dispara "resize" al hacer scroll: si nada cambió, no se repinta
+    var clave = W + "x" + H + "|" + momento();
+    if (clave === fondoHecho) return;
+    fondoHecho = clave;
     var r = seeded("cielo-corgi"), x, y, i;
     var top = pixelCanvas(W * PX, H * PX), px = top.px, bands = HORA.cielo, nb = HORA.nube;
     for (y = 0; y < H; y++) px(0, y, bands[Math.min(bands.length - 1, Math.floor(y / (H / bands.length)))], W, 1);
@@ -3799,13 +3819,8 @@
       px(x, G0 - h2 + 4, tono("#6cbf58"), 1, H);
       px(x, G0 + 6, tono(r() < 0.5 ? "#5bb04a" : "#55a843"), 1, H);
     }
-    var b = document.body.style;
-    b.backgroundImage = "url(" + top.cv.toDataURL() + ")";
-    b.backgroundRepeat = "no-repeat";
-    b.backgroundPosition = "center top";
-    b.backgroundAttachment = "fixed";
-    b.backgroundSize = "100% 100%";
-    b.backgroundColor = bands[bands.length - 1];
+    capa.style.backgroundImage = "url(" + top.cv.toDataURL() + ")";
+    document.body.style.backgroundColor = bands[bands.length - 1];
     if (reduce) dibujarFondoCat(0);
   }
 
