@@ -216,9 +216,68 @@
     return !!VOC[n] || !!EN[n];
   }
 
-  function exacta(p, n) {
-    for (var i = 0; i < p.answers.length; i++) if (p.answers[i].keys.indexOf(n) >= 0) return p.answers[i];
-    return null;
+  // ---------- Índice por consigna ----------
+  // Se arma al primer uso y se rehace solo si cambian las respuestas o sus claves (cuántas son o cuánto miden).
+  // "exactas": clave -> primera respuesta que la tiene (igual que recorrer la lista).
+  // En listas de más de 1,500 que crecieron con relaciones (respuestas con extra: true, ver data/entidades.js),
+  // "base" son las de la lista propia: se corrigen como siempre, sin el modo restringido de las listas enormes.
+  // "bolsas" guarda las claves largas de las extra por cifras y largo, para corregir un error de dedo sin recorrer miles.
+  var IX = "_ix";
+  function firmaRespuestas(p) {
+    var as = p.answers, c = 0, l = 0, e = 0;
+    for (var i = 0; i < as.length; i++) {
+      var ks = as[i].keys;
+      c += ks.length;
+      for (var j = 0; j < ks.length; j++) l += ks[j].length;
+      if (as[i].extra) e++;
+    }
+    return as.length + "|" + c + "|" + l + "|" + e;
+  }
+  function indice(p) {
+    var f = firmaRespuestas(p), ix = p[IX];
+    if (ix && ix.firma === f) return ix;
+    ix = { firma: f, exactas: Object.create(null), base: null, bolsas: null, sinCifra: null };
+    var as = p.answers, base = [], hayExtra = false;
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i];
+      for (var j = 0; j < a.keys.length; j++) if (!ix.exactas[a.keys[j]]) ix.exactas[a.keys[j]] = a;
+      if (a.extra) hayExtra = true; else base.push(a);
+    }
+    if (hayExtra && as.length > 1500) {
+      ix.base = { answers: base };
+      ix.bolsas = Object.create(null);
+      ix.sinCifra = Object.create(null);
+      as.forEach(function (a) {
+        if (!a.extra) return;
+        a.keys.forEach(function (k) {
+          // "Audi Q e-tron" puede ser un Q4, Q6 o Q8: si falta una cifra no se adivina el modelo.
+          for (var x = 0; x < k.length; x++) if (/[0-9]/.test(k.charAt(x))) ix.sinCifra[k.slice(0, x) + k.slice(x + 1)] = 1;
+          if (k.length >= 6 && a.tier < 5) {
+            var zona = digits(k) + "-" + k.length;
+            (ix.bolsas[zona] || (ix.bolsas[zona] = [])).push(k);
+          }
+        });
+      });
+    }
+    try { Object.defineProperty(p, IX, { value: ix, writable: true, configurable: true, enumerable: false }); } catch (e) { p[IX] = ix; }
+    return ix;
+  }
+  function exacta(p, n) { return indice(p).exactas[n] || null; }
+  // Error de dedo (una letra) en una respuesta extra de una lista enorme: solo si hay una sola candidata.
+  function enBolsas(ix, n) {
+    if (!ix.bolsas || n.length < 6 || ix.sinCifra[n]) return null;
+    var nd = digits(n), cand = null;
+    for (var d = -1; d <= 1; d++) {
+      var bolsa = ix.bolsas[nd + "-" + (n.length + d)] || [];
+      for (var j = 0; j < bolsa.length; j++) {
+        var t = bolsa[j];
+        if (t.charAt(0) !== n.charAt(0) || dist(n, t) !== 1 || romano(t) !== romano(n)) continue;
+        var a = ix.exactas[t];
+        if (cand && cand !== a) return false;   // ambiguo
+        cand = a;
+      }
+    }
+    return cand;
   }
 
   // Devuelve {a, fixed, en, clara} o null. "clara" = la corrección no deja dudas (suena igual, plural, número en letra).
@@ -231,16 +290,38 @@
     for (i = 0; i < opts.length; i++) {
       if ((a = exacta(p, norm(opts[i])))) return { a: a, fixed: false, en: true };
     }
+    var ix = indice(p);
+    if (ix.base) return matchRelacion(p, ix, raw, n);
     if ((a = clara(p, raw, n))) return { a: a, fixed: true, clara: true };
     a = corregir(p, raw, n).segura;
     return a ? { a: a, fixed: true } : null;
+  }
+  // Listas que crecieron por relaciones: primero la lista propia como si fuera chica, luego las extra.
+  function matchRelacion(p, ix, raw, n) {
+    var a = clara(ix.base, raw, n);
+    if (a) return { a: a, fixed: true, clara: true };
+    var b = enBolsas(ix, n);
+    if (b === false) return null;
+    a = corregir(ix.base, raw, n).segura;
+    if (a && b && a !== b) return null;
+    if (a) return { a: a, fixed: true };
+    if (b) return { a: b, fixed: true };
+    // plural, orden de palabras o número escrito con letra, entre las extra
+    var extra = { answers: p.answers.filter(function (x) { return x.extra; }) };
+    a = clara(extra, raw, n);
+    return a ? { a: a, fixed: true, clara: true } : null;
   }
 
   // Para cuando match no encontró nada seguro: {opciones: respuestas parecidas (hasta 3), varias: cuántas comparten esas palabras}.
   function ayuda(p, raw) {
     if (p.resolver) return { opciones: [], varias: 0 };
     var n = norm(raw);
-    return n ? corregir(p, raw, n) : { opciones: [], varias: 0 };
+    if (!n) return { opciones: [], varias: 0 };
+    var ix = indice(p);
+    if (!ix.base) return corregir(p, raw, n);
+    var r = corregir(ix.base, raw, n), b = enBolsas(ix, n);
+    if (b && r.opciones.indexOf(b) < 0) r.opciones = r.opciones.concat([b]).slice(0, 3);
+    return r;
   }
 
   function ordenadas(s) { return toks(s).filter(function (w) { return !STOP[w]; }).sort().join(" "); }
@@ -368,6 +449,13 @@
   // Para lo que quedó escrito al acabarse el tiempo: la respuesta exacta o, si no, la más parecida, solo si se parece de verdad.
   function matchFinal(p, raw) {
     if (p.resolver) return match(p, raw);
+    var ix0 = indice(p);
+    if (ix0.base) {
+      var m0 = match(p, raw);
+      if (m0) return m0;
+      var b0 = enBolsas(ix0, norm(raw));
+      return b0 ? { a: b0, fixed: true } : matchFinal(ix0.base, raw);
+    }
     var m = match(p, raw), n = norm(raw), grande = p.answers.length > 1500, mejor = null, ms = 0, hits = [], hs = 0;
     if (m && (!m.fixed || m.clara)) return m;
     if (n.length < 4) return null;
