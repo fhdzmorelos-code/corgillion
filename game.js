@@ -85,9 +85,14 @@
     var f = Object.keys(e.dias).sort();
     while (f.length > 120) delete e.dias[f.shift()];
   }
+  function volumenGuardado(valor, inicial) {
+    return typeof valor === "number" ? Math.max(0, Math.min(100, Math.round(valor))) : inicial;
+  }
+  save.volumenEfectos = volumenGuardado(save.volumenEfectos, 100);
+  save.volumenMusica = volumenGuardado(save.volumenMusica, 65);
+  SFX.setVolume(save.volumenEfectos);
   SFX.setOn(save.sound !== false);
-  var volumen = typeof save.volumenMusica === "number" ? Math.max(0, Math.min(100, Math.round(save.volumenMusica))) : 65;
-  Musica.setVolume(volumen);
+  Musica.setVolume(save.volumenMusica);
   Musica.setOn(save.musica !== false);
   function corgiDe() {
     var i = +save.corgi;
@@ -2831,6 +2836,27 @@
     return '<button class="tab' + (on ? " on" : "") + '" type="button" data-aj="' + k + '" data-v="' + v + '" aria-pressed="' + on + '">' + txt + "</button>";
   }
   function cerrarAjustes() { var c = $("ajustesCapa"); if (c) c.remove(); }
+  function controlVolumen(id, nombre, valor, activo) {
+    return '<div class="aj-vol"><label for="vol' + id + '">' + nombre +
+      '</label><output for="vol' + id + '" id="nivel' + id + '">' + valor + '%</output>' +
+      '<input type="range" id="vol' + id + '" min="0" max="100" step="1" value="' + valor +
+      '" aria-valuetext="' + valor + '%"' + (activo ? '' : ' disabled') + '></div>';
+  }
+  function conectarVolumen(id, canal) {
+    var barra = $("vol" + id);
+    barra.addEventListener("input", function () {
+      var valor = +barra.value;
+      $("nivel" + id).textContent = valor + "%";
+      barra.setAttribute("aria-valuetext", valor + "%");
+      canal.setVolume(valor);
+      save["volumen" + id] = valor;
+    });
+    barra.addEventListener("change", function () {
+      persist();
+      // Una muestra al soltar la barra, sin encadenar sonidos durante el arrastre.
+      if (canal === SFX && +barra.value > 0) SFX.click();
+    });
+  }
   function ajustes(otraVez) {
     cerrarAjustes();
     if (!otraVez) verCodigo = false;
@@ -2844,12 +2870,10 @@
         "and answers show in English when the game knows the translation.</p>" : "") +
       '<div class="aj-fila"><span>' + L("Sonido", "Sound") + '</span><div class="aj-ops">' +
       opcion("sound", "1", L("Sí", "On"), save.sound !== false) + opcion("sound", "0", L("No", "Off"), save.sound === false) + "</div></div>" +
+      controlVolumen("Efectos", L("Volumen de efectos", "Effects volume"), save.volumenEfectos, save.sound !== false) +
       '<div class="aj-fila"><span>' + L("Música", "Music") + '</span><div class="aj-ops">' +
       opcion("musica", "1", L("Sí", "On"), save.musica !== false) + opcion("musica", "0", L("No", "Off"), save.musica === false) + "</div></div>" +
-      '<div class="aj-vol"><label for="volMusica">' + L("Volumen de música", "Music volume") +
-      '</label><output for="volMusica" id="nivelMusica">' + volumen + '%</output>' +
-      '<input type="range" id="volMusica" min="0" max="100" step="1" value="' + volumen + '" aria-valuetext="' + volumen +
-      '%"' + (save.musica === false ? ' disabled' : '') + '></div>' +
+      controlVolumen("Musica", L("Volumen de música", "Music volume"), save.volumenMusica, save.musica !== false) +
       '<div class="aj-fila"><span>' + L("Tema", "Theme") + '</span><div class="aj-ops">' +
       opcion("tema", "auto", L("Auto", "Auto"), temaElegido() === "auto") + opcion("tema", "claro", L("Claro", "Light"), temaElegido() === "claro") +
       opcion("tema", "oscuro", L("Oscuro", "Dark"), temaElegido() === "oscuro") + "</div></div>" +
@@ -2867,15 +2891,8 @@
       '<div class="acts"><a class="btn ghost" href="arte/viaje-pokemon/creditos.html?v=7" target="_blank" rel="noopener">' +
       L("Créditos", "Credits") + '</a><button class="btn" type="button" data-aj="cerrar">' + L("Listo", "Done") + "</button></div></section>";
     document.body.appendChild(capa);
-    var barra = $("volMusica");
-    barra.addEventListener("input", function () {
-      volumen = +barra.value;
-      $("nivelMusica").textContent = volumen + "%";
-      barra.setAttribute("aria-valuetext", volumen + "%");
-      Musica.setVolume(volumen);
-      save.volumenMusica = volumen;
-    });
-    barra.addEventListener("change", persist);
+    conectarVolumen("Efectos", SFX);
+    conectarVolumen("Musica", Musica);
     var on = verCodigo ? $("ajCodigoTxt") : capa.querySelector(".tab.on");
     if (on) on.focus({ preventScroll: true });
   }

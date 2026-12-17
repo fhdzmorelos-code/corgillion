@@ -5,6 +5,16 @@
 
   var ctx = null, master = null, hush = null, on = true, unlocked = false, lastHover = 0;
 
+  // El 100 % conserva la ganancia original de los efectos.
+  var nivel = 0.5;
+  function ajustarSalida() {
+    if (!master) return;
+    var t = ctx.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(on ? nivel : 0, t + .035);
+  }
+
   function unlock() {
     if (unlocked) return;
     var A = root.AudioContext || root.webkitAudioContext;
@@ -12,7 +22,7 @@
     try {
       ctx = new A();
       master = ctx.createGain();
-      master.gain.value = 0.5;
+      master.gain.value = on ? nivel : 0;
       master.connect(ctx.destination);
       // un segundo de ruido blanco que reutilizan todos los efectos de arena y tierra
       hush = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
@@ -59,7 +69,11 @@
 
   var SFX = {
     unlock: unlock,
-    setOn: function (v) { on = !!v; },
+    setVolume: function (porcentaje) {
+      nivel = 0.5 * Math.max(0, Math.min(100, porcentaje)) / 100;
+      ajustarSalida();
+    },
+    setOn: function (v) { on = !!v; ajustarSalida(); },
     isOn: function () { return on; },
     // la música de fondo (musica.js) usa el mismo contexto de audio
     contexto: function () { return unlocked ? ctx : null; },
