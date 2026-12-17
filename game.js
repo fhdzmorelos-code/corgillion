@@ -2838,18 +2838,10 @@
     capa.id = "ajustesCapa"; capa.className = "capa";
     capa.innerHTML = '<section class="panel ajustes' + (otraVez ? " quieta" : "") + '" role="dialog" aria-modal="true" aria-labelledby="ajTit">' +
       '<h2 id="ajTit">' + L("Ajustes", "Settings") + "</h2>" +
-      // Party se prende y se apaga aquí, fuera de una partida
-      (G ? "" : '<button class="btn aj-party" type="button" data-aj="party">' +
-        (save.party ? L("Volver al modo normal", "Back to normal mode") : L("Modo Party", "Party Mode")) + "</button>" +
-        '<p class="aj-nota">' + (save.party ? L("Estás en modo Party.", "You're in Party mode.")
-          : L("Para jugar en grupo: todos escriben, se juntan las respuestas y escogen una.", "For groups: everyone types, answers are pooled and you pick one.")) + "</p>") +
       '<div class="aj-fila"><span>' + L("Idioma", "Language") + '</span><div class="aj-ops">' +
       opcion("lang", "es", "Español", LANG === "es") + opcion("lang", "en", "English", LANG === "en") + "</div></div>" +
-      '<div class="aj-fila"><span>' + L("Tema", "Theme") + '</span><div class="aj-ops">' +
-      opcion("tema", "auto", L("Auto", "Auto"), temaElegido() === "auto") + opcion("tema", "claro", L("Claro", "Light"), temaElegido() === "claro") +
-      opcion("tema", "oscuro", L("Oscuro", "Dark"), temaElegido() === "oscuro") + "</div></div>" +
-      (save.party ? '<p class="aj-nota">' + L("En modo Party siempre es oscuro.", "Party mode is always dark.") + "</p>"
-        : temaElegido() === "auto" ? '<p class="aj-nota">' + L("Auto: oscuro de noche o si tu dispositivo está en modo oscuro.", "Auto: dark at night or when your device is in dark mode.") + "</p>" : "") +
+      (LANG === "en" ? '<p class="aj-nota">The answer bank is in Spanish. Common words and most names also work in English, ' +
+        "and answers show in English when the game knows the translation.</p>" : "") +
       '<div class="aj-fila"><span>' + L("Sonido", "Sound") + '</span><div class="aj-ops">' +
       opcion("sound", "1", L("Sí", "On"), save.sound !== false) + opcion("sound", "0", L("No", "Off"), save.sound === false) + "</div></div>" +
       '<div class="aj-fila"><span>' + L("Música", "Music") + '</span><div class="aj-ops">' +
@@ -2858,12 +2850,20 @@
       '</label><output for="volMusica" id="nivelMusica">' + volumen + '%</output>' +
       '<input type="range" id="volMusica" min="0" max="100" step="1" value="' + volumen + '" aria-valuetext="' + volumen +
       '%"' + (save.musica === false ? ' disabled' : '') + '></div>' +
-      (LANG === "en" ? '<p class="aj-nota">The answer bank is in Spanish. Common words and most names also work in English, ' +
-        "and answers show in English when the game knows the translation.</p>" : "") +
+      '<div class="aj-fila"><span>' + L("Tema", "Theme") + '</span><div class="aj-ops">' +
+      opcion("tema", "auto", L("Auto", "Auto"), temaElegido() === "auto") + opcion("tema", "claro", L("Claro", "Light"), temaElegido() === "claro") +
+      opcion("tema", "oscuro", L("Oscuro", "Dark"), temaElegido() === "oscuro") + "</div></div>" +
+      (save.party ? '<p class="aj-nota">' + L("En modo Party siempre es oscuro.", "Party mode is always dark.") + "</p>"
+        : temaElegido() === "auto" ? '<p class="aj-nota">' + L("Auto: oscuro de noche o si tu dispositivo está en modo oscuro.", "Auto: dark at night or when your device is in dark mode.") + "</p>" : "") +
       (verCodigo
         ? '<form class="aj-codigo" id="ajCodigo"><input id="ajCodigoTxt" type="text" autocomplete="off" spellcheck="false" maxlength="30" placeholder="' +
           L("Escribe un código", "Type a code") + '"><button class="btn small" type="submit">' + L("Usar", "Use") + '</button></form><p class="aj-nota" id="ajCodigoMsg" aria-live="polite"></p>'
-        : '<div class="aj-fila"><span>' + L("Códigos", "Codes") + '</span><div class="aj-ops"><button class="tab" type="button" data-aj="codigo">' + L("Código", "Code") + "</button></div></div>") +
+        : '<div class="aj-fila"><span>' + L("Código", "Code") + '</span><div class="aj-ops"><button class="tab" type="button" data-aj="codigo">' + L("Escribir", "Enter") + "</button></div></div>") +
+      // Party se prende y se apaga aquí, fuera de una partida
+      (G ? "" : '<button class="btn aj-party" type="button" data-aj="party">' +
+        (save.party ? L("Volver al modo normal", "Back to normal mode") : L("Modo Party", "Party Mode")) + "</button>" +
+        '<p class="aj-nota">' + (save.party ? L("Estás en modo Party.", "You're in Party mode.")
+          : L("Para jugar en grupo: todos escriben, se juntan las respuestas y escogen una.", "For groups: everyone types, answers are pooled and you pick one.")) + "</p>") +
       '<div class="acts"><a class="btn ghost" href="arte/viaje-pokemon/creditos.html?v=7" target="_blank" rel="noopener">' +
       L("Créditos", "Credits") + '</a><button class="btn" type="button" data-aj="cerrar">' + L("Listo", "Done") + "</button></div></section>";
     document.body.appendChild(capa);
