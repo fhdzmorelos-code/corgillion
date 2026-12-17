@@ -526,9 +526,23 @@
     return svg + "</svg><i></i><i></i><i></i>";
   }
 
+  // ---------- Tema de la interfaz: claro, oscuro o automático (Ajustes) ----------
+  // Automático: oscuro de noche o si el teléfono o la compu están en modo oscuro. Party siempre es oscuro.
+  var sistemaOscuro = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function temaElegido() { return save.tema === "claro" || save.tema === "oscuro" ? save.tema : "auto"; }
+  function temaOscuro() {
+    var t = temaElegido();
+    return t === "auto" ? momento() === "noche" || !!(sistemaOscuro && sistemaOscuro.matches) : t === "oscuro";
+  }
+  function aplicarTema() {
+    document.body.classList.toggle("oscuro", !!save.party || temaOscuro());
+  }
+  if (sistemaOscuro && sistemaOscuro.addEventListener) sistemaOscuro.addEventListener("change", aplicarTema);
+
   function temaParty() {
     document.body.classList.toggle("party", !!save.party);
     document.body.classList.toggle("party-menu", !!save.party);
+    aplicarTema();
     if (!save.party || $("partyDiscos")) return;
     var discos = document.createElement("div"), bola = bolaDisco();
     discos.id = "partyDiscos";
@@ -661,6 +675,7 @@
     var m = momento();
     HORA = HORAS[m]; tonoMemo = {};
     document.documentElement.setAttribute("data-hora", m);
+    aplicarTema();
     return m;
   }
   // tiñe un color de la superficie (colinas, árboles, pasto) con la luz del momento
@@ -1511,7 +1526,9 @@
         ? '<div class="meta-barra" id="metaBarra">' + Corgi.icon("bandera", 14) + '<span class="meta-riel"><i id="metaFill"></i></span><span id="metaTxt"></span></div>' : "") +
       "</div>" +
       '<div class="depth"><b id="dnum">0 m</b><span id="dpts">0 pts</span></div></header>' +
-      '<section class="ask">' + (practica ? "" : '<div class="timer"><div class="timer-fill" id="tfill"></div><span class="timer-txt" id="ttxt"></span></div>') +
+      // arriba de la consigna: cuál va y el reloj en grande; debajo, la barra del tiempo
+      '<section class="ask">' + (practica ? "" : '<div class="timer"><div class="ask-cab"><span class="ask-num" id="askNum"></span>' +
+        '<b class="timer-txt" id="ttxt"></b></div><div class="timer-riel"><div class="timer-fill" id="tfill"></div></div></div>') +
       '<div class="q" id="q"></div><div id="zone"></div></section>'
     );
     $("scene").setAttribute("data-categoria", G.cat);
@@ -1618,14 +1635,31 @@
   }
   function ayudaParty() { return G.deck[G.idx].anio ? ayudaAnio(G.deck[G.idx]) : L("Pulsa Volar para añadir cada respuesta.", "Press Fly to add each answer."); }
 
+  // La consigna va en grande; el paréntesis del final ("por ejemplo…", "actual o histórico") va más tenue.
+  function pintarConsigna(el, texto) {
+    var m = /^(.*\S)\s+(\([^()]*\)\.?)$/.exec(texto);
+    el.textContent = m ? m[1] + " " : texto;
+    if (!m) return;
+    var nota = document.createElement("span");
+    nota.className = "q-nota";
+    nota.textContent = m[2];
+    el.appendChild(nota);
+  }
+
   function ask() {
     var p = G.deck[G.idx];
     marcarVista(p);
     G.phase = "ask"; G.qLeft = tiempoConsigna(G.party); G.last = performance.now(); G.lastTick = 0;
     G.juntas = []; G.ops = null;
     drawTrail();
+    limpiarCaja();
     var q = $("q");
-    q.textContent = qt(p.q);
+    pintarConsigna(q, qt(p.q));
+    var num = $("askNum");
+    if (num) {
+      var total = MODES[G.mode].finite ? G.deck.length : 0;
+      num.textContent = L("Consigna ", "Prompt ") + (G.idx + 1) + (total ? L(" de ", " of ") + total : "");
+    }
     if (window.DeporteIcono) DeporteIcono.marcar(q.parentNode, p);
     q.classList.remove("in"); void q.offsetWidth; q.classList.add("in");
     G.anioElegido = false;
@@ -1690,7 +1724,9 @@
     var fill = $("tfill");
     if (!fill) return;
     fill.style.transform = "scaleX(" + frac + ")";
-    fill.className = "timer-fill" + (left <= (contra ? 10 : 7) ? " low" : "");
+    var poco = left <= (contra ? 10 : 7);
+    fill.className = "timer-fill" + (poco ? " low" : "");
+    $("ttxt").className = "timer-txt" + (poco ? " low" : "");
     $("ttxt").textContent = contra ? fmtClock(left) : Math.ceil(left) + " s";
   }
 
@@ -1900,6 +1936,7 @@
     }
     drawTrail();
 
+    cajaRespuesta(tier, t && G.mode === "contra" ? bono(t, G.party) : 0);
     if (!t) {
       reaccionRespuesta("sad");
       SFX.miss();
@@ -1921,6 +1958,32 @@
     viento(tier, dur);
     colocar(G.score, dur);
     recorrer(from, r, dur);
+  }
+
+  // La caja de la consigna reacciona: un destello del color del premio (con brillo si es Estrella, Cometa o Hueso de Oro)
+  // o un temblor corto si no hubo premio. Los puntos salen del marcador y, en Contrarreloj, los segundos del reloj.
+  var CAJA_CLASES = ["acierto", "raro", "oro", "fallo", "b0", "b1", "b2", "b3", "b4", "b5"];
+  function limpiarCaja() {
+    var caja = app.querySelector(".ask");
+    if (caja) CAJA_CLASES.forEach(function (c) { caja.classList.remove(c); });
+    return caja;
+  }
+  function brota(donde, clase, texto) {
+    if (!donde) return;
+    var s = document.createElement("span");
+    s.className = clase; s.textContent = texto; s.setAttribute("aria-hidden", "true");
+    donde.appendChild(s); quitar(s, 1400);
+  }
+  function cajaRespuesta(tier, segundos) {
+    var caja = limpiarCaja();
+    if (!caja || reduce) return;
+    void caja.offsetWidth;
+    if (tier < 0) { caja.classList.add("fallo"); return; }
+    caja.classList.add("acierto", "b" + tier);
+    if (tier >= 3) caja.classList.add("raro");
+    if (tier >= 5) caja.classList.add("oro");
+    brota(app.querySelector(".hud .depth"), "brota b" + tier + (tier >= 3 ? " raro" : ""), "+" + TIERS[tier].p + " pts");
+    if (segundos) brota(app.querySelector(".ask-cab"), "brota b" + tier, "+" + segundos + " s");
   }
 
   // El premio parte del vehículo y termina en la casilla de esta respuesta.
@@ -2388,32 +2451,51 @@
       var otras = r.otras ? '<small class="rt-anio party-otras">' + L("También dijeron: ", "Also said: ") + r.otras.map(function (a) {
         return esc(an(a.ans, null, r.q)) + " (" + (a.tier < 0 ? L("Nada", "Nothing") : tn(a.tier)) + ")";
       }).join(" · ") + "</small>" : "";
-      return '<tr style="--i:' + i + '"><td>' + cons + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + anio + otras + "</td><td>" +
+      return '<tr class="' + (r.tier < 0 ? "t-x" : "t-" + r.tier) + '" style="--i:' + i + '"><td>' + cons + "</td><td>" + esc(r.ans ? an(r.ans, null, r.q) : "—") + anio + otras + "</td><td>" +
         chip(r.tier) + "</td><td>+" + r.pts + "</td></tr>";
     }).join("");
     var curva = campana(o);
     // si eligió un emote en Mis mascotas, su mascota lo hace aquí
     var em = emoteElegido(), retrato = em ? Emotes.html(em, corgiDe(), 168) : Corgi.svg(corgiDe(), 168);
-    var haul = o.results.filter(function (r) { return r.tier >= 0; }).map(function (r, i) {
-      return '<span style="--i:' + i + '">' + Corgi.item(r.tier, 40) + "</span>";
+    // cuántos premios de cada nivel y el mejor hallazgo de la partida
+    var porNivel = [0, 0, 0, 0, 0, 0], mejor = null;
+    o.results.forEach(function (r) {
+      if (r.tier < 0) return;
+      porNivel[r.tier]++;
+      if (!mejor || r.tier > mejor.tier || (r.tier === mejor.tier && r.pts > mejor.pts)) mejor = r;
+    });
+    var niveles = porNivel.map(function (n, t) {
+      return '<li class="res-nivel t-' + t + (n ? "" : " cero") + '" style="--i:' + t + '" title="' + esc(tn(t)) + " · " + TIERS[t].p + ' pts">' +
+        Corgi.item(t, 28) + "<b>×" + n + "</b><span>" + esc(tn(t)) + "</span></li>";
     }).join("");
+    var mejorTxt = mejor ? (mejor.anio ? tuValorTxt(mejor) : an(mejor.ans, null, mejor.q)) : "";
+    var datos = '<div class="res-datos">' +
+      '<div class="res-dato"><span>' + L("Puntos", "Points") + "</span><b>" + o.score + "</b></div>" +
+      '<div class="res-dato"><span>' + L("Aciertos", "Hits") + "</span><b>" + hits + (fin ? " / " + o.results.length : "") + "</b>" +
+      (fin ? "" : "<small>" + o.results.length + L(" consignas", " prompts") + "</small>") + "</div>" +
+      '<div class="res-dato res-mejor ' + (mejor ? "t-" + mejor.tier : "t-x") + '"><span>' + L("Mejor hallazgo", "Best find") + "</span>" +
+      (mejor ? "<b>" + Corgi.item(mejor.tier, 22) + esc(tn(mejor.tier)) + "</b><small>" + esc(mejorTxt) + "</small>" : "<b>—</b>") + "</div></div>";
     show(
       '<header class="bar"><button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button>" +
       '<h1 style="--c:' + c.color + '">' + catIcon(o.personal ? "personal" : o.cat, 22) + esc(cn(o.personal ? "personal" : o.cat)) + " · " + mn(o.mode) +
       (o.party ? " · PARTY" : "") + "</h1><span></span></header>" +
       '<main class="results" id="resultado" data-cat="' + esc(o.cat) + '">' +
-      '<section class="panel score"><div class="stage">' + retrato +
-      '</div><div><div class="bubble">' + say + "</div>" +
-      '<div class="big" id="big">0 m</div><div class="haul">' + haul + "</div>" +
-      '<div class="sub">' + o.score + " pts · " + hits + L(" de ", " of ") + o.results.length + L(" consignas", " prompts") +
-      (fin ? L(" · máximo ", " · max ") + meters(700) : "") + (o.record ? ' · <b class="rec">' + L("NUEVO RÉCORD", "NEW RECORD") + "</b>" : "") + "</div>" +
+      '<section class="panel score' + (o.record ? " con-record" : "") + '"><div class="stage">' + retrato +
+      '</div><div class="res-cuerpo"><div class="bubble">' + say + "</div>" +
+      '<div class="res-altura"><span class="res-lbl">' + L("Volaste", "You flew") +
+      (o.record ? '<b class="rec">' + L("NUEVO RÉCORD", "NEW RECORD") + "</b>" : "") + "</span>" +
+      '<div class="big" id="big">0 m</div>' +
+      (fin ? '<span class="res-de">' + L("de ", "out of ") + meters(700) + L(" posibles", "") + "</span>" : "") + "</div>" +
+      datos +
+      '<ul class="res-niveles" aria-label="' + L("Premios por nivel", "Finds by level") + '">' + niveles + "</ul>" +
       (meta ? '<div class="sub meta-res' + (o.score >= meta ? " ok" : "") + '">' + Corgi.icon("bandera", 18) + (o.score >= meta
         ? L("¡Meta alcanzada! ", "Goal reached! ") + meters(meta)
         : L("Faltaron ", "Missed by ") + meters(meta - o.score) + L(" para la meta de ", " for the goal of ") + meters(meta)) + "</div>" : "") +
       (o.mode === "diario" ? '<div class="sub">' + L("Vuelve mañana por un diario nuevo.", "Come back tomorrow for a new daily.") + "</div>" : "") +
-      '<div class="acts">' +
+      '<div class="acts res-acts">' +
       (o.mode !== "diario" ? '<button class="btn" data-go="again">' + L("Jugar de nuevo", "Play again") + "</button>" : "") +
-      '<button class="btn alt" data-go="share">' + L("Copiar resultado", "Copy result") + "</button></div></div></section>" +
+      '<button class="btn alt" data-go="share">' + L("Copiar resultado", "Copy result") + "</button>" +
+      '<button class="btn ghost" data-go="home">' + L("Inicio", "Home") + "</button></div></div></section>" +
       curva.html +
       '<section class="panel"><h2>' + L("Tu vuelo", "Your flight") + "</h2>" +
       (o.mode === "diario" && rows ? '<p class="nota rt-nota">' + L("Toca una consigna para ver todas las respuestas que valían y cuántos puntos daba cada una.",
@@ -2728,6 +2810,11 @@
           : L("Para jugar en grupo: todos escriben, se juntan las respuestas y escogen una.", "For groups: everyone types, answers are pooled and you pick one.")) + "</p>") +
       '<div class="aj-fila"><span>' + L("Idioma", "Language") + '</span><div class="aj-ops">' +
       opcion("lang", "es", "Español", LANG === "es") + opcion("lang", "en", "English", LANG === "en") + "</div></div>" +
+      '<div class="aj-fila"><span>' + L("Tema", "Theme") + '</span><div class="aj-ops">' +
+      opcion("tema", "auto", L("Auto", "Auto"), temaElegido() === "auto") + opcion("tema", "claro", L("Claro", "Light"), temaElegido() === "claro") +
+      opcion("tema", "oscuro", L("Oscuro", "Dark"), temaElegido() === "oscuro") + "</div></div>" +
+      (save.party ? '<p class="aj-nota">' + L("En modo Party siempre es oscuro.", "Party mode is always dark.") + "</p>"
+        : temaElegido() === "auto" ? '<p class="aj-nota">' + L("Auto: oscuro de noche o si tu dispositivo está en modo oscuro.", "Auto: dark at night or when your device is in dark mode.") + "</p>" : "") +
       '<div class="aj-fila"><span>' + L("Sonido", "Sound") + '</span><div class="aj-ops">' +
       opcion("sound", "1", L("Sí", "On"), save.sound !== false) + opcion("sound", "0", L("No", "Off"), save.sound === false) + "</div></div>" +
       '<div class="aj-fila"><span>' + L("Música", "Music") + '</span><div class="aj-ops">' +
@@ -2798,7 +2885,7 @@
     paintGear();
     if (G && $("q")) {
       // a media partida solo se traduce la consigna en pantalla; el resto cambia en la siguiente
-      $("q").textContent = qt(G.deck[G.idx].q);
+      pintarConsigna($("q"), qt(G.deck[G.idx].q));
     } else if (vista) vista();
   }
   document.addEventListener("click", function (e) {
@@ -2812,6 +2899,7 @@
     if (b.dataset.aj === "lang") cambiarIdioma(b.dataset.v);
     if (b.dataset.aj === "sound") { save.sound = b.dataset.v === "1"; SFX.setOn(save.sound); persist(); }
     if (b.dataset.aj === "musica") { save.musica = b.dataset.v === "1"; Musica.setOn(save.musica); persist(); }
+    if (b.dataset.aj === "tema") { save.tema = b.dataset.v; persist(); aplicarTema(); }
     if (b.dataset.aj === "codigo") verCodigo = true;
     ajustes(true);
   });
