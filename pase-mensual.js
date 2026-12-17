@@ -243,7 +243,6 @@
       var premio = { id: mes+"-"+(i+1), n:[a[1],a[2]], cat:a[0], nivel:i+1,
         tono:pintura ? a[3] : null, modelo:pintura ? null : a[3] };
       if (pintura && a[4]) {
-        premio.liso = { n:premio.n, tono:a[3] };
         premio.tono = a[3]+"+"+a[4];
         premio.n = [a[5],a[6]];
         premio.rareza = a[7];
@@ -352,13 +351,7 @@
   }
   // El inventario es permanente. En este primer catálogo el contenido de cada
   // nivel se repite entre meses, pero la selección se guarda por ID de montura.
-  // Pinturas iniciales del globo, el descapotable y el caza. No ocupan niveles del pase.
-  var iniciales = [
-    { n:["Rojo clásico","Classic red"], tono:"#e8423f" },
-    { n:["Azul deportivo","Sport blue"], tono:"#1357b5" },
-    { n:["Verde oliva","Olive green"], tono:"#64784d" }
-  ];
-  var obtenidos = {}, tonos = iniciales.slice(), equipo = {};
+  var obtenidos = {}, tonos = [], equipo = {};
   var yuzu = {
     name:"Yuzu", desc:"Shiba Inu con pañuelo índigo",
     pal:{F:"#e67632",D:"#b94d24",L:"#ffab59",C:"#b54c23",W:"#fff0cc",S:"#f3c78c",P:"#813e31",B:"#f99676",
@@ -401,7 +394,7 @@
     return svg;
   }
   function registrar(a) {
-    if (a.tono) { if (a.liso) tonos.push(a.liso); tonos.push(a); return; }
+    if (a.tono) { tonos.push(a); return; }
     if (a.cat==="emote" || a.cat==="estela") return;
     if (a.cat==="raza") {
       C.variants.push(yuzu);
@@ -453,7 +446,7 @@
     return true;
   }
   function selector(cat,i,L) {
-    var actual=equipo[clave(cat,i)] || "", nombre="Original", lisos="", pares="";
+    var actual=equipo[clave(cat,i)] || "", nombre="Original", pares="";
     var etiquetas=[L("Común","Common"),L("Épico","Epic"),L("Legendario","Legendary"),L("Dorado","Golden")];
     function boton(c,n,rz) {
       var titulo=n+(rz==null ? "" : " · "+etiquetas[rz]);
@@ -462,18 +455,16 @@
       return '<button type="button" class="cl-op dm-muestra'+clase+(actual===c?' on':'')+'" data-cl="tinte" data-v="'+c+'" aria-pressed="'+(actual===c)+
         '" title="'+titulo+'" aria-label="'+titulo+'"'+(c?' style="--muestra:'+muestraColor(c)+'"':'')+'>'+(c?'':L("Original","Original"))+'</button>';
     }
-    lisos=boton("",nombre);
+    pares=boton("",nombre);
     tonos.forEach(function(a){
-      var b=boton(a.tono,L(a.n[0],a.n[1]),a.rareza);
-      if(a.rareza!=null) pares+=b; else lisos+=b;
+      pares+=boton(a.tono,L(a.n[0],a.n[1]),a.rareza);
     });
     var premioColor=premios("").filter(function(a){return a.tono;});
     var proximo=premioColor.filter(function(a){return !obtenidos[a.nivel];})[0];
     var total=premioColor.length;
     var aviso=proximo ? L("Próxima combinación · Nivel ","Next pair · Level ")+proximo.nivel+" · "+L(proximo.n[0],proximo.n[1]) : L(total+" de "+total+" combinaciones del pase",total+" of "+total+" pass color pairs");
     return '<div class="cl-slot dm-paleta"><span>'+L("Color","Color")+' · <b>'+nombre+'</b></span>'+
-      (pares?'<div class="cl-ops dm-pares" role="group" aria-label="'+L("Combinaciones","Color pairs")+'">'+pares+'</div>':'')+
-      '<div class="cl-ops" role="group" aria-label="'+L("Colores lisos","Solid colors")+'">'+lisos+'</div><small>'+aviso+'</small></div>';
+      '<div class="cl-ops dm-pares" role="group" aria-label="'+L("Combinaciones","Color pairs")+'">'+pares+'</div><small>'+aviso+'</small></div>';
   }
   // Monturas y mascotas del pase que el jugador todavía no tiene (para mostrarlas como silueta)
   // Emotes que el jugador ya ganó en el pase

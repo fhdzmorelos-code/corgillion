@@ -88,7 +88,7 @@
   function volumenGuardado(valor, inicial) {
     return typeof valor === "number" ? Math.max(0, Math.min(100, Math.round(valor))) : inicial;
   }
-  save.volumenEfectos = volumenGuardado(save.volumenEfectos, 100);
+  save.volumenEfectos = volumenGuardado(save.volumenEfectos, 55);
   save.volumenMusica = volumenGuardado(save.volumenMusica, 65);
   SFX.setVolume(save.volumenEfectos);
   SFX.setOn(save.sound !== false);
@@ -3135,7 +3135,7 @@
     var mv = monturaVista || { s: "clasica", v: save.vehiculo || 0 };
     var colores = window.Desfile ? Desfile.selector(mv.s, mv.v, L) : "";
     var mias = window.Desfile && window.Estelas ? Desfile.estelas() : [], est = estelaElegida();
-    colores += '<div class="cl-slot cl-estela"><span>' + L("Estela (todas menos Deportes)", "Trail (all but Sports)") + '</span><div class="cl-ops">' +
+    colores += '<div class="cl-slot cl-estela"><span>' + L("Estela", "Trail") + '</span><div class="cl-ops">' +
       '<button class="cl-op' + (est ? "" : " on") + '" type="button" data-cl="estela" data-v="" aria-pressed="' + !est + '">' + L("Nada", "None") + "</button>" +
       mias.map(function (a) {
         var on = est === a.modelo, n = esc(L(a.n[0], a.n[1]));
