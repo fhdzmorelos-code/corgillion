@@ -1,14 +1,25 @@
 // Paisajes estáticos del Reto diario. Se pintan al entrar, al girar y al redimensionar.
 (function (root) {
   "use strict";
+  var brillo = '<path fill="#ffe381" d="M2 0h1v2h2v1H3v2H2V3H0V2h2zM21 19h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>';
   var formas = {
-    clasico: '<path fill="#5a8aea" d="M1 5h6v11H1z"/><path fill="#fff3da" d="M5 2h11v15H5z"/><path fill="#edb482" d="M5 15h11v2H5z"/><path fill="#fa6253" d="M7 6h2v1h1V6h2v1h1v2l-3 3-3-3z"/><path fill="#fff" d="M7 4h2v1H7z"/>',
-    sinfinal: '<path d="M0 8H1V6H3V5H6V6H8V7H9V8H11V7H12V6H14V5H17V6H19V8H20V12H19V14H17V15H14V14H12V13H11V12H9V13H8V14H6V15H3V14H1V12H0Z" fill="#e9fbff"/><path stroke="none" fill="#494079" d="M3 8H6V9H7V10H8V11H7V12H6V13H3zM17 8H14V9H13V10H12V11H13V12H14V13H17z"/><path stroke="none" fill="#71d4ff" d="M3 14h3v1H3zM14 14h3v1h-3zM8 8h1v1H8zM10 10h1v1h-1z"/>',
-    contra: '<path fill="#ffb33d" d="M8 0h4v4H8zM15 4l2-2 2 2-2 2z"/><path fill="#ff635c" d="M7 4h6v1h2v2h2v8h-2v2h-2v1H7v-1H5v-2H3V7h2V5h2z"/><path fill="#fffada" d="M8 6h4v1h2v2h1v4h-1v2h-2v1H8v-1H6v-2H5V9h1V7h2z"/><path fill="#33284c" d="M9 7h2v4h2v2H9z"/>'
+    clasico: '<path fill="#221936" d="M2 8h2V6h3V4h4V2h5v2h4v2h2v12h-3v2h-4v2H8v-2H5v-2H2z"/>' +
+      '<path fill="#fff0a0" d="M4 8h3V6h4V5h4V4h1v2h4v2h-4v2h-5v1H8V10H4z"/>' +
+      '<path fill="#ffbd36" d="M4 10h4v1h3v1h1v8H9v-2H6v-2H4z"/>' +
+      '<path fill="#f07828" d="M12 11h4V9h4v8h-3v1h-3v2h-2z"/>' +
+      '<path fill="#542438" d="M10 7h4v2h-4zM5 11h2v2H5zM9 16h2v2H9zM14 12h2v2h-2zM17 11h2v2h-2zM14 16h2v2h-2zM17 15h2v2h-2z"/>',
+    sinfinal: '<path fill="none" stroke="#161839" stroke-width="7" d="M12 12C9 8 8 7 6 7C0 7 0 17 6 17C10 17 14 7 18 7C24 7 24 17 18 17C16 17 15 16 12 12Z"/>' +
+      '<path fill="none" stroke="#3886fb" stroke-width="4" d="M12 12C9 8 8 7 6 7C0 7 0 17 6 17C10 17 14 7 18 7C24 7 24 17 18 17C16 17 15 16 12 12Z"/>' +
+      '<path fill="none" stroke="#70efff" stroke-width="2" d="M1.5 12Q2 4 8 7L15 15Q20 19 22 13M4 16Q7 18 11 12L15 8Q19 4 22 10"/>' +
+      '<path fill="#fff" d="M4 6h3v1H4zM17 6h3v1h-3zM10 12h2v2h-2z"/>',
+    contra: '<path fill="#221936" d="M4 1h16v5h-2v3l-3 3 3 3v3h2v5H4v-5h2v-3l3-3-3-3V6H4z"/>' +
+      '<path fill="#ffe8cf" d="M8 6h8v3l-3 3 3 3v3H8v-3l3-3-3-3z"/>' +
+      '<path fill="#ff932a" d="M9 8h6l-3 3zM12 12h1v2h-1zM8 18l4-3 4 3z"/>' +
+      '<path fill="#e43955" d="M5 2h14v3H5zM5 19h14v3H5z"/><path fill="#ff9482" d="M5 2h14v1H5zM5 19h14v1H5z"/><path fill="#fff" d="M6 2h3v1H6zM6 19h3v1H6z"/>'
   };
   function icono(m) {
-    return '<svg width="42" height="42" viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges">' +
-      '<g stroke="#201b3c" stroke-width="1.4" paint-order="stroke fill">' + formas[m] + '</g></svg>';
+    return '<svg width="60" height="60" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges">' +
+      '<g transform="translate(1.5 1.5) scale(.875)">' + formas[m] + '</g>' + brillo + '</svg>';
   }
   // Cenit, horizonte, sol, nubes y planos de fondo.
   var colores = {

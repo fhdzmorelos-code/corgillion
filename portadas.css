@@ -69,18 +69,19 @@ body.party .retos, body.party .guia-reto { --rt-papel: var(--card); --rt-sec: va
 .reto-titulo::after { content: ""; height: 2px; background: currentColor; opacity: .32; flex: 1; }
 .reto-opciones { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
 .reto-op {
-  --rt-acento: #ff9d80; --rt-tit: #993d28;
-  text-align: left; align-items: flex-start; gap: 14px; color: var(--rt-texto); padding: 21px 17px;
+  --rt-acento: #ffce65; --rt-tit: #854400;
+  text-align: left; align-items: flex-start; gap: 12px; color: var(--rt-texto); padding: 18px 14px;
+  background: linear-gradient(115deg, color-mix(in srgb, var(--rt-acento) 14%, transparent), transparent 65%), var(--rt-papel);
 }
 .reto-op[data-mode="sinfinal"] { --rt-acento: #93cdff; --rt-tit: #245599; }
 .reto-op[data-mode="contra"] { --rt-acento: #ff8089; --rt-tit: #b32b45; }
 body.oscuro .reto-op { --rt-tit: var(--rt-acento); }
-.reto-ico { flex: none; padding: 6px; background: var(--rt-acento); border: 2px solid var(--rt-borde); box-shadow: 0 3px var(--rt-borde); }
+.reto-ico { flex: none; filter: drop-shadow(0 3px 0 #11132a33); }
 .reto-ico svg, .reto-info small svg { display: block; flex: none; }
-.reto-info { align-self: stretch; display: flex; flex-direction: column; gap: 9px; }
+.reto-info { flex: 1; align-self: stretch; display: flex; flex-direction: column; gap: 9px; }
 .reto-info b { font: 400 12px/1.3 var(--head); text-transform: uppercase; color: var(--rt-tit); margin-top: 4px; }
 .reto-info > span { font-size: 15px; color: var(--rt-sec); }
-.reto-info small { margin-top: auto; padding-top: 2px; gap: 8px; font-size: 13px; font-weight: 650; }
+.reto-info small { margin-top: auto; padding-top: 7px; border-top: 1px solid #8892ac45; gap: 8px; font-size: 13px; font-weight: 650; }
 .reto-op .reto-flecha { margin-left: auto; align-self: center; color: var(--rt-tit); }
 @media (hover: hover) {
   .reto-op:hover, .reto-jugar:hover { transform: translateY(-4px); filter: brightness(1.09); }
@@ -125,7 +126,7 @@ body.oscuro .reto-op { --rt-tit: var(--rt-acento); }
 
 @media (max-width: 1000px) {
   .reto-op { gap: 10px; padding: 17px 12px; }
-  .reto-ico svg { width: 32px; height: 32px; }
+  .reto-ico svg { width: 48px; height: 48px; }
   .reto-op .reto-flecha { display: none; }
 }
 @media (max-width: 800px) {
