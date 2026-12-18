@@ -313,7 +313,7 @@ var Historia = (function () {
     if (anio < 1650) return [1000, 1900];
     if (anio < 1850) return [1500, 2000];
     if (anio < 1950) return [1700, 2000];
-    return [1800, Math.max(2100, anio)];
+    return [1800, Math.max(2027, anio)];
   }
 
   function leerAnio(raw, min, max) {
