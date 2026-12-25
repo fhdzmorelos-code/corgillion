@@ -60,6 +60,7 @@
       if (p) e[2](p);
       return !p;
     });
+    if (nuevas.pokemon && CC.limitarOro) CC.limitarOro(nuevas.pokemon);   // data/pokemon_oro.js
     if (nuevas.clasica && CC.copiarACine && CC.cats.cine) {
       var n = CC.cats.cine.prompts.length;
       CC.copiarACine(nuevas.clasica);
