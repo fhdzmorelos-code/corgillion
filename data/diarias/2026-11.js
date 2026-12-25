@@ -2073,14 +2073,6 @@ CC.add("geografia", { since: "2026-11-28" }, [
 ]);
 
 CC.add("pokemon", { since: "2026-11-28" }, [
-  ["Nombra una máquina oculta (MO) de los juegos de Pokémon",
-    "Corte/Cut;Surf;Vuelo/Fly;Fuerza/Strength",
-    "Destello/Flash;Cascada/Waterfall;Buceo/Dive;Golpe Roca/Rock Smash",
-    "Treparrocas/Rock Climb;Torbellino/Whirlpool",
-    "Despejar/Defog",
-    "",
-    ""],
-
   ["Nombra un profesor Pokémon de los juegos",
     "Profesor Oak/Oak/Samuel Oak/Profesor Roble",
     "Profesor Elm/Elm;Profesor Abedul/Abedul/Birch;Profesor Serbal/Serbal/Rowan;Profesora Encina/Encina/Juniper",

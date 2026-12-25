@@ -1149,14 +1149,6 @@ CC.add("clasica", { since: "2026-12-09" }, [
 ]);
 
 CC.add("pokemon", { since: "2026-12-09" }, [
-  ["Nombra un miembro del Alto Mando de cualquier región de los juegos de Pokémon",
-    "Lance;Bruno;Agatha;Lorelei",
-    "Koga;Karen;Mento/Will;Sixto/Sidney;Fátima/Phoebe;Nívea/Glacia;Dracón/Drake",
-    "Alecrán/Aaron;Gaia/Bertha;Fausto/Flint;Delos/Lucian;Anís/Shauntal;Aza/Grimsley;Catleya/Caitlin;Lotto/Marshal",
-    "Malva;Tileo/Siebold;Karst/Wikstrom;Drácena/Drasna;Kaudan/Hala;Mayla/Olivia;Zarala/Acerola;Kahili",
-    "Molayne;Laureano/Larry;Hassel",
-    ""],
-
   ["Nombra un movimiento que pueda hacer retroceder al objetivo",
     "Mordisco/Bite;Golpe Cabeza/Headbutt;Sorpresa/Fake Out",
     "Pisotón/Stomp;Cascada/Waterfall;Avalancha/Rock Slide;Tajo Aéreo/Air Slash;Colmillo Rayo/Thunder Fang;Colmillo Ígneo/Fire Fang;Colmillo Hielo/Ice Fang",

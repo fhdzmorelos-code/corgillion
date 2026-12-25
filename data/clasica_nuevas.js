@@ -557,6 +557,6 @@ CC.add("clasica", null, [
     "Habanero;Wasabi;Mostaza/Mustard;Pimienta/Pepper;Takis;Hot Cheetos/Cheetos Flamin' Hot;Valentina;Tabasco;Tajín;Abeja/Bee;Avispa/Wasp;Alacrán/Escorpión/Scorpion;Hormiga/Ant;Pulga/Flea;Piojo/Piojos/Lice;Ortiga/Nettle;Suéter de lana/Lana/Wool sweater;Barba/Beard;Chinche/Bed bug;Rábano/Radish;Jengibre/Ginger",
     "Chile piquín/Piquín;Chile de árbol;Chile serrano/Serrano;Chipotle;Miguelito;Rockaleta;Pulparindo;Curry;Kimchi;Sriracha;Alitas búfalo/Buffalo wings;Buldak/Ramen picante/Spicy ramen;Varicela/Chickenpox;Hiedra venenosa/Poison ivy;Medusa/Jellyfish;Garrapata/Tick;Etiqueta de la ropa/Etiqueta/Clothing tag;Cebolla/Onion;Ajo/Garlic;Chile poblano/Poblano",
     "Arena/Sand;Pasto/Grass;Sarna/Scabies;Pie de atleta/Athlete's foot;Quemadura de sol/Sunburn;Herida/Cicatriz/Healing wound;Gallina/Hen;Refresco/Soda;Chile guajillo/Guajillo;Chile fantasma/Ghost pepper;Carolina Reaper;Tábano/Horsefly;Jején/Chaquiste/Gnat;Nopal/Cactus",
-    "Picahielo/Ice pick;Pájaro carpintero/Woodpecker;Pez/Fish;Mezcal",
+    "Picahielo/Ice pick;Pájaro carpintero/Carpintero/Woodpecker;Pez/Fish;Mezcal",
     ""]
 ]);

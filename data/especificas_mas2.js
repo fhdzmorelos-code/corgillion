@@ -61,3 +61,11 @@ CC.aparte(["deportes"], [
   "Jonathan Calleri;Emmanuel Gigliotti;Lisandro Magallán;Pablo Ledesma;Juan Forlín;Agustín Orión",
   "Mariano Echeverría;Marcelo Meli;Leandro Marín;Emanuel Trípodi;Andrés Cubas;Federico Bravo;Cristian Erbes;Gonzalo Castellani", ""]
 ]);
+
+// Peces con espinas o aguijón, y el carpintero de cabeza roja como Hueso de Oro (a pedido del dueño).
+CC.aparte(["clasica"], [
+["Nombra algo que pique, de picante o de comezón (por ejemplo, el chile o un mosquito)", "", "", "",
+  "Raya/Mantarraya/Raya látigo/Stingray;Pez león/Lionfish;Pez piedra/Stonefish",
+  "Pez roca/Rockfish;Pez escorpión/Rascacio/Scorpionfish;Cabracho/Rascacio rojo;Pez araña/Faneca brava/Escarapote/Weever;Pez sapo/Toadfish;Bagre/Pez gato/Catfish;Pez conejo/Sigano/Rabbitfish;Pez cirujano/Surgeonfish;Pez erizo/Porcupinefish;Pez avispa/Waspfish;Quimera/Pez rata/Ratfish",
+  "Pájaro carpintero de cabeza roja/Carpintero de cabeza roja/Carpintero cabecirrojo/Carpintero cabeza roja/Red-headed woodpecker"]
+]);
