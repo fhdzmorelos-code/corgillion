@@ -122,7 +122,7 @@ CC.add("historia", { since: "2026-12-26", anios: true }, [
   ["¿En qué año cruzó George Washington el río Delaware para atacar Trenton?", "1776", "In what year did George Washington cross the Delaware River to attack Trenton?"],
   ["¿En qué año anunciaron Marie y Pierre Curie el descubrimiento del radio?", "1898", "In what year did Marie and Pierre Curie announce the discovery of radium?"],
   ["¿En qué año orbitó la Luna el Apolo 8, la primera misión tripulada en lograrlo?", "1968", "In what year did Apollo 8 become the first crewed mission to orbit the Moon?"],
-  ["¿En qué año se estrenó en cines «El exorcista»?", "1973", "In what year was The Exorcist released in theaters?"],
+  ["¿En qué año se estrenó en cines El exorcista?", "1973", "In what year was The Exorcist released in theaters?"],
   ["¿En qué año destruyó un terremoto gran parte de Managua, la capital de Nicaragua?", "1972", "In what year did an earthquake destroy much of Managua, Nicaragua's capital?"],
   ["¿En qué año se inauguró el Eurotúnel, que une Francia e Inglaterra por debajo del mar?", "1994", "In what year did the Channel Tunnel between France and England officially open?"],
   ["¿En qué año se estrenó Los Simpson como serie propia, con un especial de Navidad?", "1989", "In what year did The Simpsons premiere as its own series, with a Christmas special?"]
