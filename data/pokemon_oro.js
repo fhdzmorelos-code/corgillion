@@ -6,7 +6,7 @@
 // así que las consignas nuevas del Diario también quedan con el tope sin hacer nada más.
 (function (root) {
   "use strict";
-  var CC = root.CC, MAX = 2;
+  var CC = root.CC, MAX = 2, MINIMO_DESDE = "2026-12-25";
   if (!CC || !CC.cats.pokemon) { return; }
 
   // "consigna exacta": "respuesta;respuesta" (tienen que estar ya en nivel 5)
@@ -79,6 +79,15 @@
       var d = Object.getOwnPropertyDescriptor(pr, "answers");
       if (!d || d.get) { return; }
       var oro = pr.answers.filter(function (a) { return a.tier === 5; });
+      // las consignas nuevas siempre tienen al menos uno: sube el Pokémon más raro del nivel más alto que haya
+      if (!oro.length && pr.since >= MINIMO_DESDE) {
+        var raro = null, mejor = -1;
+        pr.answers.forEach(function (x) {
+          var o = RARO[CC.norm(x.name)];
+          if (o !== undefined && x.tier * 2 + o > mejor) { mejor = x.tier * 2 + o; raro = x; }
+        });
+        if (raro) { raro.tier = 5; }
+      }
       if (oro.length <= MAX) { return; }
       var mano = (ELEGIDAS[pr.q] || "").split(";").map(CC.norm);
       var orden = oro.map(function (a, i) {

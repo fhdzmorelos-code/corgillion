@@ -107,3 +107,23 @@ CC.add("historia", { since: "2026-12-18", anios: true }, [
     ["¿En qué año se inauguró la primera línea del Metrobús de la Ciudad de México, sobre Insurgentes?", "2005", "In what year did Mexico City’s first Metrobús line open on Avenida Insurgentes?"],
     ["¿En qué año presentó Steve Jobs el primer iPad de Apple?", "2010", "In what year did Steve Jobs unveil Apple’s first iPad?"]
 ]);
+
+CC.add("historia", { since: "2026-12-25", anios: true }, [
+  ["¿En qué año fue coronado Carlomagno emperador en Roma, el día de Navidad?", "800", "In what year was Charlemagne crowned emperor in Rome on Christmas Day?"],
+  ["¿En qué año fue coronado rey de Inglaterra Guillermo el Conquistador, el día de Navidad?", "1066", "In what year was William the Conqueror crowned King of England on Christmas Day?"],
+  ["¿En qué año se cantó por primera vez «Noche de paz», en Oberndorf, Austria?", "1818", "In what year was \"Silent Night\" first performed, in Oberndorf, Austria?"],
+  ["¿En qué año publicó Charles Dickens «Cuento de Navidad»?", "1843", "In what year did Charles Dickens publish A Christmas Carol?"],
+  ["¿En qué año ocurrió la tregua de Navidad entre soldados británicos y alemanes en las trincheras?", "1914", "In what year did British and German soldiers hold the Christmas truce in the trenches?"],
+  ["¿En qué año renunció Mijaíl Gorbachov como presidente de la Unión Soviética, el 25 de diciembre?", "1991", "In what year did Mikhail Gorbachev resign as president of the Soviet Union, on December 25?"],
+  ["¿En qué año se lanzó al espacio el telescopio James Webb, el día de Navidad?", "2021", "In what year was the James Webb Space Telescope launched, on Christmas Day?"]
+]);
+
+CC.add("historia", { since: "2026-12-26", anios: true }, [
+  ["¿En qué año cruzó George Washington el río Delaware para atacar Trenton?", "1776", "In what year did George Washington cross the Delaware River to attack Trenton?"],
+  ["¿En qué año anunciaron Marie y Pierre Curie el descubrimiento del radio?", "1898", "In what year did Marie and Pierre Curie announce the discovery of radium?"],
+  ["¿En qué año orbitó la Luna el Apolo 8, la primera misión tripulada en lograrlo?", "1968", "In what year did Apollo 8 become the first crewed mission to orbit the Moon?"],
+  ["¿En qué año se estrenó en cines «El exorcista»?", "1973", "In what year was The Exorcist released in theaters?"],
+  ["¿En qué año destruyó un terremoto gran parte de Managua, la capital de Nicaragua?", "1972", "In what year did an earthquake destroy much of Managua, Nicaragua's capital?"],
+  ["¿En qué año se inauguró el Eurotúnel, que une Francia e Inglaterra por debajo del mar?", "1994", "In what year did the Channel Tunnel between France and England officially open?"],
+  ["¿En qué año se estrenó Los Simpson como serie propia, con un especial de Navidad?", "1989", "In what year did The Simpsons premiere as its own series, with a Christmas special?"]
+]);

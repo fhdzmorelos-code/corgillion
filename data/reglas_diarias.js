@@ -296,3 +296,23 @@ CC.regla("pokemon", { since: "2026-12-18" }, [
     ["Nombra un Pokémon de tipo Siniestro que mida un metro o menos", {"tipo": ["Siniestro"], "alt_max": 1}],
     ["Nombra un Pokémon de tipo Fuego con 100 o más de ataque físico base", {"tipo": ["Fuego"], "ataque_min": 100}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-25" }, [
+  ["Nombra un Pokémon de color blanco que no sea de tipo Hielo", {"color": "Blanco", "sin_tipo": ["Hielo"]}],
+  ["Nombra un Pokémon de tipo Hielo con 80 o más de velocidad base", {"tipo": ["Hielo"], "velocidad_min": 80}],
+  ["Nombra un Pokémon de tipo Planta con 100 o más de defensa base", {"tipo": ["Planta"], "defensa_min": 100}],
+  ["Nombra un Pokémon de tipo Eléctrico que pese 50 kilos o más", {"tipo": ["Eléctrico"], "peso_min": 50}],
+  ["Nombra un Pokémon de tipo Dragón con 100 o más de ataque base", {"tipo": ["Dragón"], "ataque_min": 100}],
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra I", {"termina": "i"}],
+  ["Nombra un Pokémon de color rojo de las tres primeras generaciones", {"color": "Rojo", "gen_max": 3}]
+]);
+
+CC.regla("pokemon", { since: "2026-12-26" }, [
+  ["Nombra un Pokémon de tipo Volador con 100 o más de ataque base", {"tipo": ["Volador"], "ataque_min": 100}],
+  ["Nombra un Pokémon de tipo Agua que mida 50 centímetros o menos", {"tipo": ["Agua"], "alt_max": 0.5}],
+  ["Nombra un Pokémon de tipo Psíquico con 100 o más de velocidad base", {"tipo": ["Psíquico"], "velocidad_min": 100}],
+  ["Nombra un Pokémon de tipo Fantasma de la quinta generación o posterior", {"tipo": ["Fantasma"], "gen_min": 5}],
+  ["Nombra un Pokémon de tipo Roca que pese 100 kilos o más", {"tipo": ["Roca"], "peso_min": 100}],
+  ["Nombra un Pokémon de color azul que pueda evolucionar", {"color": "Azul", "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Bicho con 80 o más de velocidad base", {"tipo": ["Bicho"], "velocidad_min": 80}]
+]);
