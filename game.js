@@ -645,8 +645,8 @@
       '<div class="guia-contenido"><p>' + esc(cd(catSel())) + '</p><ol>' +
       pasos.map(function (p) { return '<li><strong>' + p[0] + '</strong><span>' + p[1] + '</span></li>'; }).join("") +
       '</ol><ul>' + niveles + '</ul><p>' + L("Los segundos extra se suman en Contrarreloj.", "Extra seconds apply in Time Attack.") +
-      (historia ? "" : L(" Tu corgi corrige erratas y acepta respuestas en inglés. Si tiene dudas, te deja elegir.",
-        " Your corgi fixes typos and accepts answers in English. If unsure, it lets you choose.")) + '</p></div></details>';
+      (historia ? "" : L(" Tu corgi corrige erratas y acepta respuestas en inglés: el primer Enter acomoda tu respuesta y el segundo la manda. Si tiene dudas, te deja elegir.",
+        " Your corgi fixes typos and accepts answers in English: the first Enter tidies your answer and the second one sends it. If unsure, it lets you choose.")) + '</p></div></details>';
   }
 
 
@@ -1690,7 +1690,7 @@
     if (window.Musica) Musica.cambiar(G.personal && p.cat || G.cat);
     marcarVista(p);
     G.phase = "ask"; G.qLeft = tiempoConsigna(G.party); G.last = performance.now(); G.lastTick = 0;
-    G.juntas = []; G.ops = null;
+    G.juntas = []; G.ops = null; G.lista = null;
     drawTrail();
     limpiarCaja();
     var q = $("q");
@@ -1746,13 +1746,15 @@
     drawTimer();
   }
 
-  // Al acabarse el tiempo se envía lo que dejó elegido o escrito el jugador.
+  // Al acabarse el tiempo se envía lo que dejó elegido o escrito el jugador: lo que ya acomodó un Enter,
+  // lo que un Enter habría reconocido o, si no, lo más parecido (CC.matchFinal).
   function enviarUltimo() {
     var input = $("ans"), raw = input ? input.value.trim() : "";
     if (!raw) return false;
     var p = G.deck[G.idx];
     if (p.anio && !G.anioElegido) return false;
-    var m = p.anio ? evaluarDe(raw, p) : CC.matchFinal(p, raw);
+    if (!p.anio && respuestaLista(raw)) { aceptar(G.lista.m, G.lista.raw, true); return true; }
+    var m = p.anio ? evaluarDe(raw, p) : CC.match(p, raw) || CC.matchFinal(p, raw);
     if (!m) return false;
     aceptar(m, raw, true);
     return true;
@@ -1785,6 +1787,8 @@
       return;
     }
     if (!raw) return;
+    // Segundo Enter con la respuesta que ya se acomodó: ahora sí se manda
+    if (respuestaLista(raw)) return aceptar(G.lista.m, G.lista.raw);
     // Segundo Enter con lo mismo que ya se sugirió: se toma la primera sugerencia y se manda
     if (G.ops && G.ops.length && G.opsIdx === G.idx && G.opsRaw === raw) return aceptar({ a: G.ops[0], fixed: true }, raw);
     var m = CC.match(p, raw);
@@ -1795,8 +1799,29 @@
       reaccionRespuesta(ops.length || h.varias ? "duda" : "sad");
       return;
     }
-    aceptar(m, raw);
+    var nom = an(m.a.name, m.a.keys, p.q);
+    // En Party cada respuesta va a la lista y se escoge después: ahí no hace falta confirmarla
+    if (juntaRespuestas() || raw === nom) return aceptar(m, raw);
+    acomodar(m, raw, nom);
   }
+
+  // Primer Enter: la respuesta se escribe como está en la lista (letras, orden, acentos y mayúsculas) y se enseña, sin mandarla.
+  function acomodar(m, raw, nom) {
+    var fb = $("fb"), input = $("ans");
+    G.ops = null;
+    // ya la vio corregida: al mandarla no hace falta repetir "Escribiste…; lo tomé como…"
+    G.lista = { idx: G.idx, txt: nom, raw: raw, m: { a: m.a, fixed: false, en: m.en } };
+    input.value = nom;
+    input.classList.remove("shake");
+    input.focus(); input.setSelectionRange(nom.length, nom.length);
+    fb.className = "fb duda";
+    fb.innerHTML = "<span>" + L("¿Quisiste decir <b>" + esc(nom) + "</b>? Pulsa Enter o Volar otra vez para mandarla.",
+      "Did you mean <b>" + esc(nom) + "</b>? Press Enter or Fly again to send it.") + "</span>";
+    SFX.added();
+    reaccionRespuesta("duda");
+  }
+  // ¿lo escrito sigue siendo la respuesta que acomodó el primer Enter?
+  function respuestaLista(raw) { return !!G.lista && G.lista.idx === G.idx && G.lista.txt === raw; }
 
   function aceptar(m, raw, alCerrar) {
     if (!juntaRespuestas()) return resolve(m, raw);
@@ -2824,6 +2849,15 @@
   });
   app.addEventListener("keydown", function (e) {
     if (e.target.id === "ans" && e.key.length === 1) SFX.key();
+    // dejar el Enter apretado no cuenta como dos: el segundo tiene que ser otra pulsación
+    if (e.target.id === "ans" && e.key === "Enter" && e.repeat) e.preventDefault();
+  });
+  // Si cambia la respuesta ya acomodada, se quita el aviso y el siguiente Enter la revisa de nuevo
+  app.addEventListener("input", function (e) {
+    if (e.target.id !== "ans" || !G || G.phase !== "ask" || !G.lista) return;
+    G.lista = null;
+    $("fb").className = "fb"; $("fb").textContent = "";
+    reaccionRespuesta();
   });
 
   // ---------- Ajustes: idioma y sonido ----------
