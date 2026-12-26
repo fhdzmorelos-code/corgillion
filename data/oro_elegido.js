@@ -218,9 +218,11 @@
   Object.keys(ORO).forEach(function (cat) {
     Object.keys(ORO[cat]).forEach(function (q) {
       CC.cuandoConsigna(cat, q, function (p) {
-        var n = CC.norm(ORO[cat][q]), a = p.answers.filter(function (x) { return CC.norm(x.name) === n; })[0];
-        if (a) { a.tier = 5; }
-        else if (window.console) { console.warn("Hueso de Oro sin respuesta: " + q); }
+        CC.despues(p, function (lista) {
+          var n = CC.norm(ORO[cat][q]), a = lista.filter(function (x) { return CC.norm(x.name) === n; })[0];
+          if (a) { a.tier = 5; }
+          else if (window.console) { console.warn("Hueso de Oro sin respuesta: " + q); }
+        });
       });
     });
   });

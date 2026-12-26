@@ -14,17 +14,16 @@
     c.prompts.forEach(function (pr) {
       var fs = porQ[pr.q];
       if (!fs) return;
-      var d = Object.getOwnPropertyDescriptor(pr, "answers");
-      if (d && d.get) return;   // las listas de cine, juegos y anime salen de bases de datos
-      fs.forEach(function (f) {
+      if (CC.deBase(pr)) return;   // las listas de cine, juegos y anime salen de bases de datos
+      CC.despues(pr, function (lista) { fs.forEach(function (f) {
         CC.build(f).forEach(function (nueva) {
-          pr.answers.forEach(function (a) {
+          lista.forEach(function (a) {
             var comparte = a.keys.some(function (k) { return nueva.keys.indexOf(k) >= 0; });
             if (!comparte || nueva.keys.indexOf(CC.norm(a.name)) >= 0) return;
             a.keys = a.keys.filter(function (k) { return nueva.keys.indexOf(k) < 0; });
           });
         });
-      });
+      }); });
     });
   }
   CC.aparteFilas = [];   // para revisar desde la consola qué filas se agregaron

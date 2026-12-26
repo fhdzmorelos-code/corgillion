@@ -68,11 +68,11 @@
     }
     Object.keys(nuevas).forEach(function (c) {
       nuevas[c].forEach(function (p) {
-        var d = Object.getOwnPropertyDescriptor(p, "answers");
-        if (d && !d.get) CC.bilingue(p.answers);
+        if (!CC.deBase(p)) CC.despues(p, CC.bilingue);
       });
     });
     CC.diariasListas = true;
+    CC.adelantar();
   }
 
   window.addEventListener("load", function () {

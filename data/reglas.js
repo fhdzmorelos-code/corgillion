@@ -233,15 +233,17 @@
     var c = CC.cats[cat];
     if (!c) { return; }
     filas.forEach(function (fila) {
-      var r = respuestas(fila[1]), row = [fila[0]].concat(r.niveles.map(function (l) { return l.join(";"); }));
-      var nuevas = CC.build(row);
+      var nuevas = null;
       c.prompts.forEach(function (pr) {
         if (pr.q !== fila[0]) { return; }
-        var claves = Object.create(null);
-        pr.answers.forEach(function (a) { a.keys.forEach(function (k) { claves[k] = 1; }); });
-        nuevas.forEach(function (a) {
-          if (a.keys.some(function (k) { return claves[k]; })) { return; }
-          pr.answers.push(a);
+        CC.despues(pr, function (lista) {
+          if (!nuevas) { nuevas = CC.build([fila[0]].concat(respuestas(fila[1]).niveles.map(function (l) { return l.join(";"); }))); }
+          var claves = Object.create(null);
+          lista.forEach(function (a) { a.keys.forEach(function (k) { claves[k] = 1; }); });
+          nuevas.forEach(function (a) {
+            if (a.keys.some(function (k) { return claves[k]; })) { return; }
+            lista.push(a);
+          });
         });
       });
     });
@@ -259,17 +261,20 @@
     var c = CC.cats[cat];
     if (!c) { return; }
     filas.forEach(function (row) {
-      var nuevas = CC.build(row);
+      var nuevas = null;
       c.prompts.forEach(function (pr) {
         if (pr.q !== row[0]) { return; }
-        var claves = Object.create(null);
-        pr.answers.forEach(function (a) { a.keys.forEach(function (k) { claves[k] = a; }); });
-        nuevas.forEach(function (a) {
-          var ya = null;
-          a.keys.forEach(function (k) { if (!ya && claves[k]) ya = claves[k]; });
-          if (!ya) { pr.answers.push(a); a.keys.forEach(function (k) { claves[k] = a; }); return; }
-          // la respuesta ya estaba: sus otros nombres (por ejemplo el inglés "Ice Beam") pasan a ser alias de la existente
-          a.keys.forEach(function (k) { if (!claves[k]) { ya.keys.push(k); claves[k] = ya; } });
+        CC.despues(pr, function (lista) {
+          if (!nuevas) { nuevas = CC.build(row); }
+          var claves = Object.create(null);
+          lista.forEach(function (a) { a.keys.forEach(function (k) { claves[k] = a; }); });
+          nuevas.forEach(function (a) {
+            var ya = null;
+            a.keys.forEach(function (k) { if (!ya && claves[k]) ya = claves[k]; });
+            if (!ya) { lista.push(a); a.keys.forEach(function (k) { claves[k] = a; }); return; }
+            // la respuesta ya estaba: sus otros nombres (por ejemplo el inglés "Ice Beam") pasan a ser alias de la existente
+            a.keys.forEach(function (k) { if (!claves[k]) { ya.keys.push(k); claves[k] = ya; } });
+          });
         });
       });
     });

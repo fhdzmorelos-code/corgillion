@@ -10,10 +10,10 @@
     "isla islas lago vitamina").split(" ").forEach(function (w) { STOP[w] = 1; });
 
   function toks(s) {
-    return String(s).toLowerCase()
-      .normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/\+/g, " plus ").replace(/#/g, " sharp ").replace(/&/g, " y ")
-      .replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+    s = String(s).toLowerCase();
+    if (/[^\x00-\x7f]/.test(s)) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (/[+#&]/.test(s)) s = s.replace(/\+/g, " plus ").replace(/#/g, " sharp ").replace(/&/g, " y ");
+    return s.match(/[a-z0-9]+/g) || [];
   }
 
   // En algunos nombres de animales, el hábitat distingue dos respuestas de la misma consigna.
@@ -21,8 +21,9 @@
   var HABITAT = { erizo: "mar", avispa: "mar", tortuga: "mar", serpiente: "mar",
     nutria: "rio", zorro: "desierto", iguana: "desierto" };
 
-  function norm(s) {
-    var t = toks(s), f = t.filter(function (x) { return !STOP[x]; });
+  function norm(s) { return clave(toks(s)); }
+  function clave(t) {
+    var f = t.filter(function (x) { return !STOP[x]; });
     var fin = t[t.length - 1];
     if (f.length === 1 && t.length > 1 && HABITAT[f[0]] === fin) return f[0] + fin;
     return (f.length ? f : t).join("");
@@ -60,12 +61,12 @@
           var al = item.split("/").map(function (x) { return x.trim(); }).filter(Boolean);
           var keys = [], tk = {};
           al.forEach(function (x) {
-            var k = norm(x);
+            var tx = toks(x), k = clave(tx);
             if (k && keys.indexOf(k) < 0) keys.push(k);
             // "Tiempos violentos (1994)" también vale sin el año
             var sin = /\s\(\d{4}\)$/.test(x) ? norm(x.replace(/\s\(\d{4}\)$/, "")) : "";
             if (sin && keys.indexOf(sin) < 0) keys.push(sin);
-            toks(x).forEach(function (w) {
+            tx.forEach(function (w) {
               if (w.length >= 4 && !STOP[w] && !/^\d+$/.test(w)) tk[w] = 1;
             });
           });
@@ -75,19 +76,61 @@
       return answers;
   }
 
+  // ---------- Respuestas perezosas ----------
+  // Armar las respuestas de todas las consignas al abrir tardaba varios segundos. Ahora cada una se arma la primera vez
+  // que alguien lee p.answers. Los archivos que la completan o la retocan no la leen: dejan el retoque anotado con
+  // CC.despues(p, fn) y se aplica, en el mismo orden, justo después de armarla.
+  function perezosa(p, armar) {
+    var hechas = null, cola = [];
+    function leer() {
+      if (!hechas) {
+        hechas = armar();
+        armar = null;
+        for (var i = 0; i < cola.length; i++) cola[i](hechas);
+        cola = null;
+      }
+      return hechas;
+    }
+    leer.mano = true;   // escrita a mano (las listas de cine, juegos y anime de data/bases.js no lo llevan)
+    leer.despues = function (fn) { if (cola) cola.push(fn); else fn(hechas); };
+    Object.defineProperty(p, "answers", { configurable: true, enumerable: true, get: leer,
+      set: function (v) { hechas = v; cola = null; } });
+  }
+  function lector(p) { var d = Object.getOwnPropertyDescriptor(p, "answers"); return d && d.get; }
+  // true si la consigna sale de una base de datos (cine, juegos, anime) y no de una lista escrita a mano
+  function deBase(p) { var g = lector(p); return !!g && !g.mano; }
+  // aplica fn(respuestas) a la consigna: ahora si ya está armada, o cuando se arme
+  function despues(p, fn) { var g = lector(p); if (g && g.despues) g.despues(fn); else fn(p.answers); }
+  // Con la página ya abierta, arma las que faltan de a poco en los ratos libres: el autocorrector las necesita todas (existe).
+  function adelantar() {
+    var espera = window.requestIdleCallback || function (f) { return setTimeout(function () { var t = Date.now(); f({ timeRemaining: function () { return 8 - (Date.now() - t); } }); }, 30); };
+    var c = 0, i = 0;
+    espera(function paso(libre) {
+      do {
+        var cat = cats[order[c]];
+        if (!cat) return;
+        var p = cat.prompts[i++];
+        if (!p) { c++; i = 0; continue; }
+        if (!deBase(p)) void p.answers;
+      } while (libre.timeRemaining() > 2);
+      espera(paso);
+    });
+  }
+
   function add(id, meta, rows) {
     var anios = meta && meta.anios;
     var prompts = rows.map(function (row) {
       // since: fecha (AAAA-MM-DD) desde la que la consigna existe en el juego; sin fecha, siempre
       // consigna de número (récords): ["consigna", { v, min, max, paso, u, uEn }, "consigna en inglés"]
       var num = row[1] && typeof row[1] === "object" ? row[1] : null;
-      var p = { id: id + ":" + row[0], cat: id, q: row[0], answers: anios || num ? [] : build(row), since: (meta && meta.since) || null };
+      var p = { id: id + ":" + row[0], cat: id, q: row[0], answers: [], since: (meta && meta.since) || null };
       if (meta && meta.diarioDesde) p.diarioDesde = meta.diarioDesde;
       if (num) { p.num = num; p.anio = num.v; if (row[2]) QEN[p.q] = row[2]; }
       if (anios) {
         p.anio = Number(row[1]);
         QEN[p.q] = row[2];
       }
+      if (!anios && !num) perezosa(p, function () { return build(row); });
       return p;
     });
     if (cats[id]) {
@@ -207,8 +250,7 @@
       VOC = Object.create(null);
       order.forEach(function (id) {
         cats[id].prompts.forEach(function (p) {
-          var d = Object.getOwnPropertyDescriptor(p, "answers");
-          if (d && d.get) return;   // las listas de cine, juegos y anime no se arman solo para esto
+          if (deBase(p)) return;   // las listas de cine, juegos y anime no se arman solo para esto
           p.answers.forEach(function (a) { a.keys.forEach(function (k) { VOC[k] = 1; }); });
         });
       });
@@ -479,6 +521,6 @@
     return hits.length === 1 ? { a: hits[0], fixed: true } : null;
   }
 
-  root.CC = { add: add, build: build, cats: cats, order: order, match: match, ayuda: ayuda, matchFinal: matchFinal, norm: norm, dist: dist, english: english, EN: EN,
+  root.CC = { add: add, build: build, despues: despues, deBase: deBase, lector: lector, adelantar: adelantar, cats: cats, order: order, match: match, ayuda: ayuda, matchFinal: matchFinal, norm: norm, dist: dist, english: english, EN: EN,
     nameEN: nameEN, englishAuto: englishAuto, bilingue: bilingue, traducciones: traducciones, traduccionesPatron: traduccionesPatron, qEN: qEN, qES: qES };
 })(typeof window !== "undefined" ? window : globalThis);

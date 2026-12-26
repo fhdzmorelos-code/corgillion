@@ -13,8 +13,13 @@
     ya[p.q] = 1;
     var c = { id: "cine:" + p.q, cat: "cine", q: p.q, since: p.since };
     if (p.diarioDesde) c.diarioDesde = p.diarioDesde;   // si Clásica la guarda fuera del Diario, en Cine también
-    var d = Object.getOwnPropertyDescriptor(p, "answers");
-    if (d && d.get) Object.defineProperty(c, "answers", { enumerable: true, configurable: true, get: function () { return p.answers; } });
+    var g = CC.lector(p);
+    if (g) {
+      var copia = function () { return p.answers; };
+      copia.mano = g.mano;
+      copia.despues = function (fn) { CC.despues(p, fn); };
+      Object.defineProperty(c, "answers", { enumerable: true, configurable: true, get: copia });
+    }
     else c.answers = p.answers;
     cine.prompts.push(c);
   }); };

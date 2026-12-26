@@ -76,13 +76,13 @@
 
   CC.limitarOro = function (prompts) {
     prompts.forEach(function (pr) {
-      var d = Object.getOwnPropertyDescriptor(pr, "answers");
-      if (!d || d.get) { return; }
-      var oro = pr.answers.filter(function (a) { return a.tier === 5; });
+      if (CC.deBase(pr)) { return; }
+      CC.despues(pr, function (lista) {
+      var oro = lista.filter(function (a) { return a.tier === 5; });
       // las consignas nuevas siempre tienen al menos uno: sube el Pokémon más raro del nivel más alto que haya
       if (!oro.length && pr.since >= MINIMO_DESDE) {
         var raro = null, mejor = -1;
-        pr.answers.forEach(function (x) {
+        lista.forEach(function (x) {
           var o = RARO[CC.norm(x.name)];
           if (o !== undefined && x.tier * 2 + o > mejor) { mejor = x.tier * 2 + o; raro = x; }
         });
@@ -95,6 +95,7 @@
         return { a: a, i: i, m: mano.indexOf(CC.norm(a.name)) >= 0 ? 1 : 0, r: r === undefined ? -1 : r };
       }).sort(function (x, y) { return y.m - x.m || y.r - x.r || y.i - x.i; });
       orden.slice(MAX).forEach(function (x) { x.a.tier = 4; });
+      });
     });
   };
   CC.limitarOro(CC.cats.pokemon.prompts);
