@@ -2384,10 +2384,7 @@
     return {
       html: '<section class="panel curva"><h2>' + L("¿Qué tan alto volaste?", "How high did you fly?") + "</h2>" +
         '<p class="curva-txt">' + L("Volaste más alto que <b>", "You beat <b>") + frase(q) + L("</b> de los jugadores.", "</b> of players.") + "</p>" +
-        '<div class="curva-box" id="curva">' + svg + '<div class="curva-tip" id="curvaTip" hidden></div></div>' +
-        '<p class="nota">' + L("Es una estimación: todavía no hay puntajes de otros jugadores, así que la curva sale de cómo le suele ir a una persona en ",
-          "This is an estimate: there are no scores from other players yet, so the curve comes from how a typical person does on ") +
-        n + (n === 1 ? L(" consigna.", " prompt.") : L(" consignas.", " prompts.")) + "</p></section>",
+        '<div class="curva-box" id="curva">' + svg + '<div class="curva-tip" id="curvaTip" hidden></div></div></section>',
       activar: function () {
         var box = $("curva"), tip = $("curvaTip"), guia = $("curvaGuia");
         if (!box) return;
