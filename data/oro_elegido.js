@@ -215,6 +215,25 @@
       "Nombra una entidad federativa de México que no tenga costa en el mar": "Tlaxcala"
     }
   };
+  // Consignas con los Huesos de Oro contados: solo estas respuestas quedan en nivel 5; las demás que lo tenían bajan a Cometa.
+  var SOLO = {
+    clasica: {
+      "Nombra un animal de granja": ["Leo", "Ude", "Gusano de seda"]
+    }
+  };
+  Object.keys(SOLO).forEach(function (cat) {
+    Object.keys(SOLO[cat]).forEach(function (q) {
+      CC.cuandoConsigna(cat, q, function (p) {
+        CC.despues(p, function (lista) {
+          var oro = SOLO[cat][q].map(CC.norm);
+          lista.forEach(function (x) {
+            if (oro.indexOf(CC.norm(x.name)) >= 0) x.tier = 5;
+            else if (x.tier === 5) x.tier = 4;
+          });
+        });
+      });
+    });
+  });
   Object.keys(ORO).forEach(function (cat) {
     Object.keys(ORO[cat]).forEach(function (q) {
       CC.cuandoConsigna(cat, q, function (p) {
