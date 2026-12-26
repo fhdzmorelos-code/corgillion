@@ -316,3 +316,13 @@ CC.regla("pokemon", { since: "2026-12-26" }, [
   ["Nombra un Pokémon de color azul que pueda evolucionar", {"color": "Azul", "evo": "evoluciona"}],
   ["Nombra un Pokémon de tipo Bicho con 80 o más de velocidad base", {"tipo": ["Bicho"], "velocidad_min": 80}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-27" }, [
+  ["Nombra un Pokémon de tipo Veneno de la cuarta generación o posterior", {"tipo": ["Veneno"], "gen_min": 4}],
+  ["Nombra un Pokémon de tipo Acero que mida un metro o menos", {"tipo": ["Acero"], "alt_max": 1}],
+  ["Nombra un Pokémon de tipo Dragón que pueda evolucionar", {"tipo": ["Dragón"], "evo": "evoluciona"}],
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra Y o en la letra K", {"termina": ["y", "k"]}],
+  ["Nombra un Pokémon de tipo Siniestro con 90 o más de velocidad base", {"tipo": ["Siniestro"], "velocidad_min": 90}],
+  ["Nombra un Pokémon de color marrón (café) que pueda evolucionar", {"color": "Marrón", "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Roca que pueda evolucionar", {"tipo": ["Roca"], "evo": "evoluciona"}]
+]);

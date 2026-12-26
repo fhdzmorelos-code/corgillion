@@ -127,3 +127,13 @@ CC.add("historia", { since: "2026-12-26", anios: true }, [
   ["¿En qué año se inauguró el Eurotúnel, que une Francia e Inglaterra por debajo del mar?", "1994", "In what year did the Channel Tunnel between France and England officially open?"],
   ["¿En qué año se estrenó Los Simpson como serie propia, con un especial de Navidad?", "1989", "In what year did The Simpsons premiere as its own series, with a Christmas special?"]
 ]);
+
+CC.add("historia", { since: "2026-12-27", anios: true }, [
+  ["¿En qué año terminó Miguel Ángel de pintar la bóveda de la Capilla Sixtina?", "1512", "In what year did Michelangelo finish painting the ceiling of the Sistine Chapel?"],
+  ["¿En qué año zarpó de Plymouth el Beagle con Charles Darwin a bordo, un 27 de diciembre?", "1831", "In what year did HMS Beagle set sail from Plymouth with Charles Darwin aboard, on December 27?"],
+  ["¿En qué año ocurrió la gran erupción del volcán Krakatoa, en Indonesia?", "1883", "In what year did the great eruption of Krakatoa, in Indonesia, take place?"],
+  ["¿En qué año se estrenó en un teatro de Londres la obra Peter Pan, de J. M. Barrie?", "1904", "In what year did J. M. Barrie's play Peter Pan premiere at a London theater?"],
+  ["¿En qué año se publicó Cien años de soledad, de Gabriel García Márquez?", "1967", "In what year was Gabriel García Márquez's One Hundred Years of Solitude published?"],
+  ["¿En qué año se lanzó en Japón el videojuego Pac-Man?", "1980", "In what year was the video game Pac-Man released in Japan?"],
+  ["¿En qué año ganó México la Copa Confederaciones, tras vencer 4-3 a Brasil en el Estadio Azteca?", "1999", "In what year did Mexico win the Confederations Cup, beating Brazil 4-3 at the Azteca Stadium?"]
+]);
