@@ -616,7 +616,7 @@
       '<header class="logo"><h1>' + Corgi.item(2, 44, "logo-deco") + '<span class="logo-nombre">' + GAME_NAME +
       (save.party ? tituloParty() : "") +
       "</span>" + Corgi.item(5, 44, "logo-deco flip") + "</h1><p>" +
-      L("Cuanto más rara tu respuesta, más alto vuela tu corgi.", "The rarer your answer, the higher your corgi flies.") + "</p></header>" +
+      L("Responde raro, vuela alto.", "Answer rare, fly high.") + "</p></header>" +
       '<main class="home sin-lado"><div class="col">' + cats + '<div class="info-fila' + (Online.enabled ? "" : " sola") + '">' + comoSeJuega() + whoPanel() + "</div></div></main>"
     );
     ponerPagina("juego");
