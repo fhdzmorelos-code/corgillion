@@ -326,3 +326,13 @@ CC.regla("pokemon", { since: "2026-12-27" }, [
   ["Nombra un Pokémon de color marrón (café) que pueda evolucionar", {"color": "Marrón", "evo": "evoluciona"}],
   ["Nombra un Pokémon de tipo Roca que pueda evolucionar", {"tipo": ["Roca"], "evo": "evoluciona"}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-28" }, [
+  ["Nombra un Pokémon de tipo Volador que pueda evolucionar", {"tipo": ["Volador"], "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Planta con 100 o más de ataque base", {"tipo": ["Planta"], "ataque_min": 100}],
+  ["Nombra un Pokémon de tipo Tierra que mida un metro o menos", {"tipo": ["Tierra"], "alt_max": 1}],
+  ["Nombra un Pokémon de color gris que pueda evolucionar", {"color": "Gris", "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Fantasma con 100 o más de ataque especial base", {"tipo": ["Fantasma"], "ataque_esp_min": 100}],
+  ["Nombra un Pokémon de color verde que también sea de tipo Bicho o de tipo Dragón", {"color": "Verde", "tipo": ["Bicho", "Dragón"]}],
+  ["Nombra un Pokémon de tipo Hielo que mida un metro y medio o más", {"tipo": ["Hielo"], "alt_min": 1.5}]
+]);

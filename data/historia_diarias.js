@@ -137,3 +137,13 @@ CC.add("historia", { since: "2026-12-27", anios: true }, [
   ["¿En qué año se lanzó en Japón el videojuego Pac-Man?", "1980", "In what year was the video game Pac-Man released in Japan?"],
   ["¿En qué año ganó México la Copa Confederaciones, tras vencer 4-3 a Brasil en el Estadio Azteca?", "1999", "In what year did Mexico win the Confederations Cup, beating Brazil 4-3 at the Azteca Stadium?"]
 ]);
+
+CC.add("historia", { since: "2026-12-28", anios: true }, [
+  ["¿En qué año reconoció España la independencia de México, con un tratado firmado en Madrid un 28 de diciembre?", "1836", "In what year did Spain recognize Mexico's independence, with a treaty signed in Madrid on December 28?"],
+  ["¿En qué año se consagró la Abadía de Westminster del rey Eduardo el Confesor, un 28 de diciembre?", "1065", "In what year was King Edward the Confessor's Westminster Abbey consecrated, on December 28?"],
+  ["¿En qué año se estrenó en Viena la Novena sinfonía de Beethoven?", "1824", "In what year did Beethoven's Ninth Symphony premiere in Vienna?"],
+  ["¿En qué año descubrió Clyde Tombaugh a Plutón?", "1930", "In what year did Clyde Tombaugh discover Pluto?"],
+  ["¿En qué año se estrenó en cines Tiburón, de Steven Spielberg?", "1975", "In what year was Steven Spielberg's Jaws released in theaters?"],
+  ["¿En qué año salió a la venta Thriller, el disco de Michael Jackson?", "1982", "In what year was Michael Jackson's album Thriller released?"],
+  ["¿En qué año salieron a la venta en Japón los primeros juegos de Pokémon, las ediciones Roja y Verde?", "1996", "In what year were the first Pokémon games, Red and Green, released in Japan?"]
+]);
