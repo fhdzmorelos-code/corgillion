@@ -147,3 +147,13 @@ CC.add("historia", { since: "2026-12-28", anios: true }, [
   ["¿En qué año salió a la venta Thriller, el disco de Michael Jackson?", "1982", "In what year was Michael Jackson's album Thriller released?"],
   ["¿En qué año salieron a la venta en Japón los primeros juegos de Pokémon, las ediciones Roja y Verde?", "1996", "In what year were the first Pokémon games, Red and Green, released in Japan?"]
 ]);
+
+CC.add("historia", { since: "2026-12-29", anios: true }, [
+  ["¿En qué año fue asesinado Tomás Becket, arzobispo de Canterbury, dentro de su catedral, un 29 de diciembre?", "1170", "In what year was Thomas Becket, Archbishop of Canterbury, murdered inside his cathedral, on December 29?"],
+  ["¿En qué año se convirtió Texas en el estado número 28 de Estados Unidos, un 29 de diciembre?", "1845", "In what year did Texas become the 28th U.S. state, on December 29?"],
+  ["¿En qué año se firmaron en Guatemala los acuerdos de paz que terminaron su guerra civil, un 29 de diciembre?", "1996", "In what year were the peace accords that ended Guatemala's civil war signed, on December 29?"],
+  ["¿En qué año pintó Vincent van Gogh La noche estrellada?", "1889", "In what year did Vincent van Gogh paint The Starry Night?"],
+  ["¿En qué año se publicó Pedro Páramo, la novela de Juan Rulfo?", "1955", "In what year was Juan Rulfo's novel Pedro Páramo published?"],
+  ["¿En qué año salió a la venta en Japón el primer juego de The Legend of Zelda?", "1986", "In what year was the first The Legend of Zelda game released in Japan?"],
+  ["¿En qué año se estrenó en cines Jurassic Park, la primera película de la saga, de Steven Spielberg?", "1993", "In what year was Steven Spielberg's Jurassic Park, the first movie in the series, released in theaters?"]
+]);

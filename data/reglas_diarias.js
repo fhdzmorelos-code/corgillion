@@ -336,3 +336,13 @@ CC.regla("pokemon", { since: "2026-12-28" }, [
   ["Nombra un Pokémon de color verde que también sea de tipo Bicho o de tipo Dragón", {"color": "Verde", "tipo": ["Bicho", "Dragón"]}],
   ["Nombra un Pokémon de tipo Hielo que mida un metro y medio o más", {"tipo": ["Hielo"], "alt_min": 1.5}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-29" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Levitación", {"habilidad": "Levitación"}],
+  ["Nombra un Pokémon de tipo Veneno que pueda evolucionar", {"tipo": ["Veneno"], "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Siniestro que pueda evolucionar", {"tipo": ["Siniestro"], "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Eléctrico con 100 o más de ataque especial base", {"tipo": ["Eléctrico"], "ataque_esp_min": 100}],
+  ["Nombra un Pokémon de tipo Hada que mida un metro o más", {"tipo": ["Hada"], "alt_min": 1}],
+  ["Nombra un Pokémon de tipo Volador de la segunda o la tercera generación", {"tipo": ["Volador"], "gen": [2, 3]}],
+  ["Nombra un Pokémon de color morado que no sea de tipo Veneno", {"color": "Morado", "sin_tipo": ["Veneno"]}]
+]);
