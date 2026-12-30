@@ -157,3 +157,13 @@ CC.add("historia", { since: "2026-12-29", anios: true }, [
   ["¿En qué año salió a la venta en Japón el primer juego de The Legend of Zelda?", "1986", "In what year was the first The Legend of Zelda game released in Japan?"],
   ["¿En qué año se estrenó en cines Jurassic Park, la primera película de la saga, de Steven Spielberg?", "1993", "In what year was Steven Spielberg's Jurassic Park, the first movie in the series, released in theaters?"]
 ]);
+
+CC.add("historia", { since: "2026-12-31", anios: true }, [
+  ["¿En qué año bajó por primera vez la bola de Año Nuevo en Times Square, en Nueva York, un 31 de diciembre?", "1907", "In what year did the New Year's Eve ball first drop in Times Square, New York, on December 31?"],
+  ["¿En qué año entregó Estados Unidos a Panamá el control total de su canal, un 31 de diciembre?", "1999", "In what year did the United States hand over full control of the canal to Panama, on December 31?"],
+  ["¿En qué año le dio la reina Isabel I de Inglaterra su cédula de fundación a la Compañía Británica de las Indias Orientales, un 31 de diciembre?", "1600", "In what year did Queen Elizabeth I charter the British East India Company, on December 31?"],
+  ["¿En qué año se promulgó la primera Constitución federal de México, un 4 de octubre?", "1824", "In what year was Mexico's first federal constitution enacted, on October 4?"],
+  ["¿En qué año se estrenó en el Teatro Bolshói de Moscú el ballet El lago de los cisnes, de Chaikovski?", "1877", "In what year did Tchaikovsky's ballet Swan Lake premiere at the Bolshoi Theatre in Moscow?"],
+  ["¿En qué año se estrenó Blancanieves y los siete enanitos, el primer largometraje animado de Disney?", "1937", "In what year did Snow White and the Seven Dwarfs, Disney's first animated feature film, premiere?"],
+  ["¿En qué año salió a la venta el videojuego Grand Theft Auto V?", "2013", "In what year was the video game Grand Theft Auto V released?"]
+]);

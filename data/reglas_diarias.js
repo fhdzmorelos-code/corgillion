@@ -346,3 +346,13 @@ CC.regla("pokemon", { since: "2026-12-29" }, [
   ["Nombra un Pokémon de tipo Volador de la segunda o la tercera generación", {"tipo": ["Volador"], "gen": [2, 3]}],
   ["Nombra un Pokémon de color morado que no sea de tipo Veneno", {"color": "Morado", "sin_tipo": ["Veneno"]}]
 ]);
+
+CC.regla("pokemon", { since: "2026-12-31" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Intimidación", {"habilidad": "Intimidación"}],
+  ["Nombra un Pokémon de tipo Fantasma que pueda evolucionar", {"tipo": ["Fantasma"], "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Roca con 100 o más de ataque base", {"tipo": ["Roca"], "ataque_min": 100}],
+  ["Nombra un Pokémon de color rosa que pueda evolucionar", {"color": "Rosa", "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Volador de la cuarta o la quinta generación", {"tipo": ["Volador"], "gen": [4, 5]}],
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra M", {"termina": "m"}],
+  ["Nombra un Pokémon de tipo Acero que pueda evolucionar", {"tipo": ["Acero"], "evo": "evoluciona"}]
+]);
