@@ -356,3 +356,13 @@ CC.regla("pokemon", { since: "2026-12-31" }, [
   ["Nombra un Pokémon cuyo nombre en español termine en la letra M", {"termina": "m"}],
   ["Nombra un Pokémon de tipo Acero que pueda evolucionar", {"tipo": ["Acero"], "evo": "evoluciona"}]
 ]);
+
+CC.regla("pokemon", { since: "2027-01-01" }, [
+  ["Nombra un Pokémon que pueda tener la habilidad Nado Rápido", {"habilidad": "Nado Rápido"}],
+  ["Nombra un Pokémon de tipo Fuego que pueda evolucionar", {"tipo": ["Fuego"], "evo": "evoluciona"}],
+  ["Nombra un Pokémon de tipo Planta que mida 50 centímetros o menos", {"tipo": ["Planta"], "alt_max": 0.5}],
+  ["Nombra un Pokémon de tipo Agua con 100 o más de ataque base", {"tipo": ["Agua"], "ataque_min": 100}],
+  ["Nombra un Pokémon de color amarillo que pueda evolucionar", {"color": "Amarillo", "evo": "evoluciona"}],
+  ["Nombra un Pokémon cuyo nombre en español termine en la letra D", {"termina": "d"}],
+  ["Nombra un Pokémon de tipo Normal que también tenga otro tipo", {"tipo": ["Normal"], "num_tipos": 2}]
+]);

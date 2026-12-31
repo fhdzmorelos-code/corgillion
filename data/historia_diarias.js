@@ -167,3 +167,13 @@ CC.add("historia", { since: "2026-12-31", anios: true }, [
   ["¿En qué año se estrenó Blancanieves y los siete enanitos, el primer largometraje animado de Disney?", "1937", "In what year did Snow White and the Seven Dwarfs, Disney's first animated feature film, premiere?"],
   ["¿En qué año salió a la venta el videojuego Grand Theft Auto V?", "2013", "In what year was the video game Grand Theft Auto V released?"]
 ]);
+
+CC.add("historia", { since: "2027-01-01", anios: true }, [
+  ["¿En qué año se publicó Frankenstein, la novela de Mary Shelley, un 1 de enero?", "1818", "In what year was Mary Shelley's novel Frankenstein published, on January 1?"],
+  ["¿En qué año descubrió Giuseppe Piazzi a Ceres, el primer asteroide conocido, un 1 de enero?", "1801", "In what year did Giuseppe Piazzi discover Ceres, the first known asteroid, on January 1?"],
+  ["¿En qué año se separó Checoslovaquia en la República Checa y Eslovaquia, un 1 de enero?", "1993", "In what year did Czechoslovakia split into the Czech Republic and Slovakia, on January 1?"],
+  ["¿En qué año fundó Francisco de Montejo \"el Mozo\" la ciudad de Mérida, en Yucatán, un 6 de enero?", "1542", "In what year did Francisco de Montejo the Younger found the city of Mérida, in Yucatán, on January 6?"],
+  ["¿En qué año se publicó por primera vez El principito, de Antoine de Saint-Exupéry?", "1943", "In what year was Antoine de Saint-Exupéry's The Little Prince first published?"],
+  ["¿En qué año se estrenó en cines El padrino, de Francis Ford Coppola?", "1972", "In what year was Francis Ford Coppola's The Godfather released in theaters?"],
+  ["¿En qué año salió la versión 1.0 de Minecraft, su lanzamiento oficial?", "2011", "In what year was version 1.0 of Minecraft, its official release, launched?"]
+]);
